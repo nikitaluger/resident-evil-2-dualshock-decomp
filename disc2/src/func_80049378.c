@@ -1,4 +1,3 @@
-/* identical to Sort_poly_eff2 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 extern u8 D_800CE598[];
 extern u8 D_800DCDE8[];
 extern s32 D_800DCB60[];

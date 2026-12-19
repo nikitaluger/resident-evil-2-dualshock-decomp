@@ -19,7 +19,7 @@ s32 espSpawn(s32 arg0, s16 arg1, void *arg2, void *arg3);
 void espUpdatePosition(void);
 s32 checkEnemyWeaponHit(s32 *arg0, s16 arg1, s32 *arg2, s32 arg3);
 s32 scaCheckFloor(s32 *arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 func_800527B4(s16 arg0, s16 arg1);
+s32 scaCheckWaterHeight(s16 arg0, s16 arg1);
 extern s32 D_80010900[];
 extern void *GsIDMATRIX;
 extern s32 D_800CFB88;
@@ -42,7 +42,7 @@ void espProjectileUpdate(void) {
     s32 hit;
 
     attackSize = *(struct AW0F *)D_80010900;
-    groundHeight = func_800527B4(M2C_FIELD(gEspCurrent, s16 *, 0x34), M2C_FIELD(gEspCurrent, s16 *, 0x38));
+    groundHeight = scaCheckWaterHeight(M2C_FIELD(gEspCurrent, s16 *, 0x34), M2C_FIELD(gEspCurrent, s16 *, 0x38));
     if ((groundHeight != 0) && (groundHeight < M2C_FIELD(gEspCurrent, s16 *, 0x36))) {
         M2C_FIELD(gEspCurrent, s16 *, 0x36) = M2C_FIELD(gEspCurrent, s16 *, 0x36) + 0x1F4;
         espSpawn(0x1A051C00, M2C_FIELD(gEspCurrent, s16 *, 0x22), &GsIDMATRIX, (s8 *)gEspCurrent + 0x34);

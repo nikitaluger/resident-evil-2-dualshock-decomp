@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797686797.4447756,
- "revision": 13119,
+ "saved_at": 1797686851.2718885,
+ "revision": 13124,
  "title": "Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)",
  "platform": "ps",
  "game": {
@@ -1868,7 +1868,7 @@
    "matched_by": "manual-afc835bd063d4651",
    "readable": false
   },
-  "func_80021A48": {
+  "espSpawnWaterSplash": {
    "vram": 2147621448,
    "matched_by": "manual-afc835bd063d4651",
    "readable": false
@@ -1893,10 +1893,10 @@
    "matched_by": "manual-5d04706bc9914808",
    "readable": true
   },
-  "func_80022094": {
+  "espWaterGroundUpdate": {
    "vram": 2147623060,
    "matched_by": "manual-b648d3d3eb704b92",
-   "readable": false
+   "readable": true
   },
   "func_80022254": {
    "vram": 2147623508,
@@ -3406,7 +3406,7 @@
   "getAttackWeaponRange": {
    "vram": 2147752736,
    "matched_by": "manual-5d04706bc9914808",
-   "readable": false
+   "readable": true
   },
   "checkWeaponAttackHit": {
    "vram": 2147753188,
@@ -4248,7 +4248,7 @@
    "matched_by": "opencode-subq-savant-1.4-free-5",
    "readable": false
   },
-  "func_800527B4": {
+  "scaCheckWaterHeight": {
    "vram": 2147821492,
    "matched_by": "opencode-muse-ember-1.1-free-1",
    "readable": false
@@ -11844,7 +11844,7 @@
    "status": "open"
   },
   {
-   "name": "func_80021A48",
+   "name": "espSpawnWaterSplash",
    "vram": 2147621448,
    "size": 184,
    "status": "open"
@@ -11874,7 +11874,7 @@
    "status": "open"
   },
   {
-   "name": "func_80022094",
+   "name": "espWaterGroundUpdate",
    "vram": 2147623060,
    "size": 448,
    "status": "open"
@@ -14700,7 +14700,7 @@
    "status": "open"
   },
   {
-   "name": "func_800527B4",
+   "name": "scaCheckWaterHeight",
    "vram": 2147821492,
    "size": 308,
    "status": "open"
@@ -23361,6 +23361,12 @@
    "kind": "func"
   },
   {
+   "name": "espSpawnWaterSplash",
+   "address": 2147621448,
+   "size": 184,
+   "kind": "func"
+  },
+  {
    "name": "espGroundHitUpdate",
    "address": 2147621632,
    "size": 484,
@@ -23370,6 +23376,12 @@
    "name": "espProjectileHitUpdate",
    "address": 2147622420,
    "size": 640,
+   "kind": "func"
+  },
+  {
+   "name": "espWaterGroundUpdate",
+   "address": 2147623060,
+   "size": 448,
    "kind": "func"
   },
   {
@@ -24534,6 +24546,12 @@
    "name": "sceAotHikidashi",
    "address": 2147820236,
    "size": 852,
+   "kind": "func"
+  },
+  {
+   "name": "scaCheckWaterHeight",
+   "address": 2147821492,
+   "size": 308,
    "kind": "func"
   },
   {
@@ -34498,7 +34516,7 @@
   },
   {
    "address": 2148387792,
-   "type": "W24818 *",
+   "type": "ESP_WORK *",
    "source": "match"
   },
   {

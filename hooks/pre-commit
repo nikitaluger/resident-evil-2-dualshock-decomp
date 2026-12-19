@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Refresh the disc snapshots before committing and refuse the commit if
+# sync.sh brought in changes that are not staged yet.
+# Enable once per clone with: git config core.hooksPath hooks
+# Bypass with: git commit --no-verify
+set -euo pipefail
+
+ROOT="$(git rev-parse --show-toplevel)"
+"$ROOT/sync.sh" >/dev/null
+
+if ! git -C "$ROOT" diff --quiet -- disc1 disc2 \
+   || [ -n "$(git -C "$ROOT" ls-files --others --exclude-standard -- disc1 disc2)" ]; then
+  echo "pre-commit: disc snapshots were stale and have been refreshed by sync.sh." >&2
+  echo "pre-commit: review with 'git diff disc1 disc2', stage, and commit again." >&2
+  exit 1
+fi

@@ -22,7 +22,7 @@ extern unsigned char GsIDMATRIX[];
 
 extern s32 espSpawn(s32, s32, void *, void *);
 extern s32 scaCheckFloor(s32 *, s32, s32, s32);
-extern s32 func_800527B4(short, short);
+extern s32 scaCheckWaterHeight(short, short);
 
 void func_8001DF90(void) {
     s32 sp10[3];
@@ -32,7 +32,7 @@ void func_8001DF90(void) {
     ESP_WORK *q;
     s32 idx;
 
-    temp_v0 = func_800527B4(gEspCurrent->Pos_x, gEspCurrent->Pos_z);
+    temp_v0 = scaCheckWaterHeight(gEspCurrent->Pos_x, gEspCurrent->Pos_z);
     if ((temp_v0 != 0) && (temp_v0 < gEspCurrent->Pos_y)) {
         espSpawn(gEspCurrent->unk3A | 0x1A010000, 0, &GsIDMATRIX, &gEspCurrent->Pos_x);
         p_own = gEspCurrent;

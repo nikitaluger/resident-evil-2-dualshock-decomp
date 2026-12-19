@@ -34,7 +34,7 @@ void espSpawn(u32 code, s16 dir, u32 *pMtx, void *pPos);
 s32 func_8003513C(void *pPos, s32 a, s32 h);
 void padVibFadeSet(s32 a, s32 b, s32 c, s32 d);
 s32 scaCheckFloor(VECTOR *v, s32 a, s32 b, s32 c);
-s32 func_800527B4(s16 x, s16 z);
+s32 scaCheckWaterHeight(s16 x, s16 z);
 
 /**
  * Updates a falling particle effect (ESP work entry): advances its animation frame, probes the ground
@@ -94,7 +94,7 @@ void espFallBurstUpdate(void) {
         espSpawn(code_b, (s16)(gEspCurrent->DirY + dir_b), GsIDMATRIX, &gEspCurrent->Pos_x);
     } else {
         gEspCurrent->Transy = (u16)(gEspCurrent->Transy + 0x78);
-        ground = func_800527B4(gEspCurrent->Pos_x, gEspCurrent->Pos_z);
+        ground = scaCheckWaterHeight(gEspCurrent->Pos_x, gEspCurrent->Pos_z);
         if (ground != 0 && ground < gEspCurrent->Pos_y) {
             gEspCurrent->Anm_cnt = 0xB;
             pAnm = gEspCurrent->pAnmseq + gEspCurrent->Anm_cnt * 8;

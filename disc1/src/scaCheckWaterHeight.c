@@ -2,7 +2,7 @@ extern s32 Hit_ck_point4(s32 *, void *);
 extern s32 func_8002C904(s32 *, void *);
 extern u8 D_800D4230[];
 
-s16 func_800527B4(s32 arg0, s32 arg1) {
+s16 scaCheckWaterHeight(s32 arg0, s32 arg1) {
     s32 sp10[4];
     u16 sp20[16];
     u32 i;

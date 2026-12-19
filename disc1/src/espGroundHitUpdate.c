@@ -11,7 +11,7 @@ void padVibSet0(s32, s32);
 void padVibFadeSet(s32, s32, s32, s32);
 void *findHitEntity(s32 *, s32, s32);
 s32 scaCheckFloor(s32 *, s32, s32, s32);
-s32 func_800527B4(s16, s16);
+s32 scaCheckWaterHeight(s16, s16);
 void stageSoundEffect(s32, s32 *);
 
 extern void (*gEspRoutines[])(void);
@@ -35,7 +35,7 @@ void espGroundHitUpdate(void) {
     pos[0] = (s32) M2C_FIELD(gEspCurrent, s16 *, 0x34);
     pos[1] = (s32) M2C_FIELD(gEspCurrent, s16 *, 0x36);
     pos[2] = (s32) M2C_FIELD(gEspCurrent, s16 *, 0x38);
-    floorY = func_800527B4(M2C_FIELD(gEspCurrent, s16 *, 0x34), M2C_FIELD(gEspCurrent, s16 *, 0x38));
+    floorY = scaCheckWaterHeight(M2C_FIELD(gEspCurrent, s16 *, 0x34), M2C_FIELD(gEspCurrent, s16 *, 0x38));
     if (floorY != 0) {
         if (floorY < M2C_FIELD(gEspCurrent, s16 *, 0x36)) {
             routineOfs = M2C_FIELD(gEspCurrent, u8 *, 2) * 4;

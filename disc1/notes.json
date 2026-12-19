@@ -4381,7 +4381,7 @@
   "handoff_inputs": "24eefe0eeab7df5ee66d5af45db3ba101f16719e35752d6cd0fb1ee4150d2a3c:06e5361cdc37a183bb2a89af9b8291c4d72870f0f13129333345f8e6edb7097d:1a700b178f97a3a9477ec5b845fd95ccb84a2d84b7f30c50806cb9b98e992bb8"
  },
  {
-  "function": "func_800527B4",
+  "function": "scaCheckWaterHeight",
   "text": "Best 1748 (77.2%, 77 insns) rev cdd3205ea71f2e778e66. Main diffs: stack frame 0x50 vs 0x58 (needs +8 bytes padding/layout), and register/ordering mismatch (target uses v0=&D_800D4230 then lbu s3,(v0) and addiu s2,v0,-0x5CD8; s1 is counter starting 0). Control flow/copy logic close. Tried base-pointer fix (same score), alternate local layout (worse 3968, reverted).\nBase pointer from &D_800D4230 reused for count and array base (same score). Separate u16 locals for sp24-sp32 caused stack shrink and worse score (3968) so reverted.\nNo score change from base-pointer tweak; stack layout change regressed badly.",
   "by": "opencode-iceman-contributor-free-20",
   "created_at": 1796869256.2869215,
@@ -5501,7 +5501,7 @@
   "score_after": 9246
  },
  {
-  "function": "func_80022094",
+  "function": "espWaterGroundUpdate",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 82; 2 differing rows (2 register; advisory).\nTarget: addu $a0, $a0, $v0\nCandidate: addu $v0, $v0, $a0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = mult $v1, $a3\n  = sra $v0, $t0, 2\nr T: addu $a0, $a0, $v0 | C: addu $v0, $v0, $a0\n  = sra $v1, $v1, 0x1f\nr T: sh $a0, 4($a2) | C: sh $v0, 4($a2)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "opencode-muse-ember-1.1-free-1",
   "created_at": 1796882438.1446567,
@@ -8662,7 +8662,7 @@
   "score_after": null
  },
  {
-  "function": "func_800527B4",
+  "function": "scaCheckWaterHeight",
   "text": "Water_ck retained 1313 (fresh literal 1790; entry frame/base-materialization rows). Continuing down /tmp/opencode/oracle_open_sorted.txt.",
   "by": "manual-5d04706bc9914808",
   "created_at": 1796902693.788582,
@@ -9750,7 +9750,7 @@
   "handoff_inputs": "24eefe0eeab7df5ee66d5af45db3ba101f16719e35752d6cd0fb1ee4150d2a3c:8541831ed9351bede80bbe7b2389b3691743a52d5a9f6a01be84287e369e5faf:c97f7830de5da8f4bad53f4ee013ec5276bf29c1d504d24e3929e2c8510056ee"
  },
  {
-  "function": "func_80022094",
+  "function": "espWaterGroundUpdate",
   "text": "Esp_39 at 10 (99.9%): only `addu` operand order differs in the Transx update - target `addu a0,a0,v0` then `sh a0,4(a2)` (loaded Transx is dst), ours `addu v0,v0,a0` then `sh v0,4(a2)` (quotient is dst). Tried separate trans_x local and a named quotient q; both coalesce to the same allocation. The oracle line is `pESP->Transx = (USHORT)(pESP->Transx + trans_x / 10)` with `trans_x = pESP->Transx & 0xFFFF`. Maybe try declaring trans_x as LONG vs ULONG, or making the quotient expression unsigned/signed differently, or a dummy use of the quotient after the store to force its lifetime.",
   "by": "manual-5d04706bc9914808",
   "created_at": 1796936723.1252937,
@@ -10144,7 +10144,7 @@
   "score_after": 4851
  },
  {
-  "function": "func_80022094",
+  "function": "espWaterGroundUpdate",
   "text": "Esp_39 stays at 10 (99.9%). Best lever found: compound assignment `D_800DCBD0->f4 += (temp_a0 & 0xFFFF) / 10;` (with f4 u16) fixes the addu operand order (`addu a0,a0,v0`) but leaves exactly ONE row: target `andi v0,a0,0xffff` vs ours `move v0,a0`. Target has lhu AND andi, so the mask is not folded there; ours folds because the value range is known. Tried: f4 as s16 (-> lh, 655), split mask statement on the s16 base (755). Next idea: keep f4 u16 + compound assignment, and force the mask by making the masked value flow through an opaque s32 (e.g. an intermediate variable declared volatile-free but assigned from a union or passed through a noinline-ish expression), or write `trans_x = (u32)D_800DCBD0->f4; trans_x &= 0xFFFF; D_800DCBD0->f4 += trans_x / 10;` with trans_x LONG.",
   "by": "manual-5d04706bc9914808",
   "created_at": 1796947135.7943902,
@@ -11548,7 +11548,7 @@
   "handoff_inputs": "24eefe0eeab7df5ee66d5af45db3ba101f16719e35752d6cd0fb1ee4150d2a3c:8541831ed9351bede80bbe7b2389b3691743a52d5a9f6a01be84287e369e5faf:fc517540e43856da81ce9403e0658fce884c614b32e9a43d378d2a2d9d3b4d57"
  },
  {
-  "function": "func_80022094",
+  "function": "espWaterGroundUpdate",
   "text": "Saved best 10 (99.9%, 112/112) rev f98855d3057fcd9d4dfd. Only diff: `addu a0,a0,v0; sh a0,4(a2)` (target) vs `addu v0,v0,a0; sh v0,4(a2)` (candidate). Compound assignment fixes add order but compiler folds redundant 16-bit mask to move (opcode diff, worse score). Need both: preserve redundant andi and keep loaded-f4 as add destination.\nTried compound assignment D_800DCBD0->f4 += ((temp_a0&0xFFFF)/10) and a separate temp_a0&=0xFFFF step.\nCompound form fixed addu dst reg to a0 but turned andi into move (score 200/215). Original form keeps andi/mult placement but addu dst is v0 (score 10).",
   "by": "opencode-iceman-contributor-free-20",
   "created_at": 1796959710.8260963,
@@ -11832,7 +11832,7 @@
   "handoff_inputs": "24eefe0eeab7df5ee66d5af45db3ba101f16719e35752d6cd0fb1ee4150d2a3c:8541831ed9351bede80bbe7b2389b3691743a52d5a9f6a01be84287e369e5faf:6de6b76de3d9f8f251b0ea459ec4f32de65a28e076e69c6daa46b371083dfef1"
  },
  {
-  "function": "func_800527B4",
+  "function": "scaCheckWaterHeight",
   "text": "Best 1225 (rev f2f572b38e5e42534d84, 84%, 77/77 insns). Two real fixes found: (1) sp20 must be 0x20 bytes (u16 sp20[16]) so the local area ends at 0x40 and the frame is 0x58 like the target (saves at 0x40..0x50); (2) the counter increments for EVERY non-NULL entry, not only e[0]==7: in target `addiu s1,s1,1` sits in the delay slot of `bne v1,7`, so write `if (e != NULL) { count++; if (e[0] == 7) {...} }` inside the do/while(count < n). Remaining blocker: target materialises v0=&D_800D4230 once, does `lbu s3,0(v0)` and `addiu s2,v0,-0x5CD8`; GCC always folds the load to `lui/lbu %lo` and computes the pointer from 0x800CE558 instead. Tried: direct &D_800D4230-0x5CD8 (1225), base pointer then load (1225), pointer first then direct load (1390), base+pointer+load through base (1390). All keep the folded load.",
   "by": "opencode-subq-savant-1.4-free-5",
   "created_at": 1796962714.7034488,
@@ -12754,7 +12754,7 @@
   "handoff_inputs": "24eefe0eeab7df5ee66d5af45db3ba101f16719e35752d6cd0fb1ee4150d2a3c:041ff5f2b8f9a5179c3501b53f28deaaa533c6cf6c33cc548481b1ad8f593107:b63d0248f4a90cd4221aa72693db417fbdd36bd37e8e925d8b9295c7d39a3a76"
  },
  {
-  "function": "func_800527B4",
+  "function": "scaCheckWaterHeight",
   "text": "[Released without compiling it once; notes not checked by a compile.] Water_ck retained at 1225 (84%). Oracle SCE_AT.C 821: Vec={Pos_x,0,Pos_z}; D0 = G.nSce_aot (D_800D4230); i=0; j=0; while (i < D0) { pAot = G.Sce_aot[j]; j++; if (pAot == NULL) continue; i++; if (pAot->Id != SCE_WATER) continue; if (pAot->Type & SCE_POINT4) { Work[2..9] = ((SCE_AOT2*)pAot)->Xz[0..3][0..1]; if (Hit_ck_point4(&Vec, (VCUT*)Work) != 0) return (s16)((SCE_AOT2*)pAot)->Data[0]; } else { if (Hit_ck_box(&Vec, (BOX*)&pAot->X) != 0) return (s16)pAot->Data[0]; } } return 0. G.Sce_aot = D_800CE558, Hit_ck_point4 = func_8002C820, Hit_ck_box = func_8002C904. Existing handoff: sp20 must be u16[16] (0x20 bytes) so the frame is 0x58, and the live count increments for every non-NULL entry. The draft uses a p++ do-while; the oracle uses a top-tested while with a separate j index - rewriting to that shape is the next lever.",
   "by": "manual-5d04706bc9914808",
   "created_at": 1796968523.4888616,
@@ -12771,7 +12771,7 @@
   "score_after": 8800
  },
  {
-  "function": "func_800527B4",
+  "function": "scaCheckWaterHeight",
   "text": "Water_ck improved 1225->575 (92.5%) this turn: rewrote the scan to the oracle's top-tested `while (i < n)` with a separate `j` index and continue statements (1225->1058), then declared D_800D4230 as u8[] with D_800D4230[0] so its address is materialized in a register (lui/addiu/lbu (v0)) instead of lbu %lo (1058->575). Remaining: frame 0x60 vs target 0x58 - target saves ra 0x50, s3 0x4C, s2 0x48, s1 0x44, s0 0x40 (locals end at 0x40), ours saves at 0x48..0x58, i.e. one extra 8-byte spilled pseudo (likely i or j living across the calls). Next: reduce simultaneous live values across func_8002C820/904 (e.g. recompute j or fold it into p++) so nothing spills.",
   "by": "manual-5d04706bc9914808",
   "created_at": 1796968638.9239528,
@@ -12789,7 +12789,7 @@
   "handoff_inputs": "24eefe0eeab7df5ee66d5af45db3ba101f16719e35752d6cd0fb1ee4150d2a3c:041ff5f2b8f9a5179c3501b53f28deaaa533c6cf6c33cc548481b1ad8f593107:41a75312aa6ef694450cb57fa66bf53a43c327c5298f6db57b060a26c74b3755"
  },
  {
-  "function": "func_800527B4",
+  "function": "scaCheckWaterHeight",
   "text": "Water_ck improved 575->94 (98.7%) by folding j into p (e = *p; p++). The body is now instruction-identical to the target; only (1) the callee-saved area is 8 bytes higher (target ra 0x50/s3 0x4C/s2 0x48/s1 0x44/s0 0x40, frame 0x58; ours ra 0x58/s3 0x54/s2 0x50/s1 0x4C/s0 0x48, frame 0x60) - i.e. our local area is 0x48 vs target 0x40, one extra 8-byte slot that nothing in the body touches; and (2) target schedules `addiu s2,v0,-0x5cd8` right after the prologue stores while ours places it later. Next: find the extra 8-byte local slot (maybe an alignment pad from sp10/sp20 ordering - try declaring sp20 before sp10, or sp10 as s16[8]); then the s2 ordering.",
   "by": "manual-5d04706bc9914808",
   "created_at": 1796968741.9967332,
@@ -12823,7 +12823,7 @@
   "score_after": 1300
  },
  {
-  "function": "func_800527B4",
+  "function": "scaCheckWaterHeight",
   "text": "Water_ck stays at 94 (98.7%). Tried sp10[3] instead of sp10[4] to shorten the local area: no change (frame still 0x60, saves at 0x48). The body is instruction-identical; only the 8-byte save-area shift and the s2 base scheduling differ. Probably the 0x48 local end comes from gcc aligning sp20 (u16[16]) to 8 at 0x20 and then an 8-byte pad/align before the saves - try sp20 as u16[14] or reorder with another 8-byte local, or accept 94.",
   "by": "manual-5d04706bc9914808",
   "created_at": 1796968833.5945258,
@@ -14685,7 +14685,7 @@
   "handoff_inputs": "24eefe0eeab7df5ee66d5af45db3ba101f16719e35752d6cd0fb1ee4150d2a3c:3b70ee54a0f731889207adff1e58f308f2c434e78891566c282fa0cbebb67342:2ddbde41c8585fbadb01536585c030f78bda7c0274a2a5102bc123eb9e8efa12"
  },
  {
-  "function": "func_80022094",
+  "function": "espWaterGroundUpdate",
   "text": "Esp_39 stays at 10 (99.9%, 112/112 insns). try_local_repairs judged 6 new variants (paired/merged integer lifetimes, loop-weight scope): all equal or worse (best equal 10; others 110-1020). Only two register rows remain: target addu a0,a0,v0 / sh a0,4(a2) vs ours addu v0,v0,a0 / sh v0,4(a2). The compound assignment fixes the addu but folds the redundant mask to move (opcode row, worse). No lever found across many attempts.",
   "by": "manual-5d04706bc9914808",
   "created_at": 1797031313.0695934,
@@ -14918,7 +14918,7 @@
   "handoff_inputs": "24eefe0eeab7df5ee66d5af45db3ba101f16719e35752d6cd0fb1ee4150d2a3c:3b70ee54a0f731889207adff1e58f308f2c434e78891566c282fa0cbebb67342:979f6b6a538daf9061f921eb37984978618943d14cf43f4b4e17b874e07d39ad"
  },
  {
-  "function": "func_800527B4",
+  "function": "scaCheckWaterHeight",
   "text": "[Released without compiling it once; notes not checked by a compile.] Water_ck stays at 94 (98.7%). Deep prove_chain judged 300 variants (cap hit), no improvement. Body is instruction-identical; only the 8-byte save-area shift and the s2 base scheduling remain.",
   "by": "manual-5d04706bc9914808",
   "created_at": 1797033493.5077152,
@@ -14963,7 +14963,7 @@
   "handoff_inputs": "24eefe0eeab7df5ee66d5af45db3ba101f16719e35752d6cd0fb1ee4150d2a3c:3b70ee54a0f731889207adff1e58f308f2c434e78891566c282fa0cbebb67342:1dd4c64f132f64e72d59d861b208f9633b8f8c8386d0b430145327349755a578"
  },
  {
-  "function": "func_80022094",
+  "function": "espWaterGroundUpdate",
   "text": "[Released without compiling it once; notes not checked by a compile.] Esp_39 stays at 10 (99.9%). Deep prove_chain judged 300 variants (cap hit), no improvement - now verified as a local optimum under both the family library and targeted repairs.",
   "by": "manual-5d04706bc9914808",
   "created_at": 1797033679.330601,
@@ -16033,7 +16033,7 @@
   "handoff_inputs": "24eefe0eeab7df5ee66d5af45db3ba101f16719e35752d6cd0fb1ee4150d2a3c:3b70ee54a0f731889207adff1e58f308f2c434e78891566c282fa0cbebb67342:71c6608e923f746a939412a7dc484e90daadbf80905b3bfa2966b91b02f95304"
  },
  {
-  "function": "func_80022094",
+  "function": "espWaterGroundUpdate",
   "text": "10 verified, 2 reg rows left (82/84). Tried variants+local repairs: compound-on-field fixes addu but folds andi (200); temp+= breaks lifetimes (459-1039); identity forms stay 10. Prior prove_chain 300 no improvement.",
   "by": "opencode-muse-ember-1.1-free-1",
   "created_at": 1797052746.2276402,
@@ -16255,7 +16255,7 @@
   "handoff_inputs": "24eefe0eeab7df5ee66d5af45db3ba101f16719e35752d6cd0fb1ee4150d2a3c:3b70ee54a0f731889207adff1e58f308f2c434e78891566c282fa0cbebb67342:61ec8df9e341657f87f4188ef8bc29b5c7cef7bc0f60caa3c25f1b0b968214b3"
  },
  {
-  "function": "func_80022094",
+  "function": "espWaterGroundUpdate",
   "text": "Esp_39 stays at 10 (99.9%). Tried the guide's combination idea: split mask + compound assignment in one patch. Result 215 - the andi still folds to move because the lhu-loaded value has a known [0,65535] range to gcc, while the target retains the redundant andi. The addu order is fixed by the compound form but the mask row costs more than it gains.",
   "by": "manual-5d04706bc9914808",
   "created_at": 1797054309.876275,
@@ -16680,7 +16680,7 @@
   "handoff_inputs": "24eefe0eeab7df5ee66d5af45db3ba101f16719e35752d6cd0fb1ee4150d2a3c:3b70ee54a0f731889207adff1e58f308f2c434e78891566c282fa0cbebb67342:aa22e0ad90eb7fa9c749c667822808db047b2b1a598546d1268c998bbaa910e7"
  },
  {
-  "function": "func_80022094",
+  "function": "espWaterGroundUpdate",
   "text": "Score 10 verified. Only rows 82/84: target addu $a0,$a0,$v0; sh $a0,4($a2) vs ours addu $v0,$v0,$a0; sh $v0. In-place temp forms break lifetimes (459); compound-on-field folds andi (prior 200).",
   "by": "opencode-muse-ember-1.1-free-1",
   "created_at": 1797058221.5822048,
@@ -16987,7 +16987,7 @@
   "handoff_inputs": "24eefe0eeab7df5ee66d5af45db3ba101f16719e35752d6cd0fb1ee4150d2a3c:3b70ee54a0f731889207adff1e58f308f2c434e78891566c282fa0cbebb67342:d261e1167c5224a1b1939f723d47ccf3f88ef2f13d869efd9ddeb681419d7259"
  },
  {
-  "function": "func_80022094",
+  "function": "espWaterGroundUpdate",
   "text": "Esp_39 stays at 10 (99.9%). Tested the handoff's untested form (u16 quotient var added to temp_a0 in place): 300 - it made the /10 unsigned (srl + andi) where the target and the 10-source are signed (sra). Field f4 as s16: 500. The 10-source's only remaining rows are 82/84: target addu a0,a0,v0; sh a0,4(a2) vs ours addu v0,v0,a0; sh v0. 24 local repairs and 19 explicit patches have been tried.",
   "by": "manual-5d04706bc9914808",
   "created_at": 1797059850.7440336,
@@ -19724,7 +19724,7 @@
   "handoff_inputs": "24eefe0eeab7df5ee66d5af45db3ba101f16719e35752d6cd0fb1ee4150d2a3c:3b70ee54a0f731889207adff1e58f308f2c434e78891566c282fa0cbebb67342:790a3eb749d0b9834cb9e1ec704a2ba141a4615ae6a0700d088ce5a31cf5202b"
  },
  {
-  "function": "func_80022094",
+  "function": "espWaterGroundUpdate",
   "text": "Best 10 (99.9%, 112/112 insns): only rows 82/84 - target `addu a0,a0,v0; sh a0,4(a2)` vs ours `addu v0,v0,a0; sh v0,4(a2)`. Diagnosis: temp_a0 is reassigned for the f6 computation so it stays live past the f4 add and local-alloc ties the add dest to the dying quotient v0; target implies temp_a0 died at the add. This session: (1) assigning f6 result to temp_a1 instead (temp_a0 dies at add) fixed the dest tie but moved the f4 load to a3 -> 35; (2) compound on the local `temp_a0 = temp_a0 + ...` grew the frame -0x30 -> -0x28 with 2 extra insns -> 459. Both reverted; saved best kept.",
   "by": "opencode-subq-savant-1.4-free-5",
   "created_at": 1797083936.137075,
@@ -21703,7 +21703,7 @@
   "handoff_inputs": "24eefe0eeab7df5ee66d5af45db3ba101f16719e35752d6cd0fb1ee4150d2a3c:3b70ee54a0f731889207adff1e58f308f2c434e78891566c282fa0cbebb67342:84d783601d29455bc489b3b440b8312a5136b57f2153ea1e806e473220cd5679"
  },
  {
-  "function": "func_80022094",
+  "function": "espWaterGroundUpdate",
   "text": "Saved best 10 (f98855d3057fcd9d4dfd = fcbc89cab0ed5fc32d1c): only rows 82/84 differ - target addu a0,a0,v0; sh a0,4(a2) vs ours addu v0,v0,a0; sh v0,4(a2). Mechanism: at the addu, combine_regs ties the output to the FIRST plus operand that has a REG_DEAD note, so the f4 accumulator must die at the addu; the (u16) intermediate on the f4 store is what makes it die. Session results: fresh u16 var for the f6 result -> 35 (tie fixed to a0, but the 0x10624DD3 qty then took a0 and the accumulator got a3); direct stores without u16 intermediates -> 70 (tie reverts to quotient); natural `D->f4 += D->f4/10` -> 964 (division becomes UNSIGNED 0xCCCCCCCD/srl 3, so the s32 `(x & 0xFFFF)/10` shape is required for the signed 0x66666667/sra 2 sequence). Local repairs: paired_integer_lifetimes/pointer_integer_phase_union/split_integer_lifetime gave 10/170/170; scratch_role_reuse/parameter_carriers/dead_copy_source none applicable. No twin in find_similar or ROM search.\nfresh u16 var for f6 result; direct stores without u16 intermediates\ntie fixed to a0 but 0x10624DD3 took a0 -> accumulator a3 (35); without intermediates tie reverts (70)",
   "by": "opencode-subq-savant-1.4-free-5",
   "created_at": 1797107235.4411278,
@@ -22490,7 +22490,7 @@
   "score_after": 6010
  },
  {
-  "function": "func_80022094",
+  "function": "espWaterGroundUpdate",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 67; 7 differing rows (7 register; advisory).\nTarget: lhu $a0, 4($a2)\nCandidate: lhu $a3, 4($a2)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lw $a2, %lo(D_800DCBD0)($a2)\n  = lui $v1, 0x6666\nr T: lhu $a0, 4($a2) | C: lhu $a3, 4($a2)\n  = ori $v1, $v1, 0x6667\nr T: andi $v0, $a0, 0xffff | C: andi $v0, $a3, 0xffff\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nSession (muse-ember): verified baseline 10. New trials, all worse/equal: (1) f6->fresh __repair_narrow_1 =35 (tie fixed, accumulator a3/qty a0 swap, 7 rows); f6->temp_a1 self =35 same. (2) Declaration-order permutations (6 variants) on the 35-form: identical output 35 - decl order does not affect qty priority. (3) Accumulator=temp_v0 (high-ref pseudo): 285. Accumulator=temp_a0_2 (u16, s32 casts): 1274. Mask-assign temp_a0&=0xFFFF before/after f6 load, and double f4 load: identical 35 (CSE'd away, refs don't survive). (4) Direct f4 store x narrow1/self f6: 1465; direct x direct: 70; f6->temp_a0_2: 175; temp_a1 s32 instead of u16: identical 35. Compiler source (local-alloc.c qty_sugg_compare): priority=floor_log2(refs)*refs*size/live_length, copy-sugg counts first; combine_regs ties output to first REG_DEAD operand. Next step: raise accumulator qty priority with a surviving ref (not CSE-foldable) or lengthen qty-constant live range (materialize 0x10624DD3 earlier via a source-level use), or find original variable sharing (accumulator var reused in else branch with s32 type). Saved best remains rev f98855d3057fcd9d4dfd score 10.",
   "by": "opencode-muse-ember-1.1-free-1",
   "created_at": 1797123616.8070529,
@@ -26734,7 +26734,7 @@
   "score_after": 90
  },
  {
-  "function": "func_80022094",
+  "function": "espWaterGroundUpdate",
   "text": "Best 10 (rev f98855d3057fcd9d4dfd): only addu/sh rows differ - target addu a0,a0,v0 vs ours addu v0,v0,a0 (combine_regs ties dest to quotient because temp_a0 pseudo is reused for f6 result and does not die at addu). This session tried: (1) f6->temp_a1 self + else uses temp_a0 s32 shared: 135 (addu tie fixed to a0,a0,a3 but D-ptr pseudo shifted a1->a0 at row51, 27 rows). (2) Early q6 var + f6->temp_a1: 35 (tie fixed, but qty 0x10624DD3 took a0, accumulator a3). (3) Copy temp_a0_2=(u16)temp_a0 as addu operand: identical 35 (coalesced). (4) Load-order swap (f6/q6 before f4): identical 35 (scheduler normalizes). (5) Esp_20-style ty=u16 load, iy=temp_a0_2 copy: 330 (andi folds to move - range known from lhu - plus D-ptr shift). (6) Double f3A load in else to boost temp_a0 refs: identical 35 (CSE/coalesce eats refs). (7) try_local_repairs compare on 35-form: only loop_weight_scope variants, 1555.\nf6->temp_a1 (35, qty wins a0); shared temp_a0 in else (135, D-ptr shifts); ty/iy split (330, andi folds)\nno improvement over best 10; 35-form fixes addu tie but swaps a0/a3 for qty/accumulator",
   "by": "opencode-muse-ember-1.1-free-25",
   "created_at": 1797214749.1812534,

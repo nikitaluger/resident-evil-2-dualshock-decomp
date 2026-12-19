@@ -24,7 +24,7 @@ extern u8 D_800D4B83[];
 extern s32 gScaCollisionFlags;
 
 void *findHitEntity(s32 *, s32, s32);
-s32 func_800527B4(s16, s16);
+s32 scaCheckWaterHeight(s16, s16);
 s32 scaCheckFloor(s32 *, s32, s32, s32);
 s32 espSpawn(s32, s32, u8 *, void *);
 void padVibSet0(s32, s32);
@@ -59,7 +59,7 @@ void espProjectileHitUpdate(void) {
         }
         gEspRoutines[gEspCurrent->Free0]();
     } else {
-        floorY = func_800527B4(gEspCurrent->Pos_x, gEspCurrent->Pos_z);
+        floorY = scaCheckWaterHeight(gEspCurrent->Pos_x, gEspCurrent->Pos_z);
         if ((floorY != 0) && (floorY < gEspCurrent->Pos_y)) {
             espSpawn(0x030F2800, 0, GsIDMATRIX, &gEspCurrent->Pos_x);
             gEspRoutines[gEspCurrent->Free0]();

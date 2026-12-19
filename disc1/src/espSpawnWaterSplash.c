@@ -25,7 +25,7 @@ extern unsigned char GsIDMATRIX;
 void stageSoundEffect(int, int *);
 int espSpawn(int, int, void *, void *);
 
-void func_80021A48(void) {
+void espSpawnWaterSplash(void) {
     int tvec[3];
 
     tvec[0] = gEspCurrent->Pos_x;

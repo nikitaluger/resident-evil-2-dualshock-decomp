@@ -2,7 +2,7 @@ s32 espSpawn(s32 arg0, s16 arg1, void *arg2, void *arg3);
 void espUpdateSlot(s32 arg0);
 void func_8001DC30(void);
 s32 scaCheckFloor(s32 *arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 func_800527B4(s16 arg0, s16 arg1);
+s32 scaCheckWaterHeight(s16 arg0, s16 arg1);
 
 typedef struct {
     u8 unk_00;
@@ -72,7 +72,7 @@ void espSpawnBurstGroup(void) {
                 sp10[0] = gEspCurrent->unk_34;
                 sp10[1] = gEspCurrent->unk_36;
                 sp10[2] = gEspCurrent->unk_38;
-                floorY = func_800527B4(gEspCurrent->unk_34, gEspCurrent->unk_38);
+                floorY = scaCheckWaterHeight(gEspCurrent->unk_34, gEspCurrent->unk_38);
                 scaFloorY = scaCheckFloor(sp10, 2, 0x2000, 1);
                 if (floorY != 0) {
                     cur = gEspCurrent;

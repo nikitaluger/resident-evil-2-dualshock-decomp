@@ -15,14 +15,14 @@ typedef struct {
 extern ESP_WORK *gEspCurrent;
 extern unsigned char GsIDMATRIX;
 
-int func_800527B4(short, short);
+int scaCheckWaterHeight(short, short);
 int espSpawn(int, short, void *, void *);
 
 void func_800252B8(void) {
     ESP_WORK *self;
     int water;
 
-    water = func_800527B4(gEspCurrent->Pos_x, gEspCurrent->Pos_z);
+    water = scaCheckWaterHeight(gEspCurrent->Pos_x, gEspCurrent->Pos_z);
     if (water != 0 && water < gEspCurrent->Pos_y) {
         espSpawn(gEspCurrent->Mag | 0x1A050000, gEspCurrent->DirY, (void *) &GsIDMATRIX, (void *) &gEspCurrent->Pos_x);
     }

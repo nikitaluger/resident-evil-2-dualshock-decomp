@@ -13,10 +13,24 @@ that matched.
 Each disc is its own saved decompdecomp project:
 
 ```
-disc1/   Disc 1 project (see disc1/README.md)
-disc2/   Disc 2 project (see disc2/README.md)
-sync.sh  refreshes disc1/ and disc2/ from the working projects
+disc1/       Disc 1 project (see disc1/README.md)
+disc2/       Disc 2 project (see disc2/README.md)
+sync.sh      refreshes disc1/ and disc2/ from the working projects
+hooks/       optional git hooks
 ```
+
+`disc1/` and `disc2/` are snapshots of the working projects. Before committing
+new decompilation or polish work, run `./sync.sh` and commit the result.
+
+To have that happen automatically, enable the pre-commit hook once per clone:
+
+```sh
+git config core.hooksPath hooks
+```
+
+It refreshes both snapshots on every commit and stops the commit if they were
+stale, so you can review and stage the refreshed files. Bypass it with
+`git commit --no-verify`.
 
 A project folder holds the matched C for every function, the best attempt for the ones
 still open, the shared headers, the project's notes and its verification record. It holds

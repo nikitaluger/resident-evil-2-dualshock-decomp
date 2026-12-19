@@ -16,7 +16,7 @@ extern ESP_WORK *gEspCurrent;
 extern unsigned char GsIDMATRIX;
 extern unsigned char D_800D8CF2[];
 
-int func_800527B4(short, short);
+int scaCheckWaterHeight(short, short);
 int espSpawn(int, short, void *, void *);
 
 void func_800229E4(void) {
@@ -24,7 +24,7 @@ void func_800229E4(void) {
     int temp_v1;
     int water;
 
-    water = func_800527B4(gEspCurrent->Pos_x, gEspCurrent->Pos_z);
+    water = scaCheckWaterHeight(gEspCurrent->Pos_x, gEspCurrent->Pos_z);
     wk = gEspCurrent;
     if (wk->Pos_y < water) {
         wk->Routine1 = 0;

@@ -20,7 +20,7 @@ s32 Rnd();
 s32 espSpawn();
 s32 checkEnemyWeaponHit();
 s32 scaCheckFloor();
-s32 func_800527B4();
+s32 scaCheckWaterHeight();
 extern u8 D_80010964[];
 extern char GsIDMATRIX[];
 extern s32 D_800CFB88;
@@ -72,7 +72,7 @@ void espShotCollisionUpdate(void) {
         sp10[2] = (s32) M2C_FIELD(gEspCurrent, s16 *, 0x38);
         temp_a0 = M2C_FIELD(gEspCurrent, s16 *, 0x34);
         saved_reg_s0 = 0;
-        temp_v0 = func_800527B4(temp_a0, temp_a0);
+        temp_v0 = scaCheckWaterHeight(temp_a0, temp_a0);
         if (temp_v0 != 0) {
             if (temp_v0 < M2C_FIELD(gEspCurrent, s16 *, 0x36)) {
                 M2C_FIELD(gEspCurrent, u16 *, 0x3A) = (u16) ((M2C_FIELD(gEspCurrent, u16 *, 0x3A) * 0x41) / 100);

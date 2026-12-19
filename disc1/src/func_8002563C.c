@@ -34,7 +34,7 @@ typedef struct {
 
 extern ESP_WORK *gEspCurrent;
 
-int func_800527B4(short, short);
+int scaCheckWaterHeight(short, short);
 int scaCheckFloor(int *, int, int, int);
 
 void func_8002563C(void) {
@@ -42,7 +42,7 @@ void func_8002563C(void) {
     int level;
     SSEQUENCE *pAnm;
 
-    level = func_800527B4(gEspCurrent->Pos_x, gEspCurrent->Pos_z);
+    level = scaCheckWaterHeight(gEspCurrent->Pos_x, gEspCurrent->Pos_z);
     if (level != 0 && level < gEspCurrent->Pos_y) {
         gEspCurrent->Anm_cnt = 8;
         pAnm = &gEspCurrent->pAnmseq[gEspCurrent->Anm_cnt];

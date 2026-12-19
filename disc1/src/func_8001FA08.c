@@ -16,14 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800527B4(s16, s16);                        /* extern */
+s32 scaCheckWaterHeight(s16, s16);                        /* extern */
 extern void *gEspCurrent;
 
 void func_8001FA08(void) {
     s32 temp_v0;
     void *pE;
 
-    temp_v0 = func_800527B4(M2C_FIELD(gEspCurrent, s16 *, 0x34), M2C_FIELD(gEspCurrent, s16 *, 0x38));
+    temp_v0 = scaCheckWaterHeight(M2C_FIELD(gEspCurrent, s16 *, 0x34), M2C_FIELD(gEspCurrent, s16 *, 0x38));
     if (temp_v0 != 0) {
         pE = gEspCurrent;
         if (temp_v0 < M2C_FIELD(pE, s16 *, 0x36)) {

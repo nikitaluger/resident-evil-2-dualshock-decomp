@@ -24,7 +24,7 @@ extern s32 gScaCollisionFlags;
 extern void (*gEspRoutines[])(void);
 
 extern s32 scaCheckFloor(s32 *, s32, s32, s32);
-extern s32 func_800527B4(short, short);
+extern s32 scaCheckWaterHeight(short, short);
 
 void func_8001FBD0(void) {
     s32 sp10[3];
@@ -33,7 +33,7 @@ void func_8001FBD0(void) {
     unsigned char idx;
     ESP_WORK *pEsp;
 
-    ground = func_800527B4(gEspCurrent->Pos_x, gEspCurrent->Pos_z);
+    ground = scaCheckWaterHeight(gEspCurrent->Pos_x, gEspCurrent->Pos_z);
     if ((ground != 0) && (ground < gEspCurrent->Pos_y)) {
         pEsp = gEspCurrent;
         pEsp->Routine0 = 0;

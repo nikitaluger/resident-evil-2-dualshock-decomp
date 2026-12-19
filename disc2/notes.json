@@ -1977,5 +1977,108 @@
   "score_before": 600,
   "score_after": 0,
   "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:80f043c1d00daf3e8a79d3f7868fe0ea182bbb682d5e9d1579f17354fe1698d0:4a26f65868d19eeac13c07f31101c65ff782b0fd9d9570d8545f3f62d25762a0"
+ },
+ {
+  "function": "func_80077E88",
+  "text": "Matched by porting Disc 1 C and remapping shifted symbols/functions.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797686820.154188,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:244965125b0275f8535d2797f189f1b2b83a9ad2ddfc486ed866c815c2f7477e:127df98730c60cc5bd2aa6e079337cbbc5761a7794375940d70b7626991d540d"
+ },
+ {
+  "function": "func_80029614",
+  "text": "Oracle port initial attempt did not match; needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797686821.326622,
+  "score_before": 1538,
+  "score_after": 1538,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:244965125b0275f8535d2797f189f1b2b83a9ad2ddfc486ed866c815c2f7477e:6fe3a5fb61a4aa2469d7d06248b7efea4978a1521dc2502254e603c5175606d8"
+ },
+ {
+  "function": "func_80041CBC",
+  "text": "Oracle port initial attempt did not match; needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797686822.2735023,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:244965125b0275f8535d2797f189f1b2b83a9ad2ddfc486ed866c815c2f7477e:acf5030c76047959eab25fea76cef3774592712e211cd5cb0c7e6204af55a393"
+ },
+ {
+  "function": "func_80049378",
+  "text": "Matched by porting Disc 1 C and remapping shifted symbols/functions.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797686823.249866,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:244965125b0275f8535d2797f189f1b2b83a9ad2ddfc486ed866c815c2f7477e:8120f074e54485e03135aeb037b9c549513e5a0636d00e5715a766f77257d8a0"
+ },
+ {
+  "function": "func_8004CBA8",
+  "text": "Oracle port initial attempt did not match; needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797686823.558136,
+  "score_before": 7534,
+  "score_after": 7534
+ },
+ {
+  "function": "func_8004D020",
+  "text": "Oracle port initial attempt did not match; needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797686823.8256197,
+  "score_before": 13517,
+  "score_after": 13517
+ },
+ {
+  "function": "func_8004D4E0",
+  "text": "Oracle port initial attempt did not match; needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797686824.1070426,
+  "score_before": 14257,
+  "score_after": 14257
+ },
+ {
+  "function": "func_8004D98C",
+  "text": "Oracle port initial attempt did not match; needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797686824.3652575,
+  "score_before": 13896,
+  "score_after": 13896
+ },
+ {
+  "function": "func_80041ED0",
+  "text": "Oracle port initial attempt did not match; needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797686825.3041956,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:244965125b0275f8535d2797f189f1b2b83a9ad2ddfc486ed866c815c2f7477e:2d0845532e31a9c04f55ca6546289b1d66460843a358edc3ab859e2effdb1fbb"
+ },
+ {
+  "function": "func_8003CBF8",
+  "text": "Oracle port initial attempt did not match; needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797686826.0601175,
+  "score_before": 300,
+  "score_after": 300
+ },
+ {
+  "function": "func_80027160",
+  "text": "Oracle port initial attempt did not match; needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797686830.538222,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:244965125b0275f8535d2797f189f1b2b83a9ad2ddfc486ed866c815c2f7477e:a58f833df61b4352e463f79c9c70d0d311010f900e3c0fa1a142e48ca1a6a87a"
+ },
+ {
+  "function": "func_8001699C",
+  "text": "Oracle port initial attempt did not match; needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797686830.9345148,
+  "score_before": 1200,
+  "score_after": 1200,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:244965125b0275f8535d2797f189f1b2b83a9ad2ddfc486ed866c815c2f7477e:e93262a169da80e5e5f855c33d2308f41a0fc46d49b75435e4a04f52e12302b5"
  }
 ]

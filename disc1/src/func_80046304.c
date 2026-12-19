@@ -320,7 +320,7 @@ ULONG func_80047858(ENEMY_WORK* pTa, MATRIX* pM, BOW_HIT_PARTS* pBow_t);
 VOID func_80046F98(SVECTOR* pTs, SVECTOR* pRot);
 LONG func_80046F44(LONG Tdir, LONG Pdir, LONG Add_dir, SHORT* pDir);
 ENEMY_WORK* checkEnemyWeaponHit(VECTOR* pP, SHORT Cdir_y, ATTACK_WORK* pAtw, ULONG W_no);
-LONG func_800527B4(LONG Pos_x, LONG Pos_z);
+LONG scaCheckWaterHeight(LONG Pos_x, LONG Pos_z);
 ULONG espCall(ULONG bit, LONG dir_y, MATRIX* pmat, SVECTOR* svec);
 ULONG func_80015280(VECTOR* pV, SHORT* pPxzhw);
 VOID func_8002D030(MATRIX* a, MATRIX* b, MATRIX* c);
@@ -488,7 +488,7 @@ VOID func_80046304(ENEMY_WORK* pEm)
                     rng_no &= 0xFFFF;
                 }
 
-                water_h = func_800527B4(pP_ptr->Workm.t[0], pP_ptr->Workm.t[2]);
+                water_h = scaCheckWaterHeight(pP_ptr->Workm.t[0], pP_ptr->Workm.t[2]);
                 if (water_h)
                 {
                     if (water_h < pP_ptr->Workm.t[1])

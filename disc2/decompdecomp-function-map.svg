@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="430" viewBox="0 0 840 430" role="img" aria-labelledby="title desc">
-<title id="title">1,839 / 1,929 functions matched (95.3%)</title>
+<title id="title">1,841 / 1,929 functions matched (95.4%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; grey: open; red: set aside.</desc>
 <rect width="840" height="430" rx="12" fill="#0f172a"/>
 <g font-family="sans-serif" fill="#f1f5f9">
 <text x="20" y="32" font-size="20">Decompilation progress</text>
 <text x="820" y="32" text-anchor="end" font-size="16">ps</text>
-<text x="20" y="59" font-size="16">1,839 / 1,929 functions matched (95.3%)</text>
+<text x="20" y="59" font-size="16">1,841 / 1,929 functions matched (95.4%)</text>
 <rect x="20" y="74" width="800" height="18" rx="4" fill="#334155"/>
-<rect x="20" y="74" width="762.675" height="18" rx="4" fill="#238636"/>
+<rect x="20" y="74" width="763.504" height="18" rx="4" fill="#238636"/>
 <rect x="20" y="108" width="10" height="10" fill="#238636"/>
-<text x="36" y="118" font-size="13">Matched: 1,839</text>
+<text x="36" y="118" font-size="13">Matched: 1,841</text>
 <rect x="220" y="108" width="10" height="10" fill="#bf8700"/>
-<text x="236" y="118" font-size="13">Attempt: 81</text>
+<text x="236" y="118" font-size="13">Attempt: 80</text>
 <rect x="420" y="108" width="10" height="10" fill="#64748b"/>
-<text x="436" y="118" font-size="13">Open: 9</text>
+<text x="436" y="118" font-size="13">Open: 8</text>
 <rect x="620" y="108" width="10" height="10" fill="#b54747"/>
 <text x="636" y="118" font-size="13">Aside: 71</text>
 <text x="20" y="144" font-size="12">Function map: up to 1 function(s) per tile</text>
@@ -215,8 +215,8 @@
 <g><title>func_800168B4: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001699C: {&#x27;open&#x27;: 1}</title>
-<rect x="680.000" y="160" width="8.000" height="8" fill="#64748b"/>
+<g><title>func_8001699C: {&#x27;attempt&#x27;: 1}</title>
+<rect x="680.000" y="160" width="8.000" height="8" fill="#bf8700"/>
 </g>
 <g><title>func_80016C14: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="160" width="8.000" height="8" fill="#238636"/>
@@ -1760,8 +1760,8 @@
 <g><title>func_80048FD4: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80049378: {&#x27;attempt&#x27;: 1}</title>
-<rect x="230.000" y="230" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80049378: {&#x27;matched&#x27;: 1}</title>
+<rect x="230.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8004961C: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="230" width="8.000" height="8" fill="#238636"/>
@@ -3536,8 +3536,8 @@
 <g><title>func_800778DC: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80077E88: {&#x27;attempt&#x27;: 1}</title>
-<rect x="550.000" y="300" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80077E88: {&#x27;matched&#x27;: 1}</title>
+<rect x="550.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8007812C: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="300" width="8.000" height="8" fill="#238636"/>
