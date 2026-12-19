@@ -50,7 +50,10 @@ counts because it matches, not because a file says so.
 | Disc | Matched | Completion | Set aside |
 |------|---------|------------|-----------|
 | Disc 1 | 1,905 / 1,905 | 100% | 98 |
-| Disc 2 | 1,839 / 1,929 | 95.3% | 71 |
+| Disc 2 | 1,848 / 1,929 | 95.8% | 71 |
+
+Numbers follow the snapshots at the last commit; each disc's own README has
+the detailed counts.
 
 ![Disc 1 completion treemap](disc1/decompdecomp-progress.svg)
 

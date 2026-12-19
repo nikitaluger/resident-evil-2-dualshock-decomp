@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8008C84C(M2C_UNK *, M2C_UNK);          /* extern */
-extern M2C_UNK func_8008C374;
+extern M2C_UNK dsReadReadyCallback;
 
 void func_8008C340(s32 arg0) {
     if ((arg0 & 0xFF) == 2) {
-        func_8008C84C(&func_8008C374, -1);
+        func_8008C84C(&dsReadReadyCallback, -1);
     }
 }

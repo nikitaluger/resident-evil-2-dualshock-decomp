@@ -1064,3 +1064,17 @@ typedef struct SeqChannel {
     /* 0xA8 */ s32 unkA8;
     /* 0xAC */ s32 unkAC;
 } SeqChannel;
+
+/* SCA collision rectangle record (one floor/wall cell of a room's SCA data):
+ * X/Z origin and W/D extents, Id, Type (bit 5: axis selector; bits 6-10: height
+ * level; bits 11+: ceiling), and Floor, a bitmask whose lowest set bit is the
+ * floor level (see scaGetFloorLowY/scaGetTypeHeight). Layout per scaCheckRectAxis. */
+typedef struct {
+    s16 X;
+    s16 Z;
+    u16 W;
+    u16 D;
+    u16 Id;
+    u16 Type;
+    s32 Floor;
+} ScaData;

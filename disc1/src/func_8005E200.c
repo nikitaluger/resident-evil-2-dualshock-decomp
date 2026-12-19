@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 typedef struct { u8 *pRoom; u32 pad; u8 *pFree_work; } GLOBAL_T;
 s32 func_80019440(void *, s32); /* matched callee */
 extern GLOBAL_T pRoom;
-extern M2C_UNK func_80019470;
+extern M2C_UNK updateMirrorJoints;
 extern M2C_UNK func_8006531C;
 
 void func_8005E200(void *arg0) {
@@ -27,7 +27,7 @@ void func_8005E200(void *arg0) {
 
     temp_v1 = M2C_FIELD(arg0, s32 **, 0x198);
     *temp_v1 |= 0x4000;
-    M2C_FIELD(arg0, M2C_UNK **, 0x204) = &func_80019470;
+    M2C_FIELD(arg0, M2C_UNK **, 0x204) = &updateMirrorJoints;
     M2C_FIELD(arg0, M2C_UNK **, 0x208) = &func_8006531C;
     if (!(M2C_FIELD(arg0, u16 *, 0x10E) & 0x80)) {
         pRoom.pFree_work = (u8 *)func_80019440(arg0, (s32)pRoom.pFree_work);

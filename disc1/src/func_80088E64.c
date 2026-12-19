@@ -27,15 +27,15 @@ extern s32 D_800EAD90;
 extern u16 *D_800EAD98;
 extern StHEADER *D_800EAD9C;
 extern s32 D_800EAE9C;
-extern volatile u8 *D_800AD14C;
+extern volatile u8 *gCdStatusReg;
 extern volatile u8 *D_800AD154;
 extern volatile u8 *D_800AD158;
-extern volatile s32 *D_800AD164;
-extern volatile u8 *D_800AD168;
+extern volatile s32 *gDmaControl;
+extern volatile u8 *gDmaInterrupt;
 extern s32 func_80086E0C(s32, void *);
 extern int func_80088D44(s32, u32);
 extern void func_800897D4(s32*, void*, u32, u32);
-extern void func_80089808(s32, void*, u32, u32, u32, u_char, u32);
+extern void startDmaTransfer(s32, void*, u32, u32, u32, u_char, u32);
 extern void func_800899C4(void);
 void func_80088E64(void) {
     volatile s16 subroutine_arg8[4];
@@ -76,9 +76,9 @@ void func_80088E64(void) {
         D_800AD194 = 4;
         return;
     }
-    *D_800AD14C = 0;
+    *gCdStatusReg = 0;
     *D_800AD158 = 0;
-    *D_800AD14C = 0;
+    *gCdStatusReg = 0;
     *D_800AD158 = 0x80;
     *D_800AD15C = 0x20943;
     *D_800AD160 = 0x1323;
@@ -95,7 +95,7 @@ void func_80088E64(void) {
     if (D_800EAD74 != 0) {
         func_800897D4(D_800C3D68, D_800EAD74 + (D_800DF33C << 0xB), 8, 0);
     } else {
-        func_80089808(3, D_800C3D68, 0, 8, var_t0, 0, 0);
+        startDmaTransfer(3, D_800C3D68, 0, 8, var_t0, 0, 0);
     }
     while (*D_800AD17C & 0x01000000) {
     }
@@ -206,7 +206,7 @@ void func_80088E64(void) {
                 D_800EAD98, D_800EAD74 + (D_800DF33C << 0xB) + 0x20, 0x1F8, 1);
             D_800DF33C++;
         } else {
-            func_80089808(3, D_800EAD98, 0, 0x1F8, var_t0, 1, 0);
+            startDmaTransfer(3, D_800EAD98, 0, 0x1F8, var_t0, 1, 0);
         }
         D_800D4C64 = 0;
         D_800CBC24 = 0;
@@ -217,7 +217,7 @@ void func_80088E64(void) {
                 D_800EAD98, D_800EAD74 + (D_800DF33C << 0xB) + 0x20, 0x1F8, 0);
             D_800DF33C++;
         } else {
-            func_80089808(3, D_800EAD98, 0, 0x1F8, var_t0, 0, 0);
+            startDmaTransfer(3, D_800EAD98, 0, 0x1F8, var_t0, 0, 0);
         }
     }
     *D_800AD160 = 0x1325;

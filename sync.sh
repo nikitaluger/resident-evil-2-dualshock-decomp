@@ -22,7 +22,20 @@ sync_one() {
   fi
 }
 
+# The saved projects record local toolchain paths; replace this machine's
+# home directory with a neutral placeholder so the snapshots stay portable.
+sanitize_snapshot() {
+  local dir="$1" home_re
+  [ -n "${HOME:-}" ] || return 0
+  home_re=$(printf '%s' "$HOME" | sed 's/[][\\.^$*+?(){}|]/\\&/g')
+  { grep -rlF --include='*.json' -- "$HOME" "$dir" || true; } | while IFS= read -r f; do
+    sed -i "s|$home_re|\$HOME|g" "$f"
+  done
+}
+
 sync_one "$SRC_ROOT/resident-evil-2-dual-shock-ver-usa-disc-/progress" "$ROOT/disc1"
 sync_one "$SRC_ROOT/resident-evil-2-dual-shock-ver-usa-disc--2/progress" "$ROOT/disc2"
+sanitize_snapshot "$ROOT/disc1"
+sanitize_snapshot "$ROOT/disc2"
 
 echo "synced. review with: git -C \"$ROOT\" status"

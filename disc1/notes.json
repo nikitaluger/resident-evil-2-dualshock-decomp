@@ -675,7 +675,7 @@
   "handoff_inputs": "24eefe0eeab7df5ee66d5af45db3ba101f16719e35752d6cd0fb1ee4150d2a3c:ca8e484b58d3bdda7acd475f5d21125bed152d84e2721e7e949cb01ad671b58b:91a96ad6b8ea343f083c6a8e8f29b029b73a3b4d2a7416bf27acafe4b9dab620"
  },
  {
-  "function": "func_8004F6F8",
+  "function": "scaCalcFloorPushOut",
   "text": "score 65: r -= Z in place fixed; remaining move $v1,$v0 vs $a0 regalloc; Z++ in place made it worse",
   "by": "manual-afc835bd063d4651",
   "created_at": 1796785227.3390684,
@@ -4178,7 +4178,7 @@
   "handoff_inputs": "24eefe0eeab7df5ee66d5af45db3ba101f16719e35752d6cd0fb1ee4150d2a3c:06e5361cdc37a183bb2a89af9b8291c4d72870f0f13129333345f8e6edb7097d:78e5a3427d7554e13036e582e0947d1050f1d768f884f30875855c721a2a22f3"
  },
  {
-  "function": "func_80089808",
+  "function": "startDmaTransfer",
   "text": "Inherited best 6333 (m2c draft, rev 0889921f). My rewrites scored 7055-7063, so the draft structure is the better base. Reconstructed semantics: PSX GPU/DMA driver code. D_800AD14C points at 0x1F801800 (GPU status byte, wait on bit 0x40), D_800AD164 at 0x1F8010F0 (DPCR), D_800AD168 at 0x1F8010F4 (DICR). Body: if (DICR & 0x1000000) wait loop up to 0x10000 with func_80098894(&D_80012214, DICR, 0x10000) on timeout; set/clear bit (1<<arg0) in ((u8*)D_800AD168)[2]; *D_800AD164 |= 1<<(arg0*4+3); DMA regs at 0x1F801080+arg0*0x10: [0]=arg1, [1]=(arg2<<16)|arg3, [2]=arg4 after waiting; then a readback. Unresolved: target frame 0x38 with two dead stores `sw v0,0x10(sp)` (local slot = first stack-arg home) - target stores *(s32*)D_800AD168 after the sb and the 0x1F801088 readback after the final store; volatile local reproduced neither reliably. Target keeps a1 = arg0*0x10 across the wait loop but recomputes the shift for the DMA address. Likely SDK/driver code (maybe set_aside_sdk material).\nwhile-loop shape, volatile dummy local, inline addresses\nmy clean rewrites 7055-7063 vs inherited draft 6333",
   "by": "opencode-subq-savant-1.4-free-5",
   "created_at": 1796867019.6143262,
@@ -4807,7 +4807,7 @@
   "score_after": 9540
  },
  {
-  "function": "func_8005E8F0",
+  "function": "completePartsSwap",
   "text": "Matched byte-identical: prior m2c draft differed only in prologue scheduling (addiu idx,0xC emitted before lui constants, target: t1=7, lui/ori 0x404040, lui/ori 0xFFFFFF, addiu t3=1, addiu a2=0xC). Fix: explicit locals const404040/constMask/constOne assigned in that order after count=7 and before var_a2=0xC, used in body instead of literals. Structs: parent flags u16@0x10E, elem ptr@0x198, elem stride 0xAC, fields s32@0,4,8,C,10,14,70, s16 state@0x84. Tables D_800A83A8/A9 are interleaved u8 pairs indexed descending by 2 from 12. Sibling func_8005E50C (not held) has same shape and score 210 \u2014 same trick likely applies (its constants 0x10101 etc.).",
   "by": "opencode-muse-ember-1.1-free-1",
   "created_at": 1796874077.2920184,
@@ -5484,7 +5484,7 @@
   "handoff_inputs": "24eefe0eeab7df5ee66d5af45db3ba101f16719e35752d6cd0fb1ee4150d2a3c:02bdb9d5ae96e99e7c994c9296b428a538fe822b9dad47b1059325e27df3e150:f198de6b0c527bfc495aa6eead96a1b0741e5d6ee469ee23050f28b5b87042ff"
  },
  {
-  "function": "func_80019470",
+  "function": "updateMirrorJoints",
   "text": "Matched byte-identically first try. Key: two 32-byte globals D_800DCBA8/D_800E2A90 as `typedef struct {s32 w[8];} Blk32` objects + local Blk32 saved; struct assignments for save/swap/restore. Arg struct: f198/f1A4 void* fields. D_800CE324 is Top* with s32@0x24. Condition: (D_800CFBD8&0x10000) && ((D_800CFB7D==2)||func_8002EA40(D_800CE324->f24+(D_800D4820<<5), D_800CFB7D, (u8*)arg0+0x38)!=0). Twin func_8002EAF8 likely same block-swap shape (check its m2c: sp30[8] stack block, D_800DCBA8[]=u8 base, calls 2EC70+27160 between swap and restore, and 2EA40 result &0xFF there).",
   "by": "opencode-muse-ember-1.1-free-1",
   "created_at": 1796882252.4816086,
@@ -5645,7 +5645,7 @@
   "handoff_inputs": "24eefe0eeab7df5ee66d5af45db3ba101f16719e35752d6cd0fb1ee4150d2a3c:e891a74526435c3a5ae5e2a15ddab0a49af461f02b4c9f6c3ce3a9e2744cf226:c906a27ca40a4303976fd4f647f138ba0e9d18c403cf8d62163a92be1eef6101"
  },
  {
-  "function": "func_801919F4",
+  "function": "setupBloodSprites",
   "text": "Saved_best 1876 (m2c goto+sp10): a1 in $s7 cascades regs, frame 0x48. Rev c9bc0694846e5ffef4fd (2180): no sp10 + explicit s32 sext(k) temp at row head gives frame 0x40, i=$fp, sext(k)=$s7 (target $s6), j=$s6 (target $s7), seven=$a1 (target $a2), a1expr=$v0 spill 0x10 (target $a1 spill). For-loops 3003, no-sp10-only 2773, local repairs 2076/1899/3300 all worse.\nRemoved sp10 array, added s32 var_s6=var_s5 at row head for ==0xF compare.\n2180: frame and $fp correct, sext(k) hoisted but $s7, j $s6 swapped vs target; a1/seven homes swapped.",
   "by": "opencode-muse-ember-1.1-free-1",
   "created_at": 1796884171.1981573,
@@ -11690,7 +11690,7 @@
   "handoff_inputs": "24eefe0eeab7df5ee66d5af45db3ba101f16719e35752d6cd0fb1ee4150d2a3c:8541831ed9351bede80bbe7b2389b3691743a52d5a9f6a01be84287e369e5faf:7fd2390d9e1d67b33da20d9218f66767755595859d7c15a6c1733f88c72334e4"
  },
  {
-  "function": "func_80089808",
+  "function": "startDmaTransfer",
   "text": "m2c draft with M2C_* macros; compiling gives ~6333 with many structural/prologue/register diffs. Not practical to fix incrementally without rewriting from scratch to match hardware access patterns (0x1F801xxx). Better left to someone with context on PSX GPU/DMA code style.",
   "by": "opencode-iceman-contributor-free-20",
   "created_at": 1796961051.0341022,
@@ -11752,7 +11752,7 @@
   "handoff_inputs": "24eefe0eeab7df5ee66d5af45db3ba101f16719e35752d6cd0fb1ee4150d2a3c:8541831ed9351bede80bbe7b2389b3691743a52d5a9f6a01be84287e369e5faf:b43685a2a9bc5b38eaf01ae60ca1a3944ae7d7a591a2c798a3ab9cf2be14137c"
  },
  {
-  "function": "func_801919F4",
+  "function": "setupBloodSprites",
   "text": "Best 1876 (82.9%, 110/109 insns). Frame 0x48 vs target 0x40; regalloc heavily different (s1-s7/fp mapping off) and extra stack slots/spills. m2c goto draft with sp10[2] temp. Prior handoff: rev c9bc0694846e5ffef4fd (2180) removed sp10 and used explicit s32 sext(k) temp -> frame 0x40 and closer reg mapping (i=fp, sext(k)=s7 target s6, j=s6 target s7, seven=a1 target a2, a1expr spill v0) but worse overall score. For-loops were worse (3003). Need to recover frame 0x40 while keeping control flow close.",
   "by": "opencode-iceman-contributor-free-20",
   "created_at": 1796961730.3641944,
@@ -13146,7 +13146,7 @@
   "score_after": 305
  },
  {
-  "function": "func_801919F4",
+  "function": "setupBloodSprites",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1650 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), the saved C scores 1876 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-17179871045",
   "created_at": 1796971138.3366156,
@@ -13466,7 +13466,7 @@
   "score_after": 5042
  },
  {
-  "function": "func_801919F4",
+  "function": "setupBloodSprites",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1650 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 2798 under its own settings (the saved C: 1616); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1796991151.9446855,
@@ -15439,7 +15439,7 @@
   "handoff_inputs": "24eefe0eeab7df5ee66d5af45db3ba101f16719e35752d6cd0fb1ee4150d2a3c:3b70ee54a0f731889207adff1e58f308f2c434e78891566c282fa0cbebb67342:77360f448c83658dd8c7aafa982b19b93a767c8e2a2e0e93ef0763a1a89a4f6a"
  },
  {
-  "function": "func_80089808",
+  "function": "startDmaTransfer",
   "text": "Low progress after 25 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 21; 45 differing rows (24 register, 2 branch target, 1 operand, 2 reordered, 5 inserted, 11 deleted; advisory).\nTarget: beqz $v1, 0x8c\nCandidate: beqz $v1, 0x84\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lbu $s1, 0x4c($sp)\n  = and $v1, $v1, $v0\ni T: beqz $v1, 0x8c | C: beqz $v1, 0x84\n< T: andi $v0, $s1, 0xff | C: \n  = lui $a2, 1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\n1125 best rev 4ced5e0a: prove_chain parameter_read_scope (reg assign in do{}while(0)) + join_store_into_leaves (temp_sp=*DICR in both arms) improved 1920->1125. Remaining: mode pseudo in $v1 vs target $v0, const1 in $v0 vs target $a1, bit in $a1 vs $v0 (sllv in bne delay), DICR ptr $a0 vs $v1, byte swapped. Inline (1<<arg0) in arms (mode kept) fixes mode to $v0 and target sites 34-37 shape but const1 goes $v1, bit recomputed twice, DICR ptr still $a0: score 1755. Single DICR ptr before if tested: 1910 worse. Removing mode var (if(arg5==1), bit var kept): 2350 worse. Second region: DPCR bit (1<<(chan*4+3)) computed late in candidate vs early in target; reg ptr $a2 vs target $a1, DPCR ptr $a1 vs $a0. Next step: try source where 1<<chan is computed inside arms via a bit variable assigned in each arm AND DICR accessed directly ((u8*)D_800AD168)[2] without dicr_byte var, with temp_sp only at join (not leaves), and DPCR |= statement before reg assignment; combine with inline-bit mode=$v0 fix via compile_variants combine=true.",
   "by": "opencode-muse-ember-1.1-free-1",
   "created_at": 1797042269.750455,
@@ -18283,7 +18283,7 @@
   "handoff_inputs": "24eefe0eeab7df5ee66d5af45db3ba101f16719e35752d6cd0fb1ee4150d2a3c:3b70ee54a0f731889207adff1e58f308f2c434e78891566c282fa0cbebb67342:a958144dceb163c7bf2af8a8c9e5c6cf52c2a35d39242795b9e8ede90e3332f2"
  },
  {
-  "function": "func_801919F4",
+  "function": "setupBloodSprites",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1650 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 2798 under its own settings (the saved C: 1556); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-17179871045",
   "created_at": 1797067954.60787,
@@ -20138,7 +20138,7 @@
   "score_after": 5101
  },
  {
-  "function": "func_80089808",
+  "function": "startDmaTransfer",
   "text": "Score 1125 (89.8%). Diffs center on arg5 mode check/DICR update: target does `andi $v0,$s1,0xff; addiu $a1,$zero,1; bne $v0,$a1,...` and uses different regalloc around D_800AD168 byte RMW (v1/a0/v0 roles). Branch targets/offsets differ (0x8c/0xd4 vs 0x84/0xd0). Also extra/missing andi in loop area. Many variants already tried (25+). Need regalloc/temporaries shaping for mode compare and DICR pointer reuse.\nRecompiled current best candidate (1125). No new source edits this session.\nConfirmed remaining diffs are regalloc/order around mode==1 branch and DICR byte update.",
   "by": "opencode-iceman-contributor-free-20",
   "created_at": 1797086616.8500535,
@@ -20245,7 +20245,7 @@
   "handoff_inputs": "24eefe0eeab7df5ee66d5af45db3ba101f16719e35752d6cd0fb1ee4150d2a3c:3b70ee54a0f731889207adff1e58f308f2c434e78891566c282fa0cbebb67342:ed6e5d4b9da07aef4d3eb26331964a20c54d35664c4a113a5d91fe8085f70c66"
  },
  {
-  "function": "func_801919F4",
+  "function": "setupBloodSprites",
   "text": "[Released without compiling it once; notes not checked by a compile.] Did not compile_and_diff; ran try_compiler only. O2 best remains 1556, O1 -G8 on saved C scored 3035 (worse). Draft has clear bug: temp_v0_5 read before set (loop_2/loop epilogue). Function is 110-insn nested 3-loop GPU-prim builder (func_8008FA80 callee sets +3/+7 bytes); uses func_801936BC+0x208 base. Needs careful reconstruction from asm, not m2c cleanup.",
   "by": "opencode-iceman-contributor-free-20",
   "created_at": 1797087610.7044852,
@@ -21801,7 +21801,7 @@
   "score_after": 7036
  },
  {
-  "function": "func_801919F4",
+  "function": "setupBloodSprites",
   "text": "Best 520 (rev ae65884af85ac8ef964c, ~95%, 25 advisory rows but all remaining diffs are regalloc/scheduling, no structural diff left). Post-520 experiments (6 in a row without improvement): l*0x20 moved to 0x0C (540), w+x operand order (520, rows shifted), no-else w (520 identical), l==7 literal (520 identical), s32 x/y (520), s32 all (1106), x/y as expressions (2031), split p address (800), y-before-p (570 unchanged). Structure decoded: 4 nested s16 loops i<3(f\n\n<parameter name=\"notes\">Best 520 (rev ae65884af85ac8ef964c, ~95%, 25 advisory rows but all remaining diffs are regalloc/scheduling, no structural diff left). Post-520 experiments (6 in a row without improvement): l*0x20 moved to 0x0C (540), w+x operand order (520, rows shifted), no-else w (520 identical), l==7 literal (520 identical), s32 x/y (520), s32 all (1106), x/y as expressions (2031), split p address (800), y-before-p (570 unchanged). Structure decoded: 4 nested s16 loops i<3(fp), j<2(s7), k<16(s5), l<8(s2); y=0x40 per j +=8 per k; x=0 per k +=0x20 per l; p=s4=func_801936BC.base+i*0x2800+0x7354+j*0x1400 once per j then +0x28 per l (s0=p+0x25 loop.c GIV); call func_8008FA80(p), sh 0x95@0x16, sh 0x7FC0@0x0E, sw 0x2C000000@0x04, bytes 0x1C=x,0x0C=x,0x0D=y,0x14=x+w,0x15=y,0x1D=y+h,0x24=x+w,0x25=y+h, w=0x20/0x1F(l==7), h=8/7(k==15); lim=7 spilled 0x14 in a2, off spilled 0x10 in a1. Remaining: target p=s4/y=s3 (ours swapped), lim=a2 (ours a3, because w takes a1), and target's 0x1C store value is a copy v0=s1 while ours is s1 or a recompute. I could not find a source shape that moves w to v1 or the copy into place; further gains need exact-regalloc reasoning, not more shape guesses.",
   "by": "opencode-subq-savant-1.4-free-5",
   "created_at": 1797108142.519428,
@@ -22278,7 +22278,7 @@
   "score_after": 625
  },
  {
-  "function": "func_801919F4",
+  "function": "setupBloodSprites",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1650 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 2798 under its own settings (the saved C: 520); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-17179871045",
   "created_at": 1797118718.6618702,
@@ -23525,7 +23525,7 @@
   "score_after": 3850
  },
  {
-  "function": "func_801919F4",
+  "function": "setupBloodSprites",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1650 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 2798 under its own settings (the saved C: 490); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-17179871045",
   "created_at": 1797161779.6006575,
@@ -23621,7 +23621,7 @@
   "score_after": 5943
  },
  {
-  "function": "func_801919F4",
+  "function": "setupBloodSprites",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1650 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 2798 under its own settings (the saved C: 235); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-17179871045",
   "created_at": 1797165977.330665,
@@ -26342,7 +26342,7 @@
   "score_after": 200
  },
  {
-  "function": "func_80089808",
+  "function": "startDmaTransfer",
   "text": "1125 best. Remaining: caller-saved rotation in mode/DICR/DMA blocks (target mode v0,const1 a1,bit v0,ptr v1,byte a0; reg a1,D164ptr a0,val a2) vs candidate (mode v1,const1 v0,bit a1,ptr a0,byte v0; reg a2,D164ptr a1,val v1), plus candidate computes D164 shift later. Tried this session: inline mode+bit+join temp_sp 1765 (shift duplicated); bit-var + direct arg5==1 1555 (andi folded away, bne s1); swap bit/mode assignment order 1555 same; u8 mode 1555 same; (u8)arg5 cast 1125 unchanged; bit=1;bit<<= 1575; direct RMW no dicr_byte 1760; try_local_repairs clean/parameter_mask/store_across_step 2638/1325/1670.\ninline expressions, assignment-order swaps, u8/cast mode forms, direct RMW, local repairs\nall worse or unchanged; best remains 1125 with register rotation only",
   "by": "opencode-muse-ember-1.1-free-25",
   "created_at": 1797210428.7065058,
@@ -27822,7 +27822,7 @@
   "score_after": 150
  },
  {
-  "function": "func_80089808",
+  "function": "startDmaTransfer",
   "text": "Best unchanged at 1125 (revision 4ced5e0a08e515e80946, recompiled 1125 this session). Target 111 insns / candidate 110.\n\nRemaining structural diff (not just regalloc): the target computes `andi $v0,$s1,0xff` THREE times (row 22, in the beqz delay slot of the loop guard; row 34 after the loop; row 52 in the else arm), i.e. the mode byte is re-materialised on each path, and compares against a materialised const `addiu $a1,$zero,1` -> `bne $v0,$a1,0xd4`. The loop-exit path rejoins at .L80089894 which begins by recomputing the plane/bit (`addiu $a1,$zero,1; sllv $v0,$a1,$s0`), so the target's `bit` and `mode` are both computed AFTER the join while my source computes them once before the branches (one andi, one `addiu $v0,$zero,1`).\nAlso target emits the D_800AD164 RMW address materialisation (lui D_800AD164) BEFORE the register base lui 0x1f80/0x1080 and keeps base in $a1, D164 ptr in $a0; candidate orders these the other way (D164 in $a1, base in $a2) and computes the `sll/addiu/sllv` pulse after the base. Target order: sll $a2,$s0,2 / addiu $a2,3 / addiu $v1,zero,1 / sllv / lui a1,0x1f80 / ori / sll $v0,$s0,4 / addu $a1,$v0,$a1 / lui a0,D164 / lw / sll $v0,$s3,0x10 / lw $a2,($a0) / or $v0,$v0,$s4 / or $a2,$a2,$v1 / sw $a2,($a0) / sw $s2,($a1) / addiu / sw $v0,($a1).\nAlso target stores `sb $a0,...` for the DICR byte with load into $a1 and or into $v0 controlled by the mode literal in $a1 (`addiu $a1,1` reused as the shift base `sllv $v0,$a1,$s0`!) \u2014 i.e. the same 1 constant serves as the compare operand and the shift base.\n\nTried and judged this session: (a) restructuring to compute bit before the if and using `(arg5&0xFF)==1` inline (1555); (b) same with mode hoisted above the loop (1792); (c) hoisting `pulse = 1<<((arg0<<2)+3)` into a variable with D164|=pulse placed before/after the base (1590/1325/2125); (d) bit=1<<arg0 kept, mode read via `(u8)arg5` \u2014 no change (1125). Reordered D164 vs base pointer statements: none better.\nNext step: make `mode` and `bit` block-local to the join (declare them inside the code after the wait loop, or better compute plane/bit inside each arm of the DICR if/else) so gcc re-materialises `arg5 & 0xFF` and the `1` constant per path the way the target does, and move the `*D_800AD164 |= ...` statement ahead of the `reg = 0x1F801080 + arg0<<4` statement.",
   "by": "api-deepseek-v4.1-flash-1",
   "created_at": 1797265699.8454034,
@@ -28916,7 +28916,7 @@
   "handoff_inputs": "24eefe0eeab7df5ee66d5af45db3ba101f16719e35752d6cd0fb1ee4150d2a3c:c0c892a7f4b0947a7e56ca72f0aa9af50e6707910bbc2f492e655b0478112ef1:b43685a2a9bc5b38eaf01ae60ca1a3944ae7d7a591a2c798a3ab9cf2be14137c"
  },
  {
-  "function": "func_801919F4",
+  "function": "setupBloodSprites",
   "text": "Best verified remains 205 (rev 42813a06aebe38431d64, restored as saved_best). Structure is fully understood and the instruction stream is essentially right; residual is pure allocno assignment plus the store order inside the innermost loop.\n\nTarget facts (from get_assembly): fp=i, s7=j, s5=k, s2=l, s1=x, s3=y, a2=lim(7), s4=p, s0=p+0x25 base pointer, s6=k<<16>>16 copy. Store order in the target inner body is 0x1C, 0x0C, 0x0D, 0x14, 0x15, 0x1D, 0x24, 0x25, where 0x1C gets a `move $v0,$s1` (its own copy of x, i.e. 0x1C shares the x pseudo) and 0x14 = x+w = addu v1,v1,v0 with v0=x. The loop headers show the classic `addiu $v0,<ind>,1; move <ind>,$v0; sll/sra 16; slti; bnez` plus `addiu $s1,$s1,0x20` / `addiu $s3,$s3,8` in the delay slots, and the outer index loops are signed 16-bit (sll/sra 16).\n\nBest-scoring C so far (205): the saved candidate in get_candidate(base=\"saved_best\") - it keeps `p[0x14]=x+w; p[0x1C]=l*0x20; p[0x0D]=y; p[0x0C]=x; p[0x15]=y; p[0x1D]=y+h; p[0x24]=x+w; p[0x25]=y+h;` with `x=0; ... x+=0x20` (NOT `p[0x1C]=x` and not x=l*0x20). At 205 the only structural extra is a duplicated `sll $v0,$a1,5`; everything else is register naming.\n\nVariation results (judged): dropping `x` entirely and writing `l*0x20` at 0x0C/0x14/0x24 -> 350 (loses the x pseudo, splits into two temps). Adding `x += 0x20` to the run -> 220 at best and 350 typically. Changing p[0x0C] to l*0x20 alone (variant 2 of the batch) -> 280/220, the closest to a match: only the final sb block order differed (target 0x1C,0x0C,0x0D,0x14 vs candidate 0x0C,0x14,0x0D), so 0x0C and 0x14 want the SAME pseudo splitted by store order. Declaring x/y/w/h as s32 or int, and moving `y=0x40` before the base computation, changed nothing (all 350).\n\nNext step for the next agent: take revision 42813a06aebe38431d64 and try the source shape where 0x0C is written from `l*0x20` into a named temp that is ALSO used as the addend of 0x14 (`s16 x2; x2 = l*0x20; p[0x1C]=x2; p[0x0C]=x2; p[0x0D]=y; p[0x14]=x2+w;`) so the 0x1C/0x0C pair share one pseudo and 0x14's addend reuses it, matching `move $v0,$s1; addu $v1,$v1,$v0; sb $v0,0x1C; sb $s1,0x0C`.\nreplacing x by l*0x20, s32/int declarations, reordering the 8 byte stores, y=0x40 before the base math\nscores 205-365; at 280 only the final sb block order differs (target 0x1C,0x0C,0x0D,0x14 vs 0x0C,0x14,0x0D)",
   "by": "api-deepseek-v4.1-flash-1",
   "created_at": 1797300561.1590307,
@@ -30260,7 +30260,7 @@
   "score_after": 61620
  },
  {
-  "function": "func_801919F4",
+  "function": "setupBloodSprites",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1650 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 2798 under its own settings (the saved C: 205); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-17179871045",
   "created_at": 1797380172.0713158,
@@ -31481,7 +31481,7 @@
   "handoff_inputs": "24eefe0eeab7df5ee66d5af45db3ba101f16719e35752d6cd0fb1ee4150d2a3c:2e3ef4a1c2a5118b8a1ca8d495d9db2670355d2c98bf8b745dbc0c8e162205e6:d1da77e7f062f40ea73a6be86930cb314bea4c1f678ff6656ab611b5af0340b5"
  },
  {
-  "function": "func_801919F4",
+  "function": "setupBloodSprites",
   "text": "Matched (110 insns, case 17179870487). Is Die_blood_move_init from oracle src/DIESPR.C. Exact source: declare SHORT Ctr1..Ctr4, SHORT Wx/Wy, UCHAR Tx/Ty, POLY_FT4* pBlood; use real DIESPR struct with pad[0x7354]+POLY_FT4 Blood[3][2][16][8], global via func_801936BC.base at offset 0x208; SetPolyFT4(p) is just func_8008FA80(p); body verbatim oracle loops (Ctr4<3, Ctr3<2, Ctr2<16, Ctr1<8, pBlood++, Wx+=32, Wy+=8, pBlood->fields and ternary Tx/Ty). Local source /tmp/dd2d718/fn_919f4_or.c, mismatch 0 with -O2 -G8.",
   "by": "manual-b648d3d3eb704b92",
   "created_at": 1797463456.9269686,
@@ -32203,7 +32203,7 @@
   "score_after": 1185
  },
  {
-  "function": "func_80089808",
+  "function": "startDmaTransfer",
   "text": "MATCHED (case 17179870533): dma_execute, 111 insns, rev 7a0ff03140b5b20f34cd. Exact Xeeynamo/psyz libcd/c_011.c dma_execute with DMA_CONTROL {madr,bcr,chcr,unk}; D_800AD14C=D_800B5490, D_800AD164=D_800B54A8, D_800AD168=D_800B54AC, printf->func_80098894(D_80012214,...).",
   "by": "manual-b648d3d3eb704b92",
   "created_at": 1797522845.151337,

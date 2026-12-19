@@ -290,7 +290,7 @@
 <g><title>func_80019440: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80019470: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateMirrorJoints: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>buildVertexArrays: {&#x27;matched&#x27;: 1}</title>
@@ -1901,7 +1901,7 @@
 <g><title>plSetupLedgeClimb: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004F6F8: {&#x27;matched&#x27;: 1}</title>
+<g><title>scaCalcFloorPushOut: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scaGetFloorHeight: {&#x27;matched&#x27;: 1}</title>
@@ -2723,7 +2723,7 @@
 <g><title>copyPartsMatrices: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005E8F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>completePartsSwap: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005EAAC: {&#x27;matched&#x27;: 1}</title>
@@ -4394,7 +4394,7 @@
 <g><title>func_800897D4: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80089808: {&#x27;matched&#x27;: 1}</title>
+<g><title>startDmaTransfer: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800899C4: {&#x27;matched&#x27;: 1}</title>
@@ -4601,7 +4601,7 @@
 <g><title>func_8008C340: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8008C374: {&#x27;matched&#x27;: 1}</title>
+<g><title>dsReadReadyCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8008C534: {&#x27;matched&#x27;: 1}</title>
@@ -4613,7 +4613,7 @@
 <g><title>func_8008C69C: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8008C6B4: {&#x27;matched&#x27;: 1}</title>
+<g><title>dsReadFinish: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8008C730: {&#x27;matched&#x27;: 1}</title>
@@ -5672,7 +5672,7 @@
 <g><title>func_80191958: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801919F4: {&#x27;matched&#x27;: 1}</title>
+<g><title>setupBloodSprites: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80191AA8: {&#x27;matched&#x27;: 1}</title>

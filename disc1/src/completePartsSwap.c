@@ -21,7 +21,13 @@ typedef struct S_Obj8005E8F0 {
 extern u8 D_800A83A8[];
 extern u8 D_800A83A9[];
 
-void func_8005E8F0(S_Obj8005E8F0 *arg0) {
+/**
+ * Completes a paired body-part swap in a single pass. While the work object's pending flag 0x100 is
+ * set, each of the seven part pairs is driven straight to its final state: the part and its partner
+ * get their end colours, their model/packet pointers and colours are exchanged, and the pending flag
+ * plus the part's active bit are cleared.
+ */
+void completePartsSwap(S_Obj8005E8F0 *arg0) {
     s32 temp_v1_10;
     s32 temp_v1_2;
     s32 temp_v1_3;
@@ -31,8 +37,8 @@ void func_8005E8F0(S_Obj8005E8F0 *arg0) {
     s32 temp_v1_7;
     s32 temp_v1_8;
     s32 temp_v1_9;
-    s32 var_a2;
-    s32 var_t1;
+    s32 pairIndex;
+    s32 pairCount;
     s32 const404040;
     s32 constMask;
     s32 constOne;
@@ -44,15 +50,15 @@ void func_8005E8F0(S_Obj8005E8F0 *arg0) {
     temp_v1 = arg0->unk_10E;
     if (temp_v1 & 0x100) {
         arg0->unk_10E = (u16)(temp_v1 & 0xFEFF);
-        var_t1 = 7;
+        pairCount = 7;
         const404040 = 0x404040;
         constMask = 0xFFFFFF;
         constOne = 1;
-        var_a2 = 0xC;
+        pairIndex = 0xC;
         do {
             base = arg0->unk_198;
-            temp_a1 = (S_Elem8005E8F0 *)((u8 *)base + (*(D_800A83A8 + var_a2) * 0xAC));
-            temp_a0_2 = (S_Elem8005E8F0 *)((u8 *)base + (*(D_800A83A9 + var_a2) * 0xAC));
+            temp_a1 = (S_Elem8005E8F0 *)((u8 *)base + (*(D_800A83A8 + pairIndex) * 0xAC));
+            temp_a0_2 = (S_Elem8005E8F0 *)((u8 *)base + (*(D_800A83A9 + pairIndex) * 0xAC));
             if (temp_a1->unk_84 == 0) {
                 temp_a1->unk_70 = const404040;
                 temp_a0_2->unk_70 = const404040;
@@ -97,8 +103,8 @@ void func_8005E8F0(S_Obj8005E8F0 *arg0) {
                     temp_a0_2->unk_00 = 0;
                 }
             }
-            var_t1 -= 1;
-            var_a2 -= 2;
-        } while (var_t1 != 0);
+            pairCount -= 1;
+            pairIndex -= 2;
+        } while (pairCount != 0);
     }
 }

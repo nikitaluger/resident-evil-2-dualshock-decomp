@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK Mapping_tim(M2C_UNK);                     /* extern */
 M2C_UNK initDieScreenMesh();                            /* extern */
-M2C_UNK func_801919F4();                            /* extern */
+M2C_UNK setupBloodSprites();                            /* extern */
 extern s32 gSystemFlg;
 extern s16 D_800CFBF0;
 extern s16 D_801AD006;
@@ -32,6 +32,6 @@ void func_801915B8(void) {
     D_801AD006 = 0;
     initDieScreenMesh();
     if (!(gSystemFlg & 0x800)) {
-        func_801919F4();
+        setupBloodSprites();
     }
 }

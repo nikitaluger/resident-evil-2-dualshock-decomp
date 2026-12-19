@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797686831.1474528,
- "revision": 397,
+ "saved_at": 1797688919.585304,
+ "revision": 410,
  "title": "Resident Evil 2 - Dual Shock Ver. (USA) (Disc 2)",
  "platform": "ps",
  "game": {
@@ -587,7 +587,7 @@
    ]
   }
  },
- "instructions": "Two reference oracles are available for this Disc 2 project:\n\n 1. Upstream bio2-ds repository:\n    https://github.com/MeganGrass/bio2-ds\n    If a local copy is needed, clone it to /tmp/opencode/bio2-ds. Use its FUNCTION_MAP.MD and src/ASM.S as\n    reference.\n\n 2. Completed Disc 1 project:\n    /home/nikitaluger/Decomp-RetroReversing/resident-evil-2-dual-shock-ver-usa-disc-\n    It has 1905 matched C functions under progress/src/ and an exported source tree under source/.\n\n Use either oracle when helpful, especially for shared RE2 engine functions, then verify all code against the Disc\n 2 target.",
+ "instructions": "Two reference oracles are available for this Disc 2 project:\n\n 1. Upstream bio2-ds repository:\n    https://github.com/MeganGrass/bio2-ds\n    If a local copy is needed, clone it to /tmp/opencode/bio2-ds. Use its FUNCTION_MAP.MD and src/ASM.S as\n    reference.\n\n 2. Completed Disc 1 project:\n    $HOME/Decomp-RetroReversing/resident-evil-2-dual-shock-ver-usa-disc-\n    It has 1905 matched C functions under progress/src/ and an exported source tree under source/.\n\n Use either oracle when helpful, especially for shared RE2 engine functions, then verify all code against the Disc\n 2 target.",
  "knowledge": [],
  "claim_order": "",
  "priority": [],
@@ -1876,8 +1876,8 @@
   },
   "func_80029614": {
    "vram": 2147653140,
-   "best_score": 1248,
-   "best_by": "autopilot"
+   "matched_by": "manual-f30603d44ffb484e",
+   "readable": false
   },
   "func_80029B70": {
    "vram": 2147654512,
@@ -2846,8 +2846,8 @@
   },
   "func_8003CBF8": {
    "vram": 2147732472,
-   "best_score": 300,
-   "best_by": "autopilot"
+   "matched_by": "manual-f30603d44ffb484e",
+   "readable": false
   },
   "func_8003CE40": {
    "vram": 2147733056,
@@ -3081,13 +3081,13 @@
   },
   "func_80041CBC": {
    "vram": 2147753148,
-   "best_score": 300,
-   "best_by": "autopilot"
+   "matched_by": "manual-f30603d44ffb484e",
+   "readable": false
   },
   "func_80041ED0": {
    "vram": 2147753680,
-   "best_score": 300,
-   "best_by": "autopilot"
+   "matched_by": "manual-f30603d44ffb484e",
+   "readable": false
   },
   "func_8004211C": {
    "vram": 2147754268,
@@ -3641,8 +3641,8 @@
   },
   "func_8004CBA8": {
    "vram": 2147797928,
-   "best_score": 7534,
-   "best_by": "autopilot"
+   "matched_by": "manual-f30603d44ffb484e",
+   "readable": false
   },
   "func_8004CFA0": {
    "vram": 2147798944,
@@ -3651,8 +3651,8 @@
   },
   "func_8004D020": {
    "vram": 2147799072,
-   "best_score": 13517,
-   "best_by": "autopilot"
+   "matched_by": "manual-f30603d44ffb484e",
+   "readable": false
   },
   "func_8004D45C": {
    "vram": 2147800156,
@@ -3661,8 +3661,8 @@
   },
   "func_8004D4E0": {
    "vram": 2147800288,
-   "best_score": 14257,
-   "best_by": "autopilot"
+   "matched_by": "manual-f30603d44ffb484e",
+   "readable": false
   },
   "func_8004D918": {
    "vram": 2147801368,
@@ -3671,8 +3671,8 @@
   },
   "func_8004D98C": {
    "vram": 2147801484,
-   "best_score": 13896,
-   "best_by": "autopilot"
+   "matched_by": "manual-f30603d44ffb484e",
+   "readable": false
   },
   "func_8004DDC0": {
    "vram": 2147802560,
@@ -6686,7 +6686,7 @@
   },
   "func_8007A84C": {
    "vram": 2147985484,
-   "best_score": 400,
+   "best_score": 200,
    "best_by": "autopilot"
   },
   "func_8007AC74": {
@@ -9451,7 +9451,7 @@
   },
   "func_80097C2C": {
    "vram": 2148105260,
-   "best_score": 860,
+   "best_score": 660,
    "best_by": "autopilot"
   },
   "func_80097D8C": {
@@ -26209,6 +26209,11 @@
   {
    "address": 2148334507,
    "type": "u8",
+   "source": "match"
+  },
+  {
+   "address": 2148334508,
+   "type": "u16[]",
    "source": "match"
   },
   {

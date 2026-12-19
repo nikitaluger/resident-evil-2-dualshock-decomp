@@ -2080,5 +2080,77 @@
   "score_before": 1200,
   "score_after": 1200,
   "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:244965125b0275f8535d2797f189f1b2b83a9ad2ddfc486ed866c815c2f7477e:e93262a169da80e5e5f855c33d2308f41a0fc46d49b75435e4a04f52e12302b5"
+ },
+ {
+  "function": "func_8004CBA8",
+  "text": "Matched from Disc 1 collision C; uses shared SCA typedefs added at context v17.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797687147.5913641,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:4e718a73f777f29048393d308df8f35f8997247fb2d4dfc7b320e1f91120e672:9ceda3a14089f1b754d01755e255487557149b7078fe813023e646e742ec2a63"
+ },
+ {
+  "function": "func_8004D020",
+  "text": "Matched from Disc 1 collision C; uses shared SCA typedefs added at context v17.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797687148.807708,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:4e718a73f777f29048393d308df8f35f8997247fb2d4dfc7b320e1f91120e672:b296a99167654c5e4a9ee0bdbf1ccd5dc90320d1350e7c1cd47c3354cdf8f719"
+ },
+ {
+  "function": "func_8004D4E0",
+  "text": "Matched from Disc 1 collision C; uses shared SCA typedefs added at context v17.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797687150.0606334,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:4e718a73f777f29048393d308df8f35f8997247fb2d4dfc7b320e1f91120e672:f7234f4e9e75d42638757089b45b54c6ca9c4e918692bf07a1748c4da036c5fb"
+ },
+ {
+  "function": "func_8004D98C",
+  "text": "Matched from Disc 1 collision C; uses shared SCA typedefs added at context v17.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797687151.1829386,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:4e718a73f777f29048393d308df8f35f8997247fb2d4dfc7b320e1f91120e672:3ac3563d454a0108889d0d4d0797d769c58c3ef024797727ad4a4b2259c5ae67"
+ },
+ {
+  "function": "func_80041CBC",
+  "text": "Matched from Disc 1 checkWeaponAttackHit C; call func_8008DBA4->func_8008DB5C etc.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797688200.775401,
+  "score_before": 300,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:4e718a73f777f29048393d308df8f35f8997247fb2d4dfc7b320e1f91120e672:acf5030c76047959eab25fea76cef3774592712e211cd5cb0c7e6204af55a393"
+ },
+ {
+  "function": "func_80041ED0",
+  "text": "Matched from Disc 1 checkAttackBoxHit C; shifted helper calls.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797688201.526295,
+  "score_before": 300,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:4e718a73f777f29048393d308df8f35f8997247fb2d4dfc7b320e1f91120e672:2d0845532e31a9c04f55ca6546289b1d66460843a358edc3ab859e2effdb1fbb"
+ },
+ {
+  "function": "func_8003CBF8",
+  "text": "Matched from Disc 1 plMoveWalkCommon C; mapped helper names and shifted globals.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797688628.1867883,
+  "score_before": 300,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:4e718a73f777f29048393d308df8f35f8997247fb2d4dfc7b320e1f91120e672:62facaed830e3443e6986b6bb545001ca6991fbaca4e2cd101fb4d8de3ff67c3"
+ },
+ {
+  "function": "func_80029614",
+  "text": "Matched from Disc 1 applyKanFrame C; uses empty_barrier macro and shifted globals.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797688916.05849,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:dba0acae8b670664db830567f2fa67ad168f390c7919fb313a28c09b88b29a80:6fe3a5fb61a4aa2469d7d06248b7efea4978a1521dc2502254e603c5175606d8"
  }
 ]

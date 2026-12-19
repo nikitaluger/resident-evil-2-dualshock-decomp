@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797686851.2718885,
- "revision": 13124,
+ "saved_at": 1797688607.7834232,
+ "revision": 13153,
  "title": "Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)",
  "platform": "ps",
  "game": {
@@ -1373,10 +1373,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80019470": {
+  "updateMirrorJoints": {
    "vram": 2147587184,
    "matched_by": "opencode-muse-ember-1.1-free-1",
-   "readable": false
+   "readable": true
   },
   "buildVertexArrays": {
    "vram": 2147587624,
@@ -2466,7 +2466,7 @@
   "copyAidaMirrorParts": {
    "vram": 2147673992,
    "matched_by": "opencode-iceman-contributor-free-20",
-   "readable": false
+   "readable": true
   },
   "func_8002E93C": {
    "vram": 2147674428,
@@ -4058,10 +4058,10 @@
    "matched_by": "manual-5d04706bc9914808",
    "readable": true
   },
-  "func_8004F6F8": {
+  "scaCalcFloorPushOut": {
    "vram": 2147809016,
    "matched_by": "manual-afc835bd063d4651",
-   "readable": false
+   "readable": true
   },
   "scaGetFloorHeight": {
    "vram": 2147809464,
@@ -5428,10 +5428,10 @@
    "matched_by": "opencode-muse-ember-1.1-free-1",
    "readable": true
   },
-  "func_8005E8F0": {
+  "completePartsSwap": {
    "vram": 2147870960,
    "matched_by": "opencode-muse-ember-1.1-free-1",
-   "readable": false
+   "readable": true
   },
   "func_8005EAAC": {
    "vram": 2147871404,
@@ -8208,10 +8208,10 @@
    "matched_by": "opencode-subq-savant-1.4-free-5",
    "readable": false
   },
-  "func_80089808": {
+  "startDmaTransfer": {
    "vram": 2148046856,
    "matched_by": "manual-b648d3d3eb704b92",
-   "readable": false
+   "readable": true
   },
   "func_800899C4": {
    "vram": 2148047300,
@@ -8553,10 +8553,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8008C374": {
+  "dsReadReadyCallback": {
    "vram": 2148057972,
    "matched_by": "opencode-muse-ember-1.1-free-1",
-   "readable": false
+   "readable": true
   },
   "func_8008C534": {
    "vram": 2148058420,
@@ -8573,7 +8573,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8008C6B4": {
+  "dsReadFinish": {
    "vram": 2148058804,
    "matched_by": "autopilot",
    "readable": false
@@ -10053,10 +10053,10 @@
    "matched_by": "opencode-muse-ember-1.1-free-1",
    "readable": false
   },
-  "func_801919F4": {
+  "setupBloodSprites": {
    "vram": 2149128692,
    "matched_by": "manual-b648d3d3eb704b92",
-   "readable": false
+   "readable": true
   },
   "func_80191AA8": {
    "vram": 2149128872,
@@ -11250,7 +11250,7 @@
    "status": "open"
   },
   {
-   "name": "func_80019470",
+   "name": "updateMirrorJoints",
    "vram": 2147587184,
    "size": 440,
    "status": "open"
@@ -14472,7 +14472,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004F6F8",
+   "name": "scaCalcFloorPushOut",
    "vram": 2147809016,
    "size": 448,
    "status": "open"
@@ -16116,7 +16116,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005E8F0",
+   "name": "completePartsSwap",
    "vram": 2147870960,
    "size": 444,
    "status": "open"
@@ -19458,7 +19458,7 @@
    "status": "open"
   },
   {
-   "name": "func_80089808",
+   "name": "startDmaTransfer",
    "vram": 2148046856,
    "size": 444,
    "status": "open"
@@ -19872,7 +19872,7 @@
    "status": "open"
   },
   {
-   "name": "func_8008C374",
+   "name": "dsReadReadyCallback",
    "vram": 2148057972,
    "size": 448,
    "status": "open"
@@ -19896,7 +19896,7 @@
    "status": "open"
   },
   {
-   "name": "func_8008C6B4",
+   "name": "dsReadFinish",
    "vram": 2148058804,
    "size": 124,
    "status": "open"
@@ -22021,7 +22021,7 @@
    "status": "open"
   },
   {
-   "name": "func_801919F4",
+   "name": "setupBloodSprites",
    "vram": 2149128692,
    "size": 440,
    "status": "open"
@@ -23190,6 +23190,12 @@
    "name": "calcAidaJointMatrices",
    "address": 2147586240,
    "size": 768,
+   "kind": "func"
+  },
+  {
+   "name": "updateMirrorJoints",
+   "address": 2147587184,
+   "size": 440,
    "kind": "func"
   },
   {
@@ -24471,6 +24477,12 @@
    "kind": "func"
   },
   {
+   "name": "scaCalcFloorPushOut",
+   "address": 2147809016,
+   "size": 448,
+   "kind": "func"
+  },
+  {
    "name": "scaGetFloorHeight",
    "address": 2147809464,
    "size": 368,
@@ -24762,6 +24774,12 @@
    "name": "copyPartsMatrices",
    "address": 2147870448,
    "size": 512,
+   "kind": "func"
+  },
+  {
+   "name": "completePartsSwap",
+   "address": 2147870960,
+   "size": 444,
    "kind": "func"
   },
   {
@@ -25899,6 +25917,12 @@
    "kind": "func"
   },
   {
+   "name": "startDmaTransfer",
+   "address": 2148046856,
+   "size": 444,
+   "kind": "func"
+  },
+  {
    "name": "dsCQPop",
    "address": 2148047588,
    "size": 240,
@@ -25992,6 +26016,18 @@
    "name": "CdPosToInt",
    "address": 2148057152,
    "size": 128,
+   "kind": "func"
+  },
+  {
+   "name": "dsReadReadyCallback",
+   "address": 2148057972,
+   "size": 448,
+   "kind": "func"
+  },
+  {
+   "name": "dsReadFinish",
+   "address": 2148058804,
+   "size": 124,
    "kind": "func"
   },
   {
@@ -26883,6 +26919,24 @@
    "kind": "data"
   },
   {
+   "name": "gCdStatusReg",
+   "address": 2148192588,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "gDmaControl",
+   "address": 2148192612,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gDmaInterrupt",
+   "address": 2148192616,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "gDsCommandId",
    "address": 2148192812,
    "size": 12,
@@ -26921,6 +26975,54 @@
   {
    "name": "cdWaitTimer",
    "address": 2148192888,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gDsReadBlockSize",
+   "address": 2148193028,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gDsReadPtr",
+   "address": 2148193032,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gDsReadBlockCount",
+   "address": 2148193036,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gDsReadMode",
+   "address": 2148193040,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gDsReadCallbackArg",
+   "address": 2148193044,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gDsReadStartTick",
+   "address": 2148193052,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gDsReadLastTick",
+   "address": 2148193056,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gDsReadCallback",
+   "address": 2148193064,
    "size": 4,
    "kind": "data"
   },
@@ -28008,6 +28110,12 @@
    "name": "initDieScreenMesh",
    "address": 2149127924,
    "size": 768,
+   "kind": "func"
+  },
+  {
+   "name": "setupBloodSprites",
+   "address": 2149128692,
+   "size": 440,
    "kind": "func"
   },
   {
@@ -32256,7 +32364,7 @@
   },
   {
    "address": 2148328228,
-   "type": "ROOM_WORK_PART *",
+   "type": "RoomData *",
    "source": "match"
   },
   {
@@ -32881,7 +32989,7 @@
   },
   {
    "address": 2148354080,
-   "type": "s16[]",
+   "type": "s16",
    "source": "match"
   },
   {
@@ -35031,7 +35139,7 @@
   },
   {
    "address": 2148412048,
-   "type": "MATRIX",
+   "type": "Blk32",
    "source": "match"
   },
   {

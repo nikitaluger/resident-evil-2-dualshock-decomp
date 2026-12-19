@@ -1,4 +1,3 @@
-/* identical to func_80029614 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 typedef unsigned char UCHAR;
 typedef signed char SCHAR;
 typedef unsigned short USHORT;
@@ -41,9 +40,9 @@ typedef struct PARTS_W
     SHORT Old_z2;        // detached part: angle z of that rotation
     USHORT dummy00;      // padding
     MATRIX Workm;        // working (world) transform matrix
-    SHORT Cdir_x;        // current rotation x, fed to RotMatrix
-    SHORT Cdir_y;        // current rotation y, fed to RotMatrix
-    SHORT Cdir_z;        // current rotation z, fed to RotMatrix
+    SHORT Cdir_x;        // current rotation x, fed to func_8008E1AC
+    SHORT Cdir_y;        // current rotation y, fed to func_8008E1AC
+    SHORT Cdir_z;        // current rotation z, fed to func_8008E1AC
     USHORT dummy01;      // padding
     ULONG Poly_rgb;      // base packet colour (default 0x808080)
     ULONG* pSuper;       // parent part's world matrix
@@ -244,7 +243,7 @@ extern GLOBAL D_800CC1A0;
 }
 VOID func_8008E1AC(SVECTOR* v, MATRIX* m);
 VOID func_8008D070(MATRIX* src, MATRIX* dst);
-VOID func_80028F48(MATRIX* m0, MATRIX* m1, MATRIX* dst, ULONG late);
+VOID gteLerpMatrixRot(MATRIX* m0, MATRIX* m1, MATRIX* dst, ULONG late);
 #define KAN_XY0(a)          (((a) & 0xFFF) | (((a) & 0xFFF000) << 4))         // KAN_XYn / KAN_Zn: rotation X|Y (one word) and Z of part n of a group of 8 parts in 9 packed words
 #define KAN_XY1(a)          ((((a) & 0xFFF0) >> 4) | ((a) & 0xFFF0000))
 #define KAN_XY2(a)          ((((a) & 0xFFF00) >> 8) | (((a) & 0xFFF00000) >> 4))
@@ -273,6 +272,12 @@ VOID func_80028F48(MATRIX* m0, MATRIX* m1, MATRIX* dst, ULONG late);
 #define ANGLE_180 2048
 #define ANGLE_360 4096
 #define PartsW(Addr) ((PARTS_W*)(Addr))
+/**
+ * Applies one frame of an enemy move's KAN keyframe data: fills the first part's position, decodes
+ * every part's rotation from the packed stream, blends them from the previous Cdir when hokan
+ * interpolation is active (weighted by Late_flg), rebuilds each part's matrix and advances Move_cnt.
+ * Returns 1 when the move has played all its frames, 0 otherwise.
+ */
 ULONG func_80029614(ULONG Kan_t_ptr, ULONG Seq_t_ptr, ULONG* pSeq_ptr, ULONG Late_flg)
 {
     ULONG* data_ptr;  // cursor through the packed keyframe data

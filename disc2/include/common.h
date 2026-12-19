@@ -82,3 +82,26 @@ typedef int s32_bool;
 #define gte_stsxy3_eff(p) __asm__ volatile ("swc2 $12, 8(%0)\n\tswc2 $13, 20(%0)\n\tswc2 $14, 32(%0)" :: "r" (p))
 #define gte_nop() __asm__ volatile ("nop")
 #define gte_decl_szv_v0(p) register s32 p asm("$2")
+
+/* Collision actor work types shared by SCA rectangle collision routines (from Disc 1 context). */
+typedef struct ScaCollisionWork {
+    u8 pad0[0x84];
+    s32 unk_84;
+    u8 pad88[0x4];
+    s32 unk_8C;
+    u16 unk_90;
+    u16 unk_92;
+    u8 pad94[0x84];
+    s16 unk_118;
+    s16 unk_11A;
+} ScaCollisionWork;
+typedef ScaCollisionWork S_func_8004C858_arg0;
+typedef struct ScaRect {
+    s16 unk_00;
+    s16 unk_02;
+    u16 unk_04;
+    u16 unk_06;
+} ScaRect;
+typedef ScaRect S_func_8004C858_arg2;
+
+#define empty_barrier() __asm__ volatile ("")

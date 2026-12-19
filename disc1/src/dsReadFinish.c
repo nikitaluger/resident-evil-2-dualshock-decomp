@@ -20,15 +20,15 @@ void func_8008CCA0(s32); /* matched callee */
 M2C_UNK dsCQEnqueue(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_8008AB74();                            /* extern */
 M2C_UNK func_8008C8D8();                            /* extern */
-extern s32 D_800AD310;
+extern s32 gDsReadMode;
 extern s32 D_800AD318;
 extern s32 D_800AD324;
 
-void func_8008C6B4(void) {
+void dsReadFinish(void) {
     if (D_800AD324 == 1) {
         func_8008AB74();
         func_8008C8D8();
-        if (D_800AD310 & 1) {
+        if (gDsReadMode & 1) {
             func_8008CCA0(D_800AD318);
         }
         dsCQEnqueue(9, 0, 0, -1);

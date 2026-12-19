@@ -1,4 +1,3 @@
-/* identical to func_80041EF8 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 typedef unsigned char UCHAR;
 typedef signed char SCHAR;
 typedef unsigned short USHORT;
@@ -10,7 +9,6 @@ typedef unsigned int UINT;
 #define VOID void
 #define ONE 4096
 typedef struct { SHORT vx, vy, vz, pad; } SVECTOR;
-typedef struct { LONG vx, vy, vz, pad; } VECTOR;
 typedef struct { SHORT m[3][3]; SHORT pad_m; LONG t[3]; } MATRIX;
 typedef struct MODEL_WORK
 {
@@ -46,49 +44,44 @@ typedef struct ATTACK_WORK
     SHORT Half_R_z;
 } ATTACK_WORK;
 VOID func_8002CEB0(MATRIX*, MATRIX*, MATRIX*);
-VOID func_8008DBA4(MATRIX*, SVECTOR*, SVECTOR*);
+VOID func_8008DB5C(MATRIX*, SVECTOR*, SVECTOR*);
 VOID func_8008D67C(MATRIX*, MATRIX*, MATRIX*);
-VOID func_8008E1AC(SVECTOR*, MATRIX*);
-ULONG func_80041ED0(VECTOR* pH, SHORT Cdir_y, VECTOR* pT, ATTACK_WORK* pAt)
+/**
+ * Weapon hit test used by Weapon_at_ck: builds the oriented attack box from the attack work (offset, X
+ * radius, half Z radius), transforms its corners with the owner model's matrix, and checks whether the
+ * target model's position lies inside it. Returns 1 on a hit, 0 otherwise.
+ */
+ULONG func_80041CBC(MODEL_WORK* pOwner, MODEL_WORK* pTarget, ATTACK_WORK* pAttackBox)
 {
     SVECTOR Tsvm;      // func_8008DB5C input
     SVECTOR Tsvck0;    // edge along R_x, rotated
     SVECTOR Tsvck1;    // edge along Half_R_z * 2, rotated
-    SVECTOR Tsvp0;     // base corner (quarter scale), then pT minus it
-    SVECTOR Tsvp1;     // corner at the end of the R_x edge, then pT minus it
-    SVECTOR Tsvp2;     // corner at the end of the Z edge, then pT minus it
+    SVECTOR Tsvp0;     // base corner (quarter scale), then the target minus it
+    SVECTOR Tsvp1;     // corner at the end of the R_x edge, then the target minus it
+    SVECTOR Tsvp2;     // corner at the end of the Z edge, then the target minus it
     MATRIX Tm1;        // box offset, then the edge matrix of the sign test
     MATRIX Tm2;        // box offset in the world, then the target-minus-corner matrix
-    MATRIX M;          // frame rotation from Cdir_y, positioned at pH
-    SVECTOR Sv;        // angles (0, Cdir_y, 0) for RotMatrix
 
     *(LONG*)&Tm1.m[0][0] = ONE;
     *(LONG*)&Tm1.m[0][2] = 0;
     *(LONG*)&Tm1.m[1][1] = ONE;
     *(LONG*)&Tm1.m[2][0] = 0;
     *(LONG*)&Tm1.m[2][2] = ONE;
-    Tm1.t[0] = pAt->Off_x;
+    Tm1.t[0] = pAttackBox->Off_x;
     Tm1.t[1] = 0;
-    Tm1.t[2] = -pAt->Off_z - pAt->Half_R_z * 4;
-    Sv.vx = 0;
-    Sv.vy = Cdir_y;
-    Sv.vz = 0;
-    func_8008E1AC(&Sv, &M);
-    M.t[0] = pH->vx;
-    M.t[1] = 0;
-    M.t[2] = pH->vz;
-    func_8002CEB0(&M, &Tm1, &Tm2);
+    Tm1.t[2] = -pAttackBox->Off_z - pAttackBox->Half_R_z * 4;
+    func_8002CEB0((MATRIX*)pOwner->M, &Tm1, &Tm2);
     Tsvp0.vx = Tm2.t[0] >> 2;
     Tsvp0.vy = 0;
     Tsvp0.vz = Tm2.t[2] >> 2;
 
-    *(LONG*)&Tsvm.vx = pAt->R_x;
+    *(LONG*)&Tsvm.vx = pAttackBox->R_x;
     *(LONG*)&Tsvm.vz = 0;
-    func_8008DBA4(&M, &Tsvm, &Tsvck0);
+    func_8008DB5C((MATRIX*)pOwner->M, &Tsvm, &Tsvck0);
 
     *(LONG*)&Tsvm.vx = 0;
-    *(LONG*)&Tsvm.vz = pAt->Half_R_z * 2;
-    func_8008DBA4(&M, &Tsvm, &Tsvck1);
+    *(LONG*)&Tsvm.vz = pAttackBox->Half_R_z * 2;
+    func_8008DB5C((MATRIX*)pOwner->M, &Tsvm, &Tsvck1);
 
     *(LONG*)&Tsvp1.vx = Tsvp0.vx + Tsvck0.vx;
     Tsvp1.vz = Tsvp0.vz + Tsvck0.vz;
@@ -96,12 +89,12 @@ ULONG func_80041ED0(VECTOR* pH, SHORT Cdir_y, VECTOR* pT, ATTACK_WORK* pAt)
     *(LONG*)&Tsvp2.vx = Tsvp0.vx + Tsvck1.vx;
     Tsvp2.vz = Tsvp0.vz + Tsvck1.vz;
 
-    *(LONG*)&Tsvp0.vx = (pT->vx >> 2) - Tsvp0.vx;
-    Tsvp0.vz = (pT->vz >> 2) - Tsvp0.vz;
-    *(LONG*)&Tsvp1.vx = (pT->vx >> 2) - Tsvp1.vx;
-    Tsvp1.vz = (pT->vz >> 2) - Tsvp1.vz;
-    *(LONG*)&Tsvp2.vx = (pT->vx >> 2) - Tsvp2.vx;
-    Tsvp2.vz = (pT->vz >> 2) - Tsvp2.vz;
+    *(LONG*)&Tsvp0.vx = (pTarget->Pos_x >> 2) - Tsvp0.vx;
+    Tsvp0.vz = (pTarget->Pos_z >> 2) - Tsvp0.vz;
+    *(LONG*)&Tsvp1.vx = (pTarget->Pos_x >> 2) - Tsvp1.vx;
+    Tsvp1.vz = (pTarget->Pos_z >> 2) - Tsvp1.vz;
+    *(LONG*)&Tsvp2.vx = (pTarget->Pos_x >> 2) - Tsvp2.vx;
+    Tsvp2.vz = (pTarget->Pos_z >> 2) - Tsvp2.vz;
 
     *(LONG*)&Tm1.m[0][0] = Tsvck0.vx;
     Tm1.m[0][2] = Tsvck0.vz;
