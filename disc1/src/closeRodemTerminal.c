@@ -1,0 +1,51 @@
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+void func_80031FE4(void);
+void TaskSleep(s32 arg0);
+void func_8003210C(s32 arg0);
+s32 func_8003A148(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
+void stageSoundEffect(u32 arg0, s32 arg1);
+extern s32 gRodemBufPtr;
+extern u8 D_800CFBF2;
+extern u8 D_800D4234;
+extern u8 gRodemTerminalState;
+extern u8 D_800D4237;
+extern u8 gMainVloop;
+extern u8 D_800DFC1B;
+extern void *gRodemWorkBuf;
+
+void closeRodemTerminal(u32 Close_flg) {
+    s8 *pCom;
+
+    pCom = (s8 *)gRodemWorkBuf;
+    if (Close_flg != 0) {
+        stageSoundEffect(0x02070000, 0);
+        D_800D4237 = 1;
+        while (func_8003A148(0xC, 10, 0xFC, 0x8B) != 0) {
+            TaskSleep(1);
+        }
+    }
+    D_800D4234 = 0;
+    gRodemTerminalState = 0;
+    gRodemBufPtr -= 0x53E0;
+    D_800CFBF2 = M2C_FIELD(pCom, u8 *, 0x2DD);
+    D_800DFC1B = 1;
+    gMainVloop = 2;
+    func_8003210C(0);
+    func_80031FE4();
+}

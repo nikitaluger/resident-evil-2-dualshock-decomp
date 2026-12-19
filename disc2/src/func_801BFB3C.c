@@ -1,0 +1,220 @@
+/* identical to func_801BFB3C in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
+#define VOID void
+typedef unsigned char UCHAR;
+typedef unsigned short USHORT;
+typedef unsigned long ULONG;
+typedef short SHORT;
+typedef int LONG;
+typedef char CHAR;
+typedef signed char SCHAR;
+
+typedef struct {
+    UCHAR tag[4];
+    UCHAR r0, g0, b0, code;
+    SHORT x0, y0;
+    UCHAR u0, v0;
+    USHORT clut;
+    USHORT w, h;
+} SPRT;
+
+typedef struct {
+    SPRT Sp[2];
+    UCHAR Dm[2][0xC];
+} SPRT2;
+
+typedef struct {
+    UCHAR Main_rtn;
+    UCHAR Sub_rtn0;
+    UCHAR Sub_rtn1;
+    UCHAR Sub_rtn2;
+    SPRT2 Prim[30];
+    SCHAR Cursor_no;
+    UCHAR Blink_cnt;
+    UCHAR Blink_dir;
+    UCHAR Flg;
+    UCHAR *pHeap;
+    void *pMoji;
+} SELECT;
+
+typedef struct SELECT_EM_SET {
+    LONG Pos_x;
+    LONG Pos_y;
+    LONG Pos_z;
+    SHORT Cdir_x;
+    SHORT Cdir_y;
+    SHORT Cdir_z;
+    UCHAR Id;
+    UCHAR Pad13;
+} SELECT_EM_SET;
+
+typedef struct ENEMY_WORK ENEMY_WORK;
+
+typedef struct {
+    UCHAR pad0[0x2144];
+    UCHAR *pFree_work;
+    UCHAR pad1[0x3C2C - 0x2148];
+    ENEMY_WORK *pEnemy[34];
+    UCHAR pad2[0x82BC - 0x3C2C - 34 * 4];
+    struct {
+        UCHAR pad0[0x6E2];
+        USHORT Ex_open_level;
+    } SaveData;
+} GLOBAL_FULL;
+
+struct ENEMY_WORK {
+    s32 Be_flg;
+    UCHAR pad4[4];
+    UCHAR Id;
+    UCHAR pad9[0x248 - 9];
+};
+
+typedef struct {
+    UCHAR Vloop;
+    UCHAR Bg_chg;
+    UCHAR pad2[0x13D - 2];
+    UCHAR Scrl_type;
+} MAIN_WORK;
+
+typedef struct {
+    UCHAR Main;
+    UCHAR Sub;
+} BGMCTR;
+
+typedef struct {
+    UCHAR Flg;
+    UCHAR Ctrl;
+    SCHAR Seq_no;
+    SCHAR Vab_id;
+    SHORT Vol_l;
+    SHORT Vol_r;
+} SEQCTR;
+
+extern SELECT D_801C3B90;
+extern GLOBAL_FULL D_800CC1A0;
+extern MAIN_WORK D_800DFBD2;
+extern SEQCTR D_800D7578[3];
+extern UCHAR *D_800DFD1C;
+extern SELECT_EM_SET D_801C2B80[4];
+
+#define Select_wk D_801C3B90
+#define G D_800CC1A0
+#define Main D_800DFBD2
+#define Seq_ctr D_800D7578
+#define Select_pl_init D_801C2B80
+#define pBgm D_800DFD1C
+#define SELECT_HEAP_BASE 0x80100000
+#define SELECT_FLG_LOCK_CURSOR0 2
+#define SELECT_FLG_LOCK_CURSOR3 4
+#define BGM_NONE 0xFF
+#define BGM_MAIN 0
+#define BGM_START 1
+#define CORE_VB_READ 4
+#define BG_MODE_CLEAR 2
+#define BG_MODE_ROOM 0
+#define BG_MODE_NONE 0
+#define BGM_OP_SFT 24
+#define BGM_CH_SFT 28
+#define BGM_CTR(ch, op) (((ch) << BGM_CH_SFT) | ((op) << BGM_OP_SFT))
+#define SndBgmCtr(ch, op) func_8005B6C8(BGM_CTR(ch, op))
+#define SetBgm(bgm, main, sub) (*(USHORT *)(bgm) = (USHORT)(((sub) << 8) | (main)))
+#define EM_BE_ENABLED 1
+
+void func_800320FC(s32);
+void func_8002BDA8(s32, s32);
+void func_800594EC(void);
+void func_8005A954(void);
+void func_8005B6C8(s32);
+void func_800599D8(s32, s32);
+void func_801C0674(void);
+void func_801BFE44(void);
+void func_801BFDF0(void);
+void func_801BFDCC(ENEMY_WORK *);
+UCHAR *func_801C0378(ENEMY_WORK *, UCHAR *, UCHAR, UCHAR);
+void func_801C0854(ENEMY_WORK *, s32);
+void func_801C16E4(ENEMY_WORK *);
+void func_8002C1A0(s32, s32, s32, s32);
+
+VOID func_801BFB3C(VOID)
+{
+    BGMCTR bgm;
+    UCHAR* pFree;
+    ENEMY_WORK* pEmTop;
+    ULONG k;
+    register ULONG Size;
+    register GLOBAL_FULL* pG;
+    register SELECT* pWk;
+
+    pWk = &Select_wk;
+    func_800320FC(0);
+    Main.Vloop = 2;
+
+    Select_wk.pHeap = (UCHAR *)SELECT_HEAP_BASE;
+    func_8002BDA8(BG_MODE_CLEAR, 0);
+    func_800594EC();
+
+    pG = &G;
+    pFree = pG->pFree_work;
+    SetBgm(&bgm, 0x39, BGM_NONE);
+    pBgm = (UCHAR *)&bgm;
+    Seq_ctr[0].Ctrl = 0;
+    Seq_ctr[0].Vol_l = 100;
+    Seq_ctr[0].Vol_r = 100;
+    pG->pFree_work = Select_wk.pHeap;
+    func_8005A954();
+    pG->pFree_work = pFree;
+
+    SndBgmCtr(BGM_MAIN, BGM_START);
+    func_800599D8(0x15, CORE_VB_READ);
+    func_801C0674();
+    Main.Scrl_type = 1;
+    func_801BFE44();
+
+    pG = &G;
+    Size = sizeof(ENEMY_WORK);
+    pEmTop = (ENEMY_WORK *)Select_wk.pHeap;
+    Select_wk.pHeap += Size * 4;
+    for (k = 0; k < 4; k++)
+    {
+        pG->pEnemy[k] = pEmTop;
+        pEmTop->Be_flg = EM_BE_ENABLED;
+        pEmTop = (ENEMY_WORK *)((UCHAR *)pEmTop + Size);
+        pG->pEnemy[k]->Id = Select_pl_init[k].Id;
+    }
+
+    for (k = 0; k < 4; k++)
+    {
+        pWk->Cursor_no = k;
+        pWk->pHeap = func_801C0378(pG->pEnemy[k], pWk->pHeap, 5 + k * 2, k * 2);
+    }
+
+    Select_wk.pHeap = (UCHAR *)(Select_wk.pMoji = (void *)Select_wk.pHeap) + 0x20C0;
+
+    for (k = 0; k < 4; k++)
+    {
+        func_801C0854(pG->pEnemy[k], k);
+        func_801C16E4(pG->pEnemy[k]);
+    }
+
+    func_801BFDF0();
+
+    pWk->Cursor_no = 1;
+    pWk->Blink_cnt = 0;
+    pWk->Blink_dir = 0;
+    pWk->Flg = 0;
+    switch (G.SaveData.Ex_open_level)
+    {
+    case 0:
+        pWk->Flg = SELECT_FLG_LOCK_CURSOR0 | SELECT_FLG_LOCK_CURSOR3;
+        func_801BFDCC(G.pEnemy[0]);
+        func_801BFDCC(G.pEnemy[3]);
+        break;
+    case 1:
+        pWk->Flg = SELECT_FLG_LOCK_CURSOR3;
+        func_801BFDCC(G.pEnemy[3]);
+        break;
+    }
+
+    func_8002C1A0(0x200, -3072, 7, 1);
+    func_8002BDA8(BG_MODE_ROOM, 0);
+    pWk->Main_rtn = 1;
+}

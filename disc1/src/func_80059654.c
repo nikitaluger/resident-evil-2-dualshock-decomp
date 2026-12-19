@@ -1,0 +1,95 @@
+/* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
+extern s8 Vab_id;
+extern s8 D_800D4C49;
+extern s8 D_800D4C4A;
+extern s8 Vab_id_enemy;
+extern s8 D_800D4C4C;
+extern s8 D_800D4C4D;
+extern s8 D_800D4C4E;
+extern s32 D_800D4C78;
+extern s16 D_800D4CD0;
+extern char D_800D4F18[];
+extern s32 D_800D765C;
+extern s16 D_800D783C;
+extern s32 D_800D8CE4;
+extern s8 D_800DBB70;
+extern s32 pEdt_adr;
+extern s32 D_800DBB7C;
+extern s32 D_800DBB80;
+extern s32 pEdt_adr_enemy;
+extern s32 D_800DBB8C;
+extern s32 D_800DCB9C;
+extern s8 D_800DFADF;
+extern s32 Snd_cd_on;
+
+void func_80059654(void) {
+    s32 k0, k1;
+    char *p;
+    char *var_a1;
+    char *var_a2;
+    char *var_a3;
+    char *var_t0;
+    char *var_t1;
+    char *var_t2;
+    char *var_t3;
+    char *var_t4;
+    char *var_t5;
+    s32 var_t6;
+
+    k0 = 0x7F007F;
+    k1 = 0x400040;
+    var_t6 = 0x18;
+    p = D_800D4F18;
+    var_t5 = p + 0x31C;
+    var_t4 = p + 0x318;
+    var_t3 = p + 0x314;
+    var_t2 = p + 0x310;
+    var_t1 = p + 0x30C;
+    var_t0 = p + 0x308;
+    var_a3 = p + 0x304;
+    var_a2 = p + 0x300;
+    var_a1 = &D_800D4CD0;
+    {
+    D_800DBB70 = 0;
+    D_800DFADF = 0;
+    D_800D783C = 0;
+    Snd_cd_on = 0;
+    D_800DCB9C = k0;
+    D_800D765C = k1;
+    }
+    D_800D8CE4 = k1;
+    D_800D4C78 = k0;
+    Vab_id_enemy = -1;
+    D_800D4C4A = -1;
+    D_800D4C49 = -1;
+    Vab_id = -1;
+    D_800D4C4E = -1;
+    D_800D4C4D = -1;
+    D_800D4C4C = -1;
+    do {
+        var_t5 -= 0x20;
+        var_t4 -= 0x20;
+        var_t3 -= 0x20;
+        var_t2 -= 0x20;
+        var_t1 -= 0x20;
+        var_t0 -= 0x20;
+        var_a3 -= 0x20;
+        var_a2 -= 0x20;
+        var_a1 -= 2;
+        var_t6 -= 1;
+        *(s16 *)var_a1 = 0;
+        *(s32 *)var_a2 = 0;
+        *(s32 *)var_a3 = 0;
+        *(s32 *)var_t0 = 0;
+        *(s32 *)var_t1 = 0;
+        *(s32 *)var_t2 = 0;
+        *(s32 *)var_t3 = 0;
+        *(s32 *)var_t4 = 0;
+        *(s32 *)var_t5 = 0;
+    } while (var_t6 != 0);
+    pEdt_adr = 0x801FB700;
+    D_800DBB7C = 0x801FAA00;
+    D_800DBB8C = 0;
+    pEdt_adr_enemy = 0;
+    D_800DBB80 = 0;
+}

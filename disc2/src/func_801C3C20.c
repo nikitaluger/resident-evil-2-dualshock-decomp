@@ -1,0 +1,40 @@
+/* identical to func_801C3C1C in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
+/* batch */
+typedef signed char s8;
+typedef unsigned char u8;
+typedef signed short s16;
+typedef unsigned short u16;
+typedef signed int s32;
+typedef unsigned int u32;
+
+s32 func_800956CC(s32);
+extern s32 D_800D8CD4;
+extern s32 D_800D8CDC;
+extern s32 D_800D8CE0;
+extern s32 D_800D7650;
+extern s32 D_800D77E0;
+extern s32 D_800D77E4;
+extern s32 D_800D77E8;
+
+s32 func_801C3CB4(void) {
+    s32 count = 0x3D08F;
+    do {
+        if (func_800956CC(D_800D8CD4) != 0) return 0;
+        if (func_800956CC(D_800D8CDC) != 0) return 1;
+        count--;
+        if (func_800956CC(D_800D8CE0) != 0) return 2;
+    } while (count != 0);
+    return 3;
+}
+
+s32 func_801C3C20(void) {
+    s32 count = 0x3D08F;
+    do {
+        if (func_800956CC(D_800D7650) != 0) return 0;
+        if (func_800956CC(D_800D77E0) != 0) return 1;
+        if (func_800956CC(D_800D77E4) != 0) return 2;
+        if (func_800956CC(D_800D77E8) != 0) return 3;
+        count--;
+    } while (count != 0);
+    return 3;
+}

@@ -1,0 +1,1981 @@
+[
+ {
+  "function": "func_8002FA44",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 135 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 375 under its own settings (the saved C: 5); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796777940.7216282,
+  "score_before": 5,
+  "score_after": 135,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:03ba97821fdc3f259e8776d51ed27f21a435fd1be68acee5119dce84d995296a"
+ },
+ {
+  "function": "func_80012CA4",
+  "text": "Profile probe: this saved C scores 720 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 855 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796777947.42087,
+  "score_before": 855,
+  "score_after": 720,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:73e750f1d2ce0b6076a13e1baf8ea84eaeae41f9c78c905756cdc307341a4d99"
+ },
+ {
+  "function": "func_80010778",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 380 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 1870 under its own settings (the saved C: 260); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796777952.9069476,
+  "score_before": 260,
+  "score_after": 380,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:ff65a7960bd5c13faa821f96945fd6e1611fe13f0c1e7a2b6bd66c18b2ee3453"
+ },
+ {
+  "function": "func_800814E8",
+  "text": "Profile probe: this saved C scores 120 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 335 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796777952.927992,
+  "score_before": 335,
+  "score_after": 120,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:1a590660a34548afdb239debb2c13e2674dff975965b8f17e01b40e4ebfe2ef7"
+ },
+ {
+  "function": "func_80077654",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1665 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 1910 under its own settings (the saved C: 1550); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796777952.9401808,
+  "score_before": 1550,
+  "score_after": 1665,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:8d2525ab49f32bb219f492d49f39c52ea55087bf0f0a40c9c5df386dbb38a11a"
+ },
+ {
+  "function": "func_80015FE8",
+  "text": "Profile probe: this saved C scores 715 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 805 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796777955.28183,
+  "score_before": 805,
+  "score_after": 715,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:1e80c30da2fe1e4664516d77aa42c8989f359c242538560e5b9c0805e67d076a"
+ },
+ {
+  "function": "func_8002E218",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 270 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 790 under its own settings (the saved C: 110); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796777955.3555236,
+  "score_before": 110,
+  "score_after": 270,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:bfb23de69bdaacfb133fb563b374bb98259e15b507a985ba641c223e3b70ad3a"
+ },
+ {
+  "function": "func_80051BF8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 405 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 630 under its own settings (the saved C: 360); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796777959.1547432,
+  "score_before": 360,
+  "score_after": 405,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:8460d681625c5523f6cc0a67d090a04ec5a886e1768da36df2ada351a79073db"
+ },
+ {
+  "function": "func_8008E16C",
+  "text": "Profile probe: this saved C scores 1745 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 2825 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796777959.1700716,
+  "score_before": 2825,
+  "score_after": 1745,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:848c244ec008853d07211634d4c70a84d01983bd31c0e63719dabb4f8eefc8c2"
+ },
+ {
+  "function": "func_8001CFBC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1000 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 1475 under its own settings (the saved C: 1065); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796777962.386209,
+  "score_before": 1065,
+  "score_after": 1000,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:a3c35a057d40cf23f34b5b34e1e4db2d5cda1561c024b4da69b9d755116c1b81"
+ },
+ {
+  "function": "func_8005298C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 605 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 1580 under its own settings (the saved C: 610); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796777963.7128768,
+  "score_before": 610,
+  "score_after": 605,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:3159442609044ec7c5e584ad99dc0913676e9a1cd55b0a59bb48779ab5087668"
+ },
+ {
+  "function": "func_800776C0",
+  "text": "Profile probe: this saved C scores 1570 under gcc-2.7.2-psx -O0 -G8 (another optimisation level of its compiler), 1800 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796777963.7272239,
+  "score_before": 1800,
+  "score_after": 1570,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:a44161ba489fbed0f47189b13b3a5f6859a05138c099216c1b80dfd8951db99f"
+ },
+ {
+  "function": "func_80022728",
+  "text": "Profile probe: this saved C scores 925 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 1040 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796777963.7535558,
+  "score_before": 1040,
+  "score_after": 925,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:26b9877feedf03e3cf670e64774d74cf3f83c85af14b4e868e25060337fa5cb1"
+ },
+ {
+  "function": "func_800348EC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 480 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 570 under its own settings (the saved C: 275); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796777963.7650383,
+  "score_before": 275,
+  "score_after": 480,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:1b6895aa8d9338bbd8949a226817980b198559df0ac3dfcba174a58da61a8dc8"
+ },
+ {
+  "function": "func_80078F64",
+  "text": "Profile probe: this saved C scores 1410 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 1750 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796777965.2812562,
+  "score_before": 1750,
+  "score_after": 1410,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:5d389ce5cc32b91899c0d418a90436713f4a262196bc2ba8375d3d02fcffe879"
+ },
+ {
+  "function": "func_80084604",
+  "text": "Profile probe: this saved C scores 250 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 340 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796777969.3337882,
+  "score_before": 340,
+  "score_after": 250,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:d3f933c9761130f5e386581cdf531b96e3ddceb147f873e8886b6b6b568fa09d"
+ },
+ {
+  "function": "func_8002BDA8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 620 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), the saved C scores 780 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796777969.4158516,
+  "score_before": 780,
+  "score_after": 620,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:0f75e6bbb6448c6c94f64cade02dd3565a1d453df7c206613330c8453cec3df4"
+ },
+ {
+  "function": "func_8007836C",
+  "text": "Profile probe: this saved C scores 150 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 210 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796777969.428622,
+  "score_before": 210,
+  "score_after": 150,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:882661689da2d4f7efa5795532820b301bd122995de1ad795f9471b0cfa6d35e"
+ },
+ {
+  "function": "func_8008464C",
+  "text": "Profile probe: this saved C scores 250 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 340 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796777969.5487986,
+  "score_before": 340,
+  "score_after": 250,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:f86ce259e14c9aea07502b96e0ab2d581cd13cbd273cfe7eed67f1df398edc2c"
+ },
+ {
+  "function": "func_8002E2A4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 220 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), the saved C scores 255 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796777971.2709875,
+  "score_before": 255,
+  "score_after": 220,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:8883527099504e8306c3423f1f4d64f72a474ae772634b33a0c6299d8257aa66"
+ },
+ {
+  "function": "func_80072BD4",
+  "text": "Profile probe: this saved C scores 650 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 1405 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796777972.2737877,
+  "score_before": 1405,
+  "score_after": 650,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:25970fddd743465c038284477de62a1b22727dcd83020c466a772b515a84effd"
+ },
+ {
+  "function": "func_8002CFF4",
+  "text": "Profile probe: this saved C scores 1005 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 1620 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796777977.1793911,
+  "score_before": 1620,
+  "score_after": 1005,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:30149ed593f4b356ab24ec596f866a22acaa34a550ef2e56d85b2b18060a81c3"
+ },
+ {
+  "function": "func_8008C090",
+  "text": "Profile probe: this saved C scores 860 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 1155 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796777979.8811383,
+  "score_before": 1155,
+  "score_after": 860,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:717e630866fdf7a4667a14a2de79f75be1b12706409d8297e4ecbd1398c94bbf"
+ },
+ {
+  "function": "func_80055E10",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 910 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 1020 under its own settings (the saved C: 610); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796777979.893107,
+  "score_before": 610,
+  "score_after": 910,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:65a9c79609a8b7298d32f6a09da689f75eb092d7f1e43385fc3fae4d56048bba"
+ },
+ {
+  "function": "func_8007908C",
+  "text": "Profile probe: this saved C scores 730 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 1425 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796777984.456672,
+  "score_before": 1425,
+  "score_after": 730,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:b9b174f0028b3337a8eb7d6eb32de8d5df690c53e064eb9e6d9ce0f91db7b52f"
+ },
+ {
+  "function": "func_80014B40",
+  "text": "Profile probe: this saved C scores 420 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 820 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796777984.4748514,
+  "score_before": 820,
+  "score_after": 420,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:679fe9186220373b558356d68f827dcca573bd70b108ff9015d3ef83517e29d4"
+ },
+ {
+  "function": "func_8008C890",
+  "text": "Profile probe: this saved C scores 725 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 1020 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796777990.3791168,
+  "score_before": 1020,
+  "score_after": 725,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:aab19f41513dd199c10002c6aa959f40017b49e84c73ecc70aec64723df079f5"
+ },
+ {
+  "function": "func_80069668",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 945 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 1110 under its own settings (the saved C: 800); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796777993.1585343,
+  "score_before": 800,
+  "score_after": 945,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:59f36b39986fc1f8fb6bf90667c50d5ad521caf897bb82a8ac9099ac9484d8b3"
+ },
+ {
+  "function": "func_8001AA38",
+  "text": "Profile probe: this saved C scores 2330 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 2715 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796777995.3053837,
+  "score_before": 2715,
+  "score_after": 2330,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:b9d856dcf769f6c671977e1027463b24e5d22f8d0a38c33015e9b25df8e9a230"
+ },
+ {
+  "function": "func_8007733C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1376 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 2021 under its own settings (the saved C: 805); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796777995.3152635,
+  "score_before": 805,
+  "score_after": 1376,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:08566b5ec514718b3eb09dc86ddae2ca0a9849afef5a24cdb222dad3fe0e2e42"
+ },
+ {
+  "function": "func_80079144",
+  "text": "Profile probe: this saved C scores 1295 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 1670 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796777995.3502386,
+  "score_before": 1670,
+  "score_after": 1295,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:30a9840b2b9f27c77cb5cd97cb7aa640026fc3df668355c005554cb9415e54a9"
+ },
+ {
+  "function": "func_80054180",
+  "text": "Profile probe: this saved C scores 1530 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 2590 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796777995.3754256,
+  "score_before": 2590,
+  "score_after": 1530,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:7da122e32adfba7ca1927e0df55248fd52d2fcce27c9f1b80f38fad228d011ac"
+ },
+ {
+  "function": "func_80051A20",
+  "text": "Profile probe: this saved C scores 380 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 1305 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796777996.252021,
+  "score_before": 1305,
+  "score_after": 380,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:493aa3d41f787df181e8ba95ffe9501d07a4119d6840b098de2421a574157236"
+ },
+ {
+  "function": "func_800547F4",
+  "text": "Profile probe: this saved C scores 565 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 680 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796777997.5463526,
+  "score_before": 680,
+  "score_after": 565,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:63f1a5595461675ed1da8d50335fa0626cdde933d349f8d290c1c6a3f6ba8075"
+ },
+ {
+  "function": "func_80020660",
+  "text": "Profile probe: this saved C scores 435 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 825 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796778001.3309689,
+  "score_before": 825,
+  "score_after": 435,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:0c097eb498771658b2858d17a177524e348847cab05356d0ddecb9349762c221"
+ },
+ {
+  "function": "func_8004961C",
+  "text": "Profile probe: this saved C scores 1980 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 2320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796778001.339594,
+  "score_before": 2320,
+  "score_after": 1980,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:c272bee715de2849137795aa0c61ce117d80a91d750e1579cd774d2416ecc0e0"
+ },
+ {
+  "function": "func_80085280",
+  "text": "Profile probe: this saved C scores 530 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 715 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796778001.3453689,
+  "score_before": 715,
+  "score_after": 530,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:14f670e30b7c5042f66e084f2f7bb4c95af7ed38089a8ff0841cd6d8be4783b2"
+ },
+ {
+  "function": "func_800585BC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 530 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 900 under its own settings (the saved C: 170); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796778001.376776,
+  "score_before": 170,
+  "score_after": 530,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:f9dd8b8400ebb62ff94b7567e505a70c49b11c9b5f14627127e3f113ef59cc22"
+ },
+ {
+  "function": "func_8001CFFC",
+  "text": "Profile probe: this saved C scores 1755 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 2265 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796778003.988954,
+  "score_before": 2265,
+  "score_after": 1755,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:cc43206cecc56d9274e330d9218de01e4960acf23822eb126330a580b20889ad"
+ },
+ {
+  "function": "func_80034A20",
+  "text": "Profile probe: this saved C scores 720 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 1445 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796778004.0194013,
+  "score_before": 1445,
+  "score_after": 720,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:b4749fe2bc3632cbdcbd9bd5d5854f6393e85fabe3a4c85eb07538be05a47bf5"
+ },
+ {
+  "function": "func_800751A4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1040 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), the saved C scores 1875 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796778004.0568745,
+  "score_before": 1875,
+  "score_after": 1040,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:610b0fb1e0d53a2fbf6f23169d4e168005d505aa7d5e27792680c01d84799a35"
+ },
+ {
+  "function": "func_800777AC",
+  "text": "Profile probe: this saved C scores 1355 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 1610 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796778005.0793529,
+  "score_before": 1610,
+  "score_after": 1355,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:189df5c60a52531b07282caa16bd3fb64884b5d1cfcfa31b829ff25ca0679f2b"
+ },
+ {
+  "function": "func_8005042C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 4277 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 5966 under its own settings (the saved C: 3577); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796778009.5827885,
+  "score_before": 3577,
+  "score_after": 4277,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:1a8a2e100cf269b9b3d75d483cec2455307822d3a29d10176612f2f83ac9afcc"
+ },
+ {
+  "function": "func_80084E78",
+  "text": "Profile probe: this saved C scores 680 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 865 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796778009.6267385,
+  "score_before": 865,
+  "score_after": 680,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:0fff9ca224c1821e5036fd9c5097315165402eb8eafa231668cab2ac0bc84c87"
+ },
+ {
+  "function": "func_8008B010",
+  "text": "Profile probe: this saved C scores 345 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 875 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796778009.6402633,
+  "score_before": 875,
+  "score_after": 345,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:3d9b568d859c5a389ccbea5f6b42bc5b2088a831b79c998e86f4becd653d7c1f"
+ },
+ {
+  "function": "func_80091998",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2120 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 2805 under its own settings (the saved C: 380); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796778012.4611716,
+  "score_before": 380,
+  "score_after": 2120,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:b17c9098af78eaa66d585238f65d0253f37fcce4e68aea2babd929d7102b0ea7"
+ },
+ {
+  "function": "func_8007782C",
+  "text": "Profile probe: this saved C scores 2189 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 2519 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796778012.4909325,
+  "score_before": 2519,
+  "score_after": 2189,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:3e53b08660ab4b8666ff231a775eed359d1d46f6eb6cc3d05412ba88a226dd41"
+ },
+ {
+  "function": "func_80086698",
+  "text": "Profile probe: this saved C scores 1785 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 1985 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796778015.5096364,
+  "score_before": 1985,
+  "score_after": 1785,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:b6c75020e95eaa5f8fe5fc1f75b60460a47b89f31d75a26b1d9b8a25a806cfe0"
+ },
+ {
+  "function": "func_8008A038",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2735 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 3180 under its own settings (the saved C: 2670); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779395.0833037,
+  "score_before": 2670,
+  "score_after": 2735,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:83c083c92232dfa35d7d752288363d45ff377bb0d8f5116757667823efa70417"
+ },
+ {
+  "function": "func_80039498",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1225 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 1985 under its own settings (the saved C: 1079); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779397.5131214,
+  "score_before": 1079,
+  "score_after": 1225,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:9de15c5b68e990093ea6c2c7c9c1c4d5a5f222cdc175e76f449b2c455066c374"
+ },
+ {
+  "function": "func_8005321C",
+  "text": "Profile probe: this saved C scores 1000 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 1385 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779397.534692,
+  "score_before": 1385,
+  "score_after": 1000,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:6b42be0b79687101c7e5f806fc3901a47e6e236c66e5e2764b9f1775db143d06"
+ },
+ {
+  "function": "func_800948EC",
+  "text": "Profile probe: this saved C scores 60 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 135 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779400.4525652,
+  "score_before": 135,
+  "score_after": 60,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:91ad54c4635f315a8979bb88d8aea8f786267f0e48bc7db7b203834e0d58544f"
+ },
+ {
+  "function": "func_80039530",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1360 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 1915 under its own settings (the saved C: 1266); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779404.6669815,
+  "score_before": 1266,
+  "score_after": 1360,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:dd36a1b5a01640c104ee03ef9fdf6a52bfe001dc8499d6fcdf68129d67f9f1f0"
+ },
+ {
+  "function": "func_80056908",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1345 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 1700 under its own settings (the saved C: 620); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779407.40261,
+  "score_before": 620,
+  "score_after": 1345,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:da8d6ea002d3f4db6f6074a0562badb77dcde53c754d3108111b08c342d53ea5"
+ },
+ {
+  "function": "func_8005D104",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 690 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), the saved C scores 920 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779407.4206204,
+  "score_before": 920,
+  "score_after": 690,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:eeca53f2a023a33401641c76d739b1f7ec74c72fbc1f2d90dce56dd106fd3212"
+ },
+ {
+  "function": "func_800865EC",
+  "text": "Profile probe: this saved C scores 2511 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 3026 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779411.3131323,
+  "score_before": 3026,
+  "score_after": 2511,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:f0424cedeeec89bfc8ba62a5e92c264a7452107bb250c54803d2e0d4af610b78"
+ },
+ {
+  "function": "func_8001D0AC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 540 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), the saved C scores 1880 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779411.331611,
+  "score_before": 1880,
+  "score_after": 540,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:69bb3cc1053a59d7889a533beb379e7fb3c8fb1700f25d19dd6db7b78b97b512"
+ },
+ {
+  "function": "func_8002D04C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2188 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 2853 under its own settings (the saved C: 1050); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779417.1424856,
+  "score_before": 1050,
+  "score_after": 2188,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:4aefcf31adfd31990e2aaf5bbe59a3944007a96e680cc7009b5933995f85a11e"
+ },
+ {
+  "function": "func_8001D240",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 540 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), the saved C scores 1885 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779417.2550726,
+  "score_before": 1885,
+  "score_after": 540,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:5afe207315ef3320ed928d1e16c1c756a368c1fa38121649ef08b925fdb2a533"
+ },
+ {
+  "function": "func_8001D180",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 540 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), the saved C scores 1885 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779417.2726223,
+  "score_before": 1885,
+  "score_after": 540,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:447bfc960874536337221a96416fa9e1e4dd812a5066d4906589019fd0db6af0"
+ },
+ {
+  "function": "func_8001CEFC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 540 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), the saved C scores 2190 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779417.2825673,
+  "score_before": 2190,
+  "score_after": 540,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:a0b9ce8efa1a87fd1ca5a65989d8a16b93730d0284de483b76d1445aeef02529"
+ },
+ {
+  "function": "func_8003B934",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 665 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), the saved C scores 860 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779422.8212647,
+  "score_before": 860,
+  "score_after": 665,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:76b244c26684648855ed220fecb44929d8326de00aba1537f88eba6e4d02ff9e"
+ },
+ {
+  "function": "func_80069D88",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2840 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 3625 under its own settings (the saved C: 1670); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779428.9427664,
+  "score_before": 1670,
+  "score_after": 2840,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:ee9e88aadaecd1f83cfab1619b239571be2df884d1d02362d54002e71a48805d"
+ },
+ {
+  "function": "func_800811D0",
+  "text": "Profile probe: this saved C scores 2050 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 2280 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779429.0577059,
+  "score_before": 2280,
+  "score_after": 2050,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:a44d3a360ad6060bea5c5627ca73fdc718e2fe288bff97f74aaae6625e41e12a"
+ },
+ {
+  "function": "func_80046084",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2525 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 3022 under its own settings (the saved C: 1598); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779434.629176,
+  "score_before": 1598,
+  "score_after": 2525,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:2f2b1842c0c91ea5ba3ddc6d9e39fb214584d2c3342b62f9f90da287f7278549"
+ },
+ {
+  "function": "func_80048EFC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1990 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 3654 under its own settings (the saved C: 1949); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779434.7092254,
+  "score_before": 1949,
+  "score_after": 1990,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:7bb4f294a0e0fa660232167c64ee54b17e6c8963fcf28a1a91e82f272ce21aff"
+ },
+ {
+  "function": "func_80088AD8",
+  "text": "Profile probe: this saved C scores 1748 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 3068 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779435.1900527,
+  "score_before": 3068,
+  "score_after": 1748,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:ef526eabb5e177553b974eb0b1837ca77533b3a1707c8c893e567e9eba5ee01a"
+ },
+ {
+  "function": "func_8007A2FC",
+  "text": "Profile probe: this saved C scores 715 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 1360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779444.5078585,
+  "score_before": 1360,
+  "score_after": 715,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:47e85505b2c3f87ef40dda9bd64aafbf477918a28151e5e5e658abbde9ab9920"
+ },
+ {
+  "function": "func_80031DA8",
+  "text": "Profile probe: this saved C scores 2875 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 3513 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779444.563533,
+  "score_before": 3513,
+  "score_after": 2875,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:3660b61d3473f28b03146d01afd74f606048a68f4d2d8297cf864535ab728f31"
+ },
+ {
+  "function": "func_801C1AFC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 4240 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 5561 under its own settings (the saved C: 4565); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779448.7539134,
+  "score_before": 4565,
+  "score_after": 4240,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:eb06492ad9abe6c8681a9a4901ec82c7003f8caa42cd523bf0b63d3887946552"
+ },
+ {
+  "function": "func_80040F34",
+  "text": "Profile probe: this saved C scores 3070 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 4760 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779453.3843906,
+  "score_before": 4760,
+  "score_after": 3070,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:a9b2ffd84dd05abd9eda014b1792585b6a47a6535e6871d6fc7cfea78407e279"
+ },
+ {
+  "function": "func_80052CEC",
+  "text": "Profile probe: this saved C scores 3822 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 4495 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779453.609036,
+  "score_before": 4495,
+  "score_after": 3822,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:cf651e077f8eb67f594a1e7ca148d790346e432fb7c72db84b18ed9d1cd1a432"
+ },
+ {
+  "function": "func_8008A20C",
+  "text": "Profile probe: this saved C scores 510 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 655 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779456.4572592,
+  "score_before": 655,
+  "score_after": 510,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:14305369f8ed4cc89b5d6b1a05d1c48c2a7293470e600bc5e2da0da59ab270c7"
+ },
+ {
+  "function": "func_8006D3FC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3385 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 3890 under its own settings (the saved C: 845); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779458.494446,
+  "score_before": 845,
+  "score_after": 3385,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:d9e69748d075dd9f0300890f8f3dff4b1f8b679ce378febb3fa5d35e5d01e674"
+ },
+ {
+  "function": "func_8001633C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3480 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 4430 under its own settings (the saved C: 3414); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779466.7643392,
+  "score_before": 3414,
+  "score_after": 3480,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:3ff3731423c3ee946eb2a003c18b2b81dbf371b66d35a0f3864f18d90f65fed3"
+ },
+ {
+  "function": "func_8007F310",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2861 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 3993 under its own settings (the saved C: 2935); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779466.8681993,
+  "score_before": 2935,
+  "score_after": 2861,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:c203cdbbc55ba45ea60da9fd219da1c0b95cd6852bb6ed949543148c4c6cf259"
+ },
+ {
+  "function": "func_80079CC4",
+  "text": "Profile probe: this saved C scores 3340 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 4035 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779469.5152853,
+  "score_before": 4035,
+  "score_after": 3340,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:3baf6ff41e2e791c3e299d6adf82eb791f75db3ca09aa398abb4ec5ae8d6a82c"
+ },
+ {
+  "function": "func_8008DBBC",
+  "text": "Profile probe: this saved C scores 5505 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 8825 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779470.6853406,
+  "score_before": 8825,
+  "score_after": 5505,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:9676c18a358260556e9bb35395dbcc9cf52412cd6b730ab2e3cfd9aa46cea6d9"
+ },
+ {
+  "function": "func_80073D58",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 6022 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 7158 under its own settings (the saved C: 3963); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779474.239597,
+  "score_before": 3963,
+  "score_after": 6022,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:99682ccb41332fed8eae35825372fee25783c7dccbe00e76ba5ff7038ab445a8"
+ },
+ {
+  "function": "func_8008A0C8",
+  "text": "Profile probe: this saved C scores 935 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 1050 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779475.9628403,
+  "score_before": 1050,
+  "score_after": 935,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:eb16bdc3aae93c27f2484319192690bc84dc56c35b699d633cd1f54147deedaf"
+ },
+ {
+  "function": "func_80082C90",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1540 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 2750 under its own settings (the saved C: 1638); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779476.013502,
+  "score_before": 1638,
+  "score_after": 1540,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:426f4de2fe4d130b619edcd05d0b8cbca6bb563c9fbb5e202a476129468b3445"
+ },
+ {
+  "function": "func_80073FCC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 6217 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 8092 under its own settings (the saved C: 4312); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779476.0601687,
+  "score_before": 4312,
+  "score_after": 6217,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:8ffcda037ebfef82948552432b44cb5a87c024d6eff9c8bdbf96941ea941a388"
+ },
+ {
+  "function": "func_80075318",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 7392 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 8568 under its own settings (the saved C: 5443); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779480.6552298,
+  "score_before": 5443,
+  "score_after": 7392,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:93068ed2f1f5613ea696a04b6506e35f7889bcf0de60d6676975c4349c0a827c"
+ },
+ {
+  "function": "func_8004532C",
+  "text": "Profile probe: this saved C scores 1565 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 1751 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779484.1455214,
+  "score_before": 1751,
+  "score_after": 1565,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:9e131b7ed8ed41eef355cd97ed0396c48a3ab038d9d5ae4b1775418455f9ccef"
+ },
+ {
+  "function": "func_8005962C",
+  "text": "Profile probe: this saved C scores 2935 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 3280 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779487.5598946,
+  "score_before": 3280,
+  "score_after": 2935,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:82b829d7aa99cabffd469bdae22bcf96c78797b29d98cc0a40dd35f2509a7df5"
+ },
+ {
+  "function": "func_80028648",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 6711 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 9826 under its own settings (the saved C: 7106); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779487.5714612,
+  "score_before": 7106,
+  "score_after": 6711,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:8c1c015563f3ea6950ba1306f11edb302b1c7739bf7907373a7ff1680a13b0d3"
+ },
+ {
+  "function": "func_80097C2C",
+  "text": "Profile probe: this saved C scores 2490 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 2805 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779492.9863198,
+  "score_before": 2805,
+  "score_after": 2490,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:97cd6b7567f4173fa14956b886f4d56175d09917abaa32e3b8afa8ef94f7b0ed"
+ },
+ {
+  "function": "func_8002CBE0",
+  "text": "Profile probe: this saved C scores 4480 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 5250 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779496.3293455,
+  "score_before": 5250,
+  "score_after": 4480,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:22cd33d7a36c2cb14dddb8d0599a208aadf87ad9eb9db5c4d81c0a86df70c791"
+ },
+ {
+  "function": "func_8002CD40",
+  "text": "Profile probe: this saved C scores 4565 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 5510 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779496.3871605,
+  "score_before": 5510,
+  "score_after": 4565,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:0e2f3b29a449bf2805945dfbd88739ff031ff4c1225a4806de45d2019ccc09d8"
+ },
+ {
+  "function": "func_8004F890",
+  "text": "Profile probe: this saved C scores 3580 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 4770 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779499.227408,
+  "score_before": 4770,
+  "score_after": 3580,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:f7e92b2d6b6e2ec8d7e99ab0831ada2484d60acf9505e6a86d042b3bda00d6b8"
+ },
+ {
+  "function": "func_8001B934",
+  "text": "Profile probe: this saved C scores 4665 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 6260 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779502.2182581,
+  "score_before": 6260,
+  "score_after": 4665,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:f801837d8aef2d7279266f12193259c17df7657e60ee376c58f0cb7eeab1c121"
+ },
+ {
+  "function": "func_80069F54",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2740 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 3435 under its own settings (the saved C: 2595); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779505.7347226,
+  "score_before": 2595,
+  "score_after": 2740,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:03cc38144d741f5d75124aa118c68bd23f009bfe1d2828bdc853a17e3633bbd7"
+ },
+ {
+  "function": "func_800868C4",
+  "text": "Profile probe: this saved C scores 3868 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 4813 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779508.5729234,
+  "score_before": 4813,
+  "score_after": 3868,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:374a3c49e32a1e661156ece566c52dc90e4a7670ba771cb7f1d930838a5cdcf6"
+ },
+ {
+  "function": "func_801C0854",
+  "text": "Profile probe: this saved C scores 3040 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 3418 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779508.5770075,
+  "score_before": 3418,
+  "score_after": 3040,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:7caff7ee893267e756b1025cd59d62f808aefa8e8f812c406d6767e5c8c9bb95"
+ },
+ {
+  "function": "func_8002ED4C",
+  "text": "Profile probe: this saved C scores 8584 under gcc-2.7.2-psx -O1 -G8 -fforce-addr (the target reads offsets off a register holding a symbol's address), 9552 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779508.5858512,
+  "score_before": 9552,
+  "score_after": 8584,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:7d76ac54aef0863828c098b233fc2bbaf4507ac5036c6b0ddc2627190bd98963"
+ },
+ {
+  "function": "func_8002E7A4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 15660 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 18005 under its own settings (the saved C: 15660); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779512.4016109,
+  "score_before": 15660,
+  "score_after": 15660,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:a71ea194b1533d43cf6e4c86986ba5932fd47c8d7c532b7b001b3f80e9452f1f"
+ },
+ {
+  "function": "func_80190B84",
+  "text": "Profile probe: this saved C scores 10018 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 11377 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779512.4073653,
+  "score_before": 11377,
+  "score_after": 10018,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:72330516490fe2c183fca5e7cbd45aaa572a18fd71f969b1958a4dc50f282da6"
+ },
+ {
+  "function": "func_801919F4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1650 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), the saved C scores 1906 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779512.4116623,
+  "score_before": 1906,
+  "score_after": 1650,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:e3f4056a3be9e23b1439750460d8aeb8f08a3ecf6cdd07dc6dca3bf06c981419"
+ },
+ {
+  "function": "func_80021B00",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2519 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 2905 under its own settings (the saved C: 1275); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779512.4417226,
+  "score_before": 1275,
+  "score_after": 2519,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:c9a2c50b972ad8142a8aef1ee9bedc14013c44a22d517647f9c3adc7d5de9ece"
+ },
+ {
+  "function": "func_801C367C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 5037 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), the saved C scores 6389 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779512.461766,
+  "score_before": 6389,
+  "score_after": 5037,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:1aa06a6b0ad1b7416cb899d66f4bcd80948d9f7216f4bf202f58ae11f1595695"
+ },
+ {
+  "function": "func_8006DC78",
+  "text": "Profile probe: this saved C scores 4481 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 5295 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779516.5950575,
+  "score_before": 5295,
+  "score_after": 4481,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:b84d3fb76427ad3ad41bf8db44db2b511b11397dbfce54046ed12909667c8749"
+ },
+ {
+  "function": "func_80075F88",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 4917 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), the saved C scores 5630 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779521.5093095,
+  "score_before": 5630,
+  "score_after": 4917,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:13c9aa9d68689d217374db2163315531534b53a2d738d6681c2db4df15003a53"
+ },
+ {
+  "function": "func_80083BE4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 4400 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 5115 under its own settings (the saved C: 3800); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779525.446718,
+  "score_before": 3800,
+  "score_after": 4400,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:7c525b259baf87b2ca6bf35e92595d3f8c8e79d5923ba05628b9149be4452f07"
+ },
+ {
+  "function": "func_800698B4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 9546 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 11496 under its own settings (the saved C: 9253); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779525.519738,
+  "score_before": 9253,
+  "score_after": 9546,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:877a524b67f373eb610d340d7f802ee33967865516c07835233c77114b2b9adf"
+ },
+ {
+  "function": "func_800759B8",
+  "text": "Profile probe: this saved C scores 5380 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 6658 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779525.581144,
+  "score_before": 6658,
+  "score_after": 5380,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:84352029ebde5325f912c91d60c0a541ad48c1324b3fedaeabff85bf902f1674"
+ },
+ {
+  "function": "func_80028794",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 7683 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 12053 under its own settings (the saved C: 7797); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779525.5892363,
+  "score_before": 7797,
+  "score_after": 7683,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:847c2dd72442dc7cc910fc6007d65bdef9c7ad3ed8c442ecd8399bde1a884b8a"
+ },
+ {
+  "function": "func_801C1F2C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3901 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 4929 under its own settings (the saved C: 2362); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779528.7997942,
+  "score_before": 2362,
+  "score_after": 3901,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:6480e55804dfa881bebfec8a1bc6c7a661a1bb25a20c8175bc3ef477441106ef"
+ },
+ {
+  "function": "func_800582C8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 4390 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 5580 under its own settings (the saved C: 3215); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779533.7064872,
+  "score_before": 3215,
+  "score_after": 4390,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:62720c6c6db42903853af9aed21decf63f7e9b666c7db0a3a09e39b389c26208"
+ },
+ {
+  "function": "func_8008796C",
+  "text": "Profile probe: this saved C scores 5338 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 6199 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779540.2560089,
+  "score_before": 6199,
+  "score_after": 5338,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:2aa4143a8d09ec1faafc33f54cf6cbe42c626ac8422f230a1f103e3cd03f0d7a"
+ },
+ {
+  "function": "func_80068F9C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 10778 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 12153 under its own settings (the saved C: 8923); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779544.1010017,
+  "score_before": 8923,
+  "score_after": 10778,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:5493a55d631cf4fca9016446ba1aefd3753266b952743643b14b975c9545f13f"
+ },
+ {
+  "function": "func_801C22F4",
+  "text": "Profile probe: this saved C scores 9475 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 10685 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779546.3139052,
+  "score_before": 10685,
+  "score_after": 9475,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:4460b00a64d63d0119f0db2bdb0e0690d95633c01d95e7efeae44521ac4f6eda"
+ },
+ {
+  "function": "func_800819DC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 13865 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), the saved C scores 15970 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779548.4307175,
+  "score_before": 15970,
+  "score_after": 13865,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:493ecc5d152c64a4a855011967c9ff9867e8c43edb63ab5cf096ddc88b993ab6"
+ },
+ {
+  "function": "func_80194928",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 14553 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 19849 under its own settings (the saved C: 12265); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779548.4476016,
+  "score_before": 12265,
+  "score_after": 14553,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:6e21839e543c98e0e8a124d0c7e8846795a2fc5d9d4116635d0a59079d86169a"
+ },
+ {
+  "function": "func_8007D3A0",
+  "text": "Profile probe: this saved C scores 6287 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 7801 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779548.4639509,
+  "score_before": 7801,
+  "score_after": 6287,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:3f5a5c92b85e7605616178b15b075d9e6285ad4f10d90b147c5513b4c23ec0f4"
+ },
+ {
+  "function": "func_8003A2B4",
+  "text": "Profile probe: this saved C scores 10280 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 11470 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779558.435388,
+  "score_before": 11470,
+  "score_after": 10280,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:e7233e06bcac80f2e7fda793979dc15553ebc224747d34379235d974ccf30c94"
+ },
+ {
+  "function": "func_80087BEC",
+  "text": "Profile probe: this saved C scores 5988 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 7238 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779558.5217738,
+  "score_before": 7238,
+  "score_after": 5988,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:f305c4508ca50a39b15bc3613d93f777d558353f0f1800e6f58b009f27950673"
+ },
+ {
+  "function": "func_80073A68",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 11965 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 14783 under its own settings (the saved C: 6517); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779558.5330584,
+  "score_before": 6517,
+  "score_after": 11965,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:dde30c351c5692744fcac4d2f0cacd98f3f74883ad29875b2ba0dcc95c89ad48"
+ },
+ {
+  "function": "func_80074B68",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 10618 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 11818 under its own settings (the saved C: 7360); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779566.21324,
+  "score_before": 7360,
+  "score_after": 10618,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:bc2e2c11112c4e3c2cdde190489dd63b1c18d6b44c4c7cb24dfc55e6bc3f0337"
+ },
+ {
+  "function": "func_80028368",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 13084 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 14808 under its own settings (the saved C: 9909); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779573.6436877,
+  "score_before": 9909,
+  "score_after": 13084,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:213e07dfbd983e81da41c29e1fccaadd6d8147d611501332f6707b0759cab7d9"
+ },
+ {
+  "function": "func_80012FB8",
+  "text": "Profile probe: this saved C scores 7987 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 10533 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779573.64707,
+  "score_before": 10533,
+  "score_after": 7987,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:d2416c889f1201c633ef87493bebf86b66d9d7986f35410dca7189039331881f"
+ },
+ {
+  "function": "func_80082354",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 6339 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), the saved C scores 9034 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779573.6726897,
+  "score_before": 9034,
+  "score_after": 6339,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:aeacf495e1503146655d3ec239cb1a193e09000248ad3aee0ce1b64e783d46b3"
+ },
+ {
+  "function": "func_80194580",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 19538 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), the saved C scores 22220 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779586.186536,
+  "score_before": 22220,
+  "score_after": 19538,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:63307a2f8c9aef5228ee717f561f9a41e6479182d26c18b76404568873e73a07"
+ },
+ {
+  "function": "func_80194BE8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 17283 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), the saved C scores 20169 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779586.256396,
+  "score_before": 20169,
+  "score_after": 17283,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:1d6d2e0128edf8f3f34f8d83b34898c5b850587b5ac509e1c41e44a48b5d1873"
+ },
+ {
+  "function": "func_80044B1C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 8934 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), the saved C scores 12331 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779595.8286579,
+  "score_before": 12331,
+  "score_after": 8934,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:56443a1f628181e3e8b89585605c7f3a3d3ea66c83dcb0e4da4cbb885b531766"
+ },
+ {
+  "function": "func_800132B0",
+  "text": "Profile probe: this saved C scores 17222 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 21023 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779595.8309004,
+  "score_before": 21023,
+  "score_after": 17222,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:1ddb03150a77eccf53cebb944baa2d501e88d912fcf3c1dcb7bbf4f0b078d2fa"
+ },
+ {
+  "function": "func_80048FD4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 16457 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 21166 under its own settings (the saved C: 14886); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779595.8320968,
+  "score_before": 14886,
+  "score_after": 16457,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:f4611b1df216353aba38eed5eb0e1fe8fb376bf51f352cd1a0fadc625e2d9556"
+ },
+ {
+  "function": "func_80068040",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 15328 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), 17102 under its own settings (the saved C: 12575); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779595.8537328,
+  "score_before": 12575,
+  "score_after": 15328,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:53017815318cf151594c940cc1899daa7c8cafac545e573e05c231cc5868cf4a"
+ },
+ {
+  "function": "func_8006F17C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 13560 under gcc-2.7.2-psx -O1 -G8 (another optimisation level of its compiler), the saved C scores 15931 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796779596.3988128,
+  "score_before": 15931,
+  "score_after": 13560,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:e40bb5e3f3780b64f71f9461787e6a4fce9cc0c8f6b926035178e441a29b1f88"
+ },
+ {
+  "function": "func_8009601C",
+  "text": "Matched with func_80096064 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.8.1-psx -O2 -G8 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1796840800.3760078,
+  "score_before": 160,
+  "score_after": 0,
+  "handoff_inputs": "0c9702f6226bc66b981f46de51c321606b533f861e80e64dc991caa6efa059a6:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:72943acc0ef022c5824ae866fa0a52ef7e3c56c70499df1167453d2323dd9805"
+ },
+ {
+  "function": "func_80084604",
+  "text": "Matched with func_8008464C in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-psx -O1 -G8 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1796840816.3779104,
+  "score_before": 180,
+  "score_after": 0,
+  "handoff_inputs": "6b545595a5efe1055a98725b39f9642523653a9379877cbc3186fecf37b9e829:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:d3f933c9761130f5e386581cdf531b96e3ddceb147f873e8886b6b6b568fa09d"
+ },
+ {
+  "function": "func_8008464C",
+  "text": "Matched with func_80084694 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-psx -O1 -G8 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1796840819.1898854,
+  "score_before": 180,
+  "score_after": 0,
+  "handoff_inputs": "6b545595a5efe1055a98725b39f9642523653a9379877cbc3186fecf37b9e829:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:f86ce259e14c9aea07502b96e0ab2d581cd13cbd273cfe7eed67f1df398edc2c"
+ },
+ {
+  "function": "func_80096054",
+  "text": "Matched with func_8009609C in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.8.1-psx -O2 -G8 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1796840823.5441542,
+  "score_before": 160,
+  "score_after": 0,
+  "handoff_inputs": "0c9702f6226bc66b981f46de51c321606b533f861e80e64dc991caa6efa059a6:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:4694f6b10b90cb93c972c6747ea5d9fb1737acdad84d27acf843be0b437c2aa8"
+ },
+ {
+  "function": "func_8009609C",
+  "text": "Matched with func_800960E4 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.8.1-psx -O2 -G8 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1796840830.6474695,
+  "score_before": 160,
+  "score_after": 0,
+  "handoff_inputs": "0c9702f6226bc66b981f46de51c321606b533f861e80e64dc991caa6efa059a6:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:81c8b41f63915f85fc5f3c83bb0167a4677d9c7fd457a35fbf38c53dee30da13"
+ },
+ {
+  "function": "func_800845A0",
+  "text": "Matched with func_800845E8 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-psx -O1 -G8 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1796840834.7036772,
+  "score_before": 610,
+  "score_after": 0,
+  "handoff_inputs": "6b545595a5efe1055a98725b39f9642523653a9379877cbc3186fecf37b9e829:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:c9a6a1d329ad8211ac7d38d95da96dca683bbda316d4cbb66354c0e8e531894d"
+ },
+ {
+  "function": "func_80097764",
+  "text": "Matched with func_800977AC in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.8.1-psx -O2 -G8 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1796840843.242273,
+  "score_before": 160,
+  "score_after": 0,
+  "handoff_inputs": "0c9702f6226bc66b981f46de51c321606b533f861e80e64dc991caa6efa059a6:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:b9e7661c63c21ba72ba26d6ad412807e245a39b7ed23db4ec2ae89645a5b9484"
+ },
+ {
+  "function": "func_80095F74",
+  "text": "Matched with func_80095FBC in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.8.1-psx -O2 -G8 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1796840843.2430866,
+  "score_before": 160,
+  "score_after": 0,
+  "handoff_inputs": "0c9702f6226bc66b981f46de51c321606b533f861e80e64dc991caa6efa059a6:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:26a7fad0f49ddaa24dd0a054670002f9c9e926212c2e04ebe165c9c1611c7303"
+ },
+ {
+  "function": "func_8009768C",
+  "text": "Matched with func_800976D4 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.8.1-psx -O2 -G8 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1796840843.2435114,
+  "score_before": 375,
+  "score_after": 0,
+  "handoff_inputs": "0c9702f6226bc66b981f46de51c321606b533f861e80e64dc991caa6efa059a6:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:bfa95cc8624d25d3573d2ade613a192e175085f133a4b452cbd5ec384a9dc97c"
+ },
+ {
+  "function": "func_800985F8",
+  "text": "Matched with func_80098640 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.8.1-psx -O2 -G8 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1796851023.3862011,
+  "score_before": 160,
+  "score_after": 0,
+  "handoff_inputs": "0c9702f6226bc66b981f46de51c321606b533f861e80e64dc991caa6efa059a6:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:13f33d9d081d6497f9f7d28c04bbf0ae977382475af43b7a1a32aab91ee3b291"
+ },
+ {
+  "function": "func_80095DA8",
+  "text": "Matched with func_80095DF0 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.8.1-psx -O2 -G8 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1796851023.3875706,
+  "score_before": 160,
+  "score_after": 0,
+  "handoff_inputs": "0c9702f6226bc66b981f46de51c321606b533f861e80e64dc991caa6efa059a6:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:27ba06418b6f707444276e585d4fba468e053547467eaf76654d42072b570e3d"
+ },
+ {
+  "function": "func_8005298C",
+  "text": "Matched with func_800529B4 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-psx -O1 -G8 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1796970364.590801,
+  "score_before": 610,
+  "score_after": 0,
+  "handoff_inputs": "6b545595a5efe1055a98725b39f9642523653a9379877cbc3186fecf37b9e829:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:3159442609044ec7c5e584ad99dc0913676e9a1cd55b0a59bb48779ab5087668"
+ },
+ {
+  "function": "func_8008C804",
+  "text": "Matched with func_8008C84C in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-psx -O2 -G0 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1796970383.1332777,
+  "score_before": 1387,
+  "score_after": 0,
+  "handoff_inputs": "78708b879ff95ec3c757a0000da87d56f155579f50faeec9be631b83ad98aa60:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:1ea2963b398a3129eb601b46f6271935d3536057f7068587966a0490dcc0e2a4"
+ },
+ {
+  "function": "func_800775B8",
+  "text": "Matched with func_80077600 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-psx -O2 -G0 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1796970393.0473688,
+  "score_before": 1078,
+  "score_after": 0,
+  "handoff_inputs": "78708b879ff95ec3c757a0000da87d56f155579f50faeec9be631b83ad98aa60:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:9391d0707426bb20d3624ffc278f200fd63ba1bbce247e5126d41fae4059e520"
+ },
+ {
+  "function": "func_8001CEFC",
+  "text": "Matched with func_8001CEFC in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-psx -O1 -G8 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1796970404.7045312,
+  "score_before": 2190,
+  "score_after": 0,
+  "handoff_inputs": "6b545595a5efe1055a98725b39f9642523653a9379877cbc3186fecf37b9e829:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:a0b9ce8efa1a87fd1ca5a65989d8a16b93730d0284de483b76d1445aeef02529"
+ },
+ {
+  "function": "func_8003A6C8",
+  "text": "Matched with func_8003A6AC in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-psx -O2 -G8 -fno-strength-reduce (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1796970418.182869,
+  "score_before": 1135,
+  "score_after": 0,
+  "handoff_inputs": "ccce56a74b3ff407c17704e24fa1c780304432cd4423e92e6ddbeb00717c3095:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:ef3e185c36e149e3dbe3ed70357fbc8c9013826ef14c853ab946dd8f63e0aa8d"
+ },
+ {
+  "function": "func_800594EC",
+  "text": "Matched with func_80059514 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-psx -O2 -G8 -fno-strength-reduce (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1796970436.8555713,
+  "score_before": 1070,
+  "score_after": 0,
+  "handoff_inputs": "ccce56a74b3ff407c17704e24fa1c780304432cd4423e92e6ddbeb00717c3095:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:2be8adbcb05e0a5d3e9b643784d1d731c97f3c7e886a0e234762121981a0cc69"
+ },
+ {
+  "function": "func_80075E50",
+  "text": "Matched with func_80075E98 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-psx -O2 -G8 -fno-strength-reduce (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1796970439.50302,
+  "score_before": 1705,
+  "score_after": 0,
+  "handoff_inputs": "ccce56a74b3ff407c17704e24fa1c780304432cd4423e92e6ddbeb00717c3095:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:34a8c84d2b16015c0d41c136bec0cdac1f2c30c16c8fe6c381c9991e3154bc78"
+ },
+ {
+  "function": "func_80073D58",
+  "text": "Matched with func_80073DA0 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-psx -O2 -G8 -fno-strength-reduce (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1796970441.8427262,
+  "score_before": 855,
+  "score_after": 0,
+  "handoff_inputs": "ccce56a74b3ff407c17704e24fa1c780304432cd4423e92e6ddbeb00717c3095:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:99682ccb41332fed8eae35825372fee25783c7dccbe00e76ba5ff7038ab445a8"
+ },
+ {
+  "function": "func_80013EB4",
+  "text": "Matched with func_80013EB4 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-psx -O2 -G0 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1796970451.778582,
+  "score_before": 1106,
+  "score_after": 0,
+  "handoff_inputs": "78708b879ff95ec3c757a0000da87d56f155579f50faeec9be631b83ad98aa60:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:83223b5c7950af0288b771f476268eda917800c126ca9b33de23ef356ba2c4cc"
+ },
+ {
+  "function": "func_8005DF10",
+  "text": "Matched with func_8005DF38 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-psx -O2 -G8 -fno-strength-reduce (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1796970457.4591117,
+  "score_before": 385,
+  "score_after": 0,
+  "handoff_inputs": "ccce56a74b3ff407c17704e24fa1c780304432cd4423e92e6ddbeb00717c3095:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:a8b353c0e8ecfd290cf6d2a2bebb1e9406e92df13b76d9cf914d73e25ec82d7c"
+ },
+ {
+  "function": "func_8003271C",
+  "text": "Matched with func_80032700 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-psx -O2 -G0 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1796970457.4607055,
+  "score_before": 1976,
+  "score_after": 0,
+  "handoff_inputs": "78708b879ff95ec3c757a0000da87d56f155579f50faeec9be631b83ad98aa60:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:d55b6d316fb84efbd210814327267d6b5ab26ec471aef08a4398aead7d6b0a6f"
+ },
+ {
+  "function": "func_801C1BF0",
+  "text": "Matched with func_801C1BF0 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-psx -O2 -G8 -fno-strength-reduce (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1796970457.4616709,
+  "score_before": 1007,
+  "score_after": 0,
+  "handoff_inputs": "ccce56a74b3ff407c17704e24fa1c780304432cd4423e92e6ddbeb00717c3095:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:0074dc28f4f764200d494708c5722820599dbbbca74510a3d488ac1142dad52c"
+ },
+ {
+  "function": "func_80078618",
+  "text": "Matched with func_80078660 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-psx -O2 -G8 -fno-strength-reduce (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1796970457.6776805,
+  "score_before": 2165,
+  "score_after": 0,
+  "handoff_inputs": "ccce56a74b3ff407c17704e24fa1c780304432cd4423e92e6ddbeb00717c3095:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:d7f7ea57c873991df7aa9e3b0d9c8f6e32326640dd23a571e6e8b84fb5c6f22f"
+ },
+ {
+  "function": "func_8006EC70",
+  "text": "Matched with func_8006ECB8 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-psx -O2 -G0 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1796970458.236776,
+  "score_before": 655,
+  "score_after": 0,
+  "handoff_inputs": "78708b879ff95ec3c757a0000da87d56f155579f50faeec9be631b83ad98aa60:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:3a4a9fd94ee052cd4a7104cda5ee61702b2cd61b45b4e5c51a24c8939f61a499"
+ },
+ {
+  "function": "func_80013C1C",
+  "text": "Matched with func_80013C1C in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-psx -O2 -G8 -fno-strength-reduce (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1796970458.2380362,
+  "score_before": 1610,
+  "score_after": 0,
+  "handoff_inputs": "ccce56a74b3ff407c17704e24fa1c780304432cd4423e92e6ddbeb00717c3095:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:1fe773db973d0fd9f884d4fbf2b4a0026219b2ed35b07c90d27af502f0c84083"
+ },
+ {
+  "function": "func_80191B5C",
+  "text": "Matched with func_80191B44 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-psx -O2 -G0 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1796970458.2390187,
+  "score_before": 1140,
+  "score_after": 0,
+  "handoff_inputs": "78708b879ff95ec3c757a0000da87d56f155579f50faeec9be631b83ad98aa60:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:b641a3e08355a5c68d8e35550f7cefb161ad8845d956dd3ff2a638d48a7253a2"
+ },
+ {
+  "function": "func_80071B58",
+  "text": "Matched with func_80071BA0 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-psx -O2 -G0 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1796970458.551966,
+  "score_before": 1703,
+  "score_after": 0,
+  "handoff_inputs": "78708b879ff95ec3c757a0000da87d56f155579f50faeec9be631b83ad98aa60:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:84853465505ccb5f527f519a0720527ddbd72d8c71e577284a6c01767d5c78ae"
+ },
+ {
+  "function": "func_8009764C",
+  "text": "Matched with func_80097694 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.8.1-psx -O2 -G8 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797062681.0087764,
+  "score_before": 160,
+  "score_after": 0,
+  "handoff_inputs": "0c9702f6226bc66b981f46de51c321606b533f861e80e64dc991caa6efa059a6:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:f0ad086fb365d30ad3e494797929d5b0ec0f85b406511678e3295b7f7114ddf3"
+ },
+ {
+  "function": "func_80089B8C",
+  "text": "Matched with func_80089BD4 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-psx -O2 -G0 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797062682.2666376,
+  "score_before": 535,
+  "score_after": 0,
+  "handoff_inputs": "78708b879ff95ec3c757a0000da87d56f155579f50faeec9be631b83ad98aa60:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:4f2d970fff3853df42e16a7fc2f0f0acb5482026f52d0b15e5c04170b8ab23b1"
+ },
+ {
+  "function": "func_8008F90C",
+  "text": "Matched with func_8008F954 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.95.2-psx -O2 -mel -G8 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797062682.2681093,
+  "score_before": 35,
+  "score_after": 0,
+  "handoff_inputs": "77afc3c5a0d119b12b80cd7068e447a6959d848aa7fadbab7be354e15da5dbd8:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:50c18c01e6850935cfd19c38dd50731e72a427a13dfc9c426779966ff82db903"
+ },
+ {
+  "function": "func_80096804",
+  "text": "Matched with func_8009684C in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.8.1-psx -O2 -G8 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797062683.1793003,
+  "score_before": 160,
+  "score_after": 0,
+  "handoff_inputs": "0c9702f6226bc66b981f46de51c321606b533f861e80e64dc991caa6efa059a6:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:70b961814b433fa01611056c3344b4c528cc2c38f557cbf51b426586b60cf1bd"
+ },
+ {
+  "function": "func_80073FCC",
+  "text": "Matched with func_80074014 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-psx -O2 -G8 -fno-strength-reduce (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797062683.1803696,
+  "score_before": 2620,
+  "score_after": 0,
+  "handoff_inputs": "ccce56a74b3ff407c17704e24fa1c780304432cd4423e92e6ddbeb00717c3095:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:8ffcda037ebfef82948552432b44cb5a87c024d6eff9c8bdbf96941ea941a388"
+ },
+ {
+  "function": "func_80191970",
+  "text": "Matched with func_80191958 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-psx -O2 -G0 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797062683.181521,
+  "score_before": 3366,
+  "score_after": 0,
+  "handoff_inputs": "78708b879ff95ec3c757a0000da87d56f155579f50faeec9be631b83ad98aa60:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:82026d5f264f31dc105c632f057455b5c1d16b0a6849ca6522bd0afaf6551ddf"
+ },
+ {
+  "function": "func_80097824",
+  "text": "Matched with func_8009786C in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.8.1-psx -O2 -G8 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797062683.4064326,
+  "score_before": 280,
+  "score_after": 0,
+  "handoff_inputs": "0c9702f6226bc66b981f46de51c321606b533f861e80e64dc991caa6efa059a6:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:bfc98036138ad860059ed97de3ae177fdbd329aea0df909c1ce46664a95ac477"
+ },
+ {
+  "function": "func_8008F8D0",
+  "text": "Matched with func_8008F918 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.95.2-psx -O2 -mel -G8 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797062684.0651033,
+  "score_before": 35,
+  "score_after": 0,
+  "handoff_inputs": "77afc3c5a0d119b12b80cd7068e447a6959d848aa7fadbab7be354e15da5dbd8:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:545ee3fca04a97c519322161992ea1393225a0fe8a9b4dafa2ecdd9c6dcd2e8b"
+ },
+ {
+  "function": "func_80098394",
+  "text": "Matched with func_800983DC in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.8.1-psx -O2 -G8 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797072362.9666774,
+  "score_before": 465,
+  "score_after": 0,
+  "handoff_inputs": "0c9702f6226bc66b981f46de51c321606b533f861e80e64dc991caa6efa059a6:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:1ade2ddc3b04329f40656594cb30e5e19978224e310c5ca65fbdb26be4fced92"
+ },
+ {
+  "function": "func_80089BE4",
+  "text": "Matched with func_80089C2C in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-psx -O2 -G8 -fno-schedule-insns (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797210102.7247064,
+  "score_before": 60,
+  "score_after": 0,
+  "handoff_inputs": "e78bdfd0eb77124d662d9c748709cd10f2993c5a2e924b375a3be5f2a2ca3b78:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:e1b9a2e329a5bbccb3ed4db31db4a921e778e6b81be8f334e027c3c7663e2a87"
+ },
+ {
+  "function": "func_800982C0",
+  "text": "Matched with func_80098308 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-cdk-psx -O2 -G8 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797284072.6153023,
+  "score_before": 200,
+  "score_after": 0,
+  "handoff_inputs": "1ab2e37e1eeb9a233002367a83730218d767d7383039b7718c1276ed7a872597:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:fe9286a03018ef310b07fa75cc44f0d954f486e879310c2707bc68260ffad42a"
+ },
+ {
+  "function": "func_80074840",
+  "text": "Matched with func_80074888 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-psx -O2 -G8 -fno-strength-reduce (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797344539.2203398,
+  "score_before": 1630,
+  "score_after": 0,
+  "handoff_inputs": "ccce56a74b3ff407c17704e24fa1c780304432cd4423e92e6ddbeb00717c3095:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:4d75fc85a86f042ebf3db3b2abbccbf1c13128509c5501c573e84ed8937f84b1"
+ },
+ {
+  "function": "func_80097300",
+  "text": "Matched with func_80097348 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.91.66-psx -Os -G8 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797375029.046669,
+  "score_before": 160,
+  "score_after": 0,
+  "handoff_inputs": "9daf0105fb68084697c02b6ccb8afa039ccb55cbd35cc560dfd1a469debd7063:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:558ed45f10925b2f2221dc07b42d45b88c16038dbbe3704af1d9ec1a902da63d"
+ },
+ {
+  "function": "func_80049AF4",
+  "text": "Matched with func_80049B1C in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-psx -O2 -G0 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797375031.6889,
+  "score_before": 955,
+  "score_after": 0,
+  "handoff_inputs": "78708b879ff95ec3c757a0000da87d56f155579f50faeec9be631b83ad98aa60:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:744921a730b41aa07438f9b45206a01a16887537261e72e446ffcee86bcb89b0"
+ },
+ {
+  "function": "func_80089E10",
+  "text": "Matched with func_80089E58 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-psx -O2 -G0 -fno-cse-follow-jumps -fno-cse-skip-blocks (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797375033.6111298,
+  "score_before": 250,
+  "score_after": 0,
+  "handoff_inputs": "47346069c7347af428611a4db81747664a3c0ef6b17015859852b3b22d91b148:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:e034add299a5758a35965685adae1c79dc80afc7b141f1d87bc714579da0e3da"
+ },
+ {
+  "function": "func_8005C5BC",
+  "text": "Matched with func_8005C5E4 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-psx -O2 -G0 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797450734.9719956,
+  "score_before": 5207,
+  "score_after": 0,
+  "handoff_inputs": "78708b879ff95ec3c757a0000da87d56f155579f50faeec9be631b83ad98aa60:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:44ea72d326689672b1710da6de5d3533eb8ed679ac43c3ad594e9e56207ffb61"
+ },
+ {
+  "function": "func_8005C948",
+  "text": "Matched with func_8005C970 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-psx -O2 -G0 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797450737.8966868,
+  "score_before": 2715,
+  "score_after": 0,
+  "handoff_inputs": "78708b879ff95ec3c757a0000da87d56f155579f50faeec9be631b83ad98aa60:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:82e8bf2417d927f143e2213ddb00490bfdcad4d5b285ce04afd748ad2f8628b9"
+ },
+ {
+  "function": "func_8002B968",
+  "text": "Matched with func_8002B968 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-psx -O2 -G0 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797450738.6034443,
+  "score_before": 4138,
+  "score_after": 0,
+  "handoff_inputs": "78708b879ff95ec3c757a0000da87d56f155579f50faeec9be631b83ad98aa60:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:1c3c8cc56a19fe6a9f4b0fa72b118b4a90557327018f07f7901670d9c6bbe2a2"
+ },
+ {
+  "function": "func_8005AE28",
+  "text": "Matched with func_8005AE50 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-psx -O2 -G0 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797450739.027251,
+  "score_before": 1878,
+  "score_after": 0,
+  "handoff_inputs": "78708b879ff95ec3c757a0000da87d56f155579f50faeec9be631b83ad98aa60:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:8aded793bf0b7524408bde6e642f2ec2eb763c0a843e83dcad7fff4fe34a9dc0"
+ },
+ {
+  "function": "func_8005A954",
+  "text": "Matched with func_8005A97C in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-psx -O2 -G0 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797450739.6022432,
+  "score_before": 1808,
+  "score_after": 0,
+  "handoff_inputs": "78708b879ff95ec3c757a0000da87d56f155579f50faeec9be631b83ad98aa60:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:2a8cd4c91ac0eb11dcafb487ce3357ff81bb5804e3c317358938e76359a61c77"
+ },
+ {
+  "function": "func_80033D7C",
+  "text": "Matched with func_80033D60 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-psx -O2 -G0 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797450742.1781147,
+  "score_before": 10804,
+  "score_after": 0,
+  "handoff_inputs": "78708b879ff95ec3c757a0000da87d56f155579f50faeec9be631b83ad98aa60:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:83354649a01ad0535ce8f924e8dcbfc702e773e27b56bed933e4ff8fc91072ad"
+ },
+ {
+  "function": "func_80038BD8",
+  "text": "Matched with func_80038BBC in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-psx -O2 -G0 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797450744.5883534,
+  "score_before": 2905,
+  "score_after": 0,
+  "handoff_inputs": "78708b879ff95ec3c757a0000da87d56f155579f50faeec9be631b83ad98aa60:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:17ce11e1e0582f642993da451adc6a19607e1ae950b28399f13d73b73c78f9fb"
+ },
+ {
+  "function": "func_80025794",
+  "text": "Matched with func_80025794 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.7.2-psx -O2 -G0 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797450744.5889146,
+  "score_before": 1135,
+  "score_after": 0,
+  "handoff_inputs": "78708b879ff95ec3c757a0000da87d56f155579f50faeec9be631b83ad98aa60:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:33ae00a72813d7615ce3dee54b06caec23b210a13d88010facc994929d500902"
+ },
+ {
+  "function": "func_80095EA0",
+  "text": "Matched with func_80095EE8 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.8.1-psx -O2 -G8 -mno-split-addresses (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797617052.0240867,
+  "score_before": 160,
+  "score_after": 0,
+  "handoff_inputs": "49cec983bc88503968a1ca0b4fce01be969afd61bd305c1ba5acefaed9740ae4:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:7646d88ef2e2a73c20d378640bcece033449c94772daae817c279fdb23fd2beb"
+ },
+ {
+  "function": "func_80097DF4",
+  "text": "Matched with func_80097E3C in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.8.1-psx -O2 -G8 -mno-split-addresses (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797617052.1248014,
+  "score_before": 390,
+  "score_after": 0,
+  "handoff_inputs": "49cec983bc88503968a1ca0b4fce01be969afd61bd305c1ba5acefaed9740ae4:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:eff7da33897586914969e96864bb8c60431f7b9059930fdf7d196deae32b6ba4"
+ },
+ {
+  "function": "func_80096D8C",
+  "text": "Matched with func_80096DD4 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.8.1-psx -O2 -G8 -mno-split-addresses (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797617052.237654,
+  "score_before": 160,
+  "score_after": 0,
+  "handoff_inputs": "49cec983bc88503968a1ca0b4fce01be969afd61bd305c1ba5acefaed9740ae4:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:4acc9b0f7c17bf4320e92a218fa4e93640d8414e2d2c0b24089e3db896455986"
+ },
+ {
+  "function": "func_80096F10",
+  "text": "Matched with func_80096F58 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.91.66-psx -Os -G8 -mno-split-addresses (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797617053.4943976,
+  "score_before": 160,
+  "score_after": 0,
+  "handoff_inputs": "20a5c55649824bc1623933bf2848c7343eb49af2ca64fd2e3ed483eb1511a700:d7413fb2f28eb5090511a890d2783322d72ad604de53f1e5cf27a9a55f0e77d8:aec6c8ce47926cf71ab202a8e2d564c0a2e6c4df205ff80944347d37df66df49"
+ },
+ {
+  "function": "func_800107B4",
+  "text": "Matched by porting Disc 1 C (trap(0x406)); requires context trap macro added at v7.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797677792.8489897,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:a442b91e916b32a61fd1ee025d3ded412532d4a45aa069fdd38f85e1b611bae5:71c6608e923f746a939412a7dc484e90daadbf80905b3bfa2966b91b02f95304"
+ },
+ {
+  "function": "func_80016068",
+  "text": "Matched from Disc 1 C by shifting D1 globals by -0x48: D_800CE330->D_800CE2E8, G_pOt1->D_800CE1E4, func_8008FC1C->func_8008FBD4.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797678171.7070534,
+  "score_before": 300,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:a442b91e916b32a61fd1ee025d3ded412532d4a45aa069fdd38f85e1b611bae5:c5f9d0535c7bcfd8bd5de039ff8166d3eb6e3279749c530a464b184f179fc4a3"
+ },
+ {
+  "function": "func_8001FF98",
+  "text": "Matched from Disc 1 C by shifting globals -0x48: gEspCurrent->D_800DCB88, array base D_800D8D0A->D_800D8CC2 (extern IndexedRow D_800D8CC2[]), espSpawn->func_8001CBE8.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797678370.8472965,
+  "score_before": 300,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:a442b91e916b32a61fd1ee025d3ded412532d4a45aa069fdd38f85e1b611bae5:1dc4c6c429d2cea42c30781543a8e96193adc6b53c77514264a86b2bc3f0a82b"
+ },
+ {
+  "function": "func_80192A00",
+  "text": "Matched from Disc 1 C. Needs gte_stsxy2 context macro (v8); main globals and call targets are Disc 1 addresses -0x48; WP_A00 base is &func_801936D4+0x1f0.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797679181.0786667,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:1461ff0321196c85d9900e4e90cad3bc876652b96c681e15e12b4ad980ee4652:46c01165d24f6739051e832e1caa500cfa44abe3d54e914b512e266d4e05b9a3"
+ },
+ {
+  "function": "func_80031FB0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Accidental claim from a refused claim_function call; not worked on.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797679398.9056163,
+  "score_before": 440,
+  "score_after": 440
+ },
+ {
+  "function": "func_801921D8",
+  "text": "Autopilot matched from saved near miss",
+  "by": "autopilot",
+  "created_at": 1797679745.9588945,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:0c0ae53114b9c88eb6d488558d520e21dda0e860266a7ccc0eb5aa210ffc2f4e:4a4ef0b98320f4ebb083c5a627e009eee3b605075b55173f7c84ae608189b6ae"
+ },
+ {
+  "function": "func_80191BAC",
+  "text": "Autopilot matched from saved near miss",
+  "by": "autopilot",
+  "created_at": 1797679748.0274017,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:0c0ae53114b9c88eb6d488558d520e21dda0e860266a7ccc0eb5aa210ffc2f4e:2d9fc106ddd285f66789eb449317b5ae704e3243935c1d67c8bb9d822b781a29"
+ },
+ {
+  "function": "func_80027FF0",
+  "text": "Matched by porting Disc 1 transformEnemyPartMatrix C. GsWSMATRIX is D_800DCB60 (-0x48); updateBouncingPartPhysics is func_80028AD8.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797679763.337499,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:0c0ae53114b9c88eb6d488558d520e21dda0e860266a7ccc0eb5aa210ffc2f4e:dff330d4eaf1babb579579c173d2d90605fa860661efd908bf849901a5e99ff9"
+ },
+ {
+  "function": "func_80027434",
+  "text": "Matched by porting Disc 1 func_80027434 C with shifted main addresses and helper names: CompM->func_8002CEB0, Gte_light->func_80076F40, MulMatrix0->func_8008D67C, ScaleMatrix->func_8008DBBC, SetLightMatrix->func_8008DD1C, Hit_ck_point4->func_8002C83C, gLightMatrix->D_8009DB20, GsWSMATRIX->D_800DCB60, D_800CE338->D_800CE2F0, gCbufId->D_800CE598, sortBombPartsGt3/Gt4->func_8002D3E4/D734, sortTmdGt3/Gt4Ground->func_8002DA9C/DE0C, drawTmdMeshGt4->func_80027DBC.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797680187.1331873,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:0c0ae53114b9c88eb6d488558d520e21dda0e860266a7ccc0eb5aa210ffc2f4e:0adcbd46a99d1865afc1dfb052b26014f8603f001077cc030ec4faf7548af2df"
+ },
+ {
+  "function": "func_8008DD1C",
+  "text": "Matched from Disc 1 libgte wrapper C after reopening; uses GTE context macros from v9/v10.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797680569.5424142,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:0f9881f4859879d7dacf689259d969e955f186754ff72c83aca346d1f632c5bd:762b2762ed69b341f582b85c3dab067f10a24eed86b1e7b6a3fd728bb1dd6ca7"
+ },
+ {
+  "function": "func_8008DD4C",
+  "text": "Matched from Disc 1 libgte wrapper C after reopening; uses GTE context macros from v9/v10.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797680570.328799,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:0f9881f4859879d7dacf689259d969e955f186754ff72c83aca346d1f632c5bd:a2d4ab39964edfeca139f5651586a8715b8b042879179183e8b93eab272a7fda"
+ },
+ {
+  "function": "func_8008DD9C",
+  "text": "Matched from Disc 1 libgte wrapper C after reopening; uses GTE context macros from v9/v10.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797680570.4009202,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:0f9881f4859879d7dacf689259d969e955f186754ff72c83aca346d1f632c5bd:b71fb2f99c154c7bcb29032618c78651c65bf378628bed21c5bc180d8081e6b0"
+ },
+ {
+  "function": "func_8008DDBC",
+  "text": "Matched from Disc 1 libgte wrapper C after reopening; uses GTE context macros from v9/v10.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797680570.4630637,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:0f9881f4859879d7dacf689259d969e955f186754ff72c83aca346d1f632c5bd:0722efd0b4815ffc4bfb2e023d0183d3a6fc85fddec7b38066d2543a4573d704"
+ },
+ {
+  "function": "func_8008DDDC",
+  "text": "Matched from Disc 1 libgte wrapper C after reopening; uses GTE context macros from v9/v10.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797680570.5480485,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:0f9881f4859879d7dacf689259d969e955f186754ff72c83aca346d1f632c5bd:37c5c7245d579fa9b2a7eb73e65e0edda119f00e13ab521ebd60bc1503f33e5f"
+ },
+ {
+  "function": "func_8008DFE0",
+  "text": "Matched from Disc 1 libgte wrapper C after reopening; uses GTE context macros from v9/v10.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797680570.6231048,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:0f9881f4859879d7dacf689259d969e955f186754ff72c83aca346d1f632c5bd:f5a21c3853717145c012b86f80bf9394f15c64a19ed6389b63b938ce90fa81d4"
+ },
+ {
+  "function": "func_80077654",
+  "text": "Matched from Disc 1 SetSpadStack trampoline C; uses spad_set_stack_body context macro with Disc 2 shifted symbols.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797684343.7970364,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:3efbbb6ee08ed2d920fae3804f48fe0d6742f5201956a338175fb2837c9f6191:8d2525ab49f32bb219f492d49f39c52ea55087bf0f0a40c9c5df386dbb38a11a"
+ },
+ {
+  "function": "func_80077690",
+  "text": "Matched from Disc 1 SPAD stack trampoline C; uses Disc 2 spad_* context macro.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797684380.415483,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:3efbbb6ee08ed2d920fae3804f48fe0d6742f5201956a338175fb2837c9f6191:86cc8c980d91d5dbb8f026d093a0987139849a81c7651e3d30e12922d33408c8"
+ },
+ {
+  "function": "func_800776C0",
+  "text": "Matched from Disc 1 SPAD stack trampoline C; uses Disc 2 spad_* context macro.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797684383.4438288,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:3efbbb6ee08ed2d920fae3804f48fe0d6742f5201956a338175fb2837c9f6191:a44161ba489fbed0f47189b13b3a5f6859a05138c099216c1b80dfd8951db99f"
+ },
+ {
+  "function": "func_80077704",
+  "text": "Matched from Disc 1 SPAD stack trampoline C; uses Disc 2 spad_* context macro.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797684386.1882474,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:3efbbb6ee08ed2d920fae3804f48fe0d6742f5201956a338175fb2837c9f6191:aa51d5f0804cd32d592d588574dde72fec5d3159b22650fc99938808a9e11bc6"
+ },
+ {
+  "function": "func_80069F54",
+  "text": "Matched from Disc 1 C; all globals/calls shifted -0x48.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797684591.5420399,
+  "score_before": 600,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:3efbbb6ee08ed2d920fae3804f48fe0d6742f5201956a338175fb2837c9f6191:03cc38144d741f5d75124aa118c68bd23f009bfe1d2828bdc853a17e3633bbd7"
+ },
+ {
+  "function": "func_8006A0CC",
+  "text": "Matched from Disc 1 C; all globals/calls shifted -0x48.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797684592.4303179,
+  "score_before": 900,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:3efbbb6ee08ed2d920fae3804f48fe0d6742f5201956a338175fb2837c9f6191:6c05ed4000cfff74b8a402dc13a44a296ed958697e96c0589e5a9902e6f8975a"
+ },
+ {
+  "function": "func_8002D3E4",
+  "text": "Matched from Disc 1 C after reopening; globals shifted -0x48 and gte_ldlv0_load/gte_ReadRotMatrix_c macros added.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797684858.0541859,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:f39ab1cd4177cfe63babb75bd428b6d3807cf8887e66e323a6f96bb731bb30d1:f236be2927a1dd4421770d387cf3af92de847e543a9400e6e8bafffe4a34edf7"
+ },
+ {
+  "function": "func_8002D734",
+  "text": "Matched from Disc 1 C after reopening; globals shifted -0x48 and gte_ldlv0_load/gte_ReadRotMatrix_c macros added.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797684860.5297515,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:f39ab1cd4177cfe63babb75bd428b6d3807cf8887e66e323a6f96bb731bb30d1:8b645c893d8c31d38e41b2436dd0a82c03e19d278f0092d2307adacdd60bea07"
+ },
+ {
+  "function": "func_8002DA9C",
+  "text": "Matched from Disc 1 C after reopening; globals shifted -0x48 and gte_ldlv0_load/gte_ReadRotMatrix_c macros added.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797684864.4886568,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:f39ab1cd4177cfe63babb75bd428b6d3807cf8887e66e323a6f96bb731bb30d1:6001a1b13f2067cfbb7c65a3bd1331e9a44676f63db6600bd5429d5f2a9e288d"
+ },
+ {
+  "function": "func_80095920",
+  "text": "Matched from Disc 1 func_80095968 StopRCnt; globals shifted -0x44 (D_800C3930/D_800C3938); uses stack_95968_mask context macro v11.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797684927.6372375,
+  "score_before": 15,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:f39ab1cd4177cfe63babb75bd428b6d3807cf8887e66e323a6f96bb731bb30d1:854fd0fd8825048a5821dccbc954baba50b43b611fb07c85be3fcefd131208d4"
+ },
+ {
+  "function": "func_80096CA0",
+  "text": "Oracle bio2-ds Bio2/lib/PADMAIN.S documents _padWaitRXready as hand-written custom SDK assembly; set aside rather than forcing C.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797685095.3854792,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:f39ab1cd4177cfe63babb75bd428b6d3807cf8887e66e323a6f96bb731bb30d1:c37f31ebbf81ac1b25735839e7fbf2c3ead9adfa4e7b5a68490f9c53465a64af"
+ },
+ {
+  "function": "func_80031FB0",
+  "text": "Matched from Disc 1 C; adapted shifted data symbols and helper names for Disc 2.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797685772.5633566,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:235ecaa14add3794b4e78ceb23aaf3647143697bc0f506146b75f27b3e40b9ea:281267a0e2a5dc177fe52920ef5e9fdcfcee5fa2e6498fd65656cc82d8b160b9"
+ },
+ {
+  "function": "func_80051A88",
+  "text": "Matched from Disc 1 C; adapted shifted data symbols and helper names for Disc 2.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797685774.3897638,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:235ecaa14add3794b4e78ceb23aaf3647143697bc0f506146b75f27b3e40b9ea:19b91f46480f99c63776a8b197c99155f2d2fc4e20e2f258f93b9ee275895070"
+ },
+ {
+  "function": "func_80031FB0",
+  "text": "Matched from Disc 1 TaskSleep C; D_800D7824->D_800D77DC, D_800C3AB8->D_800C3A70, func_80095764->func_8009571C; uses task_store_ra context macro.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797685895.9243443,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:235ecaa14add3794b4e78ceb23aaf3647143697bc0f506146b75f27b3e40b9ea:281267a0e2a5dc177fe52920ef5e9fdcfcee5fa2e6498fd65656cc82d8b160b9"
+ },
+ {
+  "function": "func_8003590C",
+  "text": "Matched from Disc 1 func_800358F0 Tex_chg_init C; CC_WORK base is D_800D6C00 (D1 D_800D6C48 shifted -0x48).",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797685896.730647,
+  "score_before": 3740,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:235ecaa14add3794b4e78ceb23aaf3647143697bc0f506146b75f27b3e40b9ea:b88a7196a5c67cf2f1270f10e0490bcb166d05c2f9fbf481c286c99000d0dcc0"
+ },
+ {
+  "function": "func_80051A88",
+  "text": "Matched from Disc 1 func_80051AB0 Sce_Save C; shifted globals and call func_80051ADC; uses gte_decl_* context macros.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797685896.7874532,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:235ecaa14add3794b4e78ceb23aaf3647143697bc0f506146b75f27b3e40b9ea:19b91f46480f99c63776a8b197c99155f2d2fc4e20e2f258f93b9ee275895070"
+ },
+ {
+  "function": "func_800590B8",
+  "text": "Matched from Disc 1 func_800590E0 Col_chg_set C; CC_WORK base is D_800D6C00.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797685896.8390694,
+  "score_before": 2930,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:235ecaa14add3794b4e78ceb23aaf3647143697bc0f506146b75f27b3e40b9ea:b1b32997a1ba72d9090f49649080c831362f14466b1893ddf543fb0fbedcda64"
+ },
+ {
+  "function": "func_800401F0",
+  "text": "Matched from Disc 1 C with shifted data symbols.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797686133.938141,
+  "score_before": 300,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:235ecaa14add3794b4e78ceb23aaf3647143697bc0f506146b75f27b3e40b9ea:3cbf9b5bfe2e877d9fca3cae828bb8366fe2e183845ae8b186c896f431c8187a"
+ },
+ {
+  "function": "func_8002D104",
+  "text": "Matched from Disc 1 func_8002D0E8 C; gCbufId is D_800CE598; needs gte_stflg_m/gte_stotz_m context macros (v15).",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797686266.8659678,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:80f043c1d00daf3e8a79d3f7868fe0ea182bbb682d5e9d1579f17354fe1698d0:c91ec74f518034b9bc2a1762cf8ebaba6f0e1f51b1fdcceeed5d2ac9cfc7a720"
+ },
+ {
+  "function": "func_800359B0",
+  "text": "Matched from Disc 1 C with -0x48 shifted data symbols/helpers.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797686510.0344703,
+  "score_before": 600,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:80f043c1d00daf3e8a79d3f7868fe0ea182bbb682d5e9d1579f17354fe1698d0:20bb669af49b6d8a9faad44761eab09893e174d31e2741d5043132f6c2b50dce"
+ },
+ {
+  "function": "func_8004C8D8",
+  "text": "Matched from Disc 1 C with -0x48 shifted data symbols/helpers.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797686511.219671,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:80f043c1d00daf3e8a79d3f7868fe0ea182bbb682d5e9d1579f17354fe1698d0:aa0fe0b741df911a8c0290dfe9a9ed60201c2b5d14cc9dbc8c8383042bf37c65"
+ },
+ {
+  "function": "func_80075BE0",
+  "text": "Matched from Disc 1 C with -0x48 shifted data symbols/helpers.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797686512.3842034,
+  "score_before": 600,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:80f043c1d00daf3e8a79d3f7868fe0ea182bbb682d5e9d1579f17354fe1698d0:4a26f65868d19eeac13c07f31101c65ff782b0fd9d9570d8545f3f62d25762a0"
+ }
+]

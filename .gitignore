@@ -1,0 +1,10 @@
+# Never commit anything made from the game
+*.exe
+asm/
+.decomp/
+*.sqlite3*
+*.d
+
+# OS noise
+.DS_Store
+Thumbs.db

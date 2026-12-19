@@ -1,0 +1,25 @@
+/* identical to func_80052E20 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
+/* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
+extern s32 D_800CFB98;
+extern s32 D_800CFB9C;
+extern s32 D_800CFBA0;
+extern s32 D_800CFBA4;
+extern s16 D_800D47A4;
+extern s16 D_800D47A6;
+extern s16 D_800D47A8;
+extern s16 D_800D47AA;
+extern s32 D_800D4830;
+extern s8 D_800D8C86;
+
+void func_80052DF8(void) {
+    D_800D47A4 = -1;
+    D_800D47A6 = -1;
+    D_800D47A8 = -1;
+    D_800D47AA = -1;
+    D_800D4830 = 0;
+    D_800CFB98 = 0;
+    D_800CFB9C = 0;
+    D_800CFBA0 = 0;
+    D_800CFBA4 = 0;
+    D_800D8C86 = 0;
+}

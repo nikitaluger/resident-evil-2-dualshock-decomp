@@ -1,0 +1,247 @@
+typedef unsigned char UCHAR;
+typedef signed char SCHAR;
+typedef unsigned short USHORT;
+typedef short SHORT;
+typedef unsigned long int ULONG;
+typedef long int LONG;
+typedef int INT;
+typedef unsigned int UINT;
+typedef char CHAR;
+typedef void VOID;
+typedef void (*CODE_PTR)();
+
+typedef struct ITEM_WORK { UCHAR Id; UCHAR Num; UCHAR Size; UCHAR dummy; } ITEM_WORK;
+
+typedef struct LIGHT_CUT_DATA
+{
+    UCHAR Mag;
+    UCHAR Mode[3];
+    UCHAR Col[3][3];
+    UCHAR Ambient[3];
+    SHORT Pos[3][3];
+    USHORT L[3];
+} LIGHT_CUT_DATA;
+
+typedef struct ROOM_WORK
+{
+    UCHAR pad[0x2C];
+    LIGHT_CUT_DATA* pLight;
+} ROOM_WORK;
+
+typedef struct
+{
+    UCHAR pad0[0xC4];
+    UCHAR Max_item_num;
+    UCHAR pad1[0xE4-0xC5];
+    ULONG Weapon_mugen;
+    UCHAR pad2[0x238-0xE8];
+    USHORT Cut_no;
+    UCHAR pad3[0x24C-0x23A];
+    ULONG Scenario_flg[8];
+    UCHAR pad4[0x2D4-0x26C];
+    ULONG Item_flg[8];
+    UCHAR pad5[0x454-0x2F4];
+    ITEM_WORK Item_work[11];
+} SAVE_DATA_S;
+
+typedef struct
+{
+    UCHAR pad0[0x213C];
+    ROOM_WORK* pRoom;
+    UCHAR pad1[0x3A0A-0x2140];
+    UCHAR Next_cut_no;
+    UCHAR pad2[0x8400-0x3A0B];
+    SAVE_DATA_S SaveData;
+} GLOBAL_S;
+
+typedef struct
+{
+    UCHAR Main_rtn;
+    UCHAR Sub_rtn0;
+    UCHAR Sub_rtn1;
+    UCHAR Sub_rtn2;
+    UCHAR Sub_rtn3;
+    UCHAR Sub_rtn4;
+    UCHAR Sub_rtn5;
+    UCHAR Sub_rtn6;
+    UCHAR Equip_item_no;
+    UCHAR Equip_item_no_old;
+    UCHAR Equip_item_id;
+    UCHAR Equip_item_id_old;
+    UCHAR Icursol_main;
+    UCHAR Icursol_sub;
+    UCHAR Mcursol0;
+    UCHAR Mcursol1;
+    UCHAR St_type;
+    UCHAR F_sel_book;
+    UCHAR F_sel_file;
+    UCHAR F_page_no;
+    UCHAR Itembox_tpage;
+    UCHAR Fread_char;
+    UCHAR Exit_flg;
+    UCHAR Same_id_work_no;
+    UCHAR Using_item_no;
+    UCHAR File_flg;
+    UCHAR Map_no;
+    UCHAR Pl_chenge_flg;
+    UCHAR pad0[0x40-0x1C];
+    SHORT Sub_pos_x;
+    SHORT Sub_pos_y;
+    UCHAR pad1[0xE03-0x44];
+    UCHAR Equip_pending_flg;
+    UCHAR Equip_pending_no;
+    UCHAR Equip_pending_id;
+} STATUS_S;
+
+extern GLOBAL_S gGame;
+#define G gGame
+extern STATUS_S gStatus;
+#define St gStatus
+extern LIGHT_CUT_DATA* D_800DCBCC;
+extern UCHAR D_800D4E00;
+extern UCHAR gMainVloop;
+extern CODE_PTR D_800A936C[5][3];
+extern LIGHT_CUT_DATA D_800A93A8;
+extern UCHAR D_800A9E26;
+
+void func_800320E0();
+void bgSetMode();
+void func_80039464();
+void setGeomScreen();
+s32 CdRead();
+void statusLoadItemIcon();
+s32 Check_event_flg();
+void func_80074A94();
+void func_80072C1C();
+void func_80074E80();
+void func_80075360();
+void setupStatusSprites();
+void func_80073250();
+void func_80073578();
+void func_80074300();
+void func_800751EC();
+void func_80073DA0();
+void statusLoadScreenImage();
+void removeInventoryItem();
+void TaskSleep();
+
+/**
+ * Initializes the status/inventory screen state: loads item graphics when the player changes, updates
+ * inventory limits and special items from flags, resets status UI state, then loops dispatching the
+ * status screen state-machine routine each frame.
+ */
+VOID statusScreenMain(VOID)
+{
+    register STATUS_S* pSt;
+    register ULONG i;
+    register GLOBAL_S* pG;
+    UCHAR* weaponEntry;
+
+    pSt = &St;
+    pG = &G;
+
+    func_800320E0(0);
+    bgSetMode(2, 0x200808);
+    func_80039464(0xF01C, 0x60A);
+    setGeomScreen(0xD0);
+    gMainVloop = 0;
+
+    if (St.Pl_chenge_flg != 0)
+    {
+        CdRead(0xA9, 0x80198000, 0, "ITEM ALL");
+        i = 10;
+        do
+        {
+            i--;
+            if (pG->SaveData.Item_work[i].Size == 0x02)
+            {
+                statusLoadItemIcon((i >> 1) + i, (ULONG*)0x80198000 + (pG->SaveData.Item_work[i].Id + 0x56) * 300);
+            }
+            else
+            {
+                statusLoadItemIcon((i >> 1) + i, (ULONG*)0x80198000 + pG->SaveData.Item_work[i].Id * 300);
+            }
+        } while (i != 0);
+        pSt->Pl_chenge_flg = 0;
+    }
+
+    if (Check_event_flg(G.SaveData.Item_flg, 0x3F) != 0)
+    {
+        G.SaveData.Max_item_num = 10;
+    }
+
+    if (Check_event_flg(G.SaveData.Scenario_flg, 0xA2) != 0)
+    {
+        G.SaveData.Item_work[10].Id = 47;
+    }
+
+    i = 1;
+    weaponEntry = &D_800A9E26;
+    do
+    {
+        if (Check_event_flg(&G.SaveData.Weapon_mugen, i) != 0)
+        {
+            *weaponEntry |= 0x10;
+        }
+        else
+        {
+            *weaponEntry &= ~0x10;
+        }
+        i++;
+        weaponEntry += 8;
+    } while (i < 0x14);
+
+    D_800DCBCC = (G.pRoom)->pLight;
+    D_800D4E00 = (UCHAR)G.SaveData.Cut_no;
+    G.SaveData.Cut_no = 0;
+    G.Next_cut_no = 0;
+    (G.pRoom)->pLight = &D_800A93A8;
+
+    func_80074A94();
+    func_80072C1C();
+    func_80074E80();
+    func_80075360();
+    setupStatusSprites();
+    func_80073250();
+    func_80073578();
+    func_80074300();
+    func_800751EC();
+    func_80073DA0();
+
+    pSt->Main_rtn = 0;
+    pSt->Sub_rtn0 = 0;
+    pSt->Sub_rtn1 = 0;
+    pSt->Sub_rtn2 = 0;
+    pSt->Sub_rtn3 = 0;
+    pSt->Sub_rtn4 = 0;
+    pSt->Sub_rtn5 = 0;
+    pSt->Sub_rtn6 = 0;
+    pSt->Icursol_main = 0;
+    pSt->Icursol_sub = 0;
+
+    if (pSt->Equip_pending_flg != 0)
+    {
+        pSt->Equip_item_no_old = 0x80;
+        pSt->Equip_item_id_old = 0;
+        pSt->Equip_pending_flg = 0;
+        pSt->Equip_item_no = pSt->Equip_pending_no;
+        pSt->Equip_item_id = pSt->Equip_pending_id;
+    }
+    else
+    {
+        pSt->Equip_item_no_old = pSt->Equip_item_no;
+        pSt->Equip_item_id_old = pSt->Equip_item_id;
+    }
+
+    pSt->Exit_flg = 1;
+    pSt->Sub_pos_x = 0;
+    pSt->Sub_pos_y = 0;
+    statusLoadScreenImage(0);
+    removeInventoryItem();
+
+    do
+    {
+        (D_800A936C[pSt->St_type][pSt->Main_rtn])();
+        TaskSleep(1);
+    } while (1);
+}

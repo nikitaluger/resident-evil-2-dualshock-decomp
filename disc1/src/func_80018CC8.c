@@ -1,0 +1,27 @@
+s32 func_8008D190(s32 arg0);
+
+s16 func_80018CC8(s16 rxz, s16 ry) {
+    u32 Pos_side;
+    s32 x;
+    s32 y;
+    s32 z;
+    s16 rot;
+
+    if (((s32)rxz & 0x80000000U) != 0) {
+        Pos_side = 0;
+    } else {
+        Pos_side = 1;
+    }
+    rot = Pos_side * 0x800 + 0xC00;
+    y = -(s32)ry;
+    if (y != 0) {
+        x = (s32)rxz << 0xC;
+        z = x / y;
+        z = func_8008D190(z);
+        rot = (s16)z;
+        if (y < 0) {
+            rot += 0x800;
+        }
+    }
+    return rot;
+}

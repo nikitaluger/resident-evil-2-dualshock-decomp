@@ -1,0 +1,261 @@
+typedef struct {
+    s32 vx;
+    s32 vy;
+    s32 vz;
+    s32 pad;
+} Vec16;
+
+/* Bio2/def/BYTECODE.H tagAT_DATA (0x20 bytes) */
+typedef struct {
+    s32 X;
+    s32 Y;
+    s32 Z;
+    u16 W;
+    u16 D;
+    s16 Ofs_x;
+    s16 Ofs_z;
+    s16 Ofs_y;
+    u16 At_w;
+    u16 At_d;
+    u16 At_h;
+    s16 Atw_x;
+    s16 Atw_z;
+} SAtd;
+
+typedef struct {
+    /* 0x000 */ s32 Be_flg;
+    u8 pad04[0x34];
+    /* 0x038 */ s32 Pos_x;
+    u8 pad3C[4];
+    /* 0x040 */ s32 Pos_z;
+    u8 pad44[0x32];
+    /* 0x076 */ s16 Cdir_y;
+    u8 pad78[0xC];
+    /* 0x084 */ SAtd Atd[1];
+    u8 padA4[0xC0];
+    /* 0x164 */ u16 Base_pos_x;
+    /* 0x166 */ u16 pad166;
+    /* 0x168 */ u16 Base_pos_z;
+} SEm;
+
+/* Bio2/prog/SCA.H tagSCA_DATA (0x10 bytes) */
+typedef struct {
+    s16 X;
+    s16 Z;
+    u16 W;
+    u16 D;
+    u16 Id;
+    u16 Type;
+    s32 Floor;
+} SData;
+
+typedef struct {
+    s16 Cx;
+    s16 Cz;
+    s32 Num;
+} SHead;
+
+extern u8 gGame[];
+extern void *pRoom;
+extern u8 D_800CE330[];
+extern s32 D_800A737C[];
+extern s16 D_800C3B68;
+extern SData **D_800C3B6C;
+extern s32 D_800C3B70;
+extern s32 D_800C3B74;
+extern SData *D_800D7694;
+
+s32 scaGetAreaQuadrant(s32 X, s32 Z, s32 Sx, s32 Sz);
+s32 rsin(s32 a0);
+s32 rcos(s16 a0);
+s32 ratan2(s32 a0, s32 a1);
+u32 func_8004CFC8(Vec16 *pPos, s32 R, SData *pT_xz);
+u32 func_8004D484(Vec16 *pPos, s32 R, SData *pT_xz);
+u32 func_8004D940(Vec16 *pPos, s32 R, SData *pT_xz);
+u32 func_8004DDE8(Vec16 *pPos, s32 R, SData *pT_xz);
+u32 scaCheckOctagon(Vec16 *pPos, s32 R, SData *pT_xz);
+u32 func_8004ED84(Vec16 *pPos, s32 R, SData *pT_xz);
+
+/**
+ * Checks SCA collision entries against a world position and radius, dispatching per-shape handlers and
+ * accumulating hit/result flags for matching floor and ID-filtered entries.
+ */
+u32 Sca_ck_hit(Vec16 *pPos, s32 R, u32 Floor, u32 Flg) {
+    SEm *pEm;
+    SData *pT_xz;
+    SData *pEnd;
+    u32 Area;
+    u32 Id_mask;
+    u32 cur_flags;
+    u32 new_flags;
+    s32 rot_r;
+    s32 Pos_x;
+    s32 Pos_z;
+
+    {
+        u8 *pG = gGame;
+
+        D_800C3B6C = (SData **)(pG + 0x3908);
+        *D_800C3B6C = 0;
+        pEm = (SEm *)(*(void **)(pG + 0x2148));
+    }
+    Id_mask = Flg & 0xFFFF;
+    Flg >>= 16;
+    pT_xz = *(SData **)((u8 *)pRoom + 0x20);
+    pEnd = pT_xz + ((SHead *)pT_xz)->Num;
+    Pos_x = pPos->vx;
+    Pos_z = pPos->vz;
+    Area = scaGetAreaQuadrant(Pos_x, Pos_z, pT_xz->X, pT_xz->Z);
+    Pos_x += R;
+    Pos_z += R;
+    D_800C3B68 = 0;
+
+    goto next;
+loop2:
+    {
+        if ((pT_xz->Type & Area) == 0) {
+            goto next;
+        }
+
+        if ((R & 1) != 0) {
+            s16 Ang;
+            s32 Tmp_x;
+            s32 Tmp_z;
+
+            do {
+                do {
+                    Tmp_x = (pT_xz->X + (pT_xz->W >> 1)) - Pos_x;
+                    Pos_z = (pT_xz->Z + (pT_xz->D >> 1)) - Pos_z;
+                    Tmp_z = Pos_z;
+                    Ang = ratan2(Tmp_z, Tmp_x);
+                } while (0);
+            } while (0);
+            Ang -= pEm->Cdir_y;
+            Ang &= 0xFFF;
+            if ((Ang & 0xC00) == 0xC00) {
+                Ang = 0x1000 - Ang;
+            } else if ((Ang & 0x800) != 0) {
+                Ang -= 0x800;
+            } else if ((Ang & 0x400) != 0) {
+                Ang = 0x800 - Ang;
+            }
+            Pos_z = pEm->Atd[0].D;
+            R = pEm->Atd[0].W;
+            do {
+                if (pEm->Atd[0].D < pEm->Atd[0].W) {
+                    R = Pos_z + (((R - Pos_z) * rcos(Ang)) >> 12);
+                } else {
+                    R += ((Pos_z - R) * rsin(Ang)) >> 12;
+                }
+                rot_r = R;
+            } while (0);
+            Pos_x = pPos->vx + rot_r;
+            Pos_z = pPos->vz + R;
+        }
+
+        if ((u32)(Pos_x - pT_xz->X) >= (u32)pT_xz->W + (u32)(R * 2)) {
+            goto next;
+        }
+        if ((u32)(Pos_z - pT_xz->Z) >= (u32)pT_xz->D + (u32)(R * 2)) {
+            goto next;
+        }
+        if ((pT_xz->Id & Id_mask) == 0) {
+            goto next;
+        }
+        if ((pT_xz->Id & Flg) != 0) {
+            goto next;
+        }
+        if ((pT_xz->Floor & Floor) == 0) {
+            goto next;
+        }
+
+        *D_800C3B6C = pT_xz;
+        D_800C3B6C++;
+        *D_800C3B6C = 0;
+
+        if (Flg != 0) {
+            s32 Dif;
+
+            D_800C3B70 = pEm->Atd[0].X;
+            D_800C3B74 = pEm->Atd[0].Z;
+            if (((u32 (*)(SEm *, s32, SData *))D_800A737C[pT_xz->Id & 0xF])(pEm, R, pT_xz) != 0) {
+                D_800C3B68 |= 1;
+
+                Dif = pEm->Atd[0].X - D_800C3B70;
+                Pos_x += Dif;
+                pEm->Pos_x += Dif;
+                pEm->Base_pos_x += Dif;
+
+                Dif = pEm->Atd[0].Z - D_800C3B74;
+                Pos_z += Dif;
+                pEm->Pos_z += Dif;
+                pEm->Base_pos_z += Dif;
+                if (Dif != 0) {
+                    pEm->Be_flg |= 0x4000;
+                }
+            }
+        } else {
+            switch (pT_xz->Id & 0xF) {
+            case 0:
+            case 7:
+            case 8:
+                D_800C3B68 |= 1;
+                break;
+            case 1:
+                new_flags = func_8004CFC8((Vec16 *)pEm->Atd, R, pT_xz);
+                cur_flags = (u16)D_800C3B68;
+            ck_update:
+                if (R) {
+                    cur_flags |= new_flags;
+                    D_800C3B68 = cur_flags;
+                } else {
+                    cur_flags |= new_flags;
+                    D_800C3B68 = cur_flags;
+                }
+                break;
+            case 2:
+                new_flags = func_8004D484((Vec16 *)pEm->Atd, R, pT_xz);
+                cur_flags = (u16)D_800C3B68;
+                goto ck_update;
+            case 3:
+                new_flags = func_8004D940((Vec16 *)pEm->Atd, R, pT_xz);
+                cur_flags = (u16)D_800C3B68;
+                goto ck_update;
+            case 4:
+                new_flags = func_8004DDE8((Vec16 *)pEm->Atd, R, pT_xz);
+                cur_flags = (u16)D_800C3B68;
+                goto ck_update;
+            case 5:
+                new_flags = scaCheckOctagon((Vec16 *)pEm->Atd, R, pT_xz);
+                cur_flags = (u16)D_800C3B68;
+                goto ck_update;
+            case 6:
+                new_flags = func_8004ED84((Vec16 *)pEm->Atd, R, pT_xz);
+                cur_flags = (u16)D_800C3B68;
+                goto ck_update;
+            case 9:
+                D_800C3B68 |= 3;
+                break;
+            case 10:
+                D_800C3B68 |= 4;
+                break;
+            case 11:
+                D_800C3B68 |= 8;
+                break;
+            case 12:
+                D_800C3B68 |= 0x10;
+                D_800D7694 = pT_xz;
+                break;
+            default:
+                break;
+            }
+        }
+    }
+next:
+    do {
+        if (++pT_xz != pEnd) {
+            goto loop2;
+        }
+    } while (0);
+    return D_800C3B68;
+}

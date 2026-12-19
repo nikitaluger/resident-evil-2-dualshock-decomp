@@ -1,0 +1,20 @@
+Resident Evil 2 / Biohazard 2
+
+Resident Evil 2 is a trademark of Capcom Co., Ltd. and is © Capcom Co., Ltd.
+This project is not affiliated with, endorsed by or sponsored by Capcom.
+
+What this repository contains
+
+This repository contains decompiled C source code for the PlayStation
+release of Resident Evil 2: Dual Shock Version (USA), and the project
+metadata needed to continue the work in decompdecomp.
+
+What it does not contain
+
+No game executables, overlays, assets, textures, audio, video, fonts or disc
+images are included, and none ever will be. You need your own legally
+obtained copy of the game to build, verify or play anything derived from
+this code.
+
+The decompiled source is a study of Capcom's copyrighted work. No license is
+granted over Capcom's original game, its code, its characters or its assets.

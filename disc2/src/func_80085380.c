@@ -1,0 +1,163 @@
+/* identical to func_800853C8 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
+typedef unsigned long u_long; typedef unsigned short u_short; typedef unsigned char u_char;
+typedef struct { u_char tones; u_char mvol; u_char prior; u_char mode; u_char mpan; char reserved0; short attr; unsigned int reserved1; unsigned int reserved2; } ProgAtr;
+typedef struct { int form; int ver; int id; unsigned int fsize; u_short reserved0; u_short ps; u_short ts; u_short vs; u_char mvol; u_char pan; u_char attr1; u_char attr2; unsigned int reserved1; } VabHdr;
+typedef struct { u_char prior; u_char mode; u_char vol; u_char pan; u_char center; u_char shift; u_char min; u_char max; u_char vibW; u_char vibT; u_char porW; u_char porT; u_char pbmin; u_char pbmax; u_char reserved1; u_char reserved2; u_short adsr1; u_short adsr2; short prog; short vag; short reserved[4]; } VagAtr;
+#define NUM_VAB 16
+#define LEN(x) ((s32)(sizeof(x) / sizeof(*(x))))
+extern u8 D_800DCC20[16];
+extern u16 D_800EADA0;
+extern VabHdr *D_800D5228[16];
+extern ProgAtr *D_800D51E0[16];
+extern VagAtr *D_800D5270[16];
+extern unsigned D_800EADA8[16];
+extern s32 D_800EAD58[16];
+extern short D_800D761C;
+extern s32 func_800826C8(s32);
+extern s32 func_800826F4(void);
+extern s32 func_8008575C(s32);
+#define _svm_vab_used D_800DCC20
+#define _svm_vab_count D_800EADA0
+#define _svm_vab_vh D_800D5228
+#define _svm_vab_pg D_800D51E0
+#define _svm_vab_tn D_800D5270
+#define _svm_vab_start D_800EADA8
+#define _svm_vab_total D_800EAD58
+#define kMaxPrograms D_800D761C
+#define _spu_setInTransfer func_800826C8
+#define _spu_getInTransfer func_800826F4
+#define SpuMalloc func_8008575C
+s16 func_80085380(u_char* addr, short vabid, short mode, u_long sbaddr) {
+    int vagLens[256];
+    int i;
+    int size;
+    short vab_id;
+    unsigned short vag_header_len;
+    unsigned short* ptr_vag_off_table;
+    unsigned int magic;
+    unsigned spuAllocMem;
+    unsigned char num_vags;
+    unsigned char* ptr;
+    ProgAtr* progAtr;
+    VabHdr* vab_header;
+
+    vab_id = NUM_VAB;
+#ifndef __psyz
+    // TODO this locks on Psy-Z
+    if (_spu_getInTransfer() == 1) {
+        return -1;
+    }
+#endif
+    _spu_setInTransfer(1);
+    if (vabid >= NUM_VAB) {
+        _spu_setInTransfer(0);
+        return -1;
+    }
+    if (vabid == -1) {
+        for (i = 0; i < NUM_VAB; i++) {
+            if (_svm_vab_used[i] == 0) {
+                _svm_vab_used[i] = 1;
+                vab_id = i;
+                _svm_vab_count++;
+                break;
+            }
+        }
+    } else {
+        ptr = _svm_vab_used;
+        if (ptr[vabid] == 0) {
+            _svm_vab_used[vabid] = 1;
+            vab_id = vabid;
+            _svm_vab_count++;
+        }
+    }
+    if (vab_id >= 0x10) {
+        _spu_setInTransfer(0);
+        return -1;
+    }
+
+    ptr = addr;
+    _svm_vab_vh[vab_id] = (VabHdr*)ptr;
+    ptr += sizeof(VabHdr);
+    vab_header = (VabHdr*)addr;
+    magic = vab_header->form;
+    if ((magic >> 8) != ('V' << 0x10 | 'A' << 0x8 | 'B')) {
+        _svm_vab_used[vab_id] = 0;
+        _spu_setInTransfer(0);
+        _svm_vab_count--;
+        return -1;
+    }
+    if ((magic & 0xFF) == 'p') {
+        if (vab_header->ver >= 5) {
+            kMaxPrograms = 0x80;
+        } else {
+            kMaxPrograms = 0x40;
+        }
+    } else {
+        kMaxPrograms = 0x40;
+    }
+    if (vab_header->ps > kMaxPrograms) {
+        _svm_vab_used[vab_id] = 0;
+        _spu_setInTransfer(0);
+        _svm_vab_count--;
+        return -1;
+    }
+
+    _svm_vab_pg[vab_id] = (ProgAtr*)ptr;
+    progAtr = (ProgAtr*)ptr;
+    ptr += kMaxPrograms * 0x10;
+    size = 0;
+    for (i = 0; i < kMaxPrograms; i++) {
+        progAtr[i].reserved1 = size;
+        if (progAtr[i].tones != 0) {
+            size++;
+        }
+    }
+    size = 0;
+    _svm_vab_tn[vab_id] = (VagAtr*)ptr;
+    ptr_vag_off_table = (u16*)(ptr + vab_header->ps * 512);
+    num_vags = vab_header->vs;
+    for (i = 0; i < LEN(vagLens); i++) {
+        if (num_vags >= i) {
+            vag_header_len = *ptr_vag_off_table;
+            if (vab_header->ver >= 5) {
+                vagLens[i] = vag_header_len * 8;
+            } else {
+                vagLens[i] = vag_header_len * 4;
+            }
+            size += vagLens[i];
+        }
+        ptr_vag_off_table++;
+    }
+
+    if (mode == 0) {
+        spuAllocMem = (unsigned)SpuMalloc(size);
+        if (spuAllocMem == -1) {
+            _svm_vab_used[vab_id] = 0;
+            _spu_setInTransfer(0);
+            _svm_vab_count--;
+            return -1;
+        }
+    } else {
+        spuAllocMem = sbaddr;
+    }
+    if (spuAllocMem + size > 0x80000) {
+        _svm_vab_used[vab_id] = 0;
+        _spu_setInTransfer(0);
+        _svm_vab_count--;
+        return -1;
+    }
+    _svm_vab_start[vab_id] = spuAllocMem;
+    size = 0;
+    for (i = 0; i <= num_vags; i++) {
+        size += vagLens[i];
+        if (!(i & 1)) {
+            ((short*)&progAtr[i / 2].reserved2)[0] = (spuAllocMem + size) / 8;
+        } else {
+            ((short*)&progAtr[i / 2].reserved2)[1] = (spuAllocMem + size) / 8;
+        }
+    }
+
+    _svm_vab_total[vab_id] = size;
+    _svm_vab_used[vab_id] = 2;
+    return vab_id;
+}

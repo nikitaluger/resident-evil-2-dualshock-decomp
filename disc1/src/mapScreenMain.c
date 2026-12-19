@@ -1,0 +1,168 @@
+s32 Check_event_flg(s32 arg0, u32 arg1);
+void stageSoundEffect(s32 arg0, s32 arg1);
+u32 CdRead(u32 arg0, u32 *arg1, u32 arg2, u8 *arg3);
+void LoadImage(s16 *arg0, s32 arg1);
+void DrawSync(s32 arg0);
+void initMapScreenSprtBlocks(void);
+void func_8006E120(void);
+s32 getRoomBgmId(u32 arg0, u32 room);
+void func_8007526C(void);
+extern u8 gStatus;
+extern u8 D_800D5BF2;
+extern u8 D_800D5C06;
+extern u8 gGame[];
+extern s32 gSystemFlg[];
+extern u8 D_800A9AEC[];
+extern u8 D_800A9B04[];
+extern u8 D_800AAA3E[];
+extern u8 D_800A9414[];
+extern u8 D_800A9418[];
+extern u8 D_800A941A[];
+extern u8 D_800A941B[];
+extern u8 D_800D4908;
+extern u16 D_80098E00;
+extern u8 D_80098E02;
+extern s32 D_800D5308;
+extern s32 D_800D5314;
+extern s16 D_800D531C;
+extern u8 D_800D531E;
+extern u8 cdMsgMapFile[];
+extern s16 D_800D481C;
+extern s16 D_800D481E;
+
+/**
+ * Map screen state machine: state 0 loads the map TIM from CD and sets up the draw environment, states
+ * 1 and 2 animate the map window in and out, state 3 handles map-page and exit input while drawing the
+ * map, and state 4 reloads the TIM after a page change.
+ */
+void mapScreenMain(void) {
+    u8 *pBF0;
+    u8 *pCC;
+    s32 *pCF;
+    u8 temp_s2;
+    u8 temp_a1;
+    s32 temp_v1_0;
+    s32 temp_v1_4;
+    s32 temp_a2_0;
+    s32 temp_a2_4;
+    s32 temp_v0;
+    struct {
+        s16 f0;
+        s16 f2;
+        s16 f4;
+        s16 f6;
+    } sp;
+
+    pBF0 = &gStatus;
+    pCC = gGame;
+    D_800D5C06 = 0;
+    switch (D_800D5BF2) {
+    case 0:
+        temp_a1 = getRoomBgmId(D_800D481C, D_800D481E);
+        *(pBF0 + 0x1A) = temp_a1;
+        temp_a2_0 = *(u16 *)(D_800AAA3E + (*(pBF0 + 0x1A) << 3)) * 8;
+        temp_v1_0 = (D_80098E02 << 0x10) + D_80098E00;
+        D_800D531C = 0xAB;
+        D_800D5314 = temp_v1_0;
+        D_800D5308 = *(s32 *)(D_800A9414 + temp_a2_0);
+        D_800D531E = *(D_800A941B + temp_a2_0);
+        D_800D5314 = temp_v1_0 + ((*(D_800A941A + temp_a2_0) << 0x10) + *(u16 *)(D_800A9418 + temp_a2_0));
+        CdRead(0xAB, (u32 *)0x801A0000, 2, cdMsgMapFile);
+        sp.f0 = 0x1C0;
+        sp.f2 = 0x100;
+        sp.f4 = 0x40;
+        sp.f6 = 0x100;
+        LoadImage(&sp, 0x801A0000);
+        DrawSync(0);
+        *(pBF0 + 2) = 1;
+        *(pBF0 + 3) = 0;
+        *(s16 *)(pBF0 + 0x58) = 0;
+        *(s16 *)(pBF0 + 0x5A) = 0;
+        initMapScreenSprtBlocks();
+        break;
+    case 1:
+        if ((*(pBF0 + 3))++ >= 0xD) {
+            *(pBF0 + 2) = 3;
+            *(pBF0 + 3) = 0;
+            stageSoundEffect(0x04090000, 0);
+        }
+        *(u16 *)(pBF0 + 0x3C) -= 0x16;
+        *(u16 *)(pBF0 + 0x46) -= 0x13;
+        *(u16 *)(pBF0 + 0x34) += 0x15;
+        *(u16 *)(pBF0 + 0x3A) += 0x15;
+        break;
+    case 2:
+        if ((*(pBF0 + 3))++ >= 0xD) {
+            *(pBF0 + 1) = 2;
+            *(pBF0 + 2) = 0;
+            *(pBF0 + 3) = 0;
+        }
+        *(u16 *)(pBF0 + 0x3C) += 0x16;
+        *(u16 *)(pBF0 + 0x46) += 0x13;
+        *(u16 *)(pBF0 + 0x34) -= 0x15;
+        *(u16 *)(pBF0 + 0x3A) -= 0x15;
+        break;
+    case 3:
+        temp_s2 = *(pBF0 + 0x1A);
+        if (*(pBF0 + 0x29) != 0) {
+            if (*(pBF0 + 0x28) < 0xA) {
+                *(pBF0 + 0x29) = 0;
+            }
+            *(pBF0 + 0x28) -= 2;
+        } else {
+            if (*(pBF0 + 0x28) >= 0x51) {
+                *(pBF0 + 0x29) = 1;
+            }
+            *(pBF0 + 0x28) += 2;
+        }
+        pCF = &gSystemFlg;
+        if ((*pCF < 0) && (*(pBF0 + 0x1A) >= 2)) {
+            if (*(u16 *)(pCC + 0x211C) & 0x1000) {
+                temp_a1 = *(D_800A9AEC + *(pBF0 + 0x1A));
+                if ((temp_a1 >= 2) && (Check_event_flg((s32)((u8 *)pCF + 0x4D94), (u32)temp_a1) != 0)) {
+                    *(pBF0 + 0x1A) = *(D_800A9AEC + *(pBF0 + 0x1A));
+                }
+            }
+            if (*(u16 *)(pCC + 0x211C) & 0x4000) {
+                temp_a1 = *(D_800A9B04 + *(pBF0 + 0x1A));
+                if ((temp_a1 >= 2) && (Check_event_flg((s32)&D_800D4908, (u32)temp_a1) != 0)) {
+                    *(pBF0 + 0x1A) = *(D_800A9B04 + *(pBF0 + 0x1A));
+                }
+            }
+            if (temp_s2 != *(pBF0 + 0x1A)) {
+                *(pBF0 + 2) = 4;
+                stageSoundEffect(0x04040000, 0);
+            }
+        }
+        if (*(s32 *)(pCC + 0x2128) & 0x2000) {
+            *(pBF0 + 2) = 2;
+            stageSoundEffect(0x04050000, 0);
+        }
+        if (*(pBF0 + 2) == 3) {
+            func_8006E120();
+        }
+        break;
+    case 4:
+        temp_a2_4 = *(u16 *)(D_800AAA3E + (*(pBF0 + 0x1A) << 3));
+        temp_a2_4 <<= 3;
+        temp_v1_4 = (D_80098E02 << 0x10) + D_80098E00;
+        D_800D531C = 0xAB;
+        D_800D5314 = temp_v1_4;
+        D_800D5308 = *(s32 *)(D_800A9414 + temp_a2_4);
+        D_800D531E = *(D_800A941B + temp_a2_4);
+        D_800D5314 = temp_v1_4 + ((*(D_800A941A + temp_a2_4) << 0x10) + *(u16 *)(D_800A9418 + temp_a2_4));
+        CdRead(0xAB, (u32 *)0x801A0000, 2, cdMsgMapFile);
+        sp.f0 = 0x1C0;
+        sp.f2 = 0x100;
+        sp.f4 = 0x40;
+        sp.f6 = 0x100;
+        LoadImage(&sp, 0x801A0000);
+        DrawSync(0);
+        initMapScreenSprtBlocks();
+        *(pBF0 + 0x28) = 2;
+        *(pBF0 + 0x29) = 0;
+        *(pBF0 + 0x2) = 3;
+        break;
+    }
+    func_8007526C();
+}

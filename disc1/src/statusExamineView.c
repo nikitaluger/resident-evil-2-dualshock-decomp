@@ -1,0 +1,110 @@
+extern signed char gStatus;
+extern short gStatusFilePosX;
+extern signed char D_800D5BF1;
+extern signed char D_800D5BF2;
+u32 func_8002C350();
+void func_80031F6C();
+s32 func_80032138();
+u32 func_800692DC();
+s32 CdRead();
+s32 bgSetMode();
+s32 func_8002C1A0();
+s32 TaskSleep();
+s32 stageSoundEffect();
+s32 func_80069538();
+s32 statusItemDisp();
+s32 drawMenuStatusPrims();
+s32 func_80073ED0();
+s32 func_80074014();
+s32 func_80074160();
+s32 drawStatusGaugePrims();
+s32 drawItemListPanel();
+s32 drawEquipSelectionSprites();
+s32 statusDrawEcg();
+s32 initItemIconPrims();
+s32 func_80075C28();
+s32 initFilePagePrims();
+s32 drawFilePageNavigation();
+s32 Mapping_tim();
+extern char D_80011D5C[];
+extern u16 D_80098DF8;
+extern u8 D_80098DFA;
+extern char D_800A7AB8[];
+extern s16 D_800CFBF0;
+extern u8 D_800D4231;
+extern s32 D_800D5308;
+extern s32 D_800D5314;
+extern s16 D_800D531C;
+extern u8 D_800D531E;
+extern s8 gStatusSelBook;
+extern s8 gStatusSelFile;
+extern s8 D_800D5C03;
+extern s8 D_800D5C05;
+extern s8 D_800D5C09;
+extern s32 file_moji_load;
+/**
+ * Displays the status-screen examine view for an item or file, loading the needed assets and running
+ * the appropriate display loop until exit.
+ */
+void statusExamineView(void) {
+    u32 fileInfo;
+    s16 *primCtl;
+    signed char *status;
+    primCtl = &D_800CFBF0;
+    status = &gStatus;
+    if ((u8) D_800D4231 < 0x68U) {
+        status[0] = 1;
+        D_800D5BF1 = 2;
+        D_800D531C = 0xAA;
+        D_800D5308 = 0x3000;
+        D_800D5C09 = 0;
+        D_800D5314 = (D_80098DFA << 0x10) + D_80098DF8 + (D_800D4231 * 6);
+        D_800D531E = *(D_800A7AB8 + D_800D4231);
+        CdRead(0xAA, 0x801A0000, 2, D_80011D5C);
+        D_800CFBF0 = 0x817;
+        Mapping_tim(0x801A0000);
+        initItemIconPrims(1);
+        func_80074014(0);
+        func_8002C1A0(0x200, -0x1800, 7, 1);
+        do {
+            TaskSleep(1);
+            func_80075C28(1);
+            drawItemListPanel();
+            statusItemDisp();
+            drawEquipSelectionSprites();
+            statusDrawEcg(func_80069538());
+            drawMenuStatusPrims();
+            func_80073ED0();
+            func_80074160(0);
+            drawStatusGaugePrims();
+        } while (func_8002C350(0) == 0);
+        return;
+    }
+    fileInfo = func_800692DC(D_800D4231 - 0x68);
+    gStatusSelBook = (s8) (fileInfo >> 3);
+    gStatusSelFile = fileInfo & 7;
+    D_800D5C03 = 0;
+    D_800D5C09 = 1;
+    D_800D5C05 = 0;
+    func_80031F6C(2, (s32) &file_moji_load);
+    do {
+        TaskSleep(1);
+    } while (func_80032138(2) != 0);
+    primCtl = &D_800CFBF0;
+    *primCtl = 0x917;
+    Mapping_tim(0x801A0000);
+    *primCtl = 0xA17;
+    Mapping_tim(0x801A8220);
+    bgSetMode(2, 0);
+    initFilePagePrims();
+    *(s16 *)((s8 *)status + 0x5C) = 0x138;
+    status[0] = 1;
+    status[1] = 4;
+    status[2] = 3;
+    func_8002C1A0(0x200, -0x1800, 7, 1);
+    do {
+        TaskSleep(1);
+        drawFilePageNavigation();
+    } while (func_8002C350(0) == 0);
+    stageSoundEffect(0x04080000, 0);
+}

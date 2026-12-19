@@ -1,0 +1,42 @@
+extern s32 D_800ADB4C;
+
+s32 func_8008D190(s32 arg0) {
+    s32 sp[42];
+    s32 *var_a3;
+    s32 *var_t0;
+    s32 *var_t1;
+    s32 temp_v1;
+    s32 var_a2;
+    s32 *var_a1;
+
+    var_a2 = 0;
+    var_t1 = &sp[29];
+    var_t0 = &D_800ADB4C;
+    var_a3 = &sp[15];
+    var_a1 = sp;
+    sp[0] = 0x1000;
+    sp[14] = arg0;
+    sp[28] = 0;
+__repair_rows:
+    {
+        temp_v1 = *(s32 *)((u8 *)var_a1 + 0x38);
+        if (temp_v1 < 0) {
+            *(s32 *)((u8 *)var_a1 + 4) = *(s32 *)var_a1 - (temp_v1 >> var_a2);
+            *var_a3 = *(s32 *)((u8 *)var_a1 + 0x38) + (*(s32 *)var_a1 >> var_a2);
+            *var_t1 = *(s32 *)((u8 *)var_a1 + 0x70) - *var_t0;
+        } else {
+            *(s32 *)((u8 *)var_a1 + 4) = *(s32 *)var_a1 + (temp_v1 >> var_a2);
+            *var_a3 = *(s32 *)((u8 *)var_a1 + 0x38) - (*(s32 *)var_a1 >> var_a2);
+            *var_t1 = *(s32 *)((u8 *)var_a1 + 0x70) + *var_t0;
+        }
+        var_t1 += 1;
+        var_t0 += 1;
+        var_a3 += 1;
+        var_a2 += 1;
+        var_a1 += 1;
+        if (var_a2 < 0xC) {
+            goto __repair_rows;
+        }
+    }
+    return sp[40];
+}
