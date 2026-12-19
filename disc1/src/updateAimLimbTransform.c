@@ -5,7 +5,7 @@ extern s32 *D_800CFD90[];
 extern s32 GsIDMATRIX[];
 void RotMatrixYXZ(void *arg0, void *arg1);
 void RotMatrixY(s32 arg0, void *arg1);
-void func_8008EA54(s32 arg0, void *arg1);
+void RotMatrixZ(s32 arg0, void *arg1);
 void ApplyMatrix(void *arg0, void *arg1, void *arg2);
 void CompM(s32 *arg0, s32 *arg1, s32 *arg2);
 void func_8002D030(void *arg0, void *arg1, void *arg2);
@@ -89,7 +89,7 @@ void updateAimLimbTransform(void *arg0, s32 *arg1, u16 arg2, s32 arg3, s16 arg4,
     res1 = func_80018CC8(vec3.vx, vec3.vy);
     *(s32 *)&sv.vx = ((*(s32 *)((u8 *)arg0 + 0x60) - vec2.vy) << 18) | (((*(s32 *)((u8 *)arg0 + 0x5C) - vec2.vx) & 0xFFFF) << 2);
     sv.vz = (*(s32 *)((u8 *)arg0 + 0x64) - vec2.vz) << 2;
-    func_8008EA54(-(*(s16 *)((u8 *)arg0 + 0x6C) + *(s16 *)((u8 *)arg0 + 0x98)), &mat10);
+    RotMatrixZ(-(*(s16 *)((u8 *)arg0 + 0x6C) + *(s16 *)((u8 *)arg0 + 0x98)), &mat10);
     ApplyMatrix(&mat10, &sv, pVec3);
     res2 = func_80018D64(-vec3.vz, vec3.vy);
     restore_y = ((s16)arg4 * rsin((s16)res1 - (s16)arg6)) >> 12;

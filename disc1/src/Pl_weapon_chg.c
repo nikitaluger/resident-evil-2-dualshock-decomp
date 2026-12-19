@@ -116,7 +116,7 @@ VOID OpenTIM(ULONG* pTim);
 TIM_IMAGE* ReadTIM(TIM_IMAGE* pTim);
 LONG LoadImage(RECT* pRect, ULONG* paddr);
 VOID DrawSync(LONG mode);
-VOID func_80076B60(LONG mode, ULONG* pTmd, LONG tpage, LONG clut);
+VOID Mapping_tmd(LONG mode, ULONG* pTmd, LONG tpage, LONG clut);
 ULONG func_8002CBC4(MODEL_WORK* pMw, ULONG* pPacket, ULONG flg);
 ULONG func_8002CD24(MODEL_WORK* pMw, ULONG* pPacket, ULONG flg);
 /**
@@ -196,7 +196,7 @@ VOID Pl_weapon_chg(ENEMY_WORK* pEm)
     LoadImage(pTim->crect, pTim->caddr);
     DrawSync(0);
 
-    func_80076B60(2, (ULONG*)(Emd_top + Head[2]), pEm->Tpage, pEm->Clut);
+    Mapping_tmd(2, (ULONG*)(Emd_top + Head[2]), pEm->Tpage, pEm->Clut);
 
     pT_head = (ULONG*)(Emd_top + Head[2]) + 3;
     Pac = (ULONG)G.pPl_pac_top;

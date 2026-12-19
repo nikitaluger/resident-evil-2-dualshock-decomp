@@ -57,7 +57,7 @@ extern STATUS gStatus;
 extern s32 gSystemFlg;
 extern s32 gKeyTrigger;
 extern u8 D_800D5C06;
-extern u8 D_800D5BF1;
+extern u8 gStatus_Sub_rtn0;
 extern s8 D_800D5C15;
 extern u8 D_800E873C;
 
@@ -144,7 +144,7 @@ void func_8006FC58(void) {
         }
         if (((gKeyTrigger & 0x4000) != 0) && (D_800D5C06 == 1)) {
             stageSoundEffect(0x04050000, 0);
-            D_800D5BF1 = 1;
+            gStatus_Sub_rtn0 = 1;
         }
         break;
     }

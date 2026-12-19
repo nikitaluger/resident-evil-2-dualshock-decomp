@@ -40,7 +40,7 @@ typedef struct SAVE_DATA
     USHORT Cure_cnt;
     USHORT Save_cnt;
     UCHAR pad1[0x37C - 0x222];
-    SHORT Cut_no;
+    SHORT gCutNo;
     UCHAR pad2[0x386 - 0x37E];
     SHORT Sce_timer;
     UCHAR pad3[0x3B0 - 0x388];
@@ -181,7 +181,7 @@ extern UCHAR D_801BFA50[];
 #define Card_mess_make(mess, save, cursor) buildResultTextLine((void*)(mess), (ULONG)(save), (UCHAR)(cursor))
 #define Save_push() savePush()
 #define Load_pop() func_801C348C()
-#define Card_write(head, port, name, title, cap) func_801C3678((void*)(head), (UCHAR)(port), (CHAR*)(name), (CHAR*)(title), (UINT)(cap))
+#define Card_write(head, port, name, title, cap) writeMemoryCardFile((void*)(head), (UCHAR)(port), (CHAR*)(name), (CHAR*)(title), (UINT)(cap))
 #define Card_read(head, name, cap, ofs) func_801C382C((s32)(head), (s32)(name), (s32)(cap), (s32)(ofs))
 #define Card_search(port, buf, pat) func_801C394C((s32)(port), (CFILE_INFO*)(buf), (CHAR*)(pat))
 #define Card_check(port) func_801C3A98((port))
@@ -194,7 +194,7 @@ extern UCHAR D_801BFA50[];
 #define Search_item_id(id) findItemSlotById((id))
 #define Sort_item() removeInventoryItem()
 #define memcpy16(d, s, n) func_80010778((ULONG*)(d), (ULONG*)(s), (n))
-#define strcpy(d, s) func_80098854((char*)(d), (char*)(s))
+#define strcpy(d, s) biosStrcpy((char*)(d), (char*)(s))
 #define memcpy(d, s, n) __builtin_memcpy((d), (s), (n))
 #define VSync(x) func_80085EA0((x))
 #define Task_sleep(x) TaskSleep((x))
@@ -286,7 +286,7 @@ s32 func_801C2D9C(s32);
 void buildResultTextLine(void*, ULONG, UCHAR);
 void savePush(void);
 void func_801C348C(void);
-s32 func_801C3678(void*, UCHAR, CHAR*, CHAR*, UINT);
+s32 writeMemoryCardFile(void*, UCHAR, CHAR*, CHAR*, UINT);
 s32 func_801C382C(s32, s32, s32, s32);
 void func_801C394C(s32, CFILE_INFO*, CHAR*);
 s32 func_801C3A98(s32);
@@ -298,7 +298,7 @@ s32 findItemSlotById(s32);
 void removeInventoryItem(void);
 ULONG Check_event_flg(ULONG*, ULONG);
 void func_80010778(ULONG*, ULONG*, s32);
-char *func_80098854(char*, char*);
+char *biosStrcpy(char*, char*);
 s32 TaskSleep(s32);
 s32 func_80085EA0(s32);
 s32 stageSoundEffect(s32, s32);
@@ -862,7 +862,7 @@ pad_done:
             {
                 X = G.System_flg & ~SYS_TOFU_SURVIVOR;
                 G.System_flg = X | SYS_4TH_SURVIVOR;
-                G.Next_cut_no = (UCHAR)G.SaveData.Cut_no;
+                G.Next_cut_no = (UCHAR)G.SaveData.gCutNo;
                 err_code = 1;
                 if (G.SaveData.Pl_id == PLD_0D)
                 {
@@ -891,7 +891,7 @@ pad_done:
                     goto load_pop_exit;
                 }
                 G.System_flg |= SYS_EX_BATTLE;
-                G.Next_cut_no = (UCHAR)G.SaveData.Cut_no;
+                G.Next_cut_no = (UCHAR)G.SaveData.gCutNo;
                 err_code = 1;
             }
             goto exit_check;

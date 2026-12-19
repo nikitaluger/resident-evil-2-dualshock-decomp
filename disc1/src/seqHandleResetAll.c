@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80081328(void); /* matched callee */
-void func_80081EFC(void); /* matched callee */
+void resetSvDamper(void); /* matched callee */
 s32 func_8007C638(s16, s16);                        /* extern */
 extern M2C_UNK gSeqChannels;
 
@@ -27,7 +27,7 @@ void seqHandleResetAll(s16 arg0, s16 arg1) {
 
     temp_s0 = *(&gSeqChannels + arg0) + (arg1 * 0xB0);
     func_80081328();
-    func_80081EFC();
+    resetSvDamper();
     temp_v1 = M2C_FIELD(temp_s0, u8 *, 0x17);
     M2C_FIELD((temp_v1 + temp_s0), u8 *, 0x37) = temp_v1;
     M2C_FIELD(temp_s0, s8 *, 0x18) = 0;

@@ -13,11 +13,11 @@ extern BigF D_800D86E8;
 typedef struct { s32 m0; s32 m4; s32 m8; s32 mC; s32 m10; s32 m14; s32 m18; s32 m1C; } Rec1082C;
 extern Rec1082C D_8001082C;
 typedef struct { u32 m0; u8 pad4[0x20]; s32 m24; } RecD4DD8;
-extern RecD4DD8 D_800D4DD8;
+extern RecD4DD8 gDoorWork;
 typedef struct { s32 m0; s32 m4; u8 pad8[4]; s32 mC; s32 m10; s32 m14; u8 pad18[0x216]; s16 m22E; u8 pad230[0x18]; s16 m248; } RecC3A80;
 void func_80015064(void);
 s32 Mapping_tim(s32 arg0);
-s32 func_80076B60(s32 arg0, s32 *arg1, s32 arg2, s32 arg3);
+s32 Mapping_tmd(s32 arg0, s32 *arg1, s32 arg2, s32 arg3);
 void func_800530EC(u8 *pSce, u32 Evt_no);
 void setGeomScreen(s32 arg0);
 void setLookAtViewMatrix(void *arg0, void *arg1);
@@ -49,12 +49,12 @@ void initDoorModelResources(void) {
         var_a2 -= 1;
         var_a1 -= 0x14C;
     } while (var_a2 >= 0);
-    var_v1 = (u16 *)D_800D4DD8.m0;
+    var_v1 = (u16 *)gDoorWork.m0;
     if ((u32)(D_800D4DFC + 0x146) >= (u32)var_v1) {
         do {
             *var_v1 = 0;
             var_v1 += 1;
-        } while ((u32)(D_800D4DD8.m24 + 0x146) >= (u32)var_v1);
+        } while ((u32)(gDoorWork.m24 + 0x146) >= (u32)var_v1);
     }
     D_800CFBF0 = 0x1F15;
     var_a0 = *(s32 *)0x801A1004;
@@ -76,7 +76,7 @@ void initDoorModelResources(void) {
         var_a2 = 0;
         var_a3 = 0;
     }
-    func_80076B60(var_a0, (s32 *)var_a1, var_a2, var_a3);
+    Mapping_tmd(var_a0, (s32 *)var_a1, var_a2, var_a3);
     var_a2 = 0xA;
     var_a3 = -1;
     var_a1 = (s32)&D_800D86E8;

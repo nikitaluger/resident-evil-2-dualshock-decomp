@@ -65,7 +65,7 @@ void addPrimToList(void *ot, void *p);
 void func_8008F9CC(void *p, s32 s);
 USHORT getTPage(s32, s32, s32, s32);
 void func_800912AC(void *p, s32, s32, s32, void *);
-void func_801C0F98(SELECT *pSel);
+void drawSelectMenuEntries(SELECT *pSel);
 
 /**
  * Draws the select menu sprites into the ordering table and updates blinking cursor highlight sprites
@@ -161,5 +161,5 @@ VOID drawSelectMenuSprites(VOID)
         }
     }
 
-    func_801C0F98(pSel);
+    drawSelectMenuEntries(pSel);
 }

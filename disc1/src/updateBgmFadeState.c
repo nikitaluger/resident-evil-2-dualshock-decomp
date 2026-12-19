@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800784C4();
+s32 spuClearReverbWorkArea();
 s32 func_8007F358();
 s32 func_8007D298();
 s16 SsIsEos(s16 arg0, s32 arg1);
@@ -98,7 +98,7 @@ void updateBgmFadeState(void) {
             break;
         case 2:
             func_8007F358(0);
-            while (func_800784C4(3) == -1) {
+            while (spuClearReverbWorkArea(3) == -1) {
             }
             D_800DFADF = 0;
             D_800DBB70 = 0;

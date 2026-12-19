@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK func_8002C1A0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_8002C2B0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK addPrimToList(s32, void *);                 /* extern */
-extern s32 D_800CC228;
+extern s32 gOtWork;
 extern s16 D_800DCCA0[];
 extern volatile u16 D_800DCCA2;
 
@@ -45,5 +45,5 @@ void DoorExFt4Trans(void *arg0) {
         func_8002C2B0(0, 0x400, 0xFFFFFF, 0);
         M2C_FIELD(arg0, s32 *, 4) = 0x2C808080;
     }
-    addPrimToList(D_800CC228 + 0x14, arg0);
+    addPrimToList(gOtWork + 0x14, arg0);
 }

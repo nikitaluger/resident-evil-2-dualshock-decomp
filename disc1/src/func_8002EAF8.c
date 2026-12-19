@@ -21,7 +21,7 @@ M2C_UNK copyAidaMirrorParts(void *);                      /* extern */
 s32 checkMirrorCutPlane(s32, u8, s32);                    /* extern */
 extern void *pRoom;
 extern u8 gMirrorFlag;
-extern s16 Cut_no;
+extern s16 gCutNo;
 
 typedef struct { s32 w[8]; } Blk32;
 extern Blk32 GsWSMATRIX;
@@ -33,7 +33,7 @@ void func_8002EAF8(void *arg0) {
     s32 temp_s1;
     volatile s32 M_cut[8];
 
-    if ((gMirrorFlag == 2) || (checkMirrorCutPlane(M2C_FIELD(pRoom, s32 *, 0x24) + (Cut_no << 5), gMirrorFlag, arg0 + 0x38) & 0xFF)) {
+    if ((gMirrorFlag == 2) || (checkMirrorCutPlane(M2C_FIELD(pRoom, s32 *, 0x24) + (gCutNo << 5), gMirrorFlag, arg0 + 0x38) & 0xFF)) {
         copyAidaMirrorParts(arg0);
         temp_s1 = M2C_FIELD(arg0, s32 *, 0x198);
         M2C_FIELD(arg0, s32 *, 0x198) = (s32) M2C_FIELD(arg0, s32 *, 0x1A4);

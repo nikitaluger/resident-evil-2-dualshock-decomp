@@ -31,7 +31,7 @@ extern u32 GsIDMATRIX[];
 
 s32 Rnd(void);
 void espSpawn(u32 code, s16 dir, u32 *pMtx, void *pPos);
-s32 func_8003513C(void *pPos, s32 a, s32 h);
+s32 checkEnemyAttackHit(void *pPos, s32 a, s32 h);
 void padVibFadeSet(s32 a, s32 b, s32 c, s32 d);
 s32 scaCheckFloor(VECTOR *v, s32 a, s32 b, s32 c);
 s32 scaCheckWaterHeight(s16 x, s16 z);
@@ -64,7 +64,7 @@ void espFallBurstUpdate(void) {
     }
 
     py = gEspCurrent->Pos_y;
-    ground = func_8003513C(&gEspCurrent->Pos_x, 0x96, 1 << (py / -0x708));
+    ground = checkEnemyAttackHit(&gEspCurrent->Pos_x, 0x96, 1 << (py / -0x708));
     if (ground != 0) {
         if (ground == 2) {
             padVibFadeSet(4, 0x78, 0x14, 0);

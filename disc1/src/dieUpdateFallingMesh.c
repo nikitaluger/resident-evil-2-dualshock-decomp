@@ -1,6 +1,6 @@
 extern s32 dieDemo;
 extern u8 gCbufId[];
-extern s32 D_800CC228[];
+extern s32 gOtWork[];
 void addPrimToList(s32 *ot, s32 *prim);
 #define AddPrim addPrimToList
 
@@ -163,7 +163,7 @@ void dieUpdateFallingMesh(void) {
             }
             poly->c3 = shadeVal;
             polyAlt->c3 = shadeVal;
-            AddPrim((s32 *)((u8 *)D_800CC228[0] + 0x14), (s32 *)poly);
+            AddPrim((s32 *)((u8 *)gOtWork[0] + 0x14), (s32 *)poly);
             poly++;
             polyAlt++;
         }

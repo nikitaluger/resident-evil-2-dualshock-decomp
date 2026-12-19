@@ -60,7 +60,7 @@ typedef struct ENEMY_WORK
     UCHAR pad3[0x1E4 - 0x108];
     OBJ_MODEL_WORK* pOn_om;
 } ENEMY_WORK;
-extern ENEMY_WORK D_800CFBF8;
+extern ENEMY_WORK gPlayerWork;
 extern OBJ_MODEL_WORK gRoomObjects[32];
 extern OBJ_MODEL_WORK* gRoomObjectsEnd;
 extern SHORT D_800A2594[20];
@@ -107,7 +107,7 @@ ULONG plCheckLedgeMove(ULONG Id)
     SHORT Hit_dn;                    // Sca_ck_hit result at the drop target
     SHORT Bak_y;                     // probe height saved while testing at the player's height
 
-    pPl = &D_800CFBF8;
+    pPl = &gPlayerWork;
     Cdir_y = (pPl->Cdir_y + ANGLE_45) & 0xFC00;
 
     // climb up
@@ -128,11 +128,11 @@ ULONG plCheckLedgeMove(ULONG Id)
         {
             if (pOn_om != NULL)
             {
-                D_800CFBF8.pOn_om = pOn_om;
+                gPlayerWork.pOn_om = pOn_om;
             }
             else
             {
-                D_800CFBF8.pOn_om = NULL;
+                gPlayerWork.pOn_om = NULL;
             }
             pPl->Routine_1 = PL_R1_MV_CLIMB;
             pPl->Routine_3 = RNO_INIT;

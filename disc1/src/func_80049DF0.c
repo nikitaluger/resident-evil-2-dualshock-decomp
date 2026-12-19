@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern u8 *pRoom;
-extern void *D_800EAAD0;
+extern void *gCutSpriteState;
 
 void func_80049DF0(s32 arg0, s8 arg1) {
     u8 __repair_frame[8];
@@ -26,7 +26,7 @@ void func_80049DF0(s32 arg0, s8 arg1) {
     void *var_v1;
 
     temp_a3 = *pRoom;
-    var_v1 = D_800EAAD0;
+    var_v1 = gCutSpriteState;
     var_a2 = 0;
     if (temp_a3 != 0) {
         do {

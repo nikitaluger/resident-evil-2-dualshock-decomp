@@ -2,7 +2,7 @@ void VectorNormal(void *arg0, s32 *arg1);
 extern char gLightMatrix[];
 extern char gColorMatrix[];
 extern void *pRoom;
-extern s16 Cut_no;
+extern s16 gCutNo;
 
 void Light_set(u32 No, void *pLig, u8 *pRgb) {
     s32 normVec[3];
@@ -10,7 +10,7 @@ void Light_set(u32 No, void *pLig, u8 *pRgb) {
     s16 *pLm;
     s16 *pCm;
 
-    pLight = *(s8 **)((s8 *)pRoom + 0x2C) + Cut_no * 0x28;
+    pLight = *(s8 **)((s8 *)pRoom + 0x2C) + gCutNo * 0x28;
     pLm = (s16 *)(gLightMatrix + No * 6);
     pCm = (s16 *)(gColorMatrix + No * 2);
     VectorNormal(pLig, normVec);

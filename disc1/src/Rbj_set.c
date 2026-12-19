@@ -1,75 +1,87 @@
-typedef struct S18_Mid {
-    s32 off;
+typedef struct {
+    s32 entryOfs;
     u8 count;
-} S18_Mid;
-typedef struct S18_Top {
+} RBJ_DATA;
+
+typedef struct {
     u8 pad[0x60];
-    S18_Mid *mid;
-} S18_Top;
-typedef struct S18_Hit {
+    RBJ_DATA *pRbj;
+} ROOM_WORK_HEAD;
+
+typedef struct {
     u32 flags;
-    s32 unk4;
-} S18_Hit;
-typedef struct S18_Inner {
+    s32 data;
+} RBJ_HIT;
+
+typedef struct {
     s32 flags;
     u8 pad[0x190 - 4];
-    void *f190;
-    void *f194;
-} S18_Inner;
-typedef struct S18_G {
-    s32 f0;
-    u8 pad4[0x60];
-    s32 f64;
-    u8 pad68[0x214 - 0x68];
-    void *f214;
-    void *f218;
-    u8 pad21C[0x2A4 - 0x21C];
-    S18_Inner *arr[64];
-    u8 padArr[0x4CB4 - (0x2A4 + 64 * 4)];
-    s16 mode;
-} S18_G;
-extern S18_Top *pRoom;
-extern S18_G gSystemFlg;
+    void *pData;
+    void *pLink;
+} HIT_SLOT;
 
+typedef struct {
+    s32 System_flg;
+    u8 pad4[0x60];
+    s32 Status_flg;
+    u8 pad68[0x214 - 0x68];
+    void *pData;
+    void *pLink;
+    u8 pad21C[0x2A4 - 0x21C];
+    HIT_SLOT *slots[64];
+    u8 padArr[0x4CB4 - (0x2A4 + 64 * 4)];
+    s16 Mode;
+} GLOBAL_FLAGS;
+
+extern ROOM_WORK_HEAD *pRoom;
+extern GLOBAL_FLAGS gSystemFlg;
+
+/**
+ * Registers the current room's RBJ hit entries. Walks the RBJ record list and,
+ * for every entry flag bit that is set, stores a pointer to the hit record's
+ * data and to its linked data in the primary hit slots or the indexed slot
+ * table. Which flag bits are honoured depends on the system/status flags and
+ * on the game mode.
+ */
 void Rbj_set(void) {
-    S18_Mid *mid;
-    s32 *pEntry;
-    s32 *pEntry2;
-    S18_Hit *hit;
+    RBJ_DATA *pRbj;
+    s32 *pHitOfs;
+    s32 *pDataOfs;
+    RBJ_HIT *pHit;
     u32 flags;
-    void **pG214;
+    void **ppTarget;
     u8 count;
     u8 idx;
-    S18_Inner *inner;
-    S18_G *g;
-    S18_Inner **pArr;
+    HIT_SLOT *pSlot;
+    GLOBAL_FLAGS *g;
+    HIT_SLOT **pSlots;
 
-    mid = pRoom->mid;
+    pRbj = pRoom->pRbj;
     idx = 0;
-    if (mid != NULL) {
+    if (pRbj != NULL) {
         g = &gSystemFlg;
-        pG214 = &g->f214;
-        pArr = g->arr;
-        count = mid->count;
-        pEntry = (s32 *)((u8 *)mid + mid->off);
-        pEntry2 = pEntry + 1;
+        ppTarget = &g->pData;
+        pSlots = g->slots;
+        count = pRbj->count;
+        pHitOfs = (s32 *)((u8 *)pRbj + pRbj->entryOfs);
+        pDataOfs = pHitOfs + 1;
         do {
-            hit = (S18_Hit *)((u8 *)mid + *pEntry);
-            flags = hit->flags;
-            if (g->f0 & 0x01000000) {
-                switch (g->mode) {
+            pHit = (RBJ_HIT *)((u8 *)pRbj + *pHitOfs);
+            flags = pHit->flags;
+            if (g->System_flg & 0x01000000) {
+                switch (g->Mode) {
                 case 0:
                 case 3:
                     if (flags & 1) {
-                        *pG214 = (u8 *)hit + 4;
-                        pG214[1] = (u8 *)mid + *pEntry2;
+                        *ppTarget = (u8 *)pHit + 4;
+                        ppTarget[1] = (u8 *)pRbj + *pDataOfs;
                     }
                     break;
                 case 1:
                 case 2:
                     if (flags & 2) {
-                        g->f214 = (u8 *)hit + 4;
-                        g->f218 = (u8 *)mid + *pEntry2;
+                        g->pData = (u8 *)pHit + 4;
+                        g->pLink = (u8 *)pRbj + *pDataOfs;
                     }
                     break;
                 default:
@@ -77,33 +89,33 @@ void Rbj_set(void) {
                 }
                 idx++;
                 flags >>= 1;
-            } else if (g->f64 & 0x02000000) {
+            } else if (g->Status_flg & 0x02000000) {
                 if ((s32)flags < 0) {
-                    g->f214 = (u8 *)hit + 4;
-                    g->f218 = (u8 *)mid + *pEntry2;
+                    g->pData = (u8 *)pHit + 4;
+                    g->pLink = (u8 *)pRbj + *pDataOfs;
                 }
             } else {
                 if (flags & 1) {
-                    g->f214 = (u8 *)hit + 4;
-                    g->f218 = (u8 *)mid + *pEntry2;
+                    g->pData = (u8 *)pHit + 4;
+                    g->pLink = (u8 *)pRbj + *pDataOfs;
                 }
             }
             flags >>= 1;
             if (flags != 0) {
                 do {
                     if (flags & 1) {
-                        inner = pArr[idx];
-                        if (inner->flags & 1) {
-                            inner->f190 = (u8 *)hit + 4;
-                            pArr[idx]->f194 = (u8 *)mid + *pEntry2;
+                        pSlot = pSlots[idx];
+                        if (pSlot->flags & 1) {
+                            pSlot->pData = (u8 *)pHit + 4;
+                            pSlots[idx]->pLink = (u8 *)pRbj + *pDataOfs;
                         }
                     }
                     flags >>= 1;
                     idx++;
                 } while (flags != 0);
             }
-            pEntry2 += 2;
-            pEntry += 2;
+            pDataOfs += 2;
+            pHitOfs += 2;
             idx = 0;
         } while (--count != 0);
     }

@@ -20,27 +20,27 @@ s32 func_80069538();                                /* extern */
 M2C_UNK statusItemDisp();                            /* extern */
 M2C_UNK drawMenuStatusPrims();                            /* extern */
 M2C_UNK func_80073ED0();                            /* extern */
-M2C_UNK func_80074160(M2C_UNK);                     /* extern */
+M2C_UNK drawWindowFrame(M2C_UNK);                     /* extern */
 M2C_UNK drawStatusGaugePrims();                            /* extern */
 M2C_UNK drawItemListPanel();                            /* extern */
 M2C_UNK drawEquipSelectionSprites();                            /* extern */
 M2C_UNK statusDrawEcg(s32);                         /* extern */
-M2C_UNK func_80075C28(M2C_UNK);                     /* extern */
+M2C_UNK drawStatusItemPrim(M2C_UNK);                     /* extern */
 extern M2C_UNK D_800A9C9C;
-extern u8 D_800D5BF1;
+extern u8 gStatus_Sub_rtn0;
 extern u8 D_800D5C09;
 
 void func_80071E14(void) {
-    ((void (*)()) *(&D_800A9C9C + D_800D5BF1))();
+    ((void (*)()) *(&D_800A9C9C + gStatus_Sub_rtn0))();
     if (D_800D5C09 == 0) {
-        func_80075C28(1);
+        drawStatusItemPrim(1);
         drawItemListPanel();
         statusItemDisp();
         drawEquipSelectionSprites();
         statusDrawEcg(func_80069538());
         drawMenuStatusPrims();
         func_80073ED0();
-        func_80074160(0);
+        drawWindowFrame(0);
         drawStatusGaugePrims();
     }
 }

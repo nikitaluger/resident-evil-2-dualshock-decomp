@@ -3,7 +3,7 @@ void SsSndCrescendo(s32, s32);
 void SsSndDecrescendo(s32, s32);
 void func_8007E060(s32, s32);
 void func_8007E914(s32, s32);
-void func_8007E974(s32, s32);
+void resetSeqChannel(s32, s32);
 void updateSeqChannelVolume(s32, s32);
 void updateSpuVoices(void);
 extern s32 D_800D7658;
@@ -67,7 +67,7 @@ void updateSeqChannelStates(void) {
                                 func_8007E914(seqShift >> 16, voiceShift >> 16);
                             }
                             if (*(s32 *) (chanOffset + *chanBase + 0x98) & 4) {
-                                func_8007E974(seqShift >> 16, voiceShift >> 16);
+                                resetSeqChannel(seqShift >> 16, voiceShift >> 16);
                                 *(s32 *) (chanOffset + *chanBase + 0x98) = 0;
                             }
                             voiceShift += 0x10000;

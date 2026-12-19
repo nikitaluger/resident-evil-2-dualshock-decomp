@@ -25,14 +25,14 @@ typedef struct {
 
 extern unsigned short D_800D4B84;
 extern struct { int value; } gStatusFlags;
-extern unsigned char D_800CFBF8;
+extern unsigned char gPlayerWork;
 
 int func_80058DAC(SCE_TASK *pSce) {
     ENEMY_WORK *pEw;
 
     pEw = (ENEMY_WORK *) pSce->pWork;
     *(unsigned int *) &pEw->Routine_word = 0x1;
-    pEw->pEnemy_neck = (void *) &D_800CFBF8;
+    pEw->pEnemy_neck = (void *) &gPlayerWork;
     pEw->Neck_flg = 0;
     pEw->Type = (pEw->Type & 0xAFFF) | 0x400;
     gStatusFlags.value |= 0x10000000;

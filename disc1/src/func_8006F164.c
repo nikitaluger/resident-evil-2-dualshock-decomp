@@ -19,12 +19,12 @@ extern f32 m2c_fbits;
 M2C_UNK func_8006E120();                            /* extern */
 M2C_UNK func_8007526C();                            /* extern */
 extern M2C_UNK D_800A9B94;
-extern u8 D_800D5BF1;
-extern u8 D_800D5BF2;
+extern u8 gStatus_Sub_rtn0;
+extern u8 gStatus_Sub_rtn1;
 
 void func_8006F164(void) {
-    ((void (*)()) *(&D_800A9B94 + D_800D5BF1))();
-    if (D_800D5BF2 == 0) {
+    ((void (*)()) *(&D_800A9B94 + gStatus_Sub_rtn0))();
+    if (gStatus_Sub_rtn1 == 0) {
         func_8006E120();
     }
     func_8007526C();

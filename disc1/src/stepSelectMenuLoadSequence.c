@@ -4,7 +4,7 @@ void func_801C29B0(s32 arg0);
 u32 stepSelectMenuText(u32 arg0, u8 *arg1, u32 *arg2);
 extern u8 func_801C35D8[];
 extern u8 func_801C3630[];
-extern u8 func_801C3678[];
+extern u8 writeMemoryCardFile[];
 extern u32 D_801C3B60;
 struct S801C3B90 {
     u8 f40;
@@ -70,7 +70,7 @@ extern struct S801C3B50 {
         }
         break;
     case 7:
-        stepSelectMenuText(1, func_801C3678 + 0x1C + menuState->f784 * 210, &D_801C3B60);
+        stepSelectMenuText(1, writeMemoryCardFile + 0x1C + menuState->f784 * 210, &D_801C3B60);
         if (D_801C3B60 != 0) {
             menuState->f42 = 8;
         }

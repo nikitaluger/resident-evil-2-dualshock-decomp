@@ -65,7 +65,7 @@ typedef struct OmSub {
 } OmSub;
 
 extern u8 gStatusFlags[];
-extern u8  D_800CFBF8;
+extern u8  gPlayerWork;
 extern u8  gRoomObjects[];
 extern void * gRoomObjectsEnd[3];
 
@@ -147,7 +147,7 @@ void pl_mv09(Work2 *p) {
             }
         }
         if (p->pOn_om) {
-            Oma_push_out(&D_800CFBF8, p->pOn_om, p->Sc_id << 8, 0x30);
+            Oma_push_out(&gPlayerWork, p->pOn_om, p->Sc_id << 8, 0x30);
         }
         updateMotionSequence((u8 *)p, p->unk190, p->unk194, 0x200);
         if (p->unk10C < p->floorY && p->unk16B == 0) {
@@ -180,7 +180,7 @@ void pl_mv09(Work2 *p) {
         }
         p->nFloor = p->Pos_y / -1800;
         if (p->pOn_om) {
-            Oma_push_out(&D_800CFBF8, p->pOn_om, p->Sc_id << 8, 0x30);
+            Oma_push_out(&gPlayerWork, p->pOn_om, p->Sc_id << 8, 0x30);
         }
         p->state += updateMotionSequence((u8 *)p, p->unk190, p->unk194, 0x200);
         break;

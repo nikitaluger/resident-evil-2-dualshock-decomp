@@ -42,8 +42,8 @@ extern GLOBAL gGame;
 #define G gGame
 extern STATUS gStatus;
 #define St gStatus
-extern ITEM_DATA D_800A9E1C[];
-#define Item(id) D_800A9E1C[(id)]
+extern ITEM_DATA Item_info[];
+#define Item(id) Item_info[(id)]
 
 #define pInventory(i) (pG->SaveData.Item_work[(i)])
 #define pStorage(i) (pG->SaveData.Item_boxwork[(i)])
@@ -61,8 +61,8 @@ extern ITEM_DATA D_800A9E1C[];
 #define MESS_POS(x, y) ((x) | ((y) << 16))
 #define MessageSet(x, y, attr, no, stop) mojiSetMessage(MESS_POS(x, y), (attr), (no), (stop))
 
-extern LONG func_80069668(ULONG type);
-#define Search_item func_80069668
+extern LONG getEmptyItemSlot(ULONG type);
+#define Search_item getEmptyItemSlot
 extern VOID removeInventoryItem(VOID);
 #define Sort_item removeInventoryItem
 extern VOID shiftItemWork(ULONG type);

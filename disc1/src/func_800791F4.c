@@ -3,7 +3,7 @@ void func_800792EC();
 void func_80086084();
 s32 spuInitHardware();
 s32 func_80078FAC();
-extern s32 D_800AB238;
+extern s32 spuTransferLock;
 extern s32 gSpuKeyOnMirror;
 extern s32 D_800AB288;
 extern s32 D_800AB28C;
@@ -53,7 +53,7 @@ void func_800791F4(s32 arg0) {
     D_800AB6F0 = 0;
     D_800AB6F4 = 0;
     D_800AB288 = 0;
-    D_800AB238 = 0;
+    spuTransferLock = 0;
     gSpuKeyOnMirror = 0;
     gSpuKeyPendingFlag = 0;
     gSpuKeyOnDeferred = 0;

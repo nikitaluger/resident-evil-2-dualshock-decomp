@@ -11,10 +11,10 @@ typedef struct {
     short Num;
 } MEMBER_SET;
 
-void func_80055CB0(void *, unsigned int, int);
+void sceWorkSetParam(void *, unsigned int, int);
 
 int func_80055C00(SCE_TASK *pSce) {
-    func_80055CB0(pSce->pWork, (unsigned int) pSce->Data[1], (int) ((MEMBER_SET *) pSce->Data)->Num);
+    sceWorkSetParam(pSce->pWork, (unsigned int) pSce->Data[1], (int) ((MEMBER_SET *) pSce->Data)->Num);
     pSce->Data += 4;
     return 1;
 }

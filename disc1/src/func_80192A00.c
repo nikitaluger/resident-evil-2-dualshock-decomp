@@ -1,6 +1,6 @@
 extern s32 dieDemo;
 extern u8 gCbufId[];
-extern s32 D_800CC228;
+extern s32 gOtWork;
 extern s32 gSystemFlg;
 s16 SsVabTransCompleted(s16 arg0);
 s32 stageSoundEffect(s32 arg0, s32 arg1);
@@ -201,7 +201,7 @@ void func_80192A00(void) {
                             }
                         }
                         gte_stsxy2((u8 *)pPoly + 0x20);
-                        addPrimToList((s32 *)(D_800CC228 + 0x18), (s32 *)pPoly);
+                        addPrimToList((s32 *)(gOtWork + 0x18), (s32 *)pPoly);
                     }
                     pPoly++;
                 }

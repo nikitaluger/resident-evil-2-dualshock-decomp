@@ -23,7 +23,7 @@ typedef struct {
 } LIGHT_CUT_DATA;
 
 extern ROOM_HEADER *pRoom;
-extern s16 Cut_no;
+extern s16 gCutNo;
 
 /**
  * Sets GTE lighting matrices for a world position using the current room cut's light data.
@@ -37,7 +37,7 @@ void Gte_light(POSITION *pos) {
     s32 i;
     s32 atten;
 
-    pLight = (LIGHT_CUT_DATA *) ((s8 *) pRoom->pLight + Cut_no * 0x28);
+    pLight = (LIGHT_CUT_DATA *) ((s8 *) pRoom->pLight + gCutNo * 0x28);
     i = 0;
     do {
         if (pLight->Mode[i] == 0) {

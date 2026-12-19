@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK D_800123D4;
-extern M2C_UNK (*D_800B26FC)(M2C_UNK *, s32, u32);
+extern M2C_UNK (*gGpuPrintf)(M2C_UNK *, s32, u32);
 
 void func_8008F8A0(s32 arg0) {
-    D_800B26FC(&D_800123D4, (arg0 & 0x3F) * 0x10, (u32) (arg0 & 0xFFFF) >> 6);
+    gGpuPrintf(&D_800123D4, (arg0 & 0x3F) * 0x10, (u32) (arg0 & 0xFFFF) >> 6);
 }

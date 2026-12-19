@@ -1,6 +1,6 @@
 extern s32 dieDemo;
 extern u8 gCbufId[];
-extern s32 D_800CC228;
+extern s32 gOtWork;
 s32 Rnd(void);
 void addPrimToList(s32 *arg0, s32 *arg1);
 
@@ -95,7 +95,7 @@ void updateSpyScreenMesh(void) {
             gte_ldv0(&vec3);
             gte_rtps();
             gte_stsxy2((u8 *)poly + 0x2C);
-            addPrimToList((s32 *)(D_800CC228 + 0x14), (s32 *)poly);
+            addPrimToList((s32 *)(gOtWork + 0x14), (s32 *)poly);
             poly++;
         }
     }

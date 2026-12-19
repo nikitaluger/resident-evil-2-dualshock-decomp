@@ -54,9 +54,9 @@ extern s32 gStatusFlags;
 extern u8 D_800CFBF2;
 extern u8 gRodemTerminalState;
 extern u8 gRodemTerminalSubstep;
-extern s16 Cut_no[];
+extern s16 gCutNo[];
 extern u8 Common_flg[];
-extern ITEM_WORK D_800D4A3C[];
+extern ITEM_WORK Inventory[];
 extern u8 D_800E873C[];
 extern u8 gMessItemId;
 extern u8 D_800DFC1B;
@@ -169,9 +169,9 @@ void func_8003A9F4(void) {
                     if ((temp_s0[0] & 1) == 0) {
                         setFlagBit((s32) Common_flg, 0x46);
                         temp_v0 = findItemSlotById(0x35);
-                        D_800D4A3C[temp_v0].Id = 0;
-                        D_800D4A3C[temp_v0].Num = 0;
-                        D_800D4A3C[temp_v0].Size = 0;
+                        Inventory[temp_v0].Id = 0;
+                        Inventory[temp_v0].Num = 0;
+                        Inventory[temp_v0].Size = 0;
                         removeInventoryItem();
                         gRodemTerminalState = 6;
                     } else {
@@ -193,7 +193,7 @@ void func_8003A9F4(void) {
             }
             break;
         case 7:
-            temp_a0 = (u8 *) Cut_no;
+            temp_a0 = (u8 *) gCutNo;
             var_s2 = *(s16 *) temp_a0;
             if (((gStatusFlags & 0x40000000) == 0) || (Check_event_flg((s32) (temp_a0 + 0x214), 0x11) == 0)) {
                 D_800CFBF2 = 9;

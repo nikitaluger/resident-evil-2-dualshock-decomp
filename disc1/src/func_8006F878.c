@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 
 M2C_UNK stageSoundEffect(M2C_UNK, M2C_UNK);            /* extern */
 extern s32 gKeyTrigger;
-extern s8 D_800D5BF1;
+extern s8 gStatus_Sub_rtn0;
 
 void func_8006F878(void) {
     if (gKeyTrigger & 0x6000) {
         stageSoundEffect(0x04050000, 0);
-        D_800D5BF1 = 0;
+        gStatus_Sub_rtn0 = 0;
     }
 }

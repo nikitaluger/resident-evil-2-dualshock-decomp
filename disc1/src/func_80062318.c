@@ -4,7 +4,7 @@ struct S80011970 {
     s8 c;
 };
 extern struct S80011970 D_80011970;
-extern u8 D_800CFBF8[];
+extern u8 gPlayerWork[];
 void moveByFacingXZ(u8 *arg0, s32 arg1);
 s32 getTurnDirection(u8 *pEm, s32 Vec_x, s32 Vec_z, s16 Add_dir);
 void updateMotionVelocity(u8 *arg0, u8 *arg1, u8 *arg2, u32 arg3);
@@ -30,7 +30,7 @@ s32 __repair_phase_temp_v1_2;
     arg0[6] = 1;
     *(u8 *)(arg0 + 0x16A) = 0;
     *(s32 *)(arg0 + 0x14C) = temp_v1_2 + 0x70000;
-    temp_v0 = getTurnDirection(&D_800CFBF8[0], *(s32 *)(arg0 + 0x38), *(s32 *)(arg0 + 0x40), 1);
+    temp_v0 = getTurnDirection(&gPlayerWork[0], *(s32 *)(arg0 + 0x38), *(s32 *)(arg0 + 0x40), 1);
     *(s16 *)(arg0 + 0x15A) = (s16)(temp_v0 << 7);
     if ((temp_v0 << 0x17) == 0) {
         *(s16 *)(arg0 + 0x15A) = 0x80;

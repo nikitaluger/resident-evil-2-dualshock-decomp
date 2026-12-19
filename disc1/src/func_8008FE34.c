@@ -20,11 +20,11 @@ extern M2C_UNK D_8001243C;
 extern M2C_UNK D_80012458;
 extern M2C_UNK D_80012474;
 extern M2C_UNK D_80012480;
-extern M2C_UNK (*D_800B26FC)(M2C_UNK *, s16, s16, s16, s32);
+extern M2C_UNK (*gGpuPrintf)(M2C_UNK *, s16, s16, s16, s32);
 
 void func_8008FE34(void *arg0) {
-    D_800B26FC(&D_8001243C, M2C_FIELD(arg0, s16 *, 0), M2C_FIELD(arg0, s16 *, 2), M2C_FIELD(arg0, s16 *, 4), (s32) M2C_FIELD(arg0, s16 *, 6));
-    D_800B26FC(&D_80012458, M2C_FIELD(arg0, s16 *, 8), M2C_FIELD(arg0, s16 *, 0xA), M2C_FIELD(arg0, s16 *, 0xC), (s32) M2C_FIELD(arg0, s16 *, 0xE));
-    ((s32 (*)())D_800B26FC)(&D_80012474, (s16) M2C_FIELD(arg0, u8 *, 0x10));
-    ((s32 (*)())D_800B26FC)(&D_80012480, (s16) M2C_FIELD(arg0, u8 *, 0x11));
+    gGpuPrintf(&D_8001243C, M2C_FIELD(arg0, s16 *, 0), M2C_FIELD(arg0, s16 *, 2), M2C_FIELD(arg0, s16 *, 4), (s32) M2C_FIELD(arg0, s16 *, 6));
+    gGpuPrintf(&D_80012458, M2C_FIELD(arg0, s16 *, 8), M2C_FIELD(arg0, s16 *, 0xA), M2C_FIELD(arg0, s16 *, 0xC), (s32) M2C_FIELD(arg0, s16 *, 0xE));
+    ((s32 (*)())gGpuPrintf)(&D_80012474, (s16) M2C_FIELD(arg0, u8 *, 0x10));
+    ((s32 (*)())gGpuPrintf)(&D_80012480, (s16) M2C_FIELD(arg0, u8 *, 0x11));
 }

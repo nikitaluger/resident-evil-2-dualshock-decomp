@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_80014B40(void *, u16, M2C_UNK *, void *); /* extern */
 extern void *pDoor;
-extern M2C_UNK D_800D4DD8;
+extern M2C_UNK gDoorWork;
 extern M2C_UNK GsWSMATRIX;
 
 s32 func_80014BA4(void *arg0) {
@@ -30,7 +30,7 @@ s32 func_80014BA4(void *arg0) {
     s8 *pDwork;
 
     temp_a1 = M2C_FIELD(arg0, M2C_UNK **, 0x1C);
-    pDwork = (s8 *) &D_800D4DD8;
+    pDwork = (s8 *) &gDoorWork;
     temp_a0 = *((M2C_UNK *)(pDwork + (M2C_FIELD(temp_a1, u8 *, 1) * 4)));
     M2C_FIELD(temp_a0, u8 *, 8) = (u8) M2C_FIELD(temp_a1, u8 *, 2);
     M2C_FIELD(temp_a0, s16 *, 0x10E) = (s16) M2C_FIELD(temp_a1, u8 *, 3);

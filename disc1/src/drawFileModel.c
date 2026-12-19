@@ -15,7 +15,7 @@ extern s32 D_800AB1F4;
 extern s32 D_800AB1F8;
 extern s32 D_800AB1FC;
 extern u8 gCbufId[];
-extern u8 D_800D5BF2;
+extern u8 gStatus_Sub_rtn1;
 extern s8 gStatusSelBook;
 extern s16 D_800D5C1E;
 extern u16 D_800D5C20;
@@ -28,7 +28,7 @@ extern s32 GsWSMATRIX[];
  * out by no; type 1 draws the file card in slot no.
  */
 void drawFileModel(s32 *pOm, s32 type, s32 no) {
-    __typeof__(D_800D5BF2) mode;
+    __typeof__(gStatus_Sub_rtn1) mode;
     s32 matRot[8];
     s32 matDraw[8];
     s16 vecPos[4];
@@ -69,20 +69,20 @@ void drawFileModel(s32 *pOm, s32 type, s32 no) {
         pOm[0xA] = (vecPos[0] + D_800AB1F4);
         pOm[0xB] = (vecPos[1] + D_800AB1F8);
         pOm[0xC] = (vecPos[2] + D_800AB1FC);
-        do { do { mode = D_800D5BF2; } while (0); } while (0);
+        do { do { mode = gStatus_Sub_rtn1; } while (0); } while (0);
         if (mode == 8) {
             ((u16 *)pOm)[0x33] = ((u16 *)pOm)[0x33] + 0x26;
         }
-        if (D_800D5BF2 == 9) {
+        if (gStatus_Sub_rtn1 == 9) {
             ((u16 *)pOm)[0x33] = ((u16 *)pOm)[0x33] - 0x26;
         }
-        if (D_800D5BF2 == 0xB) {
+        if (gStatus_Sub_rtn1 == 0xB) {
             pOm[0xB] = pOm[0xB] + 0x26;
         }
-        if (D_800D5BF2 == 0xC) {
+        if (gStatus_Sub_rtn1 == 0xC) {
             pOm[0xB] = pOm[0xB] - 0x26;
         }
-        if ((u8)D_800D5BF2 < 9U) {
+        if ((u8)gStatus_Sub_rtn1 < 9U) {
             posX = pOm[0xA];
             if (posX >= 0) {
                 newX = posX - ((D_800D5C1E + 2) * 2);

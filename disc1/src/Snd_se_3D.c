@@ -31,7 +31,7 @@ typedef struct ROOM_WORK_PART
 } ROOM_WORK_PART;
 
 extern ROOM_WORK_PART* pRoom;          /* G.pRoom */
-extern SHORT Cut_no;                  /* G.SaveData.Cut_no: active camera cut */
+extern SHORT gCutNo;                  /* G.SaveData.gCutNo: active camera cut */
 extern UCHAR gSePanTbl[128];           /* direction/8 -> pan level */
 extern UCHAR gSeDistTbl[128];          /* distance -> attenuation */
 extern LONG gSeDist;                  /* clamped 3D distance */
@@ -61,7 +61,7 @@ VOID Snd_se_3D(VECTOR* pSrcPos, INT flg3d)
     register RCUT* pCut;
     VECTOR workPos;
 
-    pCut = &pRoom->pRcut[Cut_no];
+    pCut = &pRoom->pRcut[gCutNo];
     workPos.vx = abs(pCut->View_p[0] - pSrcPos->vx);
     workPos.vy = abs(pCut->View_p[1] - pSrcPos->vy);
     workPos.vz = abs(pCut->View_p[2] - pSrcPos->vz);

@@ -32,8 +32,8 @@ typedef struct {
     SAVE_DATA_ST SaveData;
 } GSt;
 
-extern GSt D_800CFBF8;
-#define G D_800CFBF8
+extern GSt gPlayerWork;
+#define G gPlayerWork
 extern u32 *D_800D7840;
 extern u32 *D_800D8CEC;
 extern u32 *D_800D7660;

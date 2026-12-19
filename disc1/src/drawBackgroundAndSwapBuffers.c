@@ -58,7 +58,7 @@ typedef struct MAIN
 typedef struct SAVE_DATA_PART
 {
     UCHAR pad[0x238];
-    SHORT Cut_no;
+    SHORT gCutNo;
 } SAVE_DATA_PART;
 typedef struct ROOM_WORK_PART
 {
@@ -148,7 +148,7 @@ VOID drawBackgroundAndSwapBuffers(VOID)
     updateSeRequests();
     func_80090A14((DRAWENV*)&Main.pDb->Draw);
     PutDispEnv((DISPENV*)&Main.pDb->Disp);
-    if (!StatFlag(STAT_BG_HOLD) && G.SaveData.Cut_no != G.Next_cut_no)
+    if (!StatFlag(STAT_BG_HOLD) && G.SaveData.gCutNo != G.Next_cut_no)
     {
         Main.Bg_chg_flg = BG_CHG_NEW_CUT;
     }

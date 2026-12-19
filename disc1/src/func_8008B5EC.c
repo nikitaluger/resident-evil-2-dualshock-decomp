@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK handleCdCommand(s32, u8 *);                   /* extern */
-M2C_UNK func_8008B8D8(s32, u8 *);                   /* extern */
+M2C_UNK cdCommandSequence(s32, u8 *);                   /* extern */
 M2C_UNK func_8008BA60(s32, u8 *);                   /* extern */
 M2C_UNK func_8008BC3C(u8 *);                        /* extern */
 extern u8 cdStatus;
@@ -42,7 +42,7 @@ void func_8008B5EC(s32 arg0, u8 *arg1) {
         handleCdCommand(var_s0 & 0xFF, arg1);
         break;
     case 0x20:
-        func_8008B8D8(var_s0 & 0xFF, arg1);
+        cdCommandSequence(var_s0 & 0xFF, arg1);
         break;
     default:
         func_8008BA60(var_s0 & 0xFF, arg1);

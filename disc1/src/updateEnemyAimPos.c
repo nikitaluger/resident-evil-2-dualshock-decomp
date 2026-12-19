@@ -28,7 +28,7 @@ extern s16 D_800A862A[];
 extern s16 D_800A862C[];
 extern s16 D_800A862E[];
 extern s32 gStatusFlags;
-extern s32 D_800CFBF8;
+extern s32 gPlayerWork;
 extern s32 Player_Pos_x[];
 typedef struct { s32 value; } __repair_global_s32;
 extern __repair_global_s32 Player_Pos_z;
@@ -86,6 +86,6 @@ void updateEnemyAimPos(EnemyAimWork *pEm) {
         dest[2] = Player_Pos_z.value;
     }
     updateEnemyRoot(pEm, dest, 0, 0);
-    pEm->pTrack = &D_800CFBF8;
+    pEm->pTrack = &gPlayerWork;
     pEm->aimDist = SquareRoot0(((pEm->worldX - pEm->aimX) * (pEm->worldX - pEm->aimX)) + ((pEm->worldZ - pEm->aimZ) * (pEm->worldZ - pEm->aimZ)));
 }

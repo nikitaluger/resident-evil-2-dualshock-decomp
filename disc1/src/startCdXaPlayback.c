@@ -55,7 +55,7 @@ typedef struct SAVE_DATA
 {
     SHORT Stage_no;
     USHORT pad;
-    SHORT Cut_no;
+    SHORT gCutNo;
 } SAVE_DATA;
 typedef struct GLOBAL
 {

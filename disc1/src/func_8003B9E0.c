@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 
 void DrawSync(s32 arg0);
 void Mapping_tim(void *arg0);
-void func_80076B60(s32 arg0, void *arg1, s32 arg2, s32 arg3);
+void Mapping_tmd(s32 arg0, void *arg1, s32 arg2, s32 arg3);
 s32 setPartsWork(void *arg0, s32 arg1);
 s32 linkPartsWork(void *arg0, s32 arg1, void *arg2, s32 arg3);
 extern u8 D_800CFBF0;
@@ -38,7 +38,7 @@ u32 func_8003B9E0(s8 *pEm, u32 pData, u8 Tpage, u8 Clut) {
     D_800CFBF0 = Tpage;
     do { Mapping_tim((void *)(pData + pOfs[3])); } while (0);
     DrawSync(0);
-    func_80076B60(1, M2C_FIELD(pEm, s32 **, 0x14), Tpage, Clut);
+    Mapping_tmd(1, M2C_FIELD(pEm, s32 **, 0x14), Tpage, Clut);
     pTmd_top = M2C_FIELD(pEm, s32 **, 0x14);
     M2C_FIELD(pEm, s32 **, 0x14) = pTmd_top + 3;
     M2C_FIELD(pEm, s32 **, 0x1C) = pTmd_top + 10;

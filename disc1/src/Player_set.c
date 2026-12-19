@@ -147,10 +147,10 @@ ULONG CdRead(ULONG fno, ULONG* buf, ULONG mode, UCHAR* name);
 VOID Mapping_tim(ULONG* pTim);
 VOID DrawSync(LONG mode);
 VOID mem_cpy(UCHAR* dst, UCHAR* src, INT n);
-VOID func_80076B60(LONG mode, ULONG* pTmd, LONG tpage, LONG clut);
+VOID Mapping_tmd(LONG mode, ULONG* pTmd, LONG tpage, LONG clut);
 ULONG setPartsWork(ENEMY_WORK* pEm, ULONG work_top);
 ULONG linkPartsWork(ENEMY_WORK* pEm, ULONG packet_top, ULONG* pKan_t_ptr, ULONG flg);
-ULONG func_80019024(ENEMY_WORK* pEm, ULONG mem_top);
+ULONG buildHeadParts(ENEMY_WORK* pEm, ULONG mem_top);
 ULONG func_80019440(ENEMY_WORK* pEm, ULONG mem_top);
 VOID Pl_weapon_chg(ENEMY_WORK* pEm);
 VOID func_80077708(VOID);
@@ -194,7 +194,7 @@ VOID Player_set(ENEMY_WORK* pEm)
     Mapping_tim((ULONG*)(Mem + pTbl->Tim_ofs));
     DrawSync(0);
     mem_cpy(Cd_top, Mem, pTbl->Tim_ofs);
-    func_80076B60(1, pEm->pTmd, 0x17, 1);
+    Mapping_tmd(1, pEm->pTmd, 0x17, 1);
     pTmd_top = pEm->pTmd;
     pEm->pTmd = pTmd_top + 3;
     pEm->pTmd2 = pTmd_top + 10;
@@ -210,7 +210,7 @@ VOID Player_set(ENEMY_WORK* pEm)
     Mem = (UCHAR*)linkPartsWork(pEm, PL_PACKET_BUF, pEm->pKan_t_ptr, 1);
     if (pEm->Id == PLD_0E)
     {
-        func_80019024(pEm, (ULONG)Jh_top);
+        buildHeadParts(pEm, (ULONG)Jh_top);
     }
     if (pEm->Id == PLD_0A)
     {

@@ -23,7 +23,7 @@ extern s32 gStatusFlags;
 extern s32 gStopFlags[];
 extern s8 D_800CFBF2;
 extern void *pPlayerEnemy;
-extern u16 Cut_no;
+extern u16 gCutNo;
 extern s32 updateTitleLogo;
 
 /* Death-demo work area (ovl_diedemo). The fade phase (dieDemoUpdate) and the
@@ -96,7 +96,7 @@ void initDieDemo(void) {
 
     (*(s32 *)((0 << 2) + (u8 *)gStopFlags)) |= 0x02000000;
     gStatusFlags |= 0x140;
-    D_800CFBF2 = (s8)Cut_no;
+    D_800CFBF2 = (s8)gCutNo;
     if ((gSystemFlg & 4) != 0) {
         startCdXaPlayback(1, 0);
         gStatusFlags |= 0x20;

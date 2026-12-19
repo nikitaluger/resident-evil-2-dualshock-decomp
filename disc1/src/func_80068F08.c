@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8002C1A0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-extern s8 D_800D5BF1;
+extern s8 gStatus_Sub_rtn0;
 
 void func_80068F08(void) {
     func_8002C1A0(0x200, 0x1800, 7, 1);
-    D_800D5BF1 = 1;
+    gStatus_Sub_rtn0 = 1;
 }

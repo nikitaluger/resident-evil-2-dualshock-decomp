@@ -23,7 +23,7 @@ M2C_UNK func_8019162C();                            /* extern */
 M2C_UNK func_80193424(M2C_UNK);                     /* extern */
 extern void *pRoom;
 extern s32 gSystemFlg;
-extern s16 Cut_no;
+extern s16 gCutNo;
 extern u8 D_800D5300;
 
 typedef struct {
@@ -66,7 +66,7 @@ void updateDieDemoSequence(void) {
     u16 frame;
     void *cutEntry;
 
-    cutEntry = (((Rec_func_80190FB0_D_800CE324 *) pRoom)->m2C) + (Cut_no * 0x28);
+    cutEntry = (((Rec_func_80190FB0_D_800CE324 *) pRoom)->m2C) + (gCutNo * 0x28);
     if (gSystemFlg & 0x100) {
         if ((u32) (dieDemo.m1B8 - 6) < 4U) {
             (((Rec_func_80190FB0_temp_s0 *) cutEntry)->mA) = 0xFFU;

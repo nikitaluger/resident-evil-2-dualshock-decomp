@@ -63,10 +63,15 @@ typedef struct ROOM_WORK {
 } ROOM_WORK;
 
 extern ROOM_WORK* pRoom;
-extern SHORT Cut_no;
-extern PSP* D_800EAAD0;
-extern TSPRT* D_800EA240[2];
+extern SHORT gCutNo;
+extern PSP* gCutSpriteState;
+extern TSPRT* gCutSprtPrims[2];
 
+/**
+ * Builds the sprite primitives for the current background cut. It reads the cut's sprite groups from
+ * pRoom->pRcut[gCutNo].pSp, marks the active sprite-state slots, and fills both primitive buffers with
+ * SPRT cells (screen position, texture page/CLUT, size) for every part of every group.
+ */
 void setupCutSprites(VOID)
 {
     register PSP* pSprite;
@@ -80,7 +85,7 @@ void setupCutSprites(VOID)
     register ULONG grp_cnt;
     register ULONG* pPrim;
 
-    pGrp = (GROUPWK*)pRoom->pRcut[Cut_no].pSp;
+    pGrp = (GROUPWK*)pRoom->pRcut[gCutNo].pSp;
 
     if (*(ULONG*)pGrp == 0xFFFFFFFF)
     {
@@ -91,7 +96,7 @@ void setupCutSprites(VOID)
     pRoom->nSprite = *(ULONG*)pGrp >> 16;
 
     idx = spr_cnt = pRoom->nSprite;
-    pSprite = D_800EAAD0;
+    pSprite = gCutSpriteState;
     do
     {
         pSprite->be_flg = 0;
@@ -131,12 +136,12 @@ void setupCutSprites(VOID)
                 pRec = (PARTSWK*)((UCHAR*)pRec + 8);
             }
 
-            pPrim = (ULONG*)&D_800EA240[0][idx].sprt;
+            pPrim = (ULONG*)&gCutSprtPrims[0][idx].sprt;
             pPrim[1] = 0x65808080;
             pPrim[2] = xy;
             pPrim[3] = uvc;
             pPrim[4] = wh;
-            pPrim = (ULONG*)&D_800EA240[1][idx].sprt;
+            pPrim = (ULONG*)&gCutSprtPrims[1][idx].sprt;
             pPrim[1] = 0x65808080;
             pPrim[2] = xy;
             pPrim[3] = uvc;

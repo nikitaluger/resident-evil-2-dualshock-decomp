@@ -17,13 +17,13 @@ typedef struct {
 } S_func_8002373C;
 
 s32 Rnd(void);
-s32 func_8001DC30(void);
+s32 updateEspCurrentAnim(void);
 extern S_func_8002373C *gEspCurrent;
 
 void func_8002373C(void) {
     s32 temp;
 
-    func_8001DC30();
+    updateEspCurrentAnim();
     gEspCurrent->f04 = (u16)(gEspCurrent->f04 + ((Rnd() % 5) << 9));
     gEspCurrent->f21 = (u8)(gEspCurrent->f21 + (Rnd() % 2));
     { u8 *tbl; tbl = (u8 *)gEspCurrent->f70 + gEspCurrent->f21 * 8; gEspCurrent->f20 = tbl[2]; }

@@ -57,7 +57,7 @@ typedef struct {
 
 extern TITLE_WORK gTitleWork;
 extern UCHAR gCbufId[];
-extern ULONG *D_800CC228;
+extern ULONG *gOtWork;
 extern SHORT D_800DFC1C;
 
 typedef struct {

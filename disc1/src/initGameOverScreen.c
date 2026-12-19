@@ -4,7 +4,7 @@ void func_80191B10(void);
 s32 bgSetMode(s32 arg0, s32 arg1, s32 *arg2);
 s32 func_8002C1A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_8002C2B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_8008DE04(s32 arg0, s32 arg1);
+void setGeomOffset(s32 arg0, s32 arg1);
 void func_800912AC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 initTitleSprites(void);
 extern u8 D_800CE5E1;
@@ -49,7 +49,7 @@ void initGameOverScreen(void) {
     u32 row;
     u32 rowOffset;
 
-    func_8008DE04(0xA0, 0x78);
+    setGeomOffset(0xA0, 0x78);
     D_800DFD57 = 1;
     gTitleBgY = -0x2E;
     gTitleBgCount = -1;

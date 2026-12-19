@@ -25,7 +25,7 @@ extern ESP_WORK *gEspCurrent;
 extern unsigned char D_800DF349;
 
 void stageSoundEffect(int, VECTOR *);
-void func_8001DC30(void);
+void updateEspCurrentAnim(void);
 
 void func_8001E154(void) {
     unsigned int bits;
@@ -43,5 +43,5 @@ void func_8001E154(void) {
         stageSoundEffect((int) bits, &vec);
         D_800DF349 = 1;
     }
-    func_8001DC30();
+    updateEspCurrentAnim();
 }

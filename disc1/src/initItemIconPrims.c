@@ -3,10 +3,10 @@ extern u8 D_800AB19D[];
 extern u8 D_800AB19E[];
 extern u8 D_800AB19F[];
 extern s8 D_800CBC28;
-extern s16 D_800D7834;
-extern s16 D_800D783E;
-extern s16 D_800DCBA4;
-extern s16 D_800DCBA6;
+extern s16 Item_icon_w;
+extern s16 Item_icon_h;
+extern s16 Item_icon_x;
+extern s16 Item_icon_y;
 
 s32 getTPage(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 getClut(s32 arg0, s32 arg1);
@@ -105,10 +105,10 @@ loop3i:
             goto loop3i;
         }
         } while (base_b1 != 0);
-        D_800DCBA4 = 0x10;
-        D_800DCBA6 = 0xA;
-        D_800D7834 = 0x70;
-        D_800D783E = 0x48;
+        Item_icon_x = 0x10;
+        Item_icon_y = 0xA;
+        Item_icon_w = 0x70;
+        Item_icon_h = 0x48;
         D_800CBC28 = 0;
     }
 }

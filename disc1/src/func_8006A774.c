@@ -25,10 +25,10 @@ M2C_UNK drawItemListPanel();                            /* extern */
 M2C_UNK drawEquipSelectionSprites();                            /* extern */
 M2C_UNK statusDrawEcg(s32);                         /* extern */
 extern M2C_UNK D_800A9AAC;
-extern u8 D_800D5BF1;
+extern u8 gStatus_Sub_rtn0;
 
 void func_8006A774(void) {
-    ((void (*)()) *(&D_800A9AAC + D_800D5BF1))();
+    ((void (*)()) *(&D_800A9AAC + gStatus_Sub_rtn0))();
     drawItemListPanel();
     statusItemDisp();
     drawEquipSelectionSprites();

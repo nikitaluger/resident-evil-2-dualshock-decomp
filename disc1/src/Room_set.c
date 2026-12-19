@@ -107,7 +107,7 @@ typedef struct SAVE_DATA
     UCHAR pad2[0x234 - 0xD8];
     SHORT Stage_no;
     SHORT Room_no;
-    SHORT Cut_no;
+    SHORT gCutNo;
     UCHAR pad3[0x244 - 0x23A];
     SHORT Change_player;
     UCHAR pad4[0x444 - 0x246];
@@ -335,7 +335,7 @@ VOID Room_set(VOID)
         (pG->pRoom)->pOmodel[i].Tmd_adr = (ULONG*)((INT)(pG->pRoom)->pOmodel[i].Tmd_adr + (INT)pG->pRoom);
     }
 
-    func_8002C7AC((INT)pG->SaveData.Cut_no);
+    func_8002C7AC((INT)pG->SaveData.gCutNo);
     Esp_init_R();
     Snd_sys_room_set();
     Sce_model_init();

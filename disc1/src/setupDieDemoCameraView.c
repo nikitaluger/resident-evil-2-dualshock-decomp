@@ -38,7 +38,7 @@ typedef struct {
 
 extern UnkD800CE324 *pRoom;
 extern UnkD800CFD90 *D_800CFD90;
-extern s16 Cut_no;
+extern s16 gCutNo;
 extern s32 dieDemo[];
 extern s32 D_8019388C;
 
@@ -48,7 +48,7 @@ void setupDieDemoCameraView(void) {
     s32 tmp;
     s32 tmp2;
 
-    p = &pRoom->unk2C[Cut_no];
+    p = &pRoom->unk2C[gCutNo];
     q = D_800CFD90;
 
     p->f1C = dieDemo[0x73] + 0x1F4;

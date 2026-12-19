@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 
 s32 getTurnDirection(M2C_UNK *, s32, s32, M2C_UNK);    /* extern */
 s32 angleRemaining(void *, s16, M2C_UNK);            /* extern */
-extern M2C_UNK D_800CFBF8;
+extern M2C_UNK gPlayerWork;
 extern s16 Player_Cdir_y;
 
 void func_80062248(void *arg0) {
     s32 temp_v0;
 
     if (M2C_FIELD(arg0, u8 *, 6) == 0) {
-        temp_v0 = getTurnDirection(&D_800CFBF8, M2C_FIELD(arg0, s32 *, 0x38), M2C_FIELD(arg0, s32 *, 0x40), 1);
+        temp_v0 = getTurnDirection(&gPlayerWork, M2C_FIELD(arg0, s32 *, 0x38), M2C_FIELD(arg0, s32 *, 0x40), 1);
         M2C_FIELD(arg0, u16 *, 0x15A) = (u16) (temp_v0 * 0x60);
         if ((temp_v0 * 0x600000) == 0) {
             M2C_FIELD(arg0, u16 *, 0x15A) = 0x60U;

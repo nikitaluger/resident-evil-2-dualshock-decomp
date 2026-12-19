@@ -1,6 +1,6 @@
 extern u8 *D_800CFE14[];
 extern u8 gRoomObjects[];
-extern u8 *D_800D4DD8[];
+extern u8 *gDoorWork[];
 
 u32 func_80055904(u8 *pSce) {
     u8 Kind;
@@ -31,7 +31,7 @@ u32 func_80055904(u8 *pSce) {
         *(u8 **)(pSce + 0x154) = gRoomObjects + Idx * 0x1F8;
         break;
     case 5:
-        *(u8 **)(pSce + 0x154) = D_800D4DD8[Idx];
+        *(u8 **)(pSce + 0x154) = gDoorWork[Idx];
         break;
     }
     return 1;

@@ -31,12 +31,12 @@ u8 *func_800872A8(s32 arg0, u8 *arg1);
 /* func_8007C638 matched byte-identically; it reads a packed byte stream and returns a scaled value. */
 s32 func_8007C638(s32 arg0, s16 arg1);
 
-/* func_80086A90 matched byte-identically: table base D_800ACD0C, flags pointer D_800ACD08.
- * D_800ACD08 must point to volatile s32, or reorg moves the flags store into the jump delay slot. */
-extern volatile s32 *D_800ACD08;
-extern s32 D_800ACD0C[];
+/* func_80086A90 matched byte-identically: table base dmaChannelHandlers, flags pointer pDmaIrqControl.
+ * pDmaIrqControl must point to volatile s32, or reorg moves the flags store into the jump delay slot. */
+extern volatile s32 *pDmaIrqControl;
+extern s32 dmaChannelHandlers[];
 
-/* Same reorg rule as D_800ACD08: the store stays before jr $ra only through a
+/* Same reorg rule as pDmaIrqControl: the store stays before jr $ra only through a
  * volatile pointer (func_80079160 matched byte-identically this way). */
 extern volatile s32 *D_800AB230;
 

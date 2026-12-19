@@ -12,10 +12,10 @@ typedef struct {
 extern ESP_WORK *gEspCurrent;
 
 int Rnd(void);
-void func_8001DD2C(void);
+void updateEspCurrentAnimRand(void);
 
 void func_8001FECC(void) {
-    func_8001DD2C();
+    updateEspCurrentAnimRand();
     if (gEspCurrent->Type == 4) {
         gEspCurrent->Padd0 = 2;
         gEspCurrent->Padd1 = (short) (Rnd() % 8 + 2);

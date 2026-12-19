@@ -1,4 +1,4 @@
-s32 func_80090298(void);
+s32 getDebugPrintLevel(void);
 s32 biosA0Printf(s32 *arg0, u32 arg1);
 extern s32 D_800126C0;
 extern s32 D_800126CC;
@@ -12,13 +12,13 @@ s32 func_800932D8(u32 *arg0, u32 *arg1) {
         return -1;
     }
     arg1[0] = *arg0++;
-    if (func_80090298() == 2) {
+    if (getDebugPrintLevel() == 2) {
         biosA0Printf(&D_800126C0, 0x10);
     }
-    if (func_80090298() == 2) {
+    if (getDebugPrintLevel() == 2) {
         biosA0Printf(&D_800126CC, arg1[0]);
     }
-    if (func_80090298() == 2) {
+    if (getDebugPrintLevel() == 2) {
         biosA0Printf(&D_800126D8, (u32) arg0);
     }
     if (arg1[0] & 8) {

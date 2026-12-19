@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001DC30();                            /* extern */
+M2C_UNK updateEspCurrentAnim();                            /* extern */
 extern void *gEspCurrent;
 
 void func_8001DF50(void) {
@@ -27,5 +27,5 @@ void func_8001DF50(void) {
         M2C_FIELD(gEspCurrent, u8 *, 3) = (u8) (temp_v0 - 1);
         return;
     }
-    func_8001DC30();
+    updateEspCurrentAnim();
 }

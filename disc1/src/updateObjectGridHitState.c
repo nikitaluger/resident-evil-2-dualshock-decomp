@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 Hit_ck_point4(void *arg0, s32 arg1);
-s32 func_8002D244(void *arg0, void *arg1, s32 arg2, s32 arg3);
+s32 sortTmdGt4(void *arg0, void *arg1, s32 arg2, s32 arg3);
 void func_8002F29C(void *arg0, u32 arg1, u32 arg2);
 extern u8 D_8009DCA0[][2];
 extern u8 D_8009DCC0[];
@@ -41,7 +41,7 @@ void updateObjectGridHitState(void *arg0, s32 arg1) {
     u16 *A0;
 
     D0 = M2C_FIELD(arg0, s16 *, 0x76);
-    func_8002D244((void *)M2C_FIELD(arg0, s32 *, 0x1C), (void *)(M2C_FIELD(arg0, s32 *, 0x20) + gCbufId * 0x34), M2C_FIELD(arg0, s32 *, 0x7C), arg1);
+    sortTmdGt4((void *)M2C_FIELD(arg0, s32 *, 0x1C), (void *)(M2C_FIELD(arg0, s32 *, 0x20) + gCbufId * 0x34), M2C_FIELD(arg0, s32 *, 0x7C), arg1);
 
     D0 = (D0 & 0xFFF) >> 10;
     switch (D0) {

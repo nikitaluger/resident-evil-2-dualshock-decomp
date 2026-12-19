@@ -187,7 +187,7 @@ typedef struct TRANS
 typedef struct SAVE_DATA_PART
 {
     UCHAR pad[0x238];
-    SHORT Cut_no;
+    SHORT gCutNo;
 } SAVE_DATA_PART;
 typedef struct GLOBAL
 {
@@ -265,7 +265,7 @@ VOID EspDrawEffects(VOID)
     prim_offset <<= 10;
     pP_limit = (POLY_FT4*)((ULONG)&Trans.Prim_poly_ft4[0][384] + prim_offset);
 
-    view_r = (G.pRoom)->Cut[G.SaveData.Cut_no].ViewR;
+    view_r = (G.pRoom)->Cut[G.SaveData.gCutNo].ViewR;
     Proj = FOCAL_PIXELS(view_r);
 
     pCcut = G.Cccut;
@@ -335,7 +335,7 @@ loop_start:
                 Vec.vx = (LONG)pEff->Pos_x;
                 Vec.vy = (LONG)pEff->Pos_y;
                 Vec.vz = (LONG)pEff->Pos_z;
-                if (checkMirrorCutPlane((G.pRoom)->pRcut + G.SaveData.Cut_no, G.Mirror_flg, (VECTOR*)&Vec) != 0)
+                if (checkMirrorCutPlane((G.pRoom)->pRcut + G.SaveData.gCutNo, G.Mirror_flg, (VECTOR*)&Vec) != 0)
                 {
                     CompM(&GsMWSMATRIX, &workm2, &m);
                     gte_SetRotTransMatrix(&m);
@@ -375,7 +375,7 @@ loop_start:
             Vec.vx = (LONG)pEff->Pos_x;
             Vec.vy = (LONG)pEff->Pos_y;
             Vec.vz = (LONG)pEff->Pos_z;
-            if (checkMirrorCutPlane((G.pRoom)->pRcut + G.SaveData.Cut_no, G.Mirror_flg, (VECTOR*)&Vec) != 0)
+            if (checkMirrorCutPlane((G.pRoom)->pRcut + G.SaveData.gCutNo, G.Mirror_flg, (VECTOR*)&Vec) != 0)
             {
                 gte_SetRotTransMatrix((MATRIX*)&GsMWSMATRIX);
                 drawEspEffectSprites(pP, pEff, D1, nSpr, Proj, pOt, D0, D2);

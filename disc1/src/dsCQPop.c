@@ -1,5 +1,5 @@
 extern s8 gDsQueue[];
-extern s32 D_800C3E78[];
+extern s32 gDsQueueHead[];
 extern s32 gDsQueueCurrent;
 
 void dsCQPop(void) {
@@ -12,7 +12,7 @@ void dsCQPop(void) {
     u8 *var_v1;
     u8 *temp_v0;
 
-    base = D_800C3E78;
+    base = gDsQueueHead;
     count_ptr = base + 2;
     entries_base = (u8 *)base - 0xC0;
     temp_a2 = *(s32 *)(gDsQueue + (*base * 0x18));
@@ -20,7 +20,7 @@ void dsCQPop(void) {
 loop_1:
     if (*count_ptr > 0) {
         var_a0 = 3;
-        temp_v0 = (void *)((D_800C3E78[0] * 0x18) + (s32)entries_base);
+        temp_v0 = (void *)((gDsQueueHead[0] * 0x18) + (s32)entries_base);
         var_v1 = (void *)((3) + (s32)temp_v0);
         *(s32 *)temp_v0 = 0;
         *(u8 *)(temp_v0 + 4) = 0;
@@ -41,5 +41,5 @@ loop_1:
             goto loop_1;
         }
     }
-    gDsQueueCurrent = D_800C3E78[0];
+    gDsQueueCurrent = gDsQueueHead[0];
 }

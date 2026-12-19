@@ -18,7 +18,7 @@ typedef struct {
 extern u8 gCbufId;
 extern LINE_SCR D_800DFD68;
 
-void func_8008FC1C(void *pMove, s16 *rect, s32 a, s32 b);
+void buildSpritePrim(void *pMove, s16 *rect, s32 a, s32 b);
 
 void func_8002AC94(s32 Line_no, s32 Slide_ofs, s32 Copy_ofs, s32 Draw_ofs) {
     DR_MOVE *pMove;
@@ -44,7 +44,7 @@ void func_8002AC94(s32 Line_no, s32 Slide_ofs, s32 Copy_ofs, s32 Draw_ofs) {
         } else {
             Rect.y = D0 + Copy_ofs;
         }
-        func_8008FC1C(pMove, (s16 *)&Rect, 0, D0);
+        buildSpritePrim(pMove, (s16 *)&Rect, 0, D0);
         if (Copy_ofs < 0) {
             pMove->tag = (pMove->tag & 0xFF000000) | (*pLine->pOt & 0xFFFFFF);
             *pLine->pOt = (*pLine->pOt & 0xFF000000) | ((u32)pMove & 0xFFFFFF);

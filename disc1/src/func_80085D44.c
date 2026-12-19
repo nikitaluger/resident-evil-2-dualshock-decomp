@@ -4,7 +4,7 @@ u16 func_80078FF4();
 extern u16 spuTransferAddr;
 extern s32 gSpuAddrShift;
 extern s32 D_800AB250;
-extern s32 D_800AB254;
+extern s32 spuTransferSaved;
 
 u32 func_80085D44(s32 arg0, u32 arg1) {
     s32 temp_s0;
@@ -17,7 +17,7 @@ u32 func_80085D44(s32 arg0, u32 arg1) {
     temp_s0 = spuTransferAddr << gSpuAddrShift;
     func_80078EBC(arg0, var_s1);
     spuTransferAddr = func_80078FF4(-1, temp_s0 + var_s1);
-    if (D_800AB254 == 0) {
+    if (spuTransferSaved == 0) {
         D_800AB250 = 0;
     }
     return var_s1;

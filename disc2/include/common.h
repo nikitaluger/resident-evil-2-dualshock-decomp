@@ -105,3 +105,24 @@ typedef struct ScaRect {
 typedef ScaRect S_func_8004C858_arg2;
 
 #define empty_barrier() __asm__ volatile ("")
+
+/* Psy-Q GTE register-pinned helper macros ported from Disc 1 context. */
+#define gte_getflg_t0(v) ({ register s32 _t asm("$8"); __asm__ volatile ("cfc2 %0, $31" : "=r" (_t)); (v) = _t; })
+#define gte_getflg_v1(v) ({ register s32 _t asm("$3"); __asm__ volatile ("cfc2 %0, $31" : "=r" (_t)); (v) = _t; })
+#define gte_getotz(v) __asm__ volatile ("mfc2 %0, $7" : "=r" (v))
+#define gte_getsz0(v) __asm__ volatile ("mfc2 %0, $19" : "=r" (v))
+#define gte_ldarg_t0(p, a) ({ register void *_t asm("$8"); _t = (a); (p) = _t; })
+#define gte_ldarg_t1(p, a) ({ register void *_t asm("$9"); _t = (a); (p) = _t; })
+#define gte_ldarg_t2(p, a) ({ register s32 *_t asm("$10"); _t = (s32 *) (a); (p) = _t; })
+#define gte_ldarg_t3(v, a) ({ register s32 _t asm("$11"); _t = (a); (v) = _t; })
+#define gte_move_v0_a2(v, r) ({ register void *_t asm("$2"); register void *_s asm("$6"); _s = (r); __asm__ volatile ("addu $v0, $a2, $zero" : "=r" (_t) : "r" (_s)); (v) = _t; })
+#define gte_stlvnl_a1(r) ({ register s32 *_t asm("$5"); _t = (r); __asm__ volatile ("swc2 $25, 0(%0)\n\tswc2 $26, 4(%0)\n\tswc2 $27, 8(%0)" : "=r" (_t) : "0" (_t)); (r) = _t; })
+#define gte_stsv_a2(r) ({ register void *_t asm("$6"); _t = (r); __asm__ volatile ("mfc2 $t0, $9\n\tmfc2 $t1, $10\n\tmfc2 $t2, $11\n\tsh $t0, 0(%0)\n\tsh $t1, 2(%0)\n\tsh $t2, 4(%0)" : "=r" (_t) : "0" (_t) : "$8", "$9", "$10"); (r) = _t; })
+#define gte_trans_decl_a1(type, p) register type *p asm("$5")
+#define gte_trans_decl_t1(p) register s32 p asm("$9")
+#define gte_trans_decl_t2(p) register s32 p asm("$10")
+#define gte_trans_decl_t3(p) register s32 p asm("$11")
+#define gte_trans_decl_v0(type, p) register type *p asm("$2")
+#define gte_trans_move_v0_a1(v, r) ({ register void *_t asm("$2"); register void *_s asm("$5"); _s = (r); __asm__ volatile ("addu $v0, $a1, $zero" : "=r" (_t) : "r" (_s) : "memory"); (v) = _t; })
+
+#define gte_decl_u32_t0(p) register u32 p asm("$8")

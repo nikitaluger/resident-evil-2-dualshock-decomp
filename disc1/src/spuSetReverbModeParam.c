@@ -8,9 +8,9 @@ extern s32 revWorkAreaStart;
 extern s32 revWorkAreaStartTbl[];
 extern struct rev_param_entry revParamTbl[];
 extern SpuReverbAttr revAttr;
-extern s32 func_8007940C(unsigned);
+extern s32 spuCheckAddressInUse(unsigned);
 extern void SpuSetReverbAttrRegs(struct rev_param_entry *);
-extern s32 func_800784C4(s32);
+extern s32 spuClearReverbWorkArea(s32);
 extern s32 func_80078FAC(s32, u32, s32);
 #define SPUR(field) (spuRegs->field)
 #define SPUW(field, val) spuRegs->field = (val)
@@ -98,7 +98,7 @@ s32 spuSetReverbModeParam(SpuReverbAttr* attr) {
             clearWorkArea = 1;
         }
         if (mode >= SPU_REV_MODE_MAX ||
-            func_8007940C(revWorkAreaStartTbl[mode])) {
+            spuCheckAddressInUse(revWorkAreaStartTbl[mode])) {
             return -1;
         }
         setMode = 1;
@@ -193,7 +193,7 @@ s32 spuSetReverbModeParam(SpuReverbAttr* attr) {
         SpuSetReverbAttrRegs(&entry);
     }
     if (clearWorkArea) {
-        func_800784C4(revAttr.mode);
+        spuClearReverbWorkArea(revAttr.mode);
     }
     if (setMode) {
         func_80078FAC(SPU_RXX_REV_WA_START_ADDR, revWorkAreaStart, 0);

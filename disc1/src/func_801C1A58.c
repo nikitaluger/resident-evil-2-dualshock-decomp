@@ -1,6 +1,6 @@
 void RotMatrix(void *arg0, void *arg1);
 void setLookAtViewMatrix(void *arg0, void *arg1);
-void func_8008DE04(s32 arg0, s32 arg1);
+void setGeomOffset(s32 arg0, s32 arg1);
 void setGeomScreen(s32 arg0);
 void func_80027434(void *arg0, void *arg1, s32 arg2, void *arg3);
 extern u8 func_801C3B50[];
@@ -17,7 +17,7 @@ void func_801C1A58(u8 *arg0, u8 *arg1) {
     RotMatrix(arg0 + 0x74, arg0 + 0x24);
     temp_a1 = func_801C3B50 + 0x18;
     setLookAtViewMatrix(temp_a1 + 4, temp_a1 + 0x14);
-    func_8008DE04(0xA0, 0x78);
+    setGeomOffset(0xA0, 0x78);
     setGeomScreen(0x12C);
     var_s2 = *(u8 *)(arg0 + 0x107);
     loop_0: {

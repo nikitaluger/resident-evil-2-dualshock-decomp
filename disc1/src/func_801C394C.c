@@ -1,8 +1,8 @@
-void func_80098884(void *, s32, s32);
-void func_80098854(char *, char *);
-void *func_800959D4(char *, void *);
+void biosMemset(void *, s32, s32);
+void biosStrcpy(char *, char *);
+void *installFirstfileHook(char *, void *);
 void *func_80095824(void *);
-extern char D_801BFD0C[];
+extern char gMemoryCardPath[];
 
 typedef struct { char b[6]; } U6;
 typedef struct { char name[0x16]; } Entry;
@@ -27,16 +27,16 @@ void func_801C394C(s32 arg0, List *arg1, char *arg2) {
     u32 i;
     char *p;
 
-    tmp = D_801BFD0C;
+    tmp = gMemoryCardPath;
     *(U6 *)filename = *(U6 *)tmp;
-    func_80098884(filename + 6, 0, 0x1A);
-    func_80098854(filename + 5, arg2);
+    biosMemset(filename + 6, 0, 0x1A);
+    biosStrcpy(filename + 5, arg2);
     filename[2] += arg0;
     arg1->count = 0;
     arg1->total = 0;
-    if (func_800959D4(filename, &entry) == &entry) {
+    if (installFirstfileHook(filename, &entry) == &entry) {
         do {
-            func_80098854(arg1->entries[arg1->count].name, entry.name);
+            biosStrcpy(arg1->entries[arg1->count].name, entry.name);
             arg1->sizes[arg1->count] = entry.size;
             arg1->total += entry.size;
             arg1->count++;

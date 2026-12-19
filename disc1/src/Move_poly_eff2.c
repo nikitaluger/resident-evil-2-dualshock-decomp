@@ -13,7 +13,7 @@ void RotMatrix(u8 *, u16 *);
 extern u8 D_800C4348[];
 extern s8 D_800C434A;
 extern s32 Player_Pos_x;
-extern s32 D_800CFC34;
+extern s32 Player_Pos_y;
 extern s32 Player_Pos_z;
 extern u16 Player_Cdir_y;
 extern u16 D_800DCE30[];
@@ -113,7 +113,7 @@ block_6:
     pt[0] = (u16) Player_Pos_x;
     pMat = mat;
     var_s0_2 = (u16 *) ((s8 *) var_s3 + 0x1C);
-    pt[1] = D_800CFC34 - 0x7D0;
+    pt[1] = Player_Pos_y - 0x7D0;
     pt[2] = (u16) Player_Pos_z;
     __repair_rows_: {
         var_s4 -= 1;

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 func_8002CBC4();
 s32 func_8002CD24();
-s32 func_80076B60();
+s32 Mapping_tmd();
 extern s32 gRodemBufPtr;
 extern s32 D_800CE54C;
 extern char gRoomObjects[];
@@ -31,7 +31,7 @@ void func_80035710(s32 arg0, s32 arg1) {
     temp_s1 = (arg0 * 0x1F8) + gRoomObjects;
     if (D_800CE54C != arg1) {
         D_800CE54C = arg1;
-        func_80076B60(1, arg1, M2C_FIELD(temp_s1, u8 *, 0x104), M2C_FIELD(temp_s1, u8 *, 0x105));
+        Mapping_tmd(1, arg1, M2C_FIELD(temp_s1, u8 *, 0x104), M2C_FIELD(temp_s1, u8 *, 0x105));
     }
     temp_s0 = temp_s1 + 0x10;
     M2C_FIELD(temp_s1, s32 *, 0x14) = (s32) (arg1 + 0xC);

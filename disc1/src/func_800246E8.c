@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 espSpawn();
-s32 func_8001DC30();
+s32 updateEspCurrentAnim();
 extern char gEspSlots[];
 extern void *gEspCurrent;
 
@@ -27,7 +27,7 @@ void func_800246E8(void) {
     void *temp_v1_2;
     
 
-    func_8001DC30();
+    updateEspCurrentAnim();
     M2C_FIELD(gEspCurrent, s16 *, 0x46) = 0x800;
     M2C_FIELD(gEspCurrent, s16 *, 0x48) = 0x82;
     temp_v1 = espSpawn((M2C_FIELD(gEspCurrent, u8 *, 0x1C) << 0x18) | (M2C_FIELD(gEspCurrent, u8 *, 0x1E) << 0x10) | M2C_FIELD(gEspCurrent, u16 *, 0x3A), M2C_FIELD(gEspCurrent, s16 *, 0x22), M2C_FIELD(gEspCurrent, s32 *, 0x6C), gEspCurrent + 0x2C) & 0xFF;

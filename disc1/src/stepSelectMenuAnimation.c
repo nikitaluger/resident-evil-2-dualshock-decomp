@@ -1,5 +1,5 @@
 extern s32 D_800CFE14;
-extern u8 D_801C4317[];
+extern u8 gSelectMenuFlags[];
 s32 rsin(s32 arg0);
 s32 rcos(s32 arg0);
 
@@ -30,7 +30,7 @@ void stepSelectMenuAnimation(void) {
                 *(u32 *)(entry + 0x17A) = 0;
                 *(u32 *)(entry + 0x17E) = 0;
             }
-            menuFlags = D_801C4317;
+            menuFlags = gSelectMenuFlags;
             *menuFlags &= 0xFE;
         } else {
             if ((angleX >= 0xC00U) && (targetX == 0)) {

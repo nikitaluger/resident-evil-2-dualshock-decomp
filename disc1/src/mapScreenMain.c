@@ -8,7 +8,7 @@ void func_8006E120(void);
 s32 getRoomBgmId(u32 arg0, u32 room);
 void func_8007526C(void);
 extern u8 gStatus;
-extern u8 D_800D5BF2;
+extern u8 gStatus_Sub_rtn1;
 extern u8 D_800D5C06;
 extern u8 gGame[];
 extern s32 gSystemFlg[];
@@ -56,7 +56,7 @@ void mapScreenMain(void) {
     pBF0 = &gStatus;
     pCC = gGame;
     D_800D5C06 = 0;
-    switch (D_800D5BF2) {
+    switch (gStatus_Sub_rtn1) {
     case 0:
         temp_a1 = getRoomBgmId(D_800D481C, D_800D481E);
         *(pBF0 + 0x1A) = temp_a1;

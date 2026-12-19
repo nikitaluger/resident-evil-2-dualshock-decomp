@@ -15,7 +15,7 @@ extern void *pRoom;
 extern s32 Player_Pos_x;
 extern s32 Player_Pos_z;
 extern s16 Player_Cdir_y;
-extern s16 Cut_no;
+extern s16 gCutNo;
 extern u8 Plight_cnt[2];
 extern u8 Plight_col_gb[2];
 extern u8 Plight_bak[];
@@ -35,7 +35,7 @@ void Gun_light_set(void) {
     u8 *temp_s1;
     Scratch02C *scratch;
 
-    temp_s1 = (u8 *)M2C_FIELD(pRoom, s32 *, 0x2C) + (Cut_no * 0x28);
+    temp_s1 = (u8 *)M2C_FIELD(pRoom, s32 *, 0x2C) + (gCutNo * 0x28);
     mem_cpy(&Plight_bak[0], temp_s1, 0x28);
     temp_s1[3] = 0;
     *(s16 *)(temp_s1 + 0x26) = 1;

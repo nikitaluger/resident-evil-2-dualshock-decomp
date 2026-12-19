@@ -128,8 +128,8 @@ void func_801C0674(void);
 void initSelectMenuSprites(void);
 void func_801BFDF0(void);
 void func_801BFDCC(ENEMY_WORK *);
-UCHAR *func_801C0378(ENEMY_WORK *, UCHAR *, UCHAR, UCHAR);
-void func_801C0854(ENEMY_WORK *, s32);
+UCHAR *initSelectPlayerModel(ENEMY_WORK *, UCHAR *, UCHAR, UCHAR);
+void initSelectMenuEntry(ENEMY_WORK *, s32);
 void func_801C16E4(ENEMY_WORK *);
 void func_8002C1A0(s32, s32, s32, s32);
 
@@ -188,14 +188,14 @@ VOID initSelectMenu(VOID)
     for (k = 0; k < 4; k++)
     {
         pWk->Cursor_no = k;
-        pWk->pHeap = func_801C0378(pG->pEnemy[k], pWk->pHeap, 5 + k * 2, k * 2);
+        pWk->pHeap = initSelectPlayerModel(pG->pEnemy[k], pWk->pHeap, 5 + k * 2, k * 2);
     }
 
     Select_wk.pHeap = (UCHAR *)(Select_wk.pMoji = (void *)Select_wk.pHeap) + 0x20C0;
 
     for (k = 0; k < 4; k++)
     {
-        func_801C0854(pG->pEnemy[k], k);
+        initSelectMenuEntry(pG->pEnemy[k], k);
         func_801C16E4(pG->pEnemy[k]);
     }
 

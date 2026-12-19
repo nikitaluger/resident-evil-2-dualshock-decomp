@@ -17,16 +17,16 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK D_800125FC;
-extern void *D_800B26F8;
-extern M2C_UNK (*D_800B26FC)(M2C_UNK *, s32 *, M2C_UNK);
-extern u8 D_800B2702;
+extern void *pGpuJumpTable;
+extern M2C_UNK (*gGpuPrintf)(M2C_UNK *, s32 *, M2C_UNK);
+extern u8 gDebugPrintLevel;
 extern M2C_UNK D_800B27BC;
 
 s32 * func_800908A8(s32 *arg0, M2C_UNK arg1) {
-    if ((u8) D_800B2702 >= 2U) {
-        D_800B26FC(&D_800125FC, arg0, arg1);
+    if ((u8) gDebugPrintLevel >= 2U) {
+        gGpuPrintf(&D_800125FC, arg0, arg1);
     }
-    M2C_FIELD(D_800B26F8, M2C_UNK (**)(s32 *, M2C_UNK), 0x2C)(arg0, arg1);
+    M2C_FIELD(pGpuJumpTable, M2C_UNK (**)(s32 *, M2C_UNK), 0x2C)(arg0, arg1);
     *arg0 = (s32) &D_800B27BC & 0xFFFFFF;
     return arg0;
 }

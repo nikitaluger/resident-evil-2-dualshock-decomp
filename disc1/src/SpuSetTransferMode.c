@@ -1,4 +1,4 @@
-extern s32 D_800AB238;
+extern s32 spuTransferLock;
 extern s32 D_800AB288;
 
 void SpuSetTransferMode(s32 arg0) {
@@ -16,5 +16,5 @@ void SpuSetTransferMode(s32 arg0) {
         break;
     }
     D_800AB288 = arg0;
-    D_800AB238 = var_v0;
+    spuTransferLock = var_v0;
 }

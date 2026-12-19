@@ -30,7 +30,7 @@ extern u8 D_800AD23F;
 extern u8 D_800AD240;
 extern s32 cdMode;
 extern s32 cdPhase;
-extern s32 D_800AD25C;
+extern s32 cdSubPhase;
 extern s32 D_800AD260;
 extern s32 cdWaitTimer;
 extern s32 D_800AD27C;
@@ -40,7 +40,7 @@ extern s32 D_800C3F10;
 
 void func_8008BDD0(void) {
     biosA0Printf(&D_800122F8);
-    biosA0Printf(&D_80012318, cdMode, cdPhase, D_800AD25C);
+    biosA0Printf(&D_80012318, cdMode, cdPhase, cdSubPhase);
     biosA0Printf(&D_80012334, (s32) cdStatus, (s32) cdStatusDetail, (s32) D_800AD23E, (s32) D_800AD23F, (s32) D_800AD240);
     biosA0Printf(&D_8001235C, D_800AD260);
     biosA0Printf(&D_80012374, cdWaitTimer, D_800AD27C);

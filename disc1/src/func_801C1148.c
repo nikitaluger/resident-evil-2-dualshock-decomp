@@ -23,13 +23,13 @@ M2C_UNK func_80059514();                            /* extern */
 M2C_UNK func_8005B2E4(M2C_UNK, M2C_UNK);            /* extern */
 extern u8 D_800CFC00;
 extern s8 D_800DFD57;
-extern s8 D_801C4314;
+extern s8 gSelectMenuState;
 extern M2C_UNK func_801C2B0C;
 
 void func_801C1148(void) {
     func_8005B2E4(0x1E, 0x18);
     func_80059514();
-    D_800CFC00 = *((s8 *)((s8 *)&func_801C2B0C + 0x86 + (D_801C4314 * 0x14)));
+    D_800CFC00 = *((s8 *)((s8 *)&func_801C2B0C + 0x86 + (gSelectMenuState * 0x14)));
     bgSetMode(2, 0);
     bgSetMode(1, 0);
     D_800DFD57 = 0;

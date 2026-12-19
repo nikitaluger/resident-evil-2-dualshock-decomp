@@ -1,4 +1,4 @@
-/* identical to func_80095B70 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
+/* identical to firstfileHook in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 struct device_table {
     char *dt_string; int dt_type; int dt_bsize; char *dt_desc;
     int (*dt_init)(); int (*dt_open)(); int (*dt_strategy)(); int (*dt_close)();
@@ -8,7 +8,7 @@ struct device_table {
 };
 struct DIRENTRY;
 extern int func_800987FC(char *, char *);
-extern struct DIRENTRY *func_80095C74(char *, struct DIRENTRY *);
+extern struct DIRENTRY *deviceFirstfile(char *, struct DIRENTRY *);
 extern int (*D_800C4030)();
 extern signed char D_800C4038;
 #define DEVTAB (*(struct device_table **)0x150)

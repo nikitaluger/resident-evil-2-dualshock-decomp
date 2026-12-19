@@ -5,9 +5,9 @@ typedef struct {
 } GLOBAL;
 
 extern GLOBAL pRoom;
-extern void *D_800EAAD0;
+extern void *gCutSpriteState;
 
 void Psp_init0(void) {
-    D_800EAAD0 = pRoom.pFree_work;
+    gCutSpriteState = pRoom.pFree_work;
     pRoom.pFree_work = pRoom.pFree_work + (u32) (*(u8 *) ((s8 *) pRoom.pRoom + 7)) * 4;
 }

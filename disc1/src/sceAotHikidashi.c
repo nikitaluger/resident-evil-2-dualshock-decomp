@@ -16,7 +16,7 @@ typedef struct OBJ_MODEL_WORK { ULONG Be_flg; UCHAR pad[500]; } OBJ_MODEL_WORK;
 typedef struct SAVE_DATA_PART
 {
     UCHAR pad0[0x238];
-    SHORT Cut_no;
+    SHORT gCutNo;
     SHORT Room_no_old;
     SHORT Cut_no_old;
     UCHAR pad1[0x44C - 0x23E];
@@ -183,7 +183,7 @@ VOID sceAotHikidashi(VOID)
         G.Status_flg |= STAT_STATUS_SCREEN;
         Game.Doordemo_flg = DOORDEMO_WAIT;
         func_8002C7AC(pG->SaveData.Cut_no_old);
-        pG->SaveData.Cut_no = pG->SaveData.Cut_no_old;
+        pG->SaveData.gCutNo = pG->SaveData.Cut_no_old;
         G.Status_flg |= STAT_CAM_LOCK;
         pG->Get_item_id = Moji.Mess_item = pItem_dat->iItem;
         pG->Front_func_rtn--;

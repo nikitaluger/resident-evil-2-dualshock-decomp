@@ -53,8 +53,8 @@ extern GLOBAL_S gGame;
 #define G gGame
 extern STATUS_S gStatus;
 #define St gStatus
-extern ITEM_DATA D_800A9E1C[101];
-#define Item_data_tbl D_800A9E1C
+extern ITEM_DATA Item_info[101];
+#define Item_data_tbl Item_info
 extern SHORT D_800AADF8[18][2];
 #define N_pos D_800AADF8
 #define ST_NUM_SPRT ((SPRT*)0x80199600)

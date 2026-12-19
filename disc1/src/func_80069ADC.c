@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK setItemWork(u32, s32, M2C_UNK, M2C_UNK);  /* extern */
-u32 func_80069668(M2C_UNK);                         /* extern */
+u32 getEmptyItemSlot(M2C_UNK);                         /* extern */
 M2C_UNK shiftItemWork(M2C_UNK);                     /* extern */
 M2C_UNK statusLoadItemIcon(s32, s32);                    /* extern */
 
@@ -26,7 +26,7 @@ void func_80069ADC(s32 arg0, M2C_UNK arg1, s32 arg2) {
     s32 var_a1;
     u32 temp_s0;
 
-    temp_s0 = func_80069668(0);
+    temp_s0 = getEmptyItemSlot(0);
     if (arg0 != 0x13) {
         if ((u32) (arg0 - 0xE) < 6U) {
             shiftItemWork(1);

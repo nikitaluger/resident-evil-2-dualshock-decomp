@@ -31,7 +31,7 @@ extern u8 D_800D46B2;
 extern M2C_UNK D_800D46B3;
 extern u8 D_800D46BD;
 extern u16 D_800D46BE;
-extern u16 Cut_no;
+extern u16 gCutNo;
 extern u8 D_800D5BF8;
 extern u8 D_800D5BFA;
 extern u8 D_800DFD56;
@@ -49,7 +49,7 @@ void func_801C348C(void) {
     if (M2C_FIELD(&D_800D46B3, s32 *, 5) & 2) {
         gSystemFlg |= 0x40;
     }
-    D_800CFBF2 = (s8) Cut_no;
+    D_800CFBF2 = (s8) gCutNo;
     setSoundOutputMode(D_800D46AD);
     D_800D5BFA = M2C_FIELD(&D_800D46B3, u8 *, 9);
     D_800D5BF8 = D_800D46BD;

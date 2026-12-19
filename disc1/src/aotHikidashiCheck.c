@@ -19,7 +19,7 @@ typedef struct SAVE_DATA_PART
     UCHAR pad0[0x234];
     SHORT Stage_no;
     SHORT Room_no;
-    SHORT Cut_no;
+    SHORT gCutNo;
     SHORT Room_no_old;
     SHORT Cut_no_old;
     UCHAR pad1[0x2D4 - 0x23E];
@@ -115,7 +115,7 @@ ULONG aotHikidashiCheck(VOID* pAot)
     register ULONG* Flg_addr;                   // taken-items flag table for the current stage
     SCE_ITEM_DATA* pItem;                       // item AOT data inside the drawer
 
-    if (!G.Front_func && !G.Player.Damage_cnt && !StatFlag(STAT_STATUS_SCREEN | STAT_PL_BUSY) && G.Next_cut_no == G.SaveData.Cut_no)
+    if (!G.Front_func && !G.Player.Damage_cnt && !StatFlag(STAT_STATUS_SCREEN | STAT_PL_BUSY) && G.Next_cut_no == G.SaveData.gCutNo)
     {
         // Item_flg (stages 0 to 3) or Item_flg2 (stage 4 and later) records the items already taken
         if (G.SaveData.Stage_no >= STAGE_5)

@@ -35,7 +35,7 @@ typedef struct
     UCHAR pad1[0xE4-0xC5];
     ULONG Weapon_mugen;
     UCHAR pad2[0x238-0xE8];
-    USHORT Cut_no;
+    USHORT gCutNo;
     UCHAR pad3[0x24C-0x23A];
     ULONG Scenario_flg[8];
     UCHAR pad4[0x2D4-0x26C];
@@ -192,8 +192,8 @@ VOID statusScreenMain(VOID)
     } while (i < 0x14);
 
     D_800DCBCC = (G.pRoom)->pLight;
-    D_800D4E00 = (UCHAR)G.SaveData.Cut_no;
-    G.SaveData.Cut_no = 0;
+    D_800D4E00 = (UCHAR)G.SaveData.gCutNo;
+    G.SaveData.gCutNo = 0;
     G.Next_cut_no = 0;
     (G.pRoom)->pLight = &D_800A93A8;
 

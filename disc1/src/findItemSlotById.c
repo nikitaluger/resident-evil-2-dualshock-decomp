@@ -5,7 +5,7 @@ typedef struct {
     unsigned char pad;
 } ITEM_WORK;
 
-extern ITEM_WORK D_800D4A3C[];
+extern ITEM_WORK Inventory[];
 extern unsigned char D_800D46AC[];
 
 int findItemSlotById(unsigned int id) {
@@ -13,7 +13,7 @@ int findItemSlotById(unsigned int id) {
 
     ctr = 0;
     do {
-        if (D_800D4A3C[ctr].Id == id) {
+        if (Inventory[ctr].Id == id) {
             return (int) ctr;
         }
         ctr++;

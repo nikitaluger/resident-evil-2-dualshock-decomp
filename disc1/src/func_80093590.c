@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80090298(void); /* matched callee */
-M2C_UNK func_80098884(void *, M2C_UNK, M2C_UNK);    /* extern */
+s32 getDebugPrintLevel(void); /* matched callee */
+M2C_UNK biosMemset(void *, M2C_UNK, M2C_UNK);    /* extern */
 M2C_UNK biosA0Printf();              /* extern */
 extern M2C_UNK D_8001276C;
 extern M2C_UNK D_80012774;
@@ -42,7 +42,7 @@ s32 func_80093590(void *arg0, void *arg1) {
     s32 temp_v0;
     u32 temp_v1;
 
-    func_80098884(arg1, 0, 0x78);
+    biosMemset(arg1, 0, 0x78);
     temp_v0 = M2C_FIELD(arg0, s32 *, 0);
     temp_v1 = temp_v0 & 0xFDFFFFFF;
     M2C_FIELD(arg1, s32 *, 0) = temp_v0;
@@ -50,7 +50,7 @@ s32 func_80093590(void *arg0, void *arg1) {
     case 0x20000304:
     case 0x20020304:
     {
-        if (func_80090298() == 2) {
+        if (getDebugPrintLevel() == 2) {
             biosA0Printf(&D_8001276C);
         }
         M2C_FIELD(arg1, u8 *, 4) = (u8) M2C_FIELD(arg0, u8 *, 4);
@@ -73,7 +73,7 @@ s32 func_80093590(void *arg0, void *arg1) {
     case 0x30000406:
     case 0x30020406:
     {
-        if (func_80090298() == 2) {
+        if (getDebugPrintLevel() == 2) {
             biosA0Printf(&D_80012774);
         }
         M2C_FIELD(arg1, u8 *, 4) = (u8) M2C_FIELD(arg0, u8 *, 4);
@@ -96,7 +96,7 @@ s32 func_80093590(void *arg0, void *arg1) {
     case 0x24000507:
     case 0x24020507:
     {
-        if (func_80090298() == 2) {
+        if (getDebugPrintLevel() == 2) {
             biosA0Printf(&D_8001277C);
         }
         M2C_FIELD(arg1, u16 *, 0x14) = (u16) M2C_FIELD(arg0, u16 *, 0xA);
@@ -118,7 +118,7 @@ s32 func_80093590(void *arg0, void *arg1) {
     case 0x34000609:
     case 0x34020609:
     {
-        if (func_80090298() == 2) {
+        if (getDebugPrintLevel() == 2) {
             biosA0Printf(&D_80012784);
         }
         M2C_FIELD(arg1, u16 *, 0x14) = (u16) M2C_FIELD(arg0, u16 *, 0xA);
@@ -140,7 +140,7 @@ s32 func_80093590(void *arg0, void *arg1) {
     case 0x21010304:
     case 0x21030304:
     {
-        if (func_80090298() == 2) {
+        if (getDebugPrintLevel() == 2) {
             biosA0Printf(&D_8001278C);
         }
         M2C_FIELD(arg1, u8 *, 4) = (u8) M2C_FIELD(arg0, u8 *, 4);
@@ -160,7 +160,7 @@ s32 func_80093590(void *arg0, void *arg1) {
     case 0x31010506:
     case 0x31030506:
     {
-        if (func_80090298() == 2) {
+        if (getDebugPrintLevel() == 2) {
             biosA0Printf(&D_80012790);
         }
         M2C_FIELD(arg1, u8 *, 4) = (u8) M2C_FIELD(arg0, u8 *, 4);
@@ -180,7 +180,7 @@ s32 func_80093590(void *arg0, void *arg1) {
     case 0x25010607:
     case 0x25030607:
     {
-        if (func_80090298() == 2) {
+        if (getDebugPrintLevel() == 2) {
             biosA0Printf(&D_80012794);
         }
         M2C_FIELD(arg1, u16 *, 0x14) = (u16) M2C_FIELD(arg0, u16 *, 0xA);
@@ -208,7 +208,7 @@ s32 func_80093590(void *arg0, void *arg1) {
     case 0x35010809:
     case 0x35030809:
     {
-        if (func_80090298() == 2) {
+        if (getDebugPrintLevel() == 2) {
             biosA0Printf(&D_8001279C);
         }
         M2C_FIELD(arg1, u16 *, 0x14) = (u16) M2C_FIELD(arg0, u16 *, 0xA);
@@ -236,7 +236,7 @@ s32 func_80093590(void *arg0, void *arg1) {
     case 0x28000405:
     case 0x28020405:
     {
-        if (func_80090298() == 2) {
+        if (getDebugPrintLevel() == 2) {
             biosA0Printf(&D_800127A4);
         }
         M2C_FIELD(arg1, u8 *, 4) = (u8) M2C_FIELD(arg0, u8 *, 4);
@@ -264,7 +264,7 @@ s32 func_80093590(void *arg0, void *arg1) {
     case 0x38000508:
     case 0x38020508:
     {
-        if (func_80090298() == 2) {
+        if (getDebugPrintLevel() == 2) {
             biosA0Printf(&D_800127AC);
         }
         M2C_FIELD(arg1, u8 *, 4) = (u8) M2C_FIELD(arg0, u8 *, 4);
@@ -292,7 +292,7 @@ s32 func_80093590(void *arg0, void *arg1) {
     case 0x2C000709:
     case 0x2C020709:
     {
-        if (func_80090298() == 2) {
+        if (getDebugPrintLevel() == 2) {
             biosA0Printf(&D_800127B4);
         }
         M2C_FIELD(arg1, u16 *, 0x14) = (u16) M2C_FIELD(arg0, u16 *, 0xA);
@@ -318,7 +318,7 @@ s32 func_80093590(void *arg0, void *arg1) {
     case 0x3C00080C:
     case 0x3C02080C:
     {
-        if (func_80090298() == 2) {
+        if (getDebugPrintLevel() == 2) {
             biosA0Printf(&D_800127BC);
         }
         M2C_FIELD(arg1, u16 *, 0x14) = (u16) M2C_FIELD(arg0, u16 *, 0xA);
@@ -344,7 +344,7 @@ s32 func_80093590(void *arg0, void *arg1) {
     case 0x29010305:
     case 0x29030305:
     {
-        if (func_80090298() == 2) {
+        if (getDebugPrintLevel() == 2) {
             biosA0Printf(&D_800127C4);
         }
         M2C_FIELD(arg1, u8 *, 4) = (u8) M2C_FIELD(arg0, u8 *, 4);
@@ -368,7 +368,7 @@ s32 func_80093590(void *arg0, void *arg1) {
     case 0x39010608:
     case 0x39030608:
     {
-        if (func_80090298() == 2) {
+        if (getDebugPrintLevel() == 2) {
             biosA0Printf(&D_800127C8);
         }
         M2C_FIELD(arg1, u8 *, 4) = (u8) M2C_FIELD(arg0, u8 *, 4);
@@ -392,7 +392,7 @@ s32 func_80093590(void *arg0, void *arg1) {
     case 0x2D010709:
     case 0x2D030709:
     {
-        if (func_80090298() == 2) {
+        if (getDebugPrintLevel() == 2) {
             biosA0Printf(&D_800127CC);
         }
         M2C_FIELD(arg1, u16 *, 0x14) = (u16) M2C_FIELD(arg0, u16 *, 0xA);
@@ -426,7 +426,7 @@ s32 func_80093590(void *arg0, void *arg1) {
     case 0x3D010A0C:
     case 0x3D030A0C:
     {
-        if (func_80090298() == 2) {
+        if (getDebugPrintLevel() == 2) {
             biosA0Printf(&D_800127D4);
         }
         M2C_FIELD(arg1, u16 *, 0x14) = (u16) M2C_FIELD(arg0, u16 *, 0xA);

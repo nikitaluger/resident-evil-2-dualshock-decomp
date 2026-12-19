@@ -21,12 +21,12 @@ typedef struct {
 } S_D_800AA1A0;
 
 extern struct S_D_800D5BF0 gStatus;
-extern vu8 D_800D5BF1;
+extern vu8 gStatus_Sub_rtn0;
 extern vu8 D_800D5C16;
 extern vu8 D_800D5C17;
 extern struct S_D_800AA1A0 D_800AA1A0[];
 extern struct S_D_800CFBD8 gStatusFlags;
-extern u8 D_800D4A3C[];
+extern u8 Inventory[];
 extern u8 gItemSlotSize[];
 
 s32 Check_event_flg(s32 arg0, u32 arg1);
@@ -57,7 +57,7 @@ void itemStatusScreenMain(void) {
 
     pStatus = &gStatus;
     pStatus->f0 = 1;
-    D_800D5BF1 = 3;
+    gStatus_Sub_rtn0 = 3;
     D_800D5C16 = 0;
     D_800D5C17 = 0;
     pFlags = &gStatusFlags;
@@ -100,7 +100,7 @@ void itemStatusScreenMain(void) {
         drawMenuStatusPrims();
         func_80073ED0();
         drawStatusGaugePrims();
-        func_800693D0(0x10, 0xAF, 2, D_800D4A3C[pStatus->fC * 4]);
+        func_800693D0(0x10, 0xAF, 2, Inventory[pStatus->fC * 4]);
         drawItemListCursor(gItemSlotSize[pStatus->fC * 4]);
     }
 if (func_8002C350(0) == 0) goto __repair_rows;

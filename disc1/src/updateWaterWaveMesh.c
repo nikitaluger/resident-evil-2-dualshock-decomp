@@ -1,6 +1,6 @@
 extern s32 dieDemo;
 extern u8 gCbufId[];
-extern s32 D_800CC228;
+extern s32 gOtWork;
 s32 rsin(s32 arg0);
 void addPrimToList(s32 *arg0, s32 *arg1);
 
@@ -126,7 +126,7 @@ void updateWaterWaveMesh(void) {
                 color8 = 0;
             }
             poly->r3 = color8;
-            addPrimToList((s32 *)(D_800CC228 + 0x14), (s32 *)poly);
+            addPrimToList((s32 *)(gOtWork + 0x14), (s32 *)poly);
             poly++;
         }
     }

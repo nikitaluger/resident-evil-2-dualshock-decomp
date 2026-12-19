@@ -213,7 +213,7 @@ extern SHORT D_800DCBA2;
 #define Add_dir D_800C3B2C
 #define In_water_flg D_800C3B34
 LONG scaCheckFloor();
-VOID func_8007746C(LONG* pPos, SHORT* pDir, MATRIX* pM, SVECTOR* Add_dir);
+VOID calcRotationAngles(LONG* pPos, SHORT* pDir, MATRIX* pM, SVECTOR* Add_dir);
 /**
  * Updates a falling/tipping object model: advances its slide, tilt, drop, water contact, and bounce
  * until it settles on the ground.
@@ -354,5 +354,5 @@ VOID updateObjectModelFall(OBJ_MODEL_WORK* pOm)
         pOm->Routine_0 = OM_FALL_IDLE;
     }
 
-    func_8007746C(&pOm->Pos_x, &pOm->Cdir_x, (MATRIX*)pOm->M, &Add_dir);
+    calcRotationAngles(&pOm->Pos_x, &pOm->Cdir_x, (MATRIX*)pOm->M, &Add_dir);
 }

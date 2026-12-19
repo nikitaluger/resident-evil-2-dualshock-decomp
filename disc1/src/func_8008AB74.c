@@ -21,7 +21,7 @@ void func_8008BD1C(void); /* matched callee */
 M2C_UNK func_8008BCBC();                            /* extern */
 M2C_UNK func_8008C8D8(M2C_UNK *, s32);              /* extern */
 extern M2C_UNK gDsQueue;
-extern s32 D_800C3E78;
+extern s32 gDsQueueHead;
 extern s32 gDsQueueCurrent;
 extern s32 gDsQueueCount;
 
@@ -36,7 +36,7 @@ void func_8008AB74(void) {
     var_a0 = &gDsQueue;
     gDsQueueCount = 0;
     gDsQueueCurrent = 0;
-    D_800C3E78 = 0;
+    gDsQueueHead = 0;
     do {
         var_v1 = 3;
         var_v0 = (s8 *) var_a0 + 3;

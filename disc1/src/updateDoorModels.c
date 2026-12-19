@@ -66,14 +66,14 @@ typedef struct {
 typedef ULONG DOOR_PACKET_HALF[0x1400];
 
 extern DOOR* pDoor;
-extern DOOR_WORK* D_800D4DD8[10];
+extern DOOR_WORK* gDoorWork[10];
 extern GLOBAL_MIN gGame;
 extern MATRIX D_8009A490;
 extern MATRIX D_8009A470;
 
 #define G gGame
 #define pDoor pDoor
-#define pDwork D_800D4DD8
+#define pDwork gDoorWork
 #define D_LIGHTMATRIX D_8009A470
 #define D_COLORMATRIX D_8009A490
 

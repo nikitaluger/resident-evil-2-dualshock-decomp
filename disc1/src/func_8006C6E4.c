@@ -251,15 +251,15 @@ VOID func_800693D0(LONG x, LONG y, ULONG at, ULONG id);
 VOID file_moji_load(VOID);
 VOID func_8006D550(ULONG type);
 VOID func_80074014(ULONG type);
-VOID func_80074160(ULONG type);
+VOID drawWindowFrame(ULONG type);
 VOID func_80075DC4(VOID);
 VOID func_80075E98(VOID);
 VOID initFilePagePrims(VOID);
 VOID drawFilePageNavigation(VOID);
-VOID func_80076498(VOID);
+VOID drawFileBook(VOID);
 VOID mem_cpy(VOID* p, VOID* q, LONG r);
 VOID Mapping_tim(ULONG* pTim_Adr);
-ULONG func_80076B60(ULONG Mode, ULONG* pTmd_adr, ULONG Ctp, ULONG Ccl);
+ULONG Mapping_tmd(ULONG Mode, ULONG* pTmd_adr, ULONG Ctp, ULONG Ccl);
 
 VOID func_8006C6E4(VOID)
 {
@@ -292,10 +292,10 @@ VOID func_8006C6E4(VOID)
         Mapping_tim((ULONG*)ST_LOAD_BUF);
 
         mem_cpy(ST_TMD_A, (ST_LOAD_BUF + 0x4E20), 1612);
-        func_80076B60(1, (ULONG*)ST_TMD_A, 0x17, 9);
+        Mapping_tmd(1, (ULONG*)ST_TMD_A, 0x17, 9);
 
         mem_cpy(ST_TMD_B, (ST_LOAD_BUF + 0x546C), 140);
-        func_80076B60(1, (ULONG*)ST_TMD_B, 0x17, 9);
+        Mapping_tmd(1, (ULONG*)ST_TMD_B, 0x17, 9);
 
         i = 3;
         while (i)
@@ -378,7 +378,7 @@ VOID func_8006C6E4(VOID)
         pSt->Frame_pos_y -= (pSt->Sub_rtn2 + 2) * 2;
         pSt->Sub_pos_x -= 6;
         func_80075E98();
-        func_80076498();
+        drawFileBook();
         break;
     case FILE_STEP_CLOSE:
         if (pSt->Sub_rtn2++ >= 12)
@@ -391,7 +391,7 @@ VOID func_8006C6E4(VOID)
         pSt->Frame_pos_y += 13;
         pSt->Sub_pos_x += 6;
         func_80075E98();
-        func_80076498();
+        drawFileBook();
         break;
     case FILE_STEP_BOOK_SELECT:
         if (SysFlag(SYS_PAD_REPEAT))
@@ -419,7 +419,7 @@ VOID func_8006C6E4(VOID)
             SoundEffect(SE_BANK_CORE, SOUND_CORE_CANCEL, SE_2D, NULL);
         }
         func_80075E98();
-        func_80076498();
+        drawFileBook();
         break;
     case FILE_STEP_BOOK_PREV:
     case FILE_STEP_BOOK_NEXT:
@@ -477,7 +477,7 @@ VOID func_8006C6E4(VOID)
             }
         }
         func_80075E98();
-        func_80076498();
+        drawFileBook();
         break;
     case FILE_STEP_ZOOM_IN:
         if (pSt->Sub_rtn2++ >= 11)
@@ -489,7 +489,7 @@ VOID func_8006C6E4(VOID)
         {
             pSt->Goffset_add += (SHORT)(pSt->Sub_rtn2 * 4 + 20);
         }
-        func_80076498();
+        drawFileBook();
         break;
     case FILE_STEP_ZOOM_OUT:
         if (pSt->Sub_rtn2++ >= 11)
@@ -501,7 +501,7 @@ VOID func_8006C6E4(VOID)
         {
             pSt->Goffset_add -= (SHORT)(pSt->Sub_rtn2 * 4 + 20);
         }
-        func_80076498();
+        drawFileBook();
         break;
     case FILE_STEP_BOOK_OPEN:
     case FILE_STEP_BOOK_CLOSE:
@@ -517,7 +517,7 @@ VOID func_8006C6E4(VOID)
             }
             pSt->Sub_rtn2 = 0;
         }
-        func_80076498();
+        drawFileBook();
         break;
     case FILE_STEP_FILE_SELECT:
         old_file = pSt->F_sel_file;
@@ -551,7 +551,7 @@ VOID func_8006C6E4(VOID)
             SoundEffect(SE_BANK_CORE, SOUND_CORE_CANCEL, SE_2D, NULL);
         }
         func_800693D0(16, 203, MOJI_PRI_TEXT, G.SaveData.File_tag_bk[pSt->F_sel_book * FILE_BOOK_FILES + pSt->F_sel_file] + ITEM_FILE_TOP);
-        func_80076498();
+        drawFileBook();
         break;
     case FILE_STEP_READ_IN:
         if (pSt->Sub_rtn2++ >= 14)
@@ -581,7 +581,7 @@ VOID func_8006C6E4(VOID)
             pSt->Itemlist_pos_x += 21;
             pSt->Message_pos_y += 21;
         }
-        func_80076498();
+        drawFileBook();
         break;
     case FILE_STEP_READ_OUT:
 RTN_8:
@@ -604,7 +604,7 @@ RTN_8:
             pSt->Itemlist_pos_x -= 21;
             pSt->Message_pos_y -= 21;
         }
-        func_80076498();
+        drawFileBook();
         break;
     case FILE_STEP_PAGE:
         page_max = Memo((UINT)G.SaveData.File_tag_bk[St.F_sel_book * FILE_BOOK_FILES + St.F_sel_file]).Page_max;
@@ -759,5 +759,5 @@ file_page_load:
 W_EXIT:
         drawFilePageNavigation();
     }
-    func_80074160(1);
+    drawWindowFrame(1);
 }

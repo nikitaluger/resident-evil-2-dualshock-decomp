@@ -1,7 +1,7 @@
 void func_80052B38(void);
 void func_80052CA0(void);
 void func_80052E20(void);
-void func_80052F3C(void);
+void initRoomRuntime(void);
 void func_80053138(s32 arg0, s32 arg1);
 void func_80053244(void);
 void func_800532D8(void);
@@ -31,7 +31,7 @@ void Sce_scheduler_set(void) {
     func_80010778(0x1F800000, (s32 *)D_800A74C8, 0x400);
     func_80052CA0();
     func_80052E20();
-    func_80052F3C();
+    initRoomRuntime();
     D_800D8CC8 = 0;
     D_800D8CBC = *(s32 *)((u8 *)pRoom + 0x48);
     func_80053138(0, 0);

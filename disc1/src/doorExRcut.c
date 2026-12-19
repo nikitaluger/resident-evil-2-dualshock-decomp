@@ -40,7 +40,7 @@ typedef struct ENEMY_WORK
 typedef struct SAVE_DATA
 {
     UCHAR pad[0x38];
-    SHORT Cut_no;
+    SHORT gCutNo;
 } SAVE_DATA;
 typedef struct GLOBAL
 {
@@ -94,7 +94,7 @@ VOID doorExRcut(VOID)
     RCUT* pCut;             // &Dworkext.rcut
 
     pEx = &Dworkext;
-    pRcut = (RCUT*)(G.SaveData.Cut_no * sizeof(RCUT) + (ULONG)G.pRoom->pRcut);
+    pRcut = (RCUT*)(G.SaveData.gCutNo * sizeof(RCUT) + (ULONG)G.pRoom->pRcut);
     pParts = G.pEnemy[0]->pSin_parts_ptr;
     pWork = &pParts->Workm;
 

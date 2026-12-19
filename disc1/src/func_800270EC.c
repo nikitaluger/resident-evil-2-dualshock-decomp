@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 
 void mem_cpy(u8 *, u8 *, s32); /* matched callee */
 extern void *pRoom;
-extern s16 Cut_no;
+extern s16 gCutNo;
 extern s8 D_800DF349;
 extern u8 Plight_cnt;
 extern u8 Plight_bak;
 
 void func_800270EC(void) {
-    mem_cpy(M2C_FIELD(pRoom, s32 *, 0x2C) + (Cut_no * 0x28), &Plight_bak, 0x28);
+    mem_cpy(M2C_FIELD(pRoom, s32 *, 0x2C) + (gCutNo * 0x28), &Plight_bak, 0x28);
     if ((u8) Plight_cnt >= 2U) {
         D_800DF349 = 0;
         Plight_cnt = 0;

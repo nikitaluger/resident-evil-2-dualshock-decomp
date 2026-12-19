@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 Check_event_flg();
-s32 func_80019024();
+s32 buildHeadParts();
 extern s32 gRodemBufPtr;
 extern s32 gStatusFlags;
 extern char D_800D4834[];
@@ -92,7 +92,7 @@ void initModelParts(void *pEm) {
     M2C_FIELD(pEm, s32 **, 0x204) = &func_800652FC;
     M2C_FIELD(pEm, s32 **, 0x208) = &func_8006531C;
     if (!(M2C_FIELD(pEm, u16 *, 0x10E) & 0x80)) {
-        gRodemBufPtr = func_80019024(pEm, gRodemBufPtr);
+        gRodemBufPtr = buildHeadParts(pEm, gRodemBufPtr);
     }
     M2C_FIELD(pEm, u16 *, 0x10E) |= 0x80;
     if (gStatusFlags & 0x10000000) {

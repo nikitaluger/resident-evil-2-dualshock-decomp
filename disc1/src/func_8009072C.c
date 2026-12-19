@@ -5,7 +5,7 @@ typedef struct {
     s32 f18;
 } S_disp;
 
-extern S_disp *D_800B26F8;
+extern S_disp *pGpuJumpTable;
 extern s32 D_800125D8;
 extern s32 D_800B27B0;
 extern s32 D_800B27B4;
@@ -27,7 +27,7 @@ s32 func_8009072C(RECT *rect, s32 arg1, s32 arg2) {
         D_800B2794.xy0 = *(s32 *)rect;
         D_800B2794.xy1 = (arg2 << 16) | (arg1 & 0xFFFF);
         D_800B2794.xy2 = *(s32 *)&rect->w;
-        return D_800B26F8->func(D_800B26F8->f18, &D_800B2794.f14, 0x14, 0);
+        return pGpuJumpTable->func(pGpuJumpTable->f18, &D_800B2794.f14, 0x14, 0);
     }
     return -1;
 }

@@ -18,7 +18,7 @@ extern u8 D_800D0428[];
 extern u8 D_800D4A68[];
 extern s16 D_800D4CD0;
 extern u8 gStatus[];
-extern s8 D_800D5BF1;
+extern s8 gStatus_Sub_rtn0;
 extern u8 D_800D5C04;
 extern u8 D_800D5C14;
 extern s8 D_800D5C15;
@@ -39,7 +39,7 @@ void St_init01(void) {
     CdRead(0xA9, 0x8019C000, 0, D_80011D34);
     status = gStatus;
     status[0] = 1;
-    D_800D5BF1 = 3;
+    gStatus_Sub_rtn0 = 3;
     D_800D5C15 = 0;
     D_800D5C14 = 0;
     i = 5;

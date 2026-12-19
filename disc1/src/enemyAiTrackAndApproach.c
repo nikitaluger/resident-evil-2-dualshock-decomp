@@ -8,7 +8,7 @@ extern u8 *pNearEnemy0;
 extern u16 gNearEnemyDist;
 extern u8 D_800A8904[];
 extern void (*D_800A895C[])(u8 *, u16);
-extern u8 D_800CFBF8[];
+extern u8 gPlayerWork[];
 
 typedef struct {
     char pad0[0x4];
@@ -114,8 +114,8 @@ block_11:
             return;
         }
         if ((u16)((A *)arg0)->m21E < 0x7D0U) {
-            if (D_800CFBF8[5] == 2) {
-                if (func_80015930(arg0, D_800CFBF8) == 0) {
+            if (gPlayerWork[5] == 2) {
+                if (func_80015930(arg0, gPlayerWork) == 0) {
                     ((A *)arg0)->m4 = 0x301;
                     return;
                 }

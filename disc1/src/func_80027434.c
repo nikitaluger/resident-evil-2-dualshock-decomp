@@ -109,7 +109,7 @@ u32 Hit_ck_point4(VECTOR *v, u32 cut);
 void updateBouncingPartPhysics(PARTS_W *pP_ptr, MATRIX *wm);
 void func_80028DAC(PARTS_W *pP_ptr);
 void func_80028EA4(PARTS_W *pP_ptr);
-void func_8002940C(PARTS_W *pP_ptr, u32 a, u32 b);
+void modelColorPlus(PARTS_W *pP_ptr, u32 a, u32 b);
 void sortTmdGt3(TMD_MEM *pT_head, POLY_GT3 *bp, u32 rgb, u32 Att);
 void drawTmdMeshGt4(TMD_MEM *pT_head, POLY_GT4 *bp, u32 rgb, u32 Att);
 void sortBombPartsGt3(TMD_MEM *pT_head, u8 *pPacket, PARTS_W *pP_ptr);
@@ -260,7 +260,7 @@ void func_80027434(ENEMY_WORK *pEm, PARTS_W *pP_ptr, u32 be_flg, MATRIX *wm) {
             sortTmdGt3(tmd, pPacket, Poly_rgb, (Att & 2) >> 1);
             drawTmdMeshGt4(tmd2, pPacket2, Poly_rgb, (Att & 2) >> 1);
             if ((be_flg & 0x80) != 0) {
-                func_8002940C((PARTS_W *)&pP_ptr->Attribute, *(u32 *)pP_ptr->Free, *(u32 *)&pP_ptr->Free[2]);
+                modelColorPlus((PARTS_W *)&pP_ptr->Attribute, *(u32 *)pP_ptr->Free, *(u32 *)&pP_ptr->Free[2]);
             }
             return;
         }

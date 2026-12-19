@@ -1,6 +1,6 @@
 s32 espSpawn(s32 arg0, s16 arg1, void *arg2, void *arg3);
 void espUpdateSlot(s32 arg0);
-void func_8001DC30(void);
+void updateEspCurrentAnim(void);
 s32 scaCheckFloor(s32 *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 scaCheckWaterHeight(s16 arg0, s16 arg1);
 
@@ -49,7 +49,7 @@ void espSpawnBurstGroup(void) {
     S23554Obj *savedEsp;
     S23554Obj *cur;
 
-    func_8001DC30();
+    updateEspCurrentAnim();
     count = 1;
     life = 10;
     savedEsp = gEspCurrent;

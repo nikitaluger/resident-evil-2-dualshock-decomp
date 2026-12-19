@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK D_800124F4;
-extern void *D_800B26F8;
-extern M2C_UNK (*D_800B26FC)(M2C_UNK *, s32);
+extern void *pGpuJumpTable;
+extern M2C_UNK (*gGpuPrintf)(M2C_UNK *, s32);
 extern u8 gGpuScreenInfo[];
 extern u8 D_800B2703;
 
@@ -29,15 +29,15 @@ u8 func_80090064(s32 arg0) {
 
     temp_s2 = gGpuScreenInfo[3];
     if ((u8) gGpuScreenInfo[2] >= 2U) {
-        D_800B26FC(&D_800124F4, arg0);
+        gGpuPrintf(&D_800124F4, arg0);
     }
     gGpuScreenInfo[3] = arg0;
-    temp_a0 = M2C_FIELD(D_800B26F8, s32 (**)(M2C_UNK), 0x28)(8);
+    temp_a0 = M2C_FIELD(pGpuJumpTable, s32 (**)(M2C_UNK), 0x28)(8);
     temp_a0 |= (gGpuScreenInfo[3] != 0) ? (s32) (0x08000080) : (s32) (0x08000000);
-    M2C_FIELD(D_800B26F8, M2C_UNK (**)(s32), 0x10)(temp_a0);
+    M2C_FIELD(pGpuJumpTable, M2C_UNK (**)(s32), 0x10)(temp_a0);
     if (gGpuScreenInfo[0] == 2) {
         void *temp_v1;
-        temp_v1 = D_800B26F8;
+        temp_v1 = pGpuJumpTable;
         var_a0 = 0x20000504;
         if (D_800B2703 != 0) {
             var_a0 = 0x20000501;

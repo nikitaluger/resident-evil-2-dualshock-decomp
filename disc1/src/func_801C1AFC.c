@@ -3,7 +3,7 @@ extern u8 D_800CE330[];
 typedef struct { s32 w[8]; } Blk;
 typedef struct { s32 *f0; u8 pad04[0x20]; Blk blk; u8 pad44[0x154]; s32 f198; } Entry;
 typedef struct { s32 *f0; u8 pad04[0x18E8]; Blk blk; u8 pad190C[0x154]; s32 f1A60; } Base;
-void func_801C1440(Entry *e);
+void drawSelectMenuEntry(Entry *e);
 void func_801C13F8(Entry *e);
 void func_8007769C(void);
 void func_800776D8(void);
@@ -18,7 +18,7 @@ void func_801C1AFC(void) {
     b = (Base *)((u8 *)D_800CFE14 - 0x1AE4);
     for (; i < 4; i++) {
         b->f0 = (s32 *)p;
-        func_801C1440(p);
+        drawSelectMenuEntry(p);
         b->f1A60 = p->f198;
         b->blk = p->blk;
         func_801C13F8(p);

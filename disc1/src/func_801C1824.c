@@ -97,14 +97,14 @@ extern UCHAR D_801C458C[];
 extern UCHAR D_801C45A0;
 extern UCHAR D_801BFAD8[];
 extern DBUF_MIN *D_800DFC10;
-extern s32 *D_800CC228;
+extern s32 *gOtWork;
 
 #define pMwork D_801C431C
 #define card_mes_data D_801C3E1C
 #define card_mes_ofs D_801C4260
 #define Mc_slot_ofs D_801C458C
 #define Cursor_x_old D_801C45A0
-#define G_pOt0 D_800CC228
+#define G_pOt0 gOtWork
 #define MemCardMessage(Msg) (&card_mes_data[card_mes_ofs[Msg]])
 #define Memcpy(d, s, n) mem_cpy((UCHAR*)(d), (UCHAR*)(s), (n))
 #define Mess_print(x, y, mes, attr) MessPrint((x), (y), (UCHAR*)(mes), (attr))

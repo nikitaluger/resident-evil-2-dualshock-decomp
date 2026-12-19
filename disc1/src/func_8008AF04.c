@@ -11,8 +11,8 @@ extern s8 D_800AD26C;
 extern s8 D_800AD26D;
 extern s8 D_800AD26E;
 extern s8 D_800AD26F;
-extern s32 D_800AD270;
-extern s32 D_800AD274;
+extern s32 cdCmdTimeout;
+extern s32 cdCmdCount;
 extern s32 cdWaitTimer;
 extern s32 D_800AD27C;
 
@@ -53,8 +53,8 @@ void func_8008AF04(void) {
     D_800AD26D = 0;
     D_800AD26E = 0;
     D_800AD26F = 0;
-    D_800AD270 = 0;
-    D_800AD274 = 1;
+    cdCmdTimeout = 0;
+    cdCmdCount = 1;
     cdWaitTimer = 0;
     D_800AD27C = 0;
 }

@@ -19,10 +19,10 @@ extern f32 m2c_fbits;
 M2C_UNK mapScreenDrawRooms();                            /* extern */
 M2C_UNK func_8007526C();                            /* extern */
 extern M2C_UNK D_800A9BA8;
-extern u8 D_800D5BF1;
+extern u8 gStatus_Sub_rtn0;
 
 void func_8006F8B4(void) {
-    ((void (*)()) *(&D_800A9BA8 + D_800D5BF1))();
+    ((void (*)()) *(&D_800A9BA8 + gStatus_Sub_rtn0))();
     mapScreenDrawRooms();
     func_8007526C();
 }

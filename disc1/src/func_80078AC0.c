@@ -1,6 +1,6 @@
 extern void *spuRegs;
 extern s32 D_800AB26C;
-extern void (*volatile D_800AB254)(void);
+extern void (*volatile spuTransferSaved)(void);
 void spuDelay(void);
 void func_800956D4(u32 arg0, s32 arg1);
 
@@ -24,8 +24,8 @@ void func_80078AC0(void) {
             }
         }
     }
-    if (D_800AB254 != NULL) {
-        D_800AB254();
+    if (spuTransferSaved != NULL) {
+        spuTransferSaved();
     } else {
         func_800956D4(0xF0000009, 0x20);
     }

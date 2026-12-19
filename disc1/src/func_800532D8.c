@@ -1,4 +1,4 @@
-extern u8 D_800CFBF8[];
+extern u8 gPlayerWork[];
 extern s32 gStatusFlags;
 extern void *D_800CFD90;
 extern s32 D_800D7840;
@@ -20,7 +20,7 @@ void func_800532D8(void) {
     s32 t3;
     s32 t4;
 
-    pEm = D_800CFBF8;
+    pEm = gPlayerWork;
     if ((gStatusFlags & 0x10000) != 0) {
         func_80041060(pEm);
         pParts = (u8 *)D_800CFD90;

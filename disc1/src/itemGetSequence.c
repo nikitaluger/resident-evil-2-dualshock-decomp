@@ -148,17 +148,17 @@ extern STATUS gStatus;
 #define St gStatus
 extern UCHAR D_800E873C;
 #define MessageFlag(mask) (D_800E873C & (mask))
-extern SHORT D_800DCBA4;
-extern SHORT D_800DCBA6;
+extern SHORT Item_icon_x;
+extern SHORT Item_icon_y;
 extern LONG D_800C4408;
-extern SHORT D_800D7834;
-extern SHORT D_800D783E;
+extern SHORT Item_icon_w;
+extern SHORT Item_icon_h;
 extern UCHAR D_800CBC28;
-#define f_x D_800DCBA4
-#define f_y D_800DCBA6
+#define f_x Item_icon_x
+#define f_y Item_icon_y
 #define add_y D_800C4408
-#define xx D_800D7834
-#define yy D_800D783E
+#define xx Item_icon_w
+#define yy Item_icon_h
 #define timer D_800CBC28
 
 #define STAGE_5 4
@@ -209,14 +209,14 @@ extern UCHAR D_800CBC28;
 #define SoundEffect(bank, no, mode, pVec) stageSoundEffect(((bank) << 24) | ((no) << 16) | (mode), pVec)
 
 extern void stageSoundEffect(ULONG arg0, void* arg1);
-extern LONG func_80069668(ULONG arg0);
+extern LONG getEmptyItemSlot(ULONG arg0);
 extern void setItemWork(ULONG arg0, ULONG arg1, ULONG arg2, ULONG arg3);
 extern void func_80069ADC(ULONG arg0, ULONG arg1, ULONG* arg2);
 extern void setFlagBit(ULONG* arg0, ULONG arg1);
 extern UCHAR func_8001CEFC(UCHAR arg0, UCHAR arg1, MATRIX* arg2);
 extern LONG mojiSetMessage(ULONG arg0, ULONG arg1, ULONG arg2, ULONG arg3);
 
-#define Search_item func_80069668
+#define Search_item getEmptyItemSlot
 #define Set_iwork setItemWork
 #define Set_item func_80069ADC
 #define Flg_on setFlagBit

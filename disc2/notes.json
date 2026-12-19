@@ -2152,5 +2152,422 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:dba0acae8b670664db830567f2fa67ad168f390c7919fb313a28c09b88b29a80:6fe3a5fb61a4aa2469d7d06248b7efea4978a1521dc2502254e603c5175606d8"
+ },
+ {
+  "function": "func_80027160",
+  "text": "Matched from Disc 1 setupEntityPartsMatrices C; transformed helper name mapped to func_80027FF0.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797689000.8296485,
+  "score_before": 150,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:dba0acae8b670664db830567f2fa67ad168f390c7919fb313a28c09b88b29a80:a58f833df61b4352e463f79c9c70d0d311010f900e3c0fa1a142e48ca1a6a87a"
+ },
+ {
+  "function": "func_8001699C",
+  "text": "Matched from Disc 1 drawKageWorkPrimitives C; gGame maps to D_800CC1A0.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797689158.1380036,
+  "score_before": 1200,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:dba0acae8b670664db830567f2fa67ad168f390c7919fb313a28c09b88b29a80:e93262a169da80e5e5f855c33d2308f41a0fc46d49b75435e4a04f52e12302b5"
+ },
+ {
+  "function": "func_8008B010",
+  "text": "SDK oracle port needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797689303.551589,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:dba0acae8b670664db830567f2fa67ad168f390c7919fb313a28c09b88b29a80:3d9b568d859c5a389ccbea5f6b42bc5b2088a831b79c998e86f4becd653d7c1f"
+ },
+ {
+  "function": "func_8008DB0C",
+  "text": "SDK oracle port needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797689303.8591719,
+  "score_before": 925,
+  "score_after": 925,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:dba0acae8b670664db830567f2fa67ad168f390c7919fb313a28c09b88b29a80:1fe04c2e70e4253e524534fd4668ab981efd0abce698e005f7d700238d663789"
+ },
+ {
+  "function": "func_8008DB5C",
+  "text": "SDK oracle port needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797689304.1718209,
+  "score_before": 2015,
+  "score_after": 2015,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:dba0acae8b670664db830567f2fa67ad168f390c7919fb313a28c09b88b29a80:cbd9088b70b52816b0d2d409361bc08493415181a37515550157ad712bf6c7b0"
+ },
+ {
+  "function": "func_8008DCEC",
+  "text": "Matched from Disc 1 C with shifted data/helper symbols.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797689304.5609162,
+  "score_before": 750,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:dba0acae8b670664db830567f2fa67ad168f390c7919fb313a28c09b88b29a80:903172ecc0db36e32f3215e864978d8f4e5c556455093a164f8a8a031663fc2c"
+ },
+ {
+  "function": "func_8008DD7C",
+  "text": "Matched from Disc 1 C with shifted data/helper symbols.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797689305.6230047,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:dba0acae8b670664db830567f2fa67ad168f390c7919fb313a28c09b88b29a80:2b940cab8342f751f1f29ea8b74b6984690caf223c186bcafe59f2c05a1dd92c"
+ },
+ {
+  "function": "func_8008DE3C",
+  "text": "SDK oracle port needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797689306.739327,
+  "score_before": 1650,
+  "score_after": 1650,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:dba0acae8b670664db830567f2fa67ad168f390c7919fb313a28c09b88b29a80:33896c5f0a22a9330cc51f2b11e47f50ad778c0865ed73637f53c5262135497b"
+ },
+ {
+  "function": "func_8008DE9C",
+  "text": "SDK oracle port needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797689307.7691731,
+  "score_before": 380,
+  "score_after": 380,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:dba0acae8b670664db830567f2fa67ad168f390c7919fb313a28c09b88b29a80:d856370a9e9af10f22d8025205dec4f9aeb030c942e46418ffd7a3beae556786"
+ },
+ {
+  "function": "func_8008DEC4",
+  "text": "SDK oracle port needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797689308.5206442,
+  "score_before": 380,
+  "score_after": 380,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:dba0acae8b670664db830567f2fa67ad168f390c7919fb313a28c09b88b29a80:bd8ec89804c06eae9e9bb24535f738abbea2ddb8bd8f00aa203b5962394f5d33"
+ },
+ {
+  "function": "func_8008DEEC",
+  "text": "SDK oracle port needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797689308.8480008,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:dba0acae8b670664db830567f2fa67ad168f390c7919fb313a28c09b88b29a80:73bff1dfc3d8606232289ca12ec116f74a0983383e3e68366661b13cdb15f5c9"
+ },
+ {
+  "function": "func_8008DF0C",
+  "text": "SDK oracle port needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797689309.2075682,
+  "score_before": 1450,
+  "score_after": 1450,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:dba0acae8b670664db830567f2fa67ad168f390c7919fb313a28c09b88b29a80:9683ca40d320d3941f565418a49cdd7ab6f57a6295a4fcfb2f4f482396add084"
+ },
+ {
+  "function": "func_8008DFFC",
+  "text": "SDK oracle port needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797689309.565817,
+  "score_before": 2005,
+  "score_after": 2005,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:dba0acae8b670664db830567f2fa67ad168f390c7919fb313a28c09b88b29a80:4218e0c3493251862d3b180f1e7f5f6dde59cf1473946f8b9849c8caca08dd56"
+ },
+ {
+  "function": "func_8008E02C",
+  "text": "SDK oracle port needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797689309.8577473,
+  "score_before": 3675,
+  "score_after": 3675,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:dba0acae8b670664db830567f2fa67ad168f390c7919fb313a28c09b88b29a80:952f4c24c246f82b707d75bbf4a7f779297ff93caa40509c30b95c9cd51c5378"
+ },
+ {
+  "function": "func_8008E08C",
+  "text": "SDK oracle port needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797689310.1577816,
+  "score_before": 4510,
+  "score_after": 4510,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:dba0acae8b670664db830567f2fa67ad168f390c7919fb313a28c09b88b29a80:2e6e0184e79f2154b98356464067d5668e44db31a1af803f6cac4b27279c64fa"
+ },
+ {
+  "function": "func_8008E0EC",
+  "text": "SDK oracle port needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797689310.4842782,
+  "score_before": 4220,
+  "score_after": 4220,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:dba0acae8b670664db830567f2fa67ad168f390c7919fb313a28c09b88b29a80:a687032055ac6da6dc068a94606ab2627d4561d2bf4dd72f11b858e5dda7487f"
+ },
+ {
+  "function": "func_8008E16C",
+  "text": "SDK oracle port needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797689310.6958456,
+  "score_before": 2825,
+  "score_after": 2825
+ },
+ {
+  "function": "func_800906E4",
+  "text": "SDK oracle port needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797689311.0494707,
+  "score_before": 900,
+  "score_after": 900,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:dba0acae8b670664db830567f2fa67ad168f390c7919fb313a28c09b88b29a80:bc4c63141d6bfe3353e66adada6eec5c9e2a8e6ce55df53a92b51d4ed570dfb8"
+ },
+ {
+  "function": "func_8009744C",
+  "text": "SDK oracle port needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797689311.30207,
+  "score_before": 160,
+  "score_after": 160
+ },
+ {
+  "function": "func_8008B010",
+  "text": "Still needs follow-up after context macro additions.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797689451.633807,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:bade8df6b14d67e99108385c97334072fd9d7514b1e5f45b4995a3f4c182cf47:3d9b568d859c5a389ccbea5f6b42bc5b2088a831b79c998e86f4becd653d7c1f"
+ },
+ {
+  "function": "func_8008DB0C",
+  "text": "Matched from Disc 1 C after adding GTE helper macros at context v19.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797689452.033854,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:bade8df6b14d67e99108385c97334072fd9d7514b1e5f45b4995a3f4c182cf47:1fe04c2e70e4253e524534fd4668ab981efd0abce698e005f7d700238d663789"
+ },
+ {
+  "function": "func_8008DB5C",
+  "text": "Matched from Disc 1 C after adding GTE helper macros at context v19.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797689453.619864,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:bade8df6b14d67e99108385c97334072fd9d7514b1e5f45b4995a3f4c182cf47:cbd9088b70b52816b0d2d409361bc08493415181a37515550157ad712bf6c7b0"
+ },
+ {
+  "function": "func_8008DE3C",
+  "text": "Matched from Disc 1 C after adding GTE helper macros at context v19.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797689454.6468158,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:bade8df6b14d67e99108385c97334072fd9d7514b1e5f45b4995a3f4c182cf47:33896c5f0a22a9330cc51f2b11e47f50ad778c0865ed73637f53c5262135497b"
+ },
+ {
+  "function": "func_8008DE9C",
+  "text": "Matched from Disc 1 C after adding GTE helper macros at context v19.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797689455.825644,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:bade8df6b14d67e99108385c97334072fd9d7514b1e5f45b4995a3f4c182cf47:d856370a9e9af10f22d8025205dec4f9aeb030c942e46418ffd7a3beae556786"
+ },
+ {
+  "function": "func_8008DEC4",
+  "text": "Matched from Disc 1 C after adding GTE helper macros at context v19.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797689457.0058348,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:bade8df6b14d67e99108385c97334072fd9d7514b1e5f45b4995a3f4c182cf47:bd8ec89804c06eae9e9bb24535f738abbea2ddb8bd8f00aa203b5962394f5d33"
+ },
+ {
+  "function": "func_8008DEEC",
+  "text": "Matched from Disc 1 C after adding GTE helper macros at context v19.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797689458.093142,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:bade8df6b14d67e99108385c97334072fd9d7514b1e5f45b4995a3f4c182cf47:73bff1dfc3d8606232289ca12ec116f74a0983383e3e68366661b13cdb15f5c9"
+ },
+ {
+  "function": "func_8008DF0C",
+  "text": "Still needs follow-up after context macro additions.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797689459.336048,
+  "score_before": 1450,
+  "score_after": 1450,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:bade8df6b14d67e99108385c97334072fd9d7514b1e5f45b4995a3f4c182cf47:9683ca40d320d3941f565418a49cdd7ab6f57a6295a4fcfb2f4f482396add084"
+ },
+ {
+  "function": "func_8008DFFC",
+  "text": "Matched from Disc 1 C after adding GTE helper macros at context v19.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797689460.2378654,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:bade8df6b14d67e99108385c97334072fd9d7514b1e5f45b4995a3f4c182cf47:4218e0c3493251862d3b180f1e7f5f6dde59cf1473946f8b9849c8caca08dd56"
+ },
+ {
+  "function": "func_8008E02C",
+  "text": "Still needs follow-up after context macro additions.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797689462.9839504,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:bade8df6b14d67e99108385c97334072fd9d7514b1e5f45b4995a3f4c182cf47:952f4c24c246f82b707d75bbf4a7f779297ff93caa40509c30b95c9cd51c5378"
+ },
+ {
+  "function": "func_8008E08C",
+  "text": "Matched from Disc 1 C after adding GTE helper macros at context v19.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797689463.4427567,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:bade8df6b14d67e99108385c97334072fd9d7514b1e5f45b4995a3f4c182cf47:2e6e0184e79f2154b98356464067d5668e44db31a1af803f6cac4b27279c64fa"
+ },
+ {
+  "function": "func_8008E0EC",
+  "text": "Matched from Disc 1 C after adding GTE helper macros at context v19.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797689463.8668263,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:bade8df6b14d67e99108385c97334072fd9d7514b1e5f45b4995a3f4c182cf47:a687032055ac6da6dc068a94606ab2627d4561d2bf4dd72f11b858e5dda7487f"
+ },
+ {
+  "function": "func_8008E16C",
+  "text": "Matched from Disc 1 C after adding GTE helper macros at context v19.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797689464.775805,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:bade8df6b14d67e99108385c97334072fd9d7514b1e5f45b4995a3f4c182cf47:848c244ec008853d07211634d4c70a84d01983bd31c0e63719dabb4f8eefc8c2"
+ },
+ {
+  "function": "func_800906E4",
+  "text": "Still needs follow-up after context macro additions.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797689465.7355127,
+  "score_before": 900,
+  "score_after": 900,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:bade8df6b14d67e99108385c97334072fd9d7514b1e5f45b4995a3f4c182cf47:bc4c63141d6bfe3353e66adada6eec5c9e2a8e6ce55df53a92b51d4ed570dfb8"
+ },
+ {
+  "function": "func_8009744C",
+  "text": "Still needs follow-up after context macro additions.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797689466.0201702,
+  "score_before": 160,
+  "score_after": 160
+ },
+ {
+  "function": "func_800132B0",
+  "text": "Oracle port needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797695665.265444,
+  "score_before": 600,
+  "score_after": 600,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:bade8df6b14d67e99108385c97334072fd9d7514b1e5f45b4995a3f4c182cf47:1ddb03150a77eccf53cebb944baa2d501e88d912fcf3c1dcb7bbf4f0b078d2fa"
+ },
+ {
+  "function": "func_8001B274",
+  "text": "Oracle port needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797695668.4176135,
+  "score_before": 57750,
+  "score_after": 57750,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:bade8df6b14d67e99108385c97334072fd9d7514b1e5f45b4995a3f4c182cf47:8da6a80c4313a39cc3d5808002cf5816e4afca0d95e1e30f24969294a3641a17"
+ },
+ {
+  "function": "func_8001B710",
+  "text": "Oracle port needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797695671.561455,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:bade8df6b14d67e99108385c97334072fd9d7514b1e5f45b4995a3f4c182cf47:169994581104cdfc5b892b4f9cad1b5b510ded3df8d71c3e0e1e557a8911f1c0"
+ },
+ {
+  "function": "func_8002BDF4",
+  "text": "Oracle port needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797695674.528599,
+  "score_before": 1515,
+  "score_after": 1515,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:bade8df6b14d67e99108385c97334072fd9d7514b1e5f45b4995a3f4c182cf47:12b49844b64e8489236516cf7afc2e93dee311eab2782c810b8cdfee36648aae"
+ },
+ {
+  "function": "func_80030CB8",
+  "text": "Oracle port needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797695676.3352587,
+  "score_before": 600,
+  "score_after": 600,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:bade8df6b14d67e99108385c97334072fd9d7514b1e5f45b4995a3f4c182cf47:2d3b50c9279d87718b295ec5267eeef4b2def3e6b72adaf39a6732f173748b16"
+ },
+ {
+  "function": "func_8003640C",
+  "text": "Oracle port needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797695683.0569131,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:bade8df6b14d67e99108385c97334072fd9d7514b1e5f45b4995a3f4c182cf47:563f8411b448d0c4549e59116d2eda6dbf00fd2042bd22a2bc3a1f7f301e073b"
+ },
+ {
+  "function": "func_80052F14",
+  "text": "Oracle port needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797695684.601081,
+  "score_before": 5830,
+  "score_after": 5830
+ },
+ {
+  "function": "func_800634FC",
+  "text": "Oracle port needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797695687.3486376,
+  "score_before": 600,
+  "score_after": 600
+ },
+ {
+  "function": "func_80073838",
+  "text": "Oracle port needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797695689.4985905,
+  "score_before": 3940,
+  "score_after": 3940
+ },
+ {
+  "function": "func_80030CB8",
+  "text": "Matched from Disc 1 drawMessageText C; Moji base maps to D_800E2A68 and shifted globals.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797695993.1940136,
+  "score_before": 600,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:bade8df6b14d67e99108385c97334072fd9d7514b1e5f45b4995a3f4c182cf47:2d3b50c9279d87718b295ec5267eeef4b2def3e6b72adaf39a6732f173748b16"
+ },
+ {
+  "function": "func_80073838",
+  "text": "Matched from Disc 1 setupStatusSprites C; needs gte_decl_u32_t0 macro (context v20).",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797696165.380635,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:248979eacd30d3e1672573f466432b0dd7aecbc6cc3a1733ed402917ab835296:79a05355734aa7d943b784210c760932ff39f22e48112f92ca7c772b4f02fd72"
+ },
+ {
+  "function": "func_80052F14",
+  "text": "Matched from Disc 1 Sce_work_clr_set C; needs extern u16 D_800CFBAE[] declaration.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797696295.0668864,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:248979eacd30d3e1672573f466432b0dd7aecbc6cc3a1733ed402917ab835296:3ee46d286933bc16359500922a363e8346495e7eeb129f1f25622190e2cb9039"
+ },
+ {
+  "function": "func_8008DF0C",
+  "text": "Matched from clean Disc 1 AverageZ4 C wrapper.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797697380.8252234,
+  "score_before": 265,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:248979eacd30d3e1672573f466432b0dd7aecbc6cc3a1733ed402917ab835296:9683ca40d320d3941f565418a49cdd7ab6f57a6295a4fcfb2f4f482396add084"
  }
 ]

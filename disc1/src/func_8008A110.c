@@ -14,7 +14,7 @@ extern s32 D_800C3DA8;
 extern s8 D_800C3DAC;
 extern char D_800C3DAD[];
 extern char gDsQueue[];
-extern s32 D_800C3E78;
+extern s32 gDsQueueHead;
 extern s32 gDsQueueCurrent;
 extern s32 gDsQueueCount;
 extern char gDsResultRing[];
@@ -58,7 +58,7 @@ s32 func_8008A110(void) {
     } while (var_s1 < 8);
     var_v0_2 = 0x70;
     gDsQueueCurrent = 0;
-    D_800C3E78 = 0;
+    gDsQueueHead = 0;
     gDsQueueCount = 0;
     do {
         *(s32 *)(gDsResultRing + var_v0_2) = 0;

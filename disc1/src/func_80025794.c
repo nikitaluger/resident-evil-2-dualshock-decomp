@@ -60,7 +60,7 @@ typedef struct SAVE_DATA
     UCHAR pad2[0x378 - 0x222];
     SHORT Stage_no;
     SHORT Room_no;
-    SHORT Cut_no;
+    SHORT gCutNo;
     UCHAR pad3[0x38E - 0x37E];
     SHORT Count_down_timer;
     UCHAR pad4[0x3B0 - 0x390];
@@ -295,7 +295,7 @@ extern UCHAR D_800109B4[];
 #define Kage_work9_sort drawKageWork
 #define Esp_move espUpdateAllSlots
 #define Mirror_trans func_8002EAF8
-#define Mirror_matrix_set func_8002ED30
+#define Mirror_matrix_set calcMirrorMatrix
 #define Cut_check func_8002C6B4
 #define Init_global func_8002C610
 #define Fade_status func_8002C350
@@ -344,7 +344,7 @@ extern VOID drawKageWorkPrimitives(VOID);
 extern VOID drawKageWork(VOID);
 extern VOID espUpdateAllSlots(VOID);
 extern VOID func_8002EAF8(ENEMY_WORK*);
-extern VOID func_8002ED30(VOID);
+extern VOID calcMirrorMatrix(VOID);
 extern ULONG func_8002C6B4(ULONG);
 extern VOID func_8002C610(VOID);
 extern ULONG func_8002C350(ULONG);
@@ -730,7 +730,7 @@ VOID func_80025794(VOID)
         Sce_scheduler();
         if (Task_status(TASK_SUB) == TCB_FREE)
         {
-            if (pG->SaveData.Cut_no == pG->Next_cut_no && Main.Bg_chg_flg == BG_CHG_NONE && !Game.Doordemo_flg && !StatFlag(STAT_PL_BUSY) && !StopFlag(STOP_PAD) && !pG->Player.Damage_cnt && !SysFlag(SYS_GAME_OVER | SYS_MOVIE))
+            if (pG->SaveData.gCutNo == pG->Next_cut_no && Main.Bg_chg_flg == BG_CHG_NONE && !Game.Doordemo_flg && !StatFlag(STAT_PL_BUSY) && !StopFlag(STOP_PAD) && !pG->Player.Damage_cnt && !SysFlag(SYS_GAME_OVER | SYS_MOVIE))
             {
                 if (KeyTrgPad1(PAD_SELECT) && !StatFlag(STAT_STATUS_SCREEN))
                 {
@@ -797,7 +797,7 @@ VOID func_80025794(VOID)
         }
         ResetSpadStack();
     ev_check:
-        if (SysFlag(SYS_GAME_OVER) && Task_status(TASK_SUB) == TCB_FREE && Main.Bg_chg_flg == BG_CHG_NONE && G.SaveData.Cut_no == G.Next_cut_no)
+        if (SysFlag(SYS_GAME_OVER) && Task_status(TASK_SUB) == TCB_FREE && Main.Bg_chg_flg == BG_CHG_NONE && G.SaveData.gCutNo == G.Next_cut_no)
         {
             Task_lexecute(TASK_SUB, TASK_DIEDEMO);
             G.System_flg &= ~SYS_GAME_OVER;

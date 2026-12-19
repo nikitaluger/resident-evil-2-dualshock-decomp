@@ -15,14 +15,14 @@ typedef struct {
 } SCE_TASK;
 
 extern ROOM *pRoom;
-extern short Cut_no;
+extern short gCutNo;
 
 int func_80058AD8(SCE_TASK *pSce) {
     unsigned char *pData;
     unsigned char (*pCol)[3];
 
     pData = pSce->Data;
-    pCol = &pRoom->pLight[Cut_no].Col[pData[1]];
+    pCol = &pRoom->pLight[gCutNo].Col[pData[1]];
     (*pCol)[0] = pData[2];
     (*pCol)[1] = pData[3];
     (*pCol)[2] = pData[4];

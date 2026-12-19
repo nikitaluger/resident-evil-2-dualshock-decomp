@@ -2,7 +2,7 @@ extern u8 *spuRegs;
 extern s32 D_800AB28C;
 extern s32 D_800AB290;
 extern s32 revWorkAreaStart;
-s32 func_8007940C(s32);
+s32 spuCheckAddressInUse(s32);
 
 s32 func_80081218(s32 arg0) {
     u8 *p;
@@ -25,7 +25,7 @@ block_b:
     if (D_800AB290 == arg0) {
         goto enable;
     }
-    if (func_8007940C(revWorkAreaStart) == 0) {
+    if (spuCheckAddressInUse(revWorkAreaStart) == 0) {
         goto enable;
     }
     p = spuRegs;

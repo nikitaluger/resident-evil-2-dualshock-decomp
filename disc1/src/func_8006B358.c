@@ -3,14 +3,14 @@ extern u8 gStatus[];
 extern u8 D_800D5C06;
 extern s32 gSystemFlg;
 extern u8 D_800E873C;
-extern u8 D_800A9E1C[];
+extern u8 Item_info[];
 extern u8 D_80011BA8[];
 
 void stageSoundEffect(s32 arg0, s32 *arg1);
 u32 func_800695B0(void);
 void statusDrawItemCursor(u32 type);
 void func_800693D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-u32 func_80069668(u32 arg0);
+u32 getEmptyItemSlot(u32 arg0);
 void moveItemIcon(u32 base, u32 object);
 void drawItemIcon(u32 set_no);
 void setItemWork(u32 no, u32 id, u32 num, u32 size);
@@ -158,9 +158,9 @@ void func_8006B358(void) {
                 break;
             }
         } else {
-            no = func_80069668(0);
+            no = getEmptyItemSlot(0);
             if ((u32) no < 9) {
-                if (no < *(u8 *)(pG + 0x84C4) - (s32) func_80069668(1)) {
+                if (no < *(u8 *)(pG + 0x84C4) - (s32) getEmptyItemSlot(1)) {
                     next = no + 1;
                     half = next / 2;
                     half += 1;
@@ -217,7 +217,7 @@ void func_8006B358(void) {
         {
             u8 *pI;
             pI = pG + pSt[0xC] * 4;
-            *(u8 *)(pI + 0x8855) = D_800A9E1C[pSt[0x26] * 8];
+            *(u8 *)(pI + 0x8855) = Item_info[pSt[0x26] * 8];
         }
         if (pSt[0xC] == pSt[8]) {
             pSt[0xA] = pSt[0x26];
@@ -238,7 +238,7 @@ void func_8006B358(void) {
         {
             u8 *pI;
             pI = pG + pSt[0xC] * 4;
-            if ((*(u8 *)(pI + 0x8855) == D_800A9E1C[id_m * 8]) && (*(u8 *)(pI + 0x8854) < 0x14)) {
+            if ((*(u8 *)(pI + 0x8855) == Item_info[id_m * 8]) && (*(u8 *)(pI + 0x8854) < 0x14)) {
                 pSt[4] = 3;
                 pSt[5] = 0;
                 break;
@@ -249,16 +249,16 @@ void func_8006B358(void) {
             pI = pG + pSt[0xC] * 4;
             if (!((*(u8 *)(pI + 0x8854) == 0xF) && (*(u8 *)(pI + 0x8855) == 0xFF))) {
                 wtmp = id_m * 8;
-                if (D_800A9E1C[wtmp] >= total_num) {
+                if (Item_info[wtmp] >= total_num) {
                     func_800694B8(*(volatile u8 *)(pSt + 0xC), total_num);
                     setItemWork(pSt[0xD], 0, 0, 0);
                     drawItemIcon((pSt[0xD] >> 1) + pSt[0xD]);
                 } else {
-                    func_800694B8(*(volatile u8 *)(pSt + 0xC), D_800A9E1C[wtmp]);
+                    func_800694B8(*(volatile u8 *)(pSt + 0xC), Item_info[wtmp]);
                     {
                         u8 *pI2;
                         pI2 = pG + pSt[0xD] * 4;
-                        *(u8 *)(pI2 + 0x8855) = total_num - D_800A9E1C[wtmp];
+                        *(u8 *)(pI2 + 0x8855) = total_num - Item_info[wtmp];
                     }
                 }
                 pSt[4] = 1;
@@ -276,7 +276,7 @@ void func_8006B358(void) {
         {
             u8 *pI;
             pI = pG + pSt[0xD] * 4;
-            if ((*(u8 *)(pI + 0x8855) == D_800A9E1C[id_s * 8]) && (*(u8 *)(pI + 0x8854) < 0x14)) {
+            if ((*(u8 *)(pI + 0x8855) == Item_info[id_s * 8]) && (*(u8 *)(pI + 0x8854) < 0x14)) {
                 pSt[4] = 3;
                 pSt[5] = 0;
                 break;
@@ -291,16 +291,16 @@ void func_8006B358(void) {
                 break;
             }
             wtmp = id_s * 8;
-            if (D_800A9E1C[wtmp] >= total_num) {
+            if (Item_info[wtmp] >= total_num) {
                 func_800694B8(*(volatile u8 *)(pSt + 0xD), total_num);
                 setItemWork(pSt[0xC], 0, 0, 0);
                 drawItemIcon((pSt[0xC] >> 1) + pSt[0xC]);
             } else {
-                func_800694B8(*(volatile u8 *)(pSt + 0xD), D_800A9E1C[wtmp]);
+                func_800694B8(*(volatile u8 *)(pSt + 0xD), Item_info[wtmp]);
                 {
                     u8 *pI2;
                     pI2 = pG + pSt[0xC] * 4;
-                    *(u8 *)(pI2 + 0x8855) = total_num - D_800A9E1C[wtmp];
+                    *(u8 *)(pI2 + 0x8855) = total_num - Item_info[wtmp];
                 }
             }
             pSt[4] = 1;

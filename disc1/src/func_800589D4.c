@@ -20,14 +20,14 @@ typedef struct {
 } ROOM;
 
 extern ROOM *pRoom;
-extern short Cut_no;
+extern short gCutNo;
 
 int func_800589D4(SCE_TASK *pSce) {
     unsigned char *pData;
     SVECTOR *v;
 
     pData = pSce->Data;
-    v = &pRoom->pLight[Cut_no].v[pData[2]];
+    v = &pRoom->pLight[gCutNo].v[pData[2]];
     switch (pData[3]) {
     case 0xB:
         v->vx = *(unsigned short *)(pData + 4);

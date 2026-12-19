@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK D_8001257C;
-extern void *D_800B26F8;
-extern M2C_UNK (*D_800B26FC)(M2C_UNK *, s32);
-extern u8 D_800B2702;
+extern void *pGpuJumpTable;
+extern M2C_UNK (*gGpuPrintf)(M2C_UNK *, s32);
+extern u8 gDebugPrintLevel;
 
 void DrawSync(s32 arg0) {
-    if ((u8) D_800B2702 >= 2U) {
-        D_800B26FC(&D_8001257C, arg0);
+    if ((u8) gDebugPrintLevel >= 2U) {
+        gGpuPrintf(&D_8001257C, arg0);
     }
-    M2C_FIELD(D_800B26F8, M2C_UNK (**)(s32), 0x3C)(arg0);
+    M2C_FIELD(pGpuJumpTable, M2C_UNK (**)(s32), 0x3C)(arg0);
 }

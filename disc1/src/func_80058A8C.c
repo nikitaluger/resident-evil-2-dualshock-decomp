@@ -14,13 +14,13 @@ typedef struct {
 } ROOM;
 
 extern ROOM *pRoom;
-extern short Cut_no;
+extern short gCutNo;
 
 int func_80058A8C(SCE_TASK *pSce) {
     unsigned char *pData;
 
     pData = pSce->Data;
-    pRoom->pLight[Cut_no].L[pData[1]] = *(short *) (pData + 2);
+    pRoom->pLight[gCutNo].L[pData[1]] = *(short *) (pData + 2);
     pSce->Data = pData + 4;
     return 1;
 }

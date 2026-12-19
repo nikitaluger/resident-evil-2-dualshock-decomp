@@ -22,12 +22,12 @@ M2C_UNK func_80073ED0();                            /* extern */
 M2C_UNK drawItemListPanel();                            /* extern */
 M2C_UNK drawEquipSelectionSprites();                            /* extern */
 extern M2C_UNK D_800A9BB4;
-extern u8 D_800D5BF1;
+extern u8 gStatus_Sub_rtn0;
 extern s8 D_800D5C06;
 
 void func_8006FB64(void) {
     D_800D5C06 = 1;
-    ((void (*)()) *((M2C_UNK *)((s8 *)&D_800A9BB4 + (D_800D5BF1 * 4))))();
+    ((void (*)()) *((M2C_UNK *)((s8 *)&D_800A9BB4 + (gStatus_Sub_rtn0 * 4))))();
     func_800710DC();
     drawItemListPanel();
     statusItemDisp();

@@ -1,7 +1,7 @@
 extern u8 gCbufId;
 extern u8 D_80196A9C[];
 extern s16 gTitleTileKido[];
-extern s32 D_800CC228;
+extern s32 gOtWork;
 
 void addPrimToList(s32 arg0, void *arg1);
 void func_800912AC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
@@ -35,10 +35,10 @@ void func_80195940(void) {
     if (s1[0] > 0) {
         u8 *r;
 
-        addPrimToList(D_800CC228 + 0x10, p);
-        addPrimToList(D_800CC228 + 0x10, q);
+        addPrimToList(gOtWork + 0x10, p);
+        addPrimToList(gOtWork + 0x10, q);
         r = (u8 *)s1 + 0xA;
         func_800912AC(r + gCbufId * 12, 0, 0, 0xC8, 0);
-        addPrimToList(D_800CC228 + 0x10, r + gCbufId * 12);
+        addPrimToList(gOtWork + 0x10, r + gCbufId * 12);
     }
 }

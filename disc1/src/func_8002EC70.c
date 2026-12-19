@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 checkMirrorCutPlane();
 extern void *pRoom;
 extern u8 gMirrorFlag;
-extern s16 Cut_no;
+extern s16 gCutNo;
 
 void func_8002EC70(void *arg0) {
     char *var_s0;
@@ -31,7 +31,7 @@ void func_8002EC70(void *arg0) {
     var_s0 = M2C_FIELD(arg0, s32 **, 0x1A4);
     var_s1 = M2C_FIELD(arg0, u8 *, 0x107);
     temp_s3 = gMirrorFlag;
-    temp_s2 = M2C_FIELD(pRoom, s32 *, 0x24) + (Cut_no << 5);
+    temp_s2 = M2C_FIELD(pRoom, s32 *, 0x24) + (gCutNo << 5);
     do {
         temp_v1 = *(s32 *)var_s0;
         if (temp_v1 & 0x8000) {

@@ -20,7 +20,7 @@ void func_8005990C(s32); /* matched callee */
 void func_8007A42C(void); /* matched callee */
 void func_80081348(void); /* matched callee */
 M2C_UNK func_80059654();                            /* extern */
-s32 func_800784C4(M2C_UNK);                         /* extern */
+s32 spuClearReverbWorkArea(M2C_UNK);                         /* extern */
 M2C_UNK initSeqChannels(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_8007EE20(M2C_UNK);                     /* extern */
 M2C_UNK func_800810CC(s16, s16);                    /* extern */
@@ -38,7 +38,7 @@ void func_80059438(void) {
     func_80081164(3);
     do {
 
-    } while (func_800784C4(3) == -1);
+    } while (spuClearReverbWorkArea(3) == -1);
     func_80081348();
     func_800810CC(D_800D8CE4, D_800D8CE6);
     func_80084E90(0x16);

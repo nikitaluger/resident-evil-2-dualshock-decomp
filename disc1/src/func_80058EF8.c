@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern u8 gMirrorFlag;
-extern u16 D_800CFB7E;
+extern u16 gMirrorPlanePos;
 extern u16 D_800CFB80;
 extern u16 D_800CFB82;
 extern s32 gStatusFlags[];
@@ -25,7 +25,7 @@ extern s32 gStatusFlags[];
 s32 func_80058EF8(void *arg0) {
     gStatusFlags[0] |= 0x10000;
     gMirrorFlag = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x1C), u8 *, 1);
-    D_800CFB7E = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x1C), u16 *, 2);
+    gMirrorPlanePos = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x1C), u16 *, 2);
     D_800CFB82 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x1C), u16 *, 4);
     D_800CFB80 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x1C), u16 *, 6);
     M2C_FIELD(arg0, M2C_UNK **, 0x1C) = (void *) (M2C_FIELD(arg0, s8 **, 0x1C) + 8);

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797688919.585304,
- "revision": 410,
+ "saved_at": 1797697382.0121622,
+ "revision": 448,
  "title": "Resident Evil 2 - Dual Shock Ver. (USA) (Disc 2)",
  "platform": "ps",
  "game": {
@@ -585,6 +585,15 @@
     "-O2",
     "-G0"
    ]
+  },
+  "518188:2148065324": {
+   "function": "func_8008E02C",
+   "vram": 2148065324,
+   "toolchain": "gcc-2.7.2-psx",
+   "flags": [
+    "-O1",
+    "-G8"
+   ]
   }
  },
  "instructions": "Two reference oracles are available for this Disc 2 project:\n\n 1. Upstream bio2-ds repository:\n    https://github.com/MeganGrass/bio2-ds\n    If a local copy is needed, clone it to /tmp/opencode/bio2-ds. Use its FUNCTION_MAP.MD and src/ASM.S as\n    reference.\n\n 2. Completed Disc 1 project:\n    $HOME/Decomp-RetroReversing/resident-evil-2-dual-shock-ver-usa-disc-\n    It has 1905 matched C functions under progress/src/ and an exported source tree under source/.\n\n Use either oracle when helpful, especially for shared RE2 engine functions, then verify all code against the Disc\n 2 target.",
@@ -686,8 +695,8 @@
   },
   "func_800132B0": {
    "vram": 2147562160,
-   "best_score": 20883,
-   "best_by": "autopilot"
+   "matched_by": "autopilot",
+   "readable": false
   },
   "func_80013714": {
    "vram": 2147563284,
@@ -921,8 +930,8 @@
   },
   "func_8001699C": {
    "vram": 2147576220,
-   "best_score": 1200,
-   "best_by": "manual-f30603d44ffb484e"
+   "matched_by": "manual-f30603d44ffb484e",
+   "readable": false
   },
   "func_80016C14": {
    "vram": 2147576852,
@@ -1786,8 +1795,8 @@
   },
   "func_80027160": {
    "vram": 2147643744,
-   "best_score": 150,
-   "best_by": "manual-f30603d44ffb484e"
+   "matched_by": "manual-f30603d44ffb484e",
+   "readable": false
   },
   "func_80027434": {
    "vram": 2147644468,
@@ -2226,8 +2235,8 @@
   },
   "func_80030CB8": {
    "vram": 2147683512,
-   "best_score": 600,
-   "best_by": "autopilot"
+   "matched_by": "manual-f30603d44ffb484e",
+   "readable": false
   },
   "func_8003108C": {
    "vram": 2147684492,
@@ -2541,8 +2550,8 @@
   },
   "func_8003640C": {
    "vram": 2147705868,
-   "best_score": 8335,
-   "best_by": "autopilot"
+   "best_score": 300,
+   "best_by": "manual-f30603d44ffb484e"
   },
   "func_8003672C": {
    "vram": 2147706668,
@@ -3971,8 +3980,8 @@
   },
   "func_80052F14": {
    "vram": 2147823380,
-   "best_score": 5830,
-   "best_by": "autopilot"
+   "matched_by": "manual-f30603d44ffb484e",
+   "readable": false
   },
   "func_80053098": {
    "vram": 2147823768,
@@ -6206,8 +6215,8 @@
   },
   "func_80073838": {
    "vram": 2147956792,
-   "best_score": 3940,
-   "best_by": "autopilot"
+   "matched_by": "manual-f30603d44ffb484e",
+   "readable": false
   },
   "func_80073A68": {
    "vram": 2147957352,
@@ -8351,13 +8360,13 @@
   },
   "func_8008DB0C": {
    "vram": 2148064012,
-   "best_score": 2745,
-   "best_by": "autopilot"
+   "matched_by": "manual-f30603d44ffb484e",
+   "readable": false
   },
   "func_8008DB5C": {
    "vram": 2148064092,
-   "best_score": 4020,
-   "best_by": "autopilot"
+   "matched_by": "manual-f30603d44ffb484e",
+   "readable": false
   },
   "func_8008DBBC": {
    "vram": 2148064188,
@@ -8366,8 +8375,8 @@
   },
   "func_8008DCEC": {
    "vram": 2148064492,
-   "best_score": 750,
-   "best_by": "autopilot"
+   "matched_by": "manual-f30603d44ffb484e",
+   "readable": false
   },
   "func_8008DD1C": {
    "vram": 2148064540,
@@ -8381,8 +8390,8 @@
   },
   "func_8008DD7C": {
    "vram": 2148064636,
-   "best_score": 1150,
-   "best_by": "autopilot"
+   "matched_by": "manual-f30603d44ffb484e",
+   "readable": false
   },
   "func_8008DD9C": {
    "vram": 2148064668,
@@ -8411,8 +8420,8 @@
   },
   "func_8008DE3C": {
    "vram": 2148064828,
-   "best_score": 1650,
-   "best_by": "autopilot"
+   "matched_by": "manual-f30603d44ffb484e",
+   "readable": false
   },
   "func_8008DE78": {
    "vram": 2148064888,
@@ -8421,23 +8430,23 @@
   },
   "func_8008DE9C": {
    "vram": 2148064924,
-   "best_score": 380,
-   "best_by": "autopilot"
+   "matched_by": "manual-f30603d44ffb484e",
+   "readable": false
   },
   "func_8008DEC4": {
    "vram": 2148064964,
-   "best_score": 380,
-   "best_by": "autopilot"
+   "matched_by": "manual-f30603d44ffb484e",
+   "readable": false
   },
   "func_8008DEEC": {
    "vram": 2148065004,
-   "best_score": 1000,
-   "best_by": "autopilot"
+   "matched_by": "manual-f30603d44ffb484e",
+   "readable": false
   },
   "func_8008DF0C": {
    "vram": 2148065036,
-   "best_score": 1450,
-   "best_by": "autopilot"
+   "matched_by": "manual-f30603d44ffb484e",
+   "readable": false
   },
   "func_8008DF30": {
    "vram": 2148065072,
@@ -8456,28 +8465,28 @@
   },
   "func_8008DFFC": {
    "vram": 2148065276,
-   "best_score": 2725,
-   "best_by": "autopilot"
+   "matched_by": "manual-f30603d44ffb484e",
+   "readable": false
   },
   "func_8008E02C": {
    "vram": 2148065324,
-   "best_score": 3675,
-   "best_by": "autopilot"
+   "matched_by": "autopilot",
+   "readable": false
   },
   "func_8008E08C": {
    "vram": 2148065420,
-   "best_score": 4510,
-   "best_by": "autopilot"
+   "matched_by": "manual-f30603d44ffb484e",
+   "readable": false
   },
   "func_8008E0EC": {
    "vram": 2148065516,
-   "best_score": 4220,
-   "best_by": "autopilot"
+   "matched_by": "manual-f30603d44ffb484e",
+   "readable": false
   },
   "func_8008E16C": {
    "vram": 2148065644,
-   "best_score": 2825,
-   "best_by": "autopilot"
+   "matched_by": "manual-f30603d44ffb484e",
+   "readable": false
   },
   "func_8008E1AC": {
    "vram": 2148065708,
@@ -9201,12 +9210,12 @@
   },
   "func_8009598C": {
    "vram": 2148096396,
-   "best_score": 1535,
+   "best_score": 1280,
    "best_by": "autopilot"
   },
   "func_80095B28": {
    "vram": 2148096808,
-   "best_score": 1165,
+   "best_score": 775,
    "best_by": "autopilot"
   },
   "func_80095C5C": {
@@ -22568,7 +22577,7 @@
   },
   {
    "address": 2148129600,
-   "type": "MATRIX",
+   "type": "s32[]",
    "source": "match"
   },
   {
@@ -23834,6 +23843,51 @@
   {
    "address": 2148183608,
    "type": "s16[][2]",
+   "source": "match"
+  },
+  {
+   "address": 2148183644,
+   "type": "u8",
+   "source": "match"
+  },
+  {
+   "address": 2148183645,
+   "type": "u8",
+   "source": "match"
+  },
+  {
+   "address": 2148183646,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2148183647,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2148183648,
+   "type": "u8",
+   "source": "match"
+  },
+  {
+   "address": 2148183649,
+   "type": "u8",
+   "source": "match"
+  },
+  {
+   "address": 2148183652,
+   "type": "u8",
+   "source": "match"
+  },
+  {
+   "address": 2148183653,
+   "type": "u8",
+   "source": "match"
+  },
+  {
+   "address": 2148183696,
+   "type": "u8[10][4]",
    "source": "match"
   },
   {
@@ -25918,7 +25972,7 @@
   },
   {
    "address": 2148319648,
-   "type": "GLOBAL",
+   "type": "GLOBAL_M",
    "source": "match"
   },
   {
@@ -25958,7 +26012,7 @@
   },
   {
    "address": 2148328132,
-   "type": "s32",
+   "type": "ULONG",
    "source": "match"
   },
   {
@@ -26003,7 +26057,7 @@
   },
   {
    "address": 2148328176,
-   "type": "u32",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -26168,7 +26222,7 @@
   },
   {
    "address": 2148334484,
-   "type": "s32",
+   "type": "ULONG",
    "source": "match"
   },
   {
@@ -26223,7 +26277,7 @@
   },
   {
    "address": 2148334512,
-   "type": "ENEMY_WORK",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -26288,7 +26342,7 @@
   },
   {
    "address": 2148334782,
-   "type": "u16[]",
+   "type": "u16",
    "source": "match"
   },
   {
@@ -26363,7 +26417,7 @@
   },
   {
    "address": 2148335060,
-   "type": "u8 *[]",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -27523,7 +27577,12 @@
   },
   {
    "address": 2148365546,
-   "type": "u8[]",
+   "type": "s8",
+   "source": "match"
+  },
+  {
+   "address": 2148365547,
+   "type": "u8",
    "source": "match"
   },
   {
@@ -27709,6 +27768,11 @@
   {
    "address": 2148365852,
    "type": "short",
+   "source": "match"
+  },
+  {
+   "address": 2148365856,
+   "type": "ULONG",
    "source": "match"
   },
   {
@@ -27903,7 +27967,7 @@
   },
   {
    "address": 2148366368,
-   "type": "unsigned char",
+   "type": "s8",
    "source": "match"
   },
   {
@@ -27927,6 +27991,11 @@
    "source": "match"
   },
   {
+   "address": 2148371576,
+   "type": "s32",
+   "source": "match"
+  },
+  {
    "address": 2148371580,
    "type": "SCE_PART",
    "source": "match"
@@ -27942,8 +28011,23 @@
    "source": "match"
   },
   {
-   "address": 2148371589,
+   "address": 2148371586,
    "type": "u8",
+   "source": "match"
+  },
+  {
+   "address": 2148371587,
+   "type": "u8",
+   "source": "match"
+  },
+  {
+   "address": 2148371588,
+   "type": "u8",
+   "source": "match"
+  },
+  {
+   "address": 2148371589,
+   "type": "s8",
    "source": "match"
   },
   {
@@ -27958,12 +28042,17 @@
   },
   {
    "address": 2148371592,
-   "type": "u8[]",
+   "type": "s8",
+   "source": "match"
+  },
+  {
+   "address": 2148371593,
+   "type": "s8",
    "source": "match"
   },
   {
    "address": 2148371594,
-   "type": "u8[]",
+   "type": "u8",
    "source": "match"
   },
   {
@@ -28308,7 +28397,7 @@
   },
   {
    "address": 2148387680,
-   "type": "s32[]",
+   "type": "MATRIX",
    "source": "match"
   },
   {
@@ -28728,7 +28817,7 @@
   },
   {
    "address": 2148400082,
-   "type": "MAIN_WORK",
+   "type": "UCHAR",
    "source": "match"
   },
   {
@@ -28833,7 +28922,7 @@
   },
   {
    "address": 2148412008,
-   "type": "MOJI",
+   "type": "MOJIDISP",
    "source": "match"
   },
   {

@@ -75,7 +75,7 @@ typedef struct SAVE_DATA
     UCHAR pad4[0x378 - 0x22C];
     SHORT Stage_no;
     SHORT Room_no;
-    SHORT Cut_no;
+    SHORT gCutNo;
     SHORT Room_no_old;
     UCHAR pad5[0x384 - 0x380];
     SHORT Player_life;
@@ -125,7 +125,7 @@ typedef struct PDEMO
 {
     UCHAR Stage_no;
     UCHAR Room_no;
-    UCHAR Cut_no;
+    UCHAR gCutNo;
     UCHAR Equip_id;
     UCHAR Equip_no;
     UCHAR Key_idx;
@@ -369,7 +369,7 @@ VOID func_80195A38(VOID)
         {
             g->SaveData.Stage_no = STAGE_3;
             g->SaveData.Room_no = 4;
-            g->SaveData.Cut_no = 3;
+            g->SaveData.gCutNo = 3;
             g->Player.Pos_x = -7423;
             g->Player.Pos_y = 0;
             g->Player.Pos_z = -24492;
@@ -395,7 +395,7 @@ VOID func_80195A38(VOID)
             g->SaveData.Stage_no = STAGE_6;
             g->Font_type = 9;
             g->SaveData.Room_no = 18;
-            g->SaveData.Cut_no = 1;
+            g->SaveData.gCutNo = 1;
             g->Player.Pos_x = -17674;
             g->Player.Pos_z = -7923;
             g->Player.Cdir_y = -1707;
@@ -412,7 +412,7 @@ VOID func_80195A38(VOID)
                 g->Player.Pos_z = -3164;
                 g->SaveData.Stage_no = STAGE_1;
                 g->SaveData.Room_no = 0;
-                g->SaveData.Cut_no = 0;
+                g->SaveData.gCutNo = 0;
                 g->Player.Pos_y = 0;
                 g->Player.Cdir_y = ANGLE_180;
                 g->Player.nFloor = 0;
@@ -423,7 +423,7 @@ VOID func_80195A38(VOID)
                 g->Player.Pos_x = -17920;
                 g->Player.Pos_z = -21722;
                 g->SaveData.Stage_no = STAGE_1;
-                g->SaveData.Cut_no = 0;
+                g->SaveData.gCutNo = 0;
                 g->Player.Pos_y = 0;
                 g->Player.Cdir_y = 400;
                 g->Player.nFloor = 0;
@@ -455,7 +455,7 @@ VOID func_80195A38(VOID)
             G.Status_flg &= ~STAT_EASY_MODE;
             g->SaveData.Stage_no = (SHORT)Demo.Stage_no;
             g->SaveData.Room_no = (SHORT)Demo.Room_no;
-            g->SaveData.Cut_no = (SHORT)Demo.Cut_no;
+            g->SaveData.gCutNo = (SHORT)Demo.gCutNo;
             g->SaveData.Equip_id = Demo.Equip_id;
             St.Equip_item_id = g->SaveData.Equip_id;
             g->SaveData.Equip_no = Demo.Equip_no;
@@ -560,7 +560,7 @@ VOID func_80195A38(VOID)
     Main.Vloop = 2;
     BgSetMode(BG_MODE_ROOM, 0, 0, 0);
     Main.Bg_chg_flg = BG_CHG_NEW_CUT;
-    func_8002C7AC((LONG)g->SaveData.Cut_no);
+    func_8002C7AC((LONG)g->SaveData.gCutNo);
     func_8002C6B4(1);
     Ex_demo_skip = 0;
 }

@@ -3,7 +3,7 @@ extern u8 D_800D5BF4;
 extern u8 D_800D5BFC;
 extern u8 D_800D5C06;
 typedef struct { u8 val; u8 pad[3]; } SD4A3C;
-extern SD4A3C D_800D4A3C[];
+extern SD4A3C Inventory[];
 extern s32 D_80011BE8[];
 extern u8 D_80098DFA;
 extern u16 D_80098DF8;
@@ -18,8 +18,8 @@ extern u8 D_800A9E1D[];
 extern u8 D_800D48EC[];
 extern s32 D_80011BE0[];
 
-void func_80075C28(s32 arg0);
-void func_80074160(s32 arg0);
+void drawStatusItemPrim(s32 arg0);
+void drawWindowFrame(s32 arg0);
 s32 CdRead(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void Mapping_tim(s32 arg0);
 void func_80074014(s32 arg0);
@@ -41,7 +41,7 @@ void itemUseEffect(void) {
     s32 temp_a2_2;
 
     pStatus = gStatus;
-    itemId = D_800D4A3C[D_800D5BFC].val;
+    itemId = Inventory[D_800D5BFC].val;
     seId = itemId + 0x10;
     D_800D5C06 = 0;
     switch (D_800D5BF4) {
@@ -49,8 +49,8 @@ void itemUseEffect(void) {
         D_800D531C = 0xAA;
         D_800D5308 = 0x3000;
         D_800D5314 = (D_80098DFA << 16) + D_80098DF8;
-        D_800D5314 += D_800D4A3C[pStatus[0xC]].val * 6;
-        D_800D531E = D_800A7AB8[D_800D4A3C[pStatus[0xC]].val];
+        D_800D5314 += Inventory[pStatus[0xC]].val * 6;
+        D_800D531E = D_800A7AB8[Inventory[pStatus[0xC]].val];
         CdRead(0xAA, 0x801A0000, 2, (s32)D_80011BE0);
         D_800CFBF0 = 0x817;
         Mapping_tim(0x801A0000);
@@ -144,6 +144,6 @@ void itemUseEffect(void) {
         pStatus[5] = 0;
         break;
     }
-    func_80075C28(0);
-    func_80074160(0);
+    drawStatusItemPrim(0);
+    drawWindowFrame(0);
 }

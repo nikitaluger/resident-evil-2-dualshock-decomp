@@ -46,7 +46,7 @@ extern STATUS gStatus;
 extern s32 gSystemFlg;
 extern s32 gKeyTrigger;
 extern u8 D_800D5C06;
-extern u8 D_800D5BF1;
+extern u8 gStatus_Sub_rtn0;
 extern u8 D_800C3BD0;
 extern u8 Common_flg;
 
@@ -154,7 +154,7 @@ u32 __repair_branch_cur_0;
         }
         if (((gKeyTrigger & 0x4000) != 0) && (D_800D5C06 == 1)) {
             stageSoundEffect(0x04050000, 0);
-            D_800D5BF1 = 0;
+            gStatus_Sub_rtn0 = 0;
         }
     fin:
         func_800693D0(0x10, 0xAF, 2, pG->Item_work[pSt->Icursol_main].Id);

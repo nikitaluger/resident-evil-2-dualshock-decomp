@@ -23,15 +23,15 @@ M2C_UNK func_801C1AFC();                            /* extern */
 M2C_UNK updateMotionWorks();                            /* extern */
 M2C_UNK stepSelectMenuLoadSequence();                            /* extern */
 extern M2C_UNK D_800CFE14;
-extern s8 D_801C4314;
+extern s8 gSelectMenuState;
 extern M2C_UNK func_801C3B50;
 
 void func_801C0B78(void) {
     s8 var_v0;
     void *temp_a0;
 
-    temp_a0 = *(&D_800CFE14 + D_801C4314);
-    if (D_801C4314 != 0) {
+    temp_a0 = *(&D_800CFE14 + gSelectMenuState);
+    if (gSelectMenuState != 0) {
         M2C_FIELD(temp_a0, s32 *, 0x14C) = 2;
         var_v0 = 3;
     } else {

@@ -68,7 +68,7 @@ typedef struct SAVE_DATA
     UCHAR pad0[0x234];
     SHORT Stage_no;
     SHORT Room_no;
-    SHORT Cut_no;
+    SHORT gCutNo;
     SHORT Room_no_old;
     UCHAR pad1[0x444 - 0x23C];
     ULONG Zapping_flg[2];
@@ -156,7 +156,7 @@ VOID changeRoomByDoor(VOID)
     else
     {
         Dworkext.rno = 0;
-        G.Next_cut_no = G.SaveData.Cut_no;
+        G.Next_cut_no = G.SaveData.gCutNo;
         func_80031F6C(TASK_SUB, func_800335C0);
         while (SysFlag(SYS_DOOR))
         {
@@ -173,7 +173,7 @@ VOID changeRoomByDoor(VOID)
     G.Player.Cdir_y = G.pSce_aot_on->Next_cdir_y;
     G.Player.nFloor = G.pSce_aot_on->Next_nfloor;
     G.Player.Ground = -(G.Player.nFloor * 1800);
-    G.SaveData.Cut_no = G.Next_cut_no = G.pSce_aot_on->Next_cut;
+    G.SaveData.gCutNo = G.Next_cut_no = G.pSce_aot_on->Next_cut;
     G.SaveData.Room_no_old = GetRoom(G.SaveData.Stage_no, G.SaveData.Room_no);
     G.SaveData.Room_no = G.pSce_aot_on->Next_room;
     if (G.SaveData.Stage_no != G.pSce_aot_on->Next_stage % 9)

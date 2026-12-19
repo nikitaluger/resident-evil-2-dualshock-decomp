@@ -12,7 +12,7 @@ s32 func_800783B4();
 s32 func_8008D26C();
 s32 func_8008F6F8();
 s32 func_8008F7B0();
-s32 func_8008FEE0();
+s32 resetGraph();
 s32 func_80090178();
 s32 func_800912AC();
 s32 func_80095368();
@@ -81,5 +81,5 @@ void initSystem(void) {
     func_80031F6C(0, &initTexDisplayResources);
     func_80031F6C(1, &func_8002B6AC[0]);
     func_80031F6C(2, &func_8002B6AC[0]);
-    func_8008FEE0(0);
+    resetGraph(0);
 }

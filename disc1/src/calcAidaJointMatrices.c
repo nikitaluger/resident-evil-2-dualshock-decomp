@@ -20,7 +20,7 @@ extern char gAidaJhHead0C[];
 extern S190_Top *pRoom;
 extern u8 gMirrorFlag;
 extern s32 gStatusFlags;
-extern s16 Cut_no;
+extern s16 gCutNo;
 extern Blk32 GsWSMATRIX;
 extern Blk32 gMirrorWsMatrix;
 
@@ -52,7 +52,7 @@ void calcAidaJointMatrices(void *arg0) {
     jointsTrans(arg0, parts, (u8 *)gAidaJhHead0C);
     func_80085EA0(1);
     sortAidaJointParts(arg0);
-    if ((gStatusFlags & 0x10000) && (gMirrorFlag == 2 || checkMirrorCutPlane(pRoom->f24 + (Cut_no << 5), gMirrorFlag, (u8 *)arg0 + 0x38) != 0)) {
+    if ((gStatusFlags & 0x10000) && (gMirrorFlag == 2 || checkMirrorCutPlane(pRoom->f24 + (gCutNo << 5), gMirrorFlag, (u8 *)arg0 + 0x38) != 0)) {
         s8 *savedParts;
         copyAidaMirrorParts(arg0);
         savedParts = *(s8 **)((s8 *)arg0 + 0x198);

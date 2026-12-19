@@ -21,7 +21,7 @@ M2C_UNK turnTowardPoint(void *, s32, s32, M2C_UNK);
 s32 getTurnDirection(void *, s32, s32, M2C_UNK);
 s32 Rnd();
 M2C_UNK playerClimbCheck(void *);
-extern u8 D_800CFBF8[];
+extern u8 gPlayerWork[];
 extern void *pNearEnemy0;
 extern u16 gNearEnemyDist;
 
@@ -105,7 +105,7 @@ block_23:
             M2C_FIELD(em, s32 *, 4) = 0x201;
             return;
         }
-        if ((dist < 0x7D0U) && (D_800CFBF8[5] == 2) && (func_80015930(em, D_800CFBF8) == 0)) {
+        if ((dist < 0x7D0U) && (gPlayerWork[5] == 2) && (func_80015930(em, gPlayerWork) == 0)) {
             M2C_FIELD(em, s32 *, 4) = 0x301;
             return;
         }

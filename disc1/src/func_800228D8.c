@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern void (*gEspRoutines[])(void *);
-extern s32 D_800CFC34;
+extern s32 Player_Pos_y;
 extern s16 D_800CFC90;
 extern void *gEspCurrent;
 
@@ -25,7 +25,7 @@ void func_800228D8(void *arg0) {
     u16 ty;
     s32 iy;
 
-    if ((D_800CFC34 + D_800CFC90) - 1000 < M2C_FIELD(gEspCurrent, s16 *, 0x36)) {
+    if ((Player_Pos_y + D_800CFC90) - 1000 < M2C_FIELD(gEspCurrent, s16 *, 0x36)) {
         gEspRoutines[M2C_FIELD(gEspCurrent, u8 *, 2)](arg0);
     } else {
         if ((s8)M2C_FIELD(gEspCurrent, u8 *, 0x1B) < 0x14) {

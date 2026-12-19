@@ -1,5 +1,5 @@
 s32 getTurnDirection(s32 *arg0, s32 arg1, s32 arg2, s32 arg3);
-extern s32 D_800CFBF8;
+extern s32 gPlayerWork;
 extern void *pNearEnemy0[];
 extern s32 pNearEnemy2;
 extern u16 gNearEnemyDist[];
@@ -42,7 +42,7 @@ s32 func_80065890(s32 *arg0, u32 arg1) {
             }
             count2 += 1;
         }
-        if (getTurnDirection(&D_800CFBF8, *(s32 *)((u8 *)entry + 0x38), *(s32 *)((u8 *)entry + 0x40), 0x400) == 0) {
+        if (getTurnDirection(&gPlayerWork, *(s32 *)((u8 *)entry + 0x38), *(s32 *)((u8 *)entry + 0x40), 0x400) == 0) {
             flags |= 1;
         } else {
             flags |= 2;

@@ -1,14 +1,14 @@
 s32 Check_event_flg(s32 arg0, u32 arg1);
 void func_8008FAE4(void *arg0);
 s32 func_8008FCE8(void *arg0, void *arg1);
-void func_8008DE04(s32 arg0, s32 arg1);
+void setGeomOffset(s32 arg0, s32 arg1);
 void addPrimToList(s32 arg0, void *arg1);
 void func_800912AC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 extern u8 *pRoom[];
-extern s16 Cut_no[];
-extern u32 D_800EA240[];
-extern u8 *D_800EAAD0[];
+extern s16 gCutNo[];
+extern u32 gCutSprtPrims[];
+extern u8 *gCutSpriteState[];
 
 void func_80049CA8(void) {
     s16 *base;
@@ -23,17 +23,17 @@ void func_80049CA8(void) {
     u8 *temp_s0;
     u8 *temp_s1;
 
-    func_8008DE04(0xA0, 0x78);
-    base = Cut_no;
+    setGeomOffset(0xA0, 0x78);
+    base = gCutNo;
     p = pRoom[0];
-    var_s4 = D_800EAAD0[0];
+    var_s4 = gCutSpriteState[0];
     n = *p;
     v = *base;
     var_s4 = var_s4 + (n * 4);
     { s32 __add_a = (v << 4); s32 __add_b = (s32)(base + 0x84); temp_s6 = __add_b + __add_a; }
     if (n != 0) {
         temp_s5 = (s16 *)((u8 *)base - 0x6240);
-        var_s7 = D_800EA240;
+        var_s7 = gCutSprtPrims;
         var_s2 = var_s4;
         var_s2 += 2;
         n -= 1;

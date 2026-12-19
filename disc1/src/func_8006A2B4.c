@@ -1,6 +1,6 @@
-extern char D_800A9E1C[];
+extern char Item_info[];
 extern char D_800A9E20[];
-extern char D_800D4A3C[];
+extern char Inventory[];
 extern char D_800D4A3D[];
 extern u8 D_800D5BF8;
 s32 findItemSlotById(s32 arg0);
@@ -15,9 +15,9 @@ void func_8006A2B4(void) {
     u8 temp_a1;
     s32 var_s0;
 
-    temp_v0 = *(D_800D4A3C + (D_800D5BF8 * 4)) * 8;
+    temp_v0 = *(Inventory + (D_800D5BF8 * 4)) * 8;
     temp_v0 = temp_v0;
-    var_s0 = *(D_800A9E1C + temp_v0);
+    var_s0 = *(Item_info + temp_v0);
     temp = *(u8 *)(*(s32 *)(D_800A9E20 + temp_v0));
     temp = findItemSlotById(temp) * 4;
     temp_v1 = temp;
@@ -26,7 +26,7 @@ void func_8006A2B4(void) {
     if ((u32) var_s0 < (u32) temp_a0) {
         *(D_800D4A3D + temp_v1) = temp_a1 - var_s0;
     } else {
-        *(D_800D4A3C + temp_v1) = 0;
+        *(Inventory + temp_v1) = 0;
         var_s0 = temp_a0;
         removeInventoryItem();
     }

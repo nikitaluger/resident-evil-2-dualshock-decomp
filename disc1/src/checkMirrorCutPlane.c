@@ -1,4 +1,4 @@
-extern s16 D_800CFB7E;
+extern s16 gMirrorPlanePos;
 extern s16 D_800CFB80;
 extern s16 D_800CFB82;
 
@@ -10,8 +10,8 @@ u32 checkMirrorCutPlane(s8 *pV0, u8 flg, s8 *pos) {
     s32 Dv;
 
     ck = (flg << 3) & 0x3F8;
-    Dp = *(s32 *)(pos - ck + 8) - D_800CFB7E;
-    Dv = *(s32 *)(pV0 - ck + 12) - D_800CFB7E;
+    Dp = *(s32 *)(pos - ck + 8) - gMirrorPlanePos;
+    Dv = *(s32 *)(pV0 - ck + 12) - gMirrorPlanePos;
     if ((Dp ^ Dv) < 0) {
         ret = 0;
     } else {

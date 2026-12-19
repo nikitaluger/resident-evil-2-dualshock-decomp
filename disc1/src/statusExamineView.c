@@ -1,7 +1,7 @@
 extern signed char gStatus;
 extern short gStatusFilePosX;
-extern signed char D_800D5BF1;
-extern signed char D_800D5BF2;
+extern signed char gStatus_Sub_rtn0;
+extern signed char gStatus_Sub_rtn1;
 u32 func_8002C350();
 void func_80031F6C();
 s32 func_80032138();
@@ -16,13 +16,13 @@ s32 statusItemDisp();
 s32 drawMenuStatusPrims();
 s32 func_80073ED0();
 s32 func_80074014();
-s32 func_80074160();
+s32 drawWindowFrame();
 s32 drawStatusGaugePrims();
 s32 drawItemListPanel();
 s32 drawEquipSelectionSprites();
 s32 statusDrawEcg();
 s32 initItemIconPrims();
-s32 func_80075C28();
+s32 drawStatusItemPrim();
 s32 initFilePagePrims();
 s32 drawFilePageNavigation();
 s32 Mapping_tim();
@@ -31,7 +31,7 @@ extern u16 D_80098DF8;
 extern u8 D_80098DFA;
 extern char D_800A7AB8[];
 extern s16 D_800CFBF0;
-extern u8 D_800D4231;
+extern u8 gItemGet;
 extern s32 D_800D5308;
 extern s32 D_800D5314;
 extern s16 D_800D531C;
@@ -52,14 +52,14 @@ void statusExamineView(void) {
     signed char *status;
     primCtl = &D_800CFBF0;
     status = &gStatus;
-    if ((u8) D_800D4231 < 0x68U) {
+    if ((u8) gItemGet < 0x68U) {
         status[0] = 1;
-        D_800D5BF1 = 2;
+        gStatus_Sub_rtn0 = 2;
         D_800D531C = 0xAA;
         D_800D5308 = 0x3000;
         D_800D5C09 = 0;
-        D_800D5314 = (D_80098DFA << 0x10) + D_80098DF8 + (D_800D4231 * 6);
-        D_800D531E = *(D_800A7AB8 + D_800D4231);
+        D_800D5314 = (D_80098DFA << 0x10) + D_80098DF8 + (gItemGet * 6);
+        D_800D531E = *(D_800A7AB8 + gItemGet);
         CdRead(0xAA, 0x801A0000, 2, D_80011D5C);
         D_800CFBF0 = 0x817;
         Mapping_tim(0x801A0000);
@@ -68,19 +68,19 @@ void statusExamineView(void) {
         func_8002C1A0(0x200, -0x1800, 7, 1);
         do {
             TaskSleep(1);
-            func_80075C28(1);
+            drawStatusItemPrim(1);
             drawItemListPanel();
             statusItemDisp();
             drawEquipSelectionSprites();
             statusDrawEcg(func_80069538());
             drawMenuStatusPrims();
             func_80073ED0();
-            func_80074160(0);
+            drawWindowFrame(0);
             drawStatusGaugePrims();
         } while (func_8002C350(0) == 0);
         return;
     }
-    fileInfo = func_800692DC(D_800D4231 - 0x68);
+    fileInfo = func_800692DC(gItemGet - 0x68);
     gStatusSelBook = (s8) (fileInfo >> 3);
     gStatusSelFile = fileInfo & 7;
     D_800D5C03 = 0;

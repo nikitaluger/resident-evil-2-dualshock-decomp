@@ -30,7 +30,7 @@ extern GLOBAL D_800CE230;
 
 void updateCcPartsFrame(void *, void *, unsigned int);
 void updateCcTextureFrame(void *, void *, unsigned int);
-void func_8008FC1C(void *, void *, unsigned int, unsigned int);
+void buildSpritePrim(void *, void *, unsigned int, unsigned int);
 void addPrimToList(void *, void *);
 
 void Cc_work(void) {
@@ -61,12 +61,12 @@ void Cc_work(void) {
             updateCcPartsFrame(pCcp, pRect, Ctr & 0x7F);
             x = 0x130;
             y = i + 0x1E0;
-            func_8008FC1C(pMove, pRect, x, y);
+            buildSpritePrim(pMove, pRect, x, y);
         } else if ((Ctr & 0x40) != 0) {
             updateCcTextureFrame(pCcp, pRect, Ctr & 0xBF);
             x = pCcp->Cc_pos_x;
             y = pCcp->Cc_pos_y;
-            func_8008FC1C(pMove, pRect, x, y);
+            buildSpritePrim(pMove, pRect, x, y);
         }
         addPrimToList(pOt, pMove);
         pCcp++;

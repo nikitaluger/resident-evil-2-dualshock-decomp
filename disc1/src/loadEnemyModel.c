@@ -39,11 +39,11 @@ typedef struct tagGLOBAL {
 extern u8 gGame[];
 extern u32 D_800D4A2C;
 
-u32 func_8001B934(u32 arg0, u32 *arg1);
+u32 loadEnemyModelData(u32 arg0, u32 *arg1);
 void Mapping_tim(u32 *arg0);
 void TaskSleep(s32 arg0);
 s32 func_80010778(u32 *arg0, u32 *arg1, s32 arg2);
-u32 func_80076B60(s32 arg0, u32 *arg1, u8 arg2, u8 arg3);
+u32 Mapping_tmd(s32 arg0, u32 *arg1, u8 arg2, u8 arg3);
 s32 Check_event_flg(s32 arg0, s32 arg1);
 
 /**
@@ -81,13 +81,13 @@ u32 loadEnemyModel(u32 Id, ENEMY_WORK *pEm, u32 Mem_top) {
     }
     modelIndex = resolvedId - 0x10;
 
-    func_8001B934((modelIndex << 2) | 2, (u32 *)Mem_top);
+    loadEnemyModelData((modelIndex << 2) | 2, (u32 *)Mem_top);
     pEm->Clut = pG->Cclut;
     pEm->Tpage = pG->Ctpage;
     Mapping_tim((u32 *)Mem_top);
     TaskSleep(1);
 
-    tmdMemEnd = func_8001B934((modelIndex << 2) | 3, (u32 *)Mem_top);
+    tmdMemEnd = loadEnemyModelData((modelIndex << 2) | 3, (u32 *)Mem_top);
 
     offsets = (s32 *)(Mem_top + *(s32 *)Mem_top);
     pEm->pSa_dat = (u32 *)(Mem_top + offsets[0]);
@@ -119,7 +119,7 @@ u32 loadEnemyModel(u32 Id, ENEMY_WORK *pEm, u32 Mem_top) {
         pEm->pKan_t_ptr = pG->pKan_t_ptr;
     }
 
-    tmdEnd = func_80076B60(0, pEm->pTmd, pEm->Tpage, pEm->Clut);
+    tmdEnd = Mapping_tmd(0, pEm->pTmd, pEm->Tpage, pEm->Clut);
     tmdHead = pEm->pTmd;
     pEm->pTmd = tmdHead + 3;
     pEm->pTmd2 = tmdHead + 10;

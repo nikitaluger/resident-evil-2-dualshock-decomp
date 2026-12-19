@@ -1,5 +1,5 @@
 extern void *pRoom;
-extern s16 Cut_no;
+extern s16 gCutNo;
 
 void func_8002C1A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void updateDieDemoCamera(void);
@@ -33,7 +33,7 @@ void func_801911A8(void) {
     u8 dec;
     u16 m22;
 
-    temp_s0 = (S_temp *)(((S_D_800CE324 *)pRoom)->m2C + Cut_no * 0x28);
+    temp_s0 = (S_temp *)(((S_D_800CE324 *)pRoom)->m2C + gCutNo * 0x28);
     func_8019162C();
     updateDieDemoCamera();
 

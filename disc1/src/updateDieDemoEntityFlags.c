@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 s32 SquareRoot0();
 extern s32 D_800CE334;
 extern s32 gSystemFlg[];
-extern s32 D_800CFBF8;
+extern s32 gPlayerWork;
 extern s32 Player_Pos_x;
 extern s32 Player_Pos_z;
 extern void *pPlayerEnemy;

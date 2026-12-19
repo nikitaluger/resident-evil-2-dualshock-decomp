@@ -1,13 +1,13 @@
 extern s32 D_800125E4;
-extern void (*D_800B26FC)(s32 *arg0, s32 *arg1, s32 arg2);
-extern u8 D_800B2702;
+extern void (*gGpuPrintf)(s32 *arg0, s32 *arg1, s32 arg2);
+extern u8 gDebugPrintLevel;
 extern s32 D_800B27BC;
 
 s32 *func_800907F0(s32 *arg0, s32 arg1) {
     
     s32 *temp_a0;
-    if (D_800B2702 >= 2) {
-        D_800B26FC(&D_800125E4, arg0, arg1);
+    if (gDebugPrintLevel >= 2) {
+        gGpuPrintf(&D_800125E4, arg0, arg1);
     }
     arg1 -= 1;
     if (arg1 != 0) {

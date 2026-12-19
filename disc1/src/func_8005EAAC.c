@@ -1,6 +1,6 @@
 extern s32 D_800C3BB8[];
 extern u8 gCbufId[];
-void func_8008FC1C(s32 *arg0, s16 *arg1, s32 arg2, s32 arg3);
+void buildSpritePrim(s32 *arg0, s16 *arg1, s32 arg2, s32 arg3);
 void func_8005EAAC(u8 *arg0) {
     s16 sp10[4];
     s32 *temp_v1_2;
@@ -25,7 +25,7 @@ void func_8005EAAC(u8 *arg0) {
         sp10[2] = 0x40;
         sp10[1] = var_a3;
         sp10[3] = 0x100;
-        func_8008FC1C(pC3, sp10, temp_a2 + 0x40, var_a3);
+        buildSpritePrim(pC3, sp10, temp_a2 + 0x40, var_a3);
         temp_v1_2 = (s32 *)((gCbufId[0] << 6) + (&gCbufId[0] - 0x3B0));
         acc = pC3[0];
         acc &= 0xFF000000;

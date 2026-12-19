@@ -5,7 +5,7 @@ void LoadImage(s16 *arg0, s32 arg1);
 void DrawSync(s32 arg0);
 void initMapScreenSprtBlocks(void);
 extern u8 gStatus;
-extern u8 D_800D5BF2;
+extern u8 gStatus_Sub_rtn1;
 extern u8 D_800D5C0A;
 extern u8 D_800D5C18;
 extern u8 D_800D5C19;
@@ -49,7 +49,7 @@ void updateMapScreenMenu(void) {
 
     pBF0 = &gStatus;
     pCC = gGame;
-    switch (D_800D5BF2) {
+    switch (gStatus_Sub_rtn1) {
     case 0:
         temp_s2 = D_800D5C0A;
         if (D_800D5C19 != 0) {
@@ -106,7 +106,7 @@ void updateMapScreenMenu(void) {
         initMapScreenSprtBlocks();
         D_800D5C19 = 0;
         D_800D5C18 = 2;
-        D_800D5BF2 = 0;
+        gStatus_Sub_rtn1 = 0;
         break;
     }
 }

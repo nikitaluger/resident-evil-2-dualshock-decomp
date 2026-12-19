@@ -47,7 +47,7 @@ void Oma_push_out(PLAYER_WORK *pEm, PLAYER_WORK *pOm, unsigned int Id, unsigned 
 void Pl_water(void *arg0);
 s32 playFootstepSE(s32 arg0, s32 arg1, void *arg2);
 
-extern PLAYER_WORK D_800CFBF8;
+extern PLAYER_WORK gPlayerWork;
 extern s32 gStatusFlags[];
 
 /**
@@ -94,7 +94,7 @@ void plClimbStepOver(PLAYER_WORK *pEm) {
         pEm->motion.bytes[2] = 3;
     case 3:
         if (pEm->pOn_om != NULL) {
-            Oma_push_out(&D_800CFBF8, pEm->pOn_om, pEm->scId << 8, 4);
+            Oma_push_out(&gPlayerWork, pEm->pOn_om, pEm->scId << 8, 4);
         }
         if (pEm->motion.bytes[1] == 0x11) {
             s32 beFlg;
@@ -146,7 +146,7 @@ void plClimbStepOver(PLAYER_WORK *pEm) {
         break;
     case 4:
         if (pEm->pOn_om != NULL) {
-            Oma_push_out(&D_800CFBF8, pEm->pOn_om, pEm->scId << 8, 0x3E8);
+            Oma_push_out(&gPlayerWork, pEm->pOn_om, pEm->scId << 8, 0x3E8);
         }
         pEm->routine1 = 0;
         pEm->type = 0;

@@ -31,12 +31,12 @@ u8 *func_800872A8(s32 arg0, u8 *arg1);
 /* func_8007C638 matched byte-identically; it reads a packed byte stream and returns a scaled value. */
 s32 func_8007C638(s32 arg0, s16 arg1);
 
-/* func_80086A90 matched byte-identically: table base D_800ACD0C, flags pointer D_800ACD08.
- * D_800ACD08 must point to volatile s32, or reorg moves the flags store into the jump delay slot. */
-extern volatile s32 *D_800ACD08;
-extern s32 D_800ACD0C[];
+/* func_80086A90 matched byte-identically: table base dmaChannelHandlers, flags pointer pDmaIrqControl.
+ * pDmaIrqControl must point to volatile s32, or reorg moves the flags store into the jump delay slot. */
+extern volatile s32 *pDmaIrqControl;
+extern s32 dmaChannelHandlers[];
 
-/* Same reorg rule as D_800ACD08: the store stays before jr $ra only through a
+/* Same reorg rule as pDmaIrqControl: the store stays before jr $ra only through a
  * volatile pointer (func_80079160 matched byte-identically this way). */
 extern volatile s32 *D_800AB230;
 
@@ -274,7 +274,7 @@ s32 get_mode(s32 arg0, s32 arg1, s32 arg2);
    mechanism as the other gte_* forms above. */
 #define gte_stflg_m(p) __asm__ volatile ("swc2 $24, %0" :: "m" (*(p)) : "memory")
 #define gte_stotz_m(p) __asm__ volatile ("swc2 $7, %0" :: "m" (*(p)) : "memory")
-/* Pointer form of the OTZ store: func_800498F4's target materialises the stack
+/* Pointer form of the OTZ store: drawPolyEff's target materialises the stack
    address first (addiu $v0,$sp,0x50; swc2 $7,0($v0)). */
 #define gte_stotz_p(p) __asm__ volatile ("swc2 $7, 0(%0)" :: "r" (p) : "memory")
 
@@ -325,7 +325,7 @@ s32 get_mode(s32 arg0, s32 arg1, s32 arg2);
 /* sortTmdGt3 (SortGT3_neo) pinned registers (target: s $t3, idx $t0, count $t2,
  * vec1 $a2, out $a1, tblbase $t5, p0 $t4, p1/q1 $t1, p2/q2 $a3, q0 $a0) and direct
  * stsxy3/strgb3 stores via memory operands so gcc folds displacements on the pinned
- * base (siblings func_8002D0E8/func_8002D244 use the same pinned-decl mechanism). */
+ * base (siblings func_8002D0E8/sortTmdGt4 use the same pinned-decl mechanism). */
 #define gte_decl_s_t3(p) register S_arg0 *p asm("$11")
 #define gte_decl_idx_t0(p) register s16 *p asm("$8")
 #define gte_decl_count_t2(p) register s32 p asm("$10")
@@ -339,16 +339,16 @@ s32 get_mode(s32 arg0, s32 arg1, s32 arg2);
 #define gte_stsxy3_m(p8, p14, p20) __asm__ volatile ("swc2 $12, %0\n\tswc2 $13, %1\n\tswc2 $14, %2" :: "m" (*(p8)), "m" (*(p14)), "m" (*(p20)) : "memory")
 #define gte_strgb3_m(p4, p10, p1c) __asm__ volatile ("swc2 $20, %0\n\tswc2 $21, %1\n\tswc2 $22, %2" :: "m" (*(p4)), "m" (*(p10)), "m" (*(p1c)) : "memory")
 
-/* func_8002D244 pinned registers (target: vecbase $a2, count $a3, tblbase $t4, p3 $v1) */
+/* sortTmdGt4 pinned registers (target: vecbase $a2, count $a3, tblbase $t4, p3 $v1) */
 #define gte_decl_count_a3(p) register s32 p asm("$7")
 #define gte_decl_vec_a2(p) register SVECTOR *p asm("$6")
 #define gte_decl_p3_v1(p) register SVECTOR *p asm("$3")
 #define gte_decl_tbl_t4(p) register u8 *p asm("$12")
 
-/* func_8002D244 OT entry pointer in $v0 (target: addu $v0,$t4,$v0; lw $v1,0($v0)) */
+/* sortTmdGt4 OT entry pointer in $v0 (target: addu $v0,$t4,$v0; lw $v1,0($v0)) */
 #define gte_decl_entry_v0(p) register s32 *p asm("$2")
 
-/* func_8002D244 tblbase: plain-expression evaluation order, addr temp $a1, byte temp $v1 */
+/* sortTmdGt4 tblbase: plain-expression evaluation order, addr temp $a1, byte temp $v1 */
 #define gte_otbase4(dst) ({ register u8 *_a asm("$5"); register s32 _b asm("$3"); _a = gCbufId; _b = _a[0]; (dst) = (_a - 0x23B4) + (_b << 12); })
 
 /* sortTmdGt3 OT base temps: target addr in $v1, byte<<12 in $v0, addu $t5,$v0,$v1;
@@ -372,25 +372,25 @@ s32 get_mode(s32 arg0, s32 arg1, s32 arg2);
  * trailing jr/j + nop pair: scores 300/200, never below the 150 pure-C floor.
  * No statement-asm form can make GCC emit exactly the 2 target insns. */
 
-/* func_8008E714 (libgte RotMatrixY rows 1-2): target multiplies are multu/mflo.
+/* rotMatrixX (libgte RotMatrixY rows 1-2): target multiplies are multu/mflo.
    gcc-2.7.2-psx expand_mult always selects the signed mulsi3 handler for SI
    products, so no C spelling emits multu; the load/multu/stores row sequence
    is therefore one trusted asm block in the target's exact interleaved order
    ($t0=cos, $t1=sin are passed as inputs to pin the dependency). */
 #define rte_rot_y_rows(p, c, s) __asm__ volatile ("lh $t2, 6(%0)\n\tlh $t5, 12(%0)\n\tmultu $t0, $t2\n\tlh $t3, 8(%0)\n\tlh $t6, 14(%0)\n\tmflo $t8\n\tlh $t4, 10(%0)\n\tlh $t7, 16(%0)\n\tmultu $t1, $t5\n\tnop\n\tnop\n\tmflo $t9\n\tsubu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tmultu $t0, $t3\n\tsh $t8, 6(%0)\n\tnop\n\tmflo $t8\n\tnop\n\tnop\n\tmultu $t1, $t6\n\tnop\n\tnop\n\tmflo $t9\n\tsubu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tmultu $t0, $t4\n\tsh $t8, 8(%0)\n\tnop\n\tmflo $t8\n\tnop\n\tnop\n\tmultu $t1, $t7\n\tnop\n\tnop\n\tmflo $t9\n\tsubu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tmultu $t1, $t2\n\tsh $t8, 10(%0)\n\tnop\n\tmflo $t8\n\tnop\n\tnop\n\tmultu $t0, $t5\n\tnop\n\tnop\n\tmflo $t9\n\taddu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tmultu $t1, $t3\n\tsh $t8, 12(%0)\n\tnop\n\tmflo $t8\n\tnop\n\tnop\n\tmultu $t0, $t6\n\tnop\n\tnop\n\tmflo $t9\n\taddu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tmultu $t1, $t4\n\tsh $t8, 14(%0)\n\tnop\n\tmflo $t8\n\tnop\n\tnop\n\tmultu $t0, $t7\n\tnop\n\tnop\n\tmflo $t9\n\taddu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tsh $t8, 16(%0)" :: "r" (p), "r" (c), "r" (s) : "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory")
-/* Pinned decls for func_8008E714: idx $t7, entry $t9, sin $t1, return $v0, base $a1. */
+/* Pinned decls for rotMatrixX: idx $t7, entry $t9, sin $t1, return $v0, base $a1. */
 #define gte_decl_t7(p) register s32 p asm("$15")
 #define gte_decl_t9(p) register s32 p asm("$25")
 #define gte_decl_s_t1(p) register s32 p asm("$9")
 #define gte_decl_ret_v0(p) register Matrix *p asm("$2")
 #define gte_decl_a1p(p) register Matrix *p asm("$5")
 
-/* func_8008E714 head: entry copies, redundant negated-index test, table lookup
+/* rotMatrixX head: entry copies, redundant negated-index test, table lookup
    and sin/cos extraction in the target's exact order (incl. delay slots).
    The C form splits the word load into lh pairs and uses $at for the symbolic
    address, so it is one trusted asm block; outputs are pinned via local
    register variables (same statement-expression mechanism as gte_ldarg_*). */
-#define rte_rot_y_head(a0, a1, cos, sin, ret) ({ register Matrix *_ret asm("$2"); register s32 _cos asm("$8"); register s32 _sin asm("$9"); __asm__ volatile ("addu $t7, %3, $zero\n\taddu $v0, %4, $zero\n\tbgez $t7, 1f\n\tandi $t9, $t7, 0xFFF\n\tnegu $t7, $t7\n\tbgez $t7, 2f\n\tandi $t7, $t7, 0xFFF\n\t2: sll $t8, $t7, 2\n\tlui $t9, %%hi(D_800ADEAC)\n\taddu $t9, $t9, $t8\n\tlw $t9, %%lo(D_800ADEAC)($t9)\n\tnop\n\tsll $t6, $t9, 16\n\tsra $t6, $t6, 16\n\tnegu $t1, $t6\n\tj 3f\n\tsra $t0, $t9, 16\n\t1: sll $t8, $t9, 2\n\tlui $t9, %%hi(D_800ADEAC)\n\taddu $t9, $t9, $t8\n\tlw $t9, %%lo(D_800ADEAC)($t9)\n\tnop\n\tsll $t8, $t9, 16\n\tsra $t1, $t8, 16\n\tsra $t0, $t9, 16\n\t3:" : "=r" (_ret), "=r" (_cos), "=r" (_sin) : "r" (a0), "r" (a1) : "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory"); (ret) = _ret; (cos) = _cos; (sin) = _sin; })
+#define rte_rot_y_head(a0, a1, cos, sin, ret) ({ register Matrix *_ret asm("$2"); register s32 _cos asm("$8"); register s32 _sin asm("$9"); __asm__ volatile ("addu $t7, %3, $zero\n\taddu $v0, %4, $zero\n\tbgez $t7, 1f\n\tandi $t9, $t7, 0xFFF\n\tnegu $t7, $t7\n\tbgez $t7, 2f\n\tandi $t7, $t7, 0xFFF\n\t2: sll $t8, $t7, 2\n\tlui $t9, %%hi(SinCosTable)\n\taddu $t9, $t9, $t8\n\tlw $t9, %%lo(SinCosTable)($t9)\n\tnop\n\tsll $t6, $t9, 16\n\tsra $t6, $t6, 16\n\tnegu $t1, $t6\n\tj 3f\n\tsra $t0, $t9, 16\n\t1: sll $t8, $t9, 2\n\tlui $t9, %%hi(SinCosTable)\n\taddu $t9, $t9, $t8\n\tlw $t9, %%lo(SinCosTable)($t9)\n\tnop\n\tsll $t8, $t9, 16\n\tsra $t1, $t8, 16\n\tsra $t0, $t9, 16\n\t3:" : "=r" (_ret), "=r" (_cos), "=r" (_sin) : "r" (a0), "r" (a1) : "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory"); (ret) = _ret; (cos) = _cos; (sin) = _sin; })
 /* Rows block with cos/sin copied into pinned $t0/$t1 locals first (coalesced
    when the caller's variables already live there). */
 #define rte_rot_y_rows_t(p, c, s) ({ register s32 _c asm("$8"); register s32 _s asm("$9"); _c = (c); _s = (s); __asm__ volatile ("lh $t2, 6(%0)\n\tlh $t5, 12(%0)\n\tmultu $t0, $t2\n\tlh $t3, 8(%0)\n\tlh $t6, 14(%0)\n\tmflo $t8\n\tlh $t4, 10(%0)\n\tlh $t7, 16(%0)\n\tmultu $t1, $t5\n\tnop\n\tnop\n\tmflo $t9\n\tsubu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tmultu $t0, $t3\n\tsh $t8, 6(%0)\n\tnop\n\tmflo $t8\n\tnop\n\tnop\n\tmultu $t1, $t6\n\tnop\n\tnop\n\tmflo $t9\n\tsubu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tmultu $t0, $t4\n\tsh $t8, 8(%0)\n\tnop\n\tmflo $t8\n\tnop\n\tnop\n\tmultu $t1, $t7\n\tnop\n\tnop\n\tmflo $t9\n\tsubu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tmultu $t1, $t2\n\tsh $t8, 10(%0)\n\tnop\n\tmflo $t8\n\tnop\n\tnop\n\tmultu $t0, $t5\n\tnop\n\tnop\n\tmflo $t9\n\taddu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tmultu $t1, $t3\n\tsh $t8, 12(%0)\n\tnop\n\tmflo $t8\n\tnop\n\tnop\n\tmultu $t0, $t6\n\tnop\n\tnop\n\tmflo $t9\n\taddu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tmultu $t1, $t4\n\tsh $t8, 14(%0)\n\tnop\n\tmflo $t8\n\tnop\n\tnop\n\tmultu $t0, $t7\n\tnop\n\tnop\n\tmflo $t9\n\taddu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tsh $t8, 16(%0)" :: "r" (p), "r" (_c), "r" (_s) : "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory"); })
@@ -398,35 +398,35 @@ s32 get_mode(s32 arg0, s32 arg1, s32 arg2);
 /* rte_rot_y_head variant: .set noreorder so the assembler does not insert a
    nop after the branches (delay-slot insns are written explicitly), and
    named labels instead of numeric local labels. */
-#define rte_rot_y_head2(a0, a1, cos, sin, ret) ({ register Matrix *_ret asm("$2"); register s32 _cos asm("$8"); register s32 _sin asm("$9"); __asm__ volatile (".set noreorder\n\taddu $t7, %3, $zero\n\taddu $v0, %4, $zero\n\tbgez $t7, rteh1\n\tandi $t9, $t7, 0xFFF\n\tnegu $t7, $t7\n\tbgez $t7, rteh2\n\tandi $t7, $t7, 0xFFF\n\trteh2: sll $t8, $t7, 2\n\tlui $t9, %%hi(D_800ADEAC)\n\taddu $t9, $t9, $t8\n\tlw $t9, %%lo(D_800ADEAC)($t9)\n\tnop\n\tsll $t6, $t9, 16\n\tsra $t6, $t6, 16\n\tnegu $t1, $t6\n\tj rteh3\n\tsra $t0, $t9, 16\n\trteh1: sll $t8, $t9, 2\n\tlui $t9, %%hi(D_800ADEAC)\n\taddu $t9, $t9, $t8\n\tlw $t9, %%lo(D_800ADEAC)($t9)\n\tnop\n\tsll $t8, $t9, 16\n\tsra $t1, $t8, 16\n\tsra $t0, $t9, 16\n\trteh3:\n\t.set reorder" : "=r" (_ret), "=r" (_cos), "=r" (_sin) : "r" (a0), "r" (a1) : "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory"); (ret) = _ret; (cos) = _cos; (sin) = _sin; })
+#define rte_rot_y_head2(a0, a1, cos, sin, ret) ({ register Matrix *_ret asm("$2"); register s32 _cos asm("$8"); register s32 _sin asm("$9"); __asm__ volatile (".set noreorder\n\taddu $t7, %3, $zero\n\taddu $v0, %4, $zero\n\tbgez $t7, rteh1\n\tandi $t9, $t7, 0xFFF\n\tnegu $t7, $t7\n\tbgez $t7, rteh2\n\tandi $t7, $t7, 0xFFF\n\trteh2: sll $t8, $t7, 2\n\tlui $t9, %%hi(SinCosTable)\n\taddu $t9, $t9, $t8\n\tlw $t9, %%lo(SinCosTable)($t9)\n\tnop\n\tsll $t6, $t9, 16\n\tsra $t6, $t6, 16\n\tnegu $t1, $t6\n\tj rteh3\n\tsra $t0, $t9, 16\n\trteh1: sll $t8, $t9, 2\n\tlui $t9, %%hi(SinCosTable)\n\taddu $t9, $t9, $t8\n\tlw $t9, %%lo(SinCosTable)($t9)\n\tnop\n\tsll $t8, $t9, 16\n\tsra $t1, $t8, 16\n\tsra $t0, $t9, 16\n\trteh3:\n\t.set reorder" : "=r" (_ret), "=r" (_cos), "=r" (_sin) : "r" (a0), "r" (a1) : "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory"); (ret) = _ret; (cos) = _cos; (sin) = _sin; })
 
-/* func_8008E714 v4 fragments: branches stay in C (maspsx inserts a nop after
+/* rotMatrixX v4 fragments: branches stay in C (maspsx inserts a nop after
    branches inside asm templates); table loads/extractions are straight-line
    asm, entry copies are pinned statement-expression movers. */
 #define rte_mov_t7(v, a) ({ register s32 _t asm("$15"); _t = (a); (v) = _t; })
 #define rte_mov_v0(v, a) ({ register Matrix *_t asm("$2"); _t = (a); __asm__ volatile ("" : "=r" (_t) : "0" (_t)); (v) = _t; })
 #define rte_andi_t9(v, a) ({ register s32 _t asm("$25"); _t = (a) & 0xFFF; (v) = _t; })
 #define rte_sra_t0(v, a) ({ register s32 _t asm("$8"); _t = (a) >> 16; (v) = _t; })
-#define rte_table_neg(idx, entry, sin) ({ register s32 _e asm("$25"); register s32 _s asm("$9"); __asm__ volatile ("sll $t8, %2, 2\n\tlui $t9, %%hi(D_800ADEAC)\n\taddu $t9, $t9, $t8\n\tlw $t9, %%lo(D_800ADEAC)($t9)\n\tnop\n\tsll $t6, $t9, 16\n\tsra $t6, $t6, 16\n\tnegu $t1, $t6" : "=r" (_e), "=r" (_s) : "r" (idx) : "$10", "$11", "$12", "$13", "$14", "$24", "memory"); (entry) = _e; (sin) = _s; })
-#define rte_table_pos(entry, cos, sin) ({ register s32 _c asm("$8"); register s32 _s asm("$9"); __asm__ volatile ("sll $t8, %2, 2\n\tlui $t9, %%hi(D_800ADEAC)\n\taddu $t9, $t9, $t8\n\tlw $t9, %%lo(D_800ADEAC)($t9)\n\tnop\n\tsll $t8, $t9, 16\n\tsra $t1, $t8, 16\n\tsra $t0, $t9, 16" : "=r" (_c), "=r" (_s) : "r" (entry) : "$10", "$11", "$12", "$13", "$14", "$24", "$25", "memory"); (cos) = _c; (sin) = _s; })
+#define rte_table_neg(idx, entry, sin) ({ register s32 _e asm("$25"); register s32 _s asm("$9"); __asm__ volatile ("sll $t8, %2, 2\n\tlui $t9, %%hi(SinCosTable)\n\taddu $t9, $t9, $t8\n\tlw $t9, %%lo(SinCosTable)($t9)\n\tnop\n\tsll $t6, $t9, 16\n\tsra $t6, $t6, 16\n\tnegu $t1, $t6" : "=r" (_e), "=r" (_s) : "r" (idx) : "$10", "$11", "$12", "$13", "$14", "$24", "memory"); (entry) = _e; (sin) = _s; })
+#define rte_table_pos(entry, cos, sin) ({ register s32 _c asm("$8"); register s32 _s asm("$9"); __asm__ volatile ("sll $t8, %2, 2\n\tlui $t9, %%hi(SinCosTable)\n\taddu $t9, $t9, $t8\n\tlw $t9, %%lo(SinCosTable)($t9)\n\tnop\n\tsll $t8, $t9, 16\n\tsra $t1, $t8, 16\n\tsra $t0, $t9, 16" : "=r" (_c), "=r" (_s) : "r" (entry) : "$10", "$11", "$12", "$13", "$14", "$24", "$25", "memory"); (cos) = _c; (sin) = _s; })
 
 /* rte_rot_y_head variant: branch + delay-slot insn on one asm line. */
-#define rte_rot_y_head3(a0, a1, cos, sin, ret) ({ register Matrix *_ret asm("$2"); register s32 _cos asm("$8"); register s32 _sin asm("$9"); __asm__ volatile ("addu $t7, %3, $zero\n\taddu $v0, %4, $zero\n\tbgez $t7, 1f; andi $t9, $t7, 0xFFF\n\tnegu $t7, $t7\n\tbgez $t7, 2f; andi $t7, $t7, 0xFFF\n\t2: sll $t8, $t7, 2\n\tlui $t9, %%hi(D_800ADEAC)\n\taddu $t9, $t9, $t8\n\tlw $t9, %%lo(D_800ADEAC)($t9)\n\tnop\n\tsll $t6, $t9, 16\n\tsra $t6, $t6, 16\n\tnegu $t1, $t6\n\tj 3f; sra $t0, $t9, 16\n\t1: sll $t8, $t9, 2\n\tlui $t9, %%hi(D_800ADEAC)\n\taddu $t9, $t9, $t8\n\tlw $t9, %%lo(D_800ADEAC)($t9)\n\tnop\n\tsll $t8, $t9, 16\n\tsra $t1, $t8, 16\n\tsra $t0, $t9, 16\n\t3:" : "=r" (_ret), "=r" (_cos), "=r" (_sin) : "r" (a0), "r" (a1) : "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory"); (ret) = _ret; (cos) = _cos; (sin) = _sin; })
+#define rte_rot_y_head3(a0, a1, cos, sin, ret) ({ register Matrix *_ret asm("$2"); register s32 _cos asm("$8"); register s32 _sin asm("$9"); __asm__ volatile ("addu $t7, %3, $zero\n\taddu $v0, %4, $zero\n\tbgez $t7, 1f; andi $t9, $t7, 0xFFF\n\tnegu $t7, $t7\n\tbgez $t7, 2f; andi $t7, $t7, 0xFFF\n\t2: sll $t8, $t7, 2\n\tlui $t9, %%hi(SinCosTable)\n\taddu $t9, $t9, $t8\n\tlw $t9, %%lo(SinCosTable)($t9)\n\tnop\n\tsll $t6, $t9, 16\n\tsra $t6, $t6, 16\n\tnegu $t1, $t6\n\tj 3f; sra $t0, $t9, 16\n\t1: sll $t8, $t9, 2\n\tlui $t9, %%hi(SinCosTable)\n\taddu $t9, $t9, $t8\n\tlw $t9, %%lo(SinCosTable)($t9)\n\tnop\n\tsll $t8, $t9, 16\n\tsra $t1, $t8, 16\n\tsra $t0, $t9, 16\n\t3:" : "=r" (_ret), "=r" (_cos), "=r" (_sin) : "r" (a0), "r" (a1) : "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory"); (ret) = _ret; (cos) = _cos; (sin) = _sin; })
 
 /* rte_rot_y_head variant: branch lines prefixed with unreferenced numeric
    labels (maspsx inserts a nop after branch-mnemonic lines in asm blocks). */
-#define rte_rot_y_head4(a0, a1, cos, sin, ret) ({ register Matrix *_ret asm("$2"); register s32 _cos asm("$8"); register s32 _sin asm("$9"); __asm__ volatile ("addu $t7, %3, $zero\n\taddu $v0, %4, $zero\n\t9: bgez $t7, 1f\n\tandi $t9, $t7, 0xFFF\n\tnegu $t7, $t7\n\t8: bgez $t7, 2f\n\tandi $t7, $t7, 0xFFF\n\t2: sll $t8, $t7, 2\n\tlui $t9, %%hi(D_800ADEAC)\n\taddu $t9, $t9, $t8\n\tlw $t9, %%lo(D_800ADEAC)($t9)\n\tnop\n\tsll $t6, $t9, 16\n\tsra $t6, $t6, 16\n\tnegu $t1, $t6\n\t7: j 3f\n\tsra $t0, $t9, 16\n\t1: sll $t8, $t9, 2\n\tlui $t9, %%hi(D_800ADEAC)\n\taddu $t9, $t9, $t8\n\tlw $t9, %%lo(D_800ADEAC)($t9)\n\tnop\n\tsll $t8, $t9, 16\n\tsra $t1, $t8, 16\n\tsra $t0, $t9, 16\n\t3:" : "=r" (_ret), "=r" (_cos), "=r" (_sin) : "r" (a0), "r" (a1) : "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory"); (ret) = _ret; (cos) = _cos; (sin) = _sin; })
+#define rte_rot_y_head4(a0, a1, cos, sin, ret) ({ register Matrix *_ret asm("$2"); register s32 _cos asm("$8"); register s32 _sin asm("$9"); __asm__ volatile ("addu $t7, %3, $zero\n\taddu $v0, %4, $zero\n\t9: bgez $t7, 1f\n\tandi $t9, $t7, 0xFFF\n\tnegu $t7, $t7\n\t8: bgez $t7, 2f\n\tandi $t7, $t7, 0xFFF\n\t2: sll $t8, $t7, 2\n\tlui $t9, %%hi(SinCosTable)\n\taddu $t9, $t9, $t8\n\tlw $t9, %%lo(SinCosTable)($t9)\n\tnop\n\tsll $t6, $t9, 16\n\tsra $t6, $t6, 16\n\tnegu $t1, $t6\n\t7: j 3f\n\tsra $t0, $t9, 16\n\t1: sll $t8, $t9, 2\n\tlui $t9, %%hi(SinCosTable)\n\taddu $t9, $t9, $t8\n\tlw $t9, %%lo(SinCosTable)($t9)\n\tnop\n\tsll $t8, $t9, 16\n\tsra $t1, $t8, 16\n\tsra $t0, $t9, 16\n\t3:" : "=r" (_ret), "=r" (_cos), "=r" (_sin) : "r" (a0), "r" (a1) : "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory"); (ret) = _ret; (cos) = _cos; (sin) = _sin; })
 
 /* RotMatrixY (RotMatrixY on rows 0-1 + store of row 2):
-   same head as func_8008E714 but the sin negation lives in the arg0>=0 arm
+   same head as rotMatrixX but the sin negation lives in the arg0>=0 arm
    (target: neg arm -> sra $t1, no negu; pos arm -> sll/sra $t7; negu $t1,$t7),
    and the rotated/stored offsets are 0/2/4 and 0xC/0xE/0x10 in the target's
    interleaved multu/mflo order. */
-#define rte_rot_y_head5(a0, a1, cos, sin, ret) ({ register Matrix *_ret asm("$2"); register s32 _cos asm("$8"); register s32 _sin asm("$9"); __asm__ volatile ("addu $t7, %3, $zero\n\taddu $v0, %4, $zero\n\t9: bgez $t7, 1f\n\tandi $t9, $t7, 0xFFF\n\tnegu $t7, $t7\n\t8: bgez $t7, 2f\n\tandi $t7, $t7, 0xFFF\n\t2: sll $t8, $t7, 2\n\tlui $t9, %%hi(D_800ADEAC)\n\taddu $t9, $t9, $t8\n\tlw $t9, %%lo(D_800ADEAC)($t9)\n\tnop\n\tsll $t6, $t9, 16\n\tsra $t1, $t6, 16\n\t7: j 3f\n\tsra $t0, $t9, 16\n\t1: sll $t8, $t9, 2\n\tlui $t9, %%hi(D_800ADEAC)\n\taddu $t9, $t9, $t8\n\tlw $t9, %%lo(D_800ADEAC)($t9)\n\tnop\n\tsll $t8, $t9, 16\n\tsra $t7, $t8, 16\n\tnegu $t1, $t7\n\tsra $t0, $t9, 16\n\t3:" : "=r" (_ret), "=r" (_cos), "=r" (_sin) : "r" (a0), "r" (a1) : "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory"); (ret) = _ret; (cos) = _cos; (sin) = _sin; })
-#define rte_rot_y_head6(a0, a1, cos, sin, ret) ({ register Matrix *_ret asm("$2"); register s32 _cos asm("$8"); register s32 _sin asm("$9"); __asm__ volatile ("addu $t7, %3, $zero\n\taddu $v0, %4, $zero\n\t9: bgez $t7, 1f\n\tandi $t9, $t7, 0xFFF\n\tnegu $t7, $t7\n\t8: bgez $t7, 2f\n\tandi $t7, $t7, 0xFFF\n\t2: sll $t8, $t7, 2\n\tlui $t9, %%hi(D_800ADEAC)\n\taddu $t9, $t9, $t8\n\tlw $t9, %%lo(D_800ADEAC)($t9)\n\tnop\n\tsll $t6, $t9, 16\n\tsra $t6, $t6, 16\n\tnegu $t1, $t6\n\t7: j 3f\n\tsra $t0, $t9, 16\n\t1: sll $t8, $t9, 2\n\tlui $t9, %%hi(D_800ADEAC)\n\taddu $t9, $t9, $t8\n\tlw $t9, %%lo(D_800ADEAC)($t9)\n\tnop\n\tsll $t8, $t9, 16\n\tsra $t1, $t8, 16\n\tsra $t0, $t9, 16\n\t3:" : "=r" (_ret), "=r" (_cos), "=r" (_sin) : "r" (a0), "r" (a1) : "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory"); (ret) = _ret; (cos) = _cos; (sin) = _sin; })
+#define rte_rot_y_head5(a0, a1, cos, sin, ret) ({ register Matrix *_ret asm("$2"); register s32 _cos asm("$8"); register s32 _sin asm("$9"); __asm__ volatile ("addu $t7, %3, $zero\n\taddu $v0, %4, $zero\n\t9: bgez $t7, 1f\n\tandi $t9, $t7, 0xFFF\n\tnegu $t7, $t7\n\t8: bgez $t7, 2f\n\tandi $t7, $t7, 0xFFF\n\t2: sll $t8, $t7, 2\n\tlui $t9, %%hi(SinCosTable)\n\taddu $t9, $t9, $t8\n\tlw $t9, %%lo(SinCosTable)($t9)\n\tnop\n\tsll $t6, $t9, 16\n\tsra $t1, $t6, 16\n\t7: j 3f\n\tsra $t0, $t9, 16\n\t1: sll $t8, $t9, 2\n\tlui $t9, %%hi(SinCosTable)\n\taddu $t9, $t9, $t8\n\tlw $t9, %%lo(SinCosTable)($t9)\n\tnop\n\tsll $t8, $t9, 16\n\tsra $t7, $t8, 16\n\tnegu $t1, $t7\n\tsra $t0, $t9, 16\n\t3:" : "=r" (_ret), "=r" (_cos), "=r" (_sin) : "r" (a0), "r" (a1) : "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory"); (ret) = _ret; (cos) = _cos; (sin) = _sin; })
+#define rte_rot_y_head6(a0, a1, cos, sin, ret) ({ register Matrix *_ret asm("$2"); register s32 _cos asm("$8"); register s32 _sin asm("$9"); __asm__ volatile ("addu $t7, %3, $zero\n\taddu $v0, %4, $zero\n\t9: bgez $t7, 1f\n\tandi $t9, $t7, 0xFFF\n\tnegu $t7, $t7\n\t8: bgez $t7, 2f\n\tandi $t7, $t7, 0xFFF\n\t2: sll $t8, $t7, 2\n\tlui $t9, %%hi(SinCosTable)\n\taddu $t9, $t9, $t8\n\tlw $t9, %%lo(SinCosTable)($t9)\n\tnop\n\tsll $t6, $t9, 16\n\tsra $t6, $t6, 16\n\tnegu $t1, $t6\n\t7: j 3f\n\tsra $t0, $t9, 16\n\t1: sll $t8, $t9, 2\n\tlui $t9, %%hi(SinCosTable)\n\taddu $t9, $t9, $t8\n\tlw $t9, %%lo(SinCosTable)($t9)\n\tnop\n\tsll $t8, $t9, 16\n\tsra $t1, $t8, 16\n\tsra $t0, $t9, 16\n\t3:" : "=r" (_ret), "=r" (_cos), "=r" (_sin) : "r" (a0), "r" (a1) : "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory"); (ret) = _ret; (cos) = _cos; (sin) = _sin; })
 #define rte_rot_y_rows2(p, c, s) ({ register s32 _c asm("$8"); register s32 _s asm("$9"); _c = (c); _s = (s); __asm__ volatile ("lh $t2, 0(%0)\n\tlh $t5, 0xC(%0)\n\tmultu $t0, $t2\n\tlh $t3, 2(%0)\n\tlh $t6, 0xE(%0)\n\tmflo $t8\n\tlh $t4, 4(%0)\n\tlh $t7, 0x10(%0)\n\tmultu $t1, $t5\n\tnop\n\tnop\n\tmflo $t9\n\tsubu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tmultu $t0, $t3\n\tsh $t8, 0(%0)\n\tnop\n\tmflo $t8\n\tnop\n\tnop\n\tmultu $t1, $t6\n\tnop\n\tnop\n\tmflo $t9\n\tsubu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tmultu $t0, $t4\n\tsh $t8, 2(%0)\n\tnop\n\tmflo $t8\n\tnop\n\tnop\n\tmultu $t1, $t7\n\tnop\n\tnop\n\tmflo $t9\n\tsubu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tmultu $t1, $t2\n\tsh $t8, 4(%0)\n\tnop\n\tmflo $t8\n\tnop\n\tnop\n\tmultu $t0, $t5\n\tnop\n\tnop\n\tmflo $t9\n\taddu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tmultu $t1, $t3\n\tsh $t8, 0xC(%0)\n\tnop\n\tmflo $t8\n\tnop\n\tnop\n\tmultu $t0, $t6\n\tnop\n\tnop\n\tmflo $t9\n\taddu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tmultu $t1, $t4\n\tsh $t8, 0xE(%0)\n\tnop\n\tmflo $t8\n\tnop\n\tnop\n\tmultu $t0, $t7\n\tnop\n\tnop\n\tmflo $t9\n\taddu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tsh $t8, 0x10(%0)" :: "r" (p), "r" (_c), "r" (_s) : "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory"); })
 
-/* func_8008EA54 (RotMatrixX/Y-plane body on rows 0 and 1): same head as
+/* RotMatrixZ (RotMatrixX/Y-plane body on rows 0 and 1): same head as
    RotMatrixY (rte_rot_y_head5), but the rotated pairs are m[0]/m[3],
    m[1]/m[4], m[2]/m[5], i.e. offsets 0/2/4 and 6/8/0xA, in the same
    interleaved multu/mflo order. multu is not reachable from C (see
@@ -445,9 +445,9 @@ s32 get_mode(s32 arg0, s32 arg1, s32 arg2);
 "8: bgez $t7, rte484x_neg\n\t" \
 "andi $t7, $t7, 0xFFF\n\t" \
 "rte484x_neg: sll $t8, $t7, 2\n\t" \
-"lui $t9, %%hi(D_800ADEAC)\n\t" \
+"lui $t9, %%hi(SinCosTable)\n\t" \
 "addu $t9, $t9, $t8\n\t" \
-"lw $t9, %%lo(D_800ADEAC)($t9)\n\t" \
+"lw $t9, %%lo(SinCosTable)($t9)\n\t" \
 "nop\n\t" \
 "sll $t6, $t9, 16\n\t" \
 "sra $t6, $t6, 16\n\t" \
@@ -455,9 +455,9 @@ s32 get_mode(s32 arg0, s32 arg1, s32 arg2);
 "7: j 3f\n\t" \
 "sra $t0, $t9, 16\n\t" \
 "rte484x_pos: sll $t8, $t9, 2\n\t" \
-"lui $t9, %%hi(D_800ADEAC)\n\t" \
+"lui $t9, %%hi(SinCosTable)\n\t" \
 "addu $t9, $t9, $t8\n\t" \
-"lw $t9, %%lo(D_800ADEAC)($t9)\n\t" \
+"lw $t9, %%lo(SinCosTable)($t9)\n\t" \
 "nop\n\t" \
 "sll $t8, $t9, 16\n\t" \
 "sra $t3, $t8, 16\n\t" \
@@ -471,9 +471,9 @@ s32 get_mode(s32 arg0, s32 arg1, s32 arg2);
 "8: bgez $t7, rte484y_neg\n\t" \
 "andi $t7, $t7, 0xFFF\n\t" \
 "rte484y_neg: sll $t8, $t7, 2\n\t" \
-"lui $t9, %%hi(D_800ADEAC)\n\t" \
+"lui $t9, %%hi(SinCosTable)\n\t" \
 "addu $t9, $t9, $t8\n\t" \
-"lw $t9, %%lo(D_800ADEAC)($t9)\n\t" \
+"lw $t9, %%lo(SinCosTable)($t9)\n\t" \
 "nop\n\t" \
 "sll $t8, $t9, 16\n\t" \
 "sra $t8, $t8, 16\n\t" \
@@ -481,9 +481,9 @@ s32 get_mode(s32 arg0, s32 arg1, s32 arg2);
 "7: j 3f\n\t" \
 "sra $t1, $t9, 16\n\t" \
 "rte484y_pos: sll $t8, $t9, 2\n\t" \
-"lui $t9, %%hi(D_800ADEAC)\n\t" \
+"lui $t9, %%hi(SinCosTable)\n\t" \
 "addu $t9, $t9, $t8\n\t" \
-"lw $t9, %%lo(D_800ADEAC)($t9)\n\t" \
+"lw $t9, %%lo(SinCosTable)($t9)\n\t" \
 "nop\n\t" \
 "sll $t8, $t9, 16\n\t" \
 "sra $t4, $t8, 16\n\t" \
@@ -505,9 +505,9 @@ s32 get_mode(s32 arg0, s32 arg1, s32 arg2);
 "8: bgez $t7, rte484z_neg\n\t" \
 "andi $t7, $t7, 0xFFF\n\t" \
 "rte484z_neg: sll $t8, $t7, 2\n\t" \
-"lui $t9, %%hi(D_800ADEAC)\n\t" \
+"lui $t9, %%hi(SinCosTable)\n\t" \
 "addu $t9, $t9, $t8\n\t" \
-"lw $t9, %%lo(D_800ADEAC)($t9)\n\t" \
+"lw $t9, %%lo(SinCosTable)($t9)\n\t" \
 "nop\n\t" \
 "sll $t8, $t9, 16\n\t" \
 "sra $t8, $t8, 16\n\t" \
@@ -518,9 +518,9 @@ s32 get_mode(s32 arg0, s32 arg1, s32 arg2);
 "sra $t6, $t7, 12\n\t" \
 "sh $t6, 0x10(%2)\n\t" \
 "sll $t8, $t9, 2\n\t" \
-"lui $t9, %%hi(D_800ADEAC)\n\t" \
+"lui $t9, %%hi(SinCosTable)\n\t" \
 "addu $t9, $t9, $t8\n\t" \
-"lw $t9, %%lo(D_800ADEAC)($t9)\n\t" \
+"lw $t9, %%lo(SinCosTable)($t9)\n\t" \
 "nop\n\t" \
 "sll $t8, $t9, 16\n\t" \
 "sra $t5, $t8, 16\n\t" \
@@ -897,7 +897,7 @@ typedef struct S_80195A38 {
 
 /* func_8009040C checkRECT tail: emit the 4 rect field loads into a1/a2/a3/v0,
    load GPU_printf through v1, and store the 5th argument in the jalr delay slot. */
-#define checkrect_tail4(p, buf) __asm__ volatile ("lh $5, 0(%1)\n\tlh $6, 2(%1)\n\tlh $7, 4(%1)\n\tlh $2, 6(%1)\n\tlui $3, %%hi(D_800B26FC)\n\tlw $3, %%lo(D_800B26FC)($3)\n\tlui $4, %%hi(D_8001259C)\n\taddiu $4, $4, %%lo(D_8001259C)\n\tjalr $3\n\tsw $2, 16($29)" : "=m" (buf) : "r" (p) : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "$31", "memory")
+#define checkrect_tail4(p, buf) __asm__ volatile ("lh $5, 0(%1)\n\tlh $6, 2(%1)\n\tlh $7, 4(%1)\n\tlh $2, 6(%1)\n\tlui $3, %%hi(gGpuPrintf)\n\tlw $3, %%lo(gGpuPrintf)($3)\n\tlui $4, %%hi(D_8001259C)\n\taddiu $4, $4, %%lo(D_8001259C)\n\tjalr $3\n\tsw $2, 16($29)" : "=m" (buf) : "r" (p) : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "$31", "memory")
 
 /* spuSetKey final RMW: pinned target v0/v1 schedule. */
 #define spu79498_final284(v, a) do { register u32 _a asm("$5"); register s32 _v asm("$2"); _a = (u32)(a); __asm__ volatile ("lui $2, %%hi(gSpuKeyOnMirror)\n\tlw $2, %%lo(gSpuKeyOnMirror)($2)\n\tnor $3, $0, $5\n\tand $2, $2, $3" : "=r" (_v) : "r" (_a) : "$3", "memory"); (v) = _v; } while (0)
@@ -913,7 +913,7 @@ typedef struct S_80195A38 {
 
 #define eval930_temp() register s32 temp_v0 asm("$6")
 
-#define dev_hi95b() ({ register s32 _r asm("$5"); __asm__ ("lui $5, %%hi(D_800C4080)\n\t.reloc 0x9c, R_MIPS_LO16, D_800C4080 - 0x4080" : "=r"(_r)); _r; })
+#define dev_hi95b() ({ register s32 _r asm("$5"); __asm__ ("lui $5, %%hi(deviceNameBuf)\n\t.reloc 0x9c, R_MIPS_LO16, deviceNameBuf - 0x4080" : "=r"(_r)); _r; })
 
 /* SsSeqUpdateToneParam: register use with no emitted instruction; tunes flow ref/live-length so arg2 stays s4, tone-derived s5, score+channel s6. */
 #define reg_use_7a(x) __asm__ volatile ("" :: "r"((x)))

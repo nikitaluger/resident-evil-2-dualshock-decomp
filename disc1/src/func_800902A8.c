@@ -17,15 +17,15 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK D_8001254C;
-extern M2C_UNK (*D_800B26FC)(M2C_UNK *, s32);
-extern u8 D_800B2702;
+extern M2C_UNK (*gGpuPrintf)(M2C_UNK *, s32);
+extern u8 gDebugPrintLevel;
 extern s32 D_800B270C;
 
 s32 func_800902A8(s32 arg0) {
     s32 temp_v0;
 
-    if ((u8) D_800B2702 >= 2U) {
-        D_800B26FC(&D_8001254C, arg0);
+    if ((u8) gDebugPrintLevel >= 2U) {
+        gGpuPrintf(&D_8001254C, arg0);
     }
     temp_v0 = D_800B270C;
     D_800B270C = arg0;

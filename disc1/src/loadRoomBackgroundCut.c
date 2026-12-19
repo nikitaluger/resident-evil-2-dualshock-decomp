@@ -61,7 +61,7 @@ typedef struct SAVE_DATA
     UCHAR pad[0x234];
     SHORT Stage_no;
     SHORT Room_no;
-    SHORT Cut_no;
+    SHORT gCutNo;
     SHORT Room_no_old;
     SHORT Cut_no_old;
 } SAVE_DATA;
@@ -216,9 +216,9 @@ VOID loadRoomBackgroundCut(VOID)
         goto redraw;
     }
 
-    pG->SaveData.Cut_no_old = pG->SaveData.Cut_no;
-    pG->SaveData.Cut_no = pG->Next_cut_no;
-    pG->Cccut = getRoomCut(pG->SaveData.Cut_no);
+    pG->SaveData.Cut_no_old = pG->SaveData.gCutNo;
+    pG->SaveData.gCutNo = pG->Next_cut_no;
+    pG->Cccut = getRoomCut(pG->SaveData.gCutNo);
 
     do
     {
@@ -238,17 +238,17 @@ VOID loadRoomBackgroundCut(VOID)
     }
 
     Cd.Check_sum_flg = CD_SUM_CHECK_BS;
-    Cd.Fsize = pBsize[pG->SaveData.Room_no][pG->SaveData.Cut_no];
+    Cd.Fsize = pBsize[pG->SaveData.Room_no][pG->SaveData.gCutNo];
     Cd.Fno = RoomFile(pG->SaveData.Stage_no, pG->SaveData.Room_no) - RDT_BSS_OFS;
-    Cd.Fsum = ChecksumBS(pG->SaveData.Room_no, pG->SaveData.Cut_no);
-    Cd.Fsector = DiscLBA0(floc[Cd.Fno]) + pG->SaveData.Cut_no * BG_SECTOR_SIZE;
+    Cd.Fsum = ChecksumBS(pG->SaveData.Room_no, pG->SaveData.gCutNo);
+    Cd.Fsector = DiscLBA0(floc[Cd.Fno]) + pG->SaveData.gCutNo * BG_SECTOR_SIZE;
     CdRead(Cd.Fno, (ULONG*)BG_BS_BUF, CD_READ_PRE_VSYNC, (UCHAR*)"BS");
     Cd.Check_sum_flg = CD_SUM_CHECK;
 tim_desld:
-    if (*(ULONG*)((UCHAR*)BG_BS_BUF + pBsize[pG->SaveData.Room_no][pG->SaveData.Cut_no] - 4))
+    if (*(ULONG*)((UCHAR*)BG_BS_BUF + pBsize[pG->SaveData.Room_no][pG->SaveData.gCutNo] - 4))
     {
         func_80010000((ULONG*)BG_TIM_BUF);
-        i = *(ULONG*)((UCHAR*)BG_BS_BUF + pBsize[pG->SaveData.Room_no][pG->SaveData.Cut_no] - 8);
+        i = *(ULONG*)((UCHAR*)BG_BS_BUF + pBsize[pG->SaveData.Room_no][pG->SaveData.gCutNo] - 8);
         pBuf = (UCHAR*)i;
         do
         {
@@ -281,8 +281,8 @@ redraw:
     }
 
     func_800906C8((RECT*)&Main.Rect, (ULONG*)BG_IMG_BUF);
-    setGeomScreen(FOCAL_PIXELS(pG->pRoom->pRcut[pG->SaveData.Cut_no].ViewR));
-    setLookAtViewMatrix(pG->pRoom->pRcut[pG->SaveData.Cut_no].View_p, pG->pRoom->pRcut[pG->SaveData.Cut_no].View_r);
+    setGeomScreen(FOCAL_PIXELS(pG->pRoom->pRcut[pG->SaveData.gCutNo].ViewR));
+    setLookAtViewMatrix(pG->pRoom->pRcut[pG->SaveData.gCutNo].View_p, pG->pRoom->pRcut[pG->SaveData.gCutNo].View_r);
     Act_mtr_lv[0] = Act[0];
     Act_mtr_lv[1] = Act[1];
 }

@@ -8,12 +8,12 @@ extern S_B2FC D_800AD238;
 extern s32 cdControlState;
 extern s32 cdMode;
 extern s32 cdPhase;
-extern s32 D_800AD25C;
+extern s32 cdSubPhase;
 extern s32 D_800AD260;
 extern u8 D_800AD26C;
 extern u8 D_800AD26E;
 extern u8 D_800AD26F;
-extern s32 D_800AD270;
+extern s32 cdCmdTimeout;
 extern s32 cdWaitTimer;
 extern s32 D_800AD300;
 extern void (*volatile D_800C3F08)(void);
@@ -55,23 +55,23 @@ void updateCdControlState(void) {
                 func_8008B1DC(1, NULL);
             }
         } else if (cdPhase == 0xE) {
-            if (D_800AD25C == 0x15) {
+            if (cdSubPhase == 0x15) {
                 if (D_800AD260 == 0) {
                     cdControlState = 0x20;
                     func_8008B1DC(1, NULL);
                 }
-            } else if (D_800AD25C == 0x16) {
-                D_800AD270 += 1;
+            } else if (cdSubPhase == 0x16) {
+                cdCmdTimeout += 1;
                 if (D_800AD260 == 0) {
                     cdControlState = 0x20;
                     func_8008B1DC(1, NULL);
                 }
-            } else if (D_800AD25C == 0x17) {
+            } else if (cdSubPhase == 0x17) {
                 if (D_800AD260 == 0) {
                     cdControlState = 0x20;
                     func_8008B1DC(0x13, NULL);
                 }
-            } else if (D_800AD25C == 0x18) {
+            } else if (cdSubPhase == 0x18) {
                 if (D_800AD260 == 0) {
                     cdControlState = 0x20;
                     func_8008B1DC(1, NULL);

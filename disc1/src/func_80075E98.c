@@ -1,6 +1,6 @@
 void addPrimToList(void *, void *);
 extern u8 gCbufId[];
-extern u8 D_800D5BF2;
+extern u8 gStatus_Sub_rtn1;
 extern u8 D_800D5C3C[];
 extern u8 D_800D6BA8;
 
@@ -32,7 +32,7 @@ void func_80075E98(void) {
         var_s4 -= 0x10;
         var_s1 -= 1;
         var_s3 -= 0x10;
-        if (D_800D5BF2 == (var_s1 + 4)) {
+        if (gStatus_Sub_rtn1 == (var_s1 + 4)) {
             *(s8 *)((s8 *)var_s0 + 2) = var_s3;
             *(s8 *)((s8 *)var_s0 + 3) = var_fp;
         } else {

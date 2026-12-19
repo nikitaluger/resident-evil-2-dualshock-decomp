@@ -14,7 +14,7 @@ typedef struct JointWork {
 extern RoomData *pRoom;
 extern s32 gStatusFlags;
 extern u8 gMirrorFlag;
-extern s16 Cut_no;
+extern s16 gCutNo;
 extern u8 D_8009ADBC[];
 extern Blk32 GsWSMATRIX;
 extern Blk32 gMirrorWsMatrix;
@@ -37,7 +37,7 @@ void updateMirrorJoints(JointWork *arg0) {
     joints = arg0->joints;
     jointsTrans(arg0, joints, D_8009ADBC);
     sortJointPart(arg0, joints);
-    if ((gStatusFlags & 0x10000) && ((gMirrorFlag == 2) || (checkMirrorCutPlane(pRoom->cutData + (Cut_no << 5), gMirrorFlag, (u8 *)arg0 + 0x38) != 0))) {
+    if ((gStatusFlags & 0x10000) && ((gMirrorFlag == 2) || (checkMirrorCutPlane(pRoom->cutData + (gCutNo << 5), gMirrorFlag, (u8 *)arg0 + 0x38) != 0))) {
         copyAidaMirrorParts(arg0);
         savedJoints = arg0->joints;
         arg0->joints = arg0->mirrorJoints;

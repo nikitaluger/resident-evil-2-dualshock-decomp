@@ -23,7 +23,7 @@ M2C_UNK func_8002C1A0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_8002C2B0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 s32 func_8002C350(M2C_UNK);                         /* extern */
 M2C_UNK TaskSleep(M2C_UNK);                     /* extern */
-M2C_UNK func_8008FC1C(s32 *, s16 *, s16, M2C_UNK);  /* extern */
+M2C_UNK buildSpritePrim(s32 *, s16 *, s16, M2C_UNK);  /* extern */
 s32 func_801BFD9C(M2C_UNK, M2C_UNK);                /* extern */
 s16 func_801BFE5C(M2C_UNK);                         /* extern */
 extern s32 gSystemFlg;
@@ -60,16 +60,16 @@ loop_1:
     sp10[2] = 0x140 - (((s32) (0x68 - func_801BFE5C(0x22)) / 2) * 2);
     sp10[1] = 0x114;
     sp10[3] = 0xE;
-    func_8008FC1C((s8 *) (s8 *) work + 0x9F4, sp10, sp10[0], 0x24);
+    buildSpritePrim((s8 *) (s8 *) work + 0x9F4, sp10, sp10[0], 0x24);
     sp10[1] = 0x18C;
     sp10[3] = 0x14;
-    func_8008FC1C((s8 *) work + 0xA24, sp10, sp10[0], 0x9C);
+    buildSpritePrim((s8 *) work + 0xA24, sp10, sp10[0], 0x9C);
     sp10[1] = 0x24;
     sp10[3] = 0xE;
-    func_8008FC1C((s8 *) work + 0xA0C, sp10, sp10[0], 0x114);
+    buildSpritePrim((s8 *) work + 0xA0C, sp10, sp10[0], 0x114);
     sp10[1] = 0x9C;
     sp10[3] = 0x14;
-    func_8008FC1C((s8 *) work + 0xA3C, sp10, sp10[0], 0x18C);
+    buildSpritePrim((s8 *) work + 0xA3C, sp10, sp10[0], 0x18C);
     M2C_FIELD(work, s16 *, 0x18) = 0;
     M2C_FIELD(work, s16 *, 0x24) = (s16) (((s32) (0x68 - func_801BFE5C(0x22)) / 2) - 4);
     M2C_FIELD(work, s16 *, 0x26) = 0x32;

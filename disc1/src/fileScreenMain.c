@@ -23,11 +23,11 @@ typedef struct T800AA144 {
 
 extern P8007274C gStatus;
 extern u8 gGame;
-extern u8 D_800D5BF2;
+extern u8 gStatus_Sub_rtn1;
 extern s32 gSystemFlg;
 extern u16 D_800CFBF0;
 extern u8 D_800E873C;
-extern u8 *D_800CE5D8;
+extern u8 *pAot_data;
 extern u8 D_800D481C[];
 extern u8 File_tag_bk[];
 extern T800AA144 File_data[];
@@ -67,7 +67,7 @@ void fileScreenMain(void) {
 
     g = &gGame;
     st = &gStatus;
-    switch (D_800D5BF2) {
+    switch (gStatus_Sub_rtn1) {
     case 0:
         pageMax = File_data[File_tag_bk[st->f11 * 8 + st->f12]].f0;
         if (st->f29 != 0) {
@@ -201,7 +201,7 @@ void fileScreenMain(void) {
         if ((D_800E873C & 0x80) != 0) {
             return;
         }
-        hdr = D_800CE5D8;
+        hdr = pAot_data;
         hdr[0] = 0;
         entry = hdr + ((hdr[1] & 0x80) != 0 ? 0x14 : 0xC);
         base = D_800D481C;
