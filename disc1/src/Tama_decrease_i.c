@@ -1,61 +1,66 @@
 s32 Check_event_flg(s32 arg0, u32 arg1);
-void func_800694B8(u32 no, u32 num);
-extern u8 D_800D46CC[];
-extern u8 D_800D4A3D[];
-extern u8 D_800D5BF8;
+void setItemWorkNum(u32 no, u32 num);
+extern u8 gEventFlags[];
+extern u8 gItemWork[];
+extern u8 gEquipNo;
 extern u8 D_800D5C18;
-extern u16 D_800D5C1C[];
+extern u16 gMachinegunTrg[];
 
-s32 Tama_decrease_i(u32 arg0, s32 arg1)
+/** Consumes rounds of the equipped item when it is used: machinegun-type
+ *  ids (0xF/0x12 via D_800D5C18+4, 0x10 via gMachinegunTrg) are rate-limited by
+ *  the trigger counter, then the item-work count is decremented and written
+ *  back. Id 0xE consumes two rounds when flag is set. Returns 1 while the item
+ *  still has rounds (or is event-flagged/infinite), 0 when it is exhausted. */
+s32 Tama_decrease_i(u32 itemId, s32 flag)
 {
-    u32 temp_s2;
-    u32 var_s0;
+    u32 itemNo;
+    u32 num;
 
-    temp_s2 = D_800D5BF8;
-    var_s0 = *(D_800D4A3D + (temp_s2 * 4));
-    if (Check_event_flg((s32)&D_800D46CC, arg0) != 0) {
+    itemNo = gEquipNo;
+    num = *(gItemWork + (itemNo * 4));
+    if (Check_event_flg((s32)&gEventFlags, itemId) != 0) {
         return 1;
     }
-    if (var_s0 == 0xFF) {
+    if (num == 0xFF) {
         return 1;
     }
-    if ((arg0 == 0xF) || (arg0 == 0x12)) {
+    if ((itemId == 0xF) || (itemId == 0x12)) {
         (*(u16 *)((u8 *)&D_800D5C18 + 4))++;
         if ((s16)(*(u16 *)((u8 *)&D_800D5C18 + 4)) < 8) {
             return 1;
         }
         *(u16 *)((u8 *)&D_800D5C18 + 4) = 0;
-        if (var_s0 == 0) {
+        if (num == 0) {
             return 0;
         }
-        var_s0--;
-        func_800694B8(temp_s2, var_s0);
+        num--;
+        setItemWorkNum(itemNo, num);
     }
-    if (arg0 == 0x10) {
-        u16 *p = D_800D5C1C;
-        u16 v = *p + 1;
-        *p = v;
-        if ((s16)v < 8) {
+    if (itemId == 0x10) {
+        u16 *pTrg = gMachinegunTrg;
+        u16 nextTrg = *pTrg + 1;
+        *pTrg = nextTrg;
+        if ((s16)nextTrg < 8) {
             return 1;
         }
-        *p = 0;
-        if (var_s0 == 0) {
+        *pTrg = 0;
+        if (num == 0) {
             return 0;
         }
-        var_s0--;
-        func_800694B8(temp_s2, var_s0);
+        num--;
+        setItemWorkNum(itemNo, num);
     }
-    if (arg0 == 0xE) {
-        if (arg1 != 0) {
-            var_s0 -= 2;
+    if (itemId == 0xE) {
+        if (flag != 0) {
+            num -= 2;
         } else {
-            var_s0--;
+            num--;
         }
-        func_800694B8(temp_s2, var_s0);
+        setItemWorkNum(itemNo, num);
         return 1;
     }
-    if (var_s0 != 0) {
-        func_800694B8(temp_s2, var_s0 - 1);
+    if (num != 0) {
+        setItemWorkNum(itemNo, num - 1);
         return 1;
     }
     return 0;

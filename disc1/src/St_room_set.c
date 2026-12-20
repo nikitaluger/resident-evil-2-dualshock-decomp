@@ -1,5 +1,5 @@
-extern s16 D_800D481C;
-extern s16 D_800D481E[];
+extern s16 Save_stage_no;
+extern s16 Room_no[];
 void setFlagBit(s32 arg0, u32 arg1);
 s32 getRoomBgmId(s16 arg0, s16 arg1);
 
@@ -8,7 +8,7 @@ void St_room_set(void) {
     register s16 *pRoomNo;
 
     flag = 0;
-    switch (D_800D481C) {
+    switch (Save_stage_no) {
     case 0:
         break;
     case 1:
@@ -30,9 +30,9 @@ void St_room_set(void) {
         flag = 0x7B;
         break;
     }
-    pRoomNo = &D_800D481E[0];
+    pRoomNo = &Room_no[0];
     flag += *pRoomNo;
     setFlagBit((s32)pRoomNo + 0xEE, flag);
-    flag = getRoomBgmId(D_800D481C, *pRoomNo);
+    flag = getRoomBgmId(Save_stage_no, *pRoomNo);
     setFlagBit((s32)pRoomNo + 0xEA, flag);
 }

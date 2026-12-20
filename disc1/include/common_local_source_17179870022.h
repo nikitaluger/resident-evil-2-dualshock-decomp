@@ -26,7 +26,7 @@ typedef int s32_bool;
  * `extern` (for example `s32 D_8001B278;`): then the compiler reads them through $gp, like the game does.
  * With `extern`, it builds the full address instead and the function can't match. */
 
-u8 *func_800872A8(s32 arg0, u8 *arg1);
+u8 *cdIntToBcdPos(s32 arg0, u8 *arg1);
 
 /* func_80086A90 matched byte-identically: table base dmaChannelHandlers, flags pointer pDmaIrqControl.
  * pDmaIrqControl must point to volatile s32, or reorg moves the flags store into the jump delay slot. */
@@ -45,11 +45,11 @@ u32 func_80084E90(u8 arg0);
 
 extern u16 Room_player_flg[];
 
-/* func_80085EA0: timer/GPU sync helper. D_800ABBDC/D_800ABBE0 are pointers to hw regs. */
-extern volatile s32 *D_800ABBDC;
-extern volatile s32 *D_800ABBE0;
-extern s32 D_800ABBE4;
-extern s32 D_800ABBE8;
-extern volatile s32 D_800ACD00;
-s32 func_80085FE8(s32 arg0, s32 arg1);
-s32 func_80085EA0(s32 arg0);
+/* vsyncService: timer/GPU sync helper. pGpuStatus/pTimer1Counter are pointers to hw regs. */
+extern volatile s32 *pGpuStatus;
+extern volatile s32 *pTimer1Counter;
+extern s32 lastTimer1Value;
+extern s32 lastVsyncCount;
+extern volatile s32 vsyncCount;
+s32 waitForVsync(s32 arg0, s32 arg1);
+s32 vsyncService(s32 arg0);

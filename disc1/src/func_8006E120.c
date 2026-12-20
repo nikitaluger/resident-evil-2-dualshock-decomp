@@ -110,8 +110,8 @@ extern STATUS gStatus;
 #define St gStatus
 extern MAP_STAGE_INFO D_800AAA38[];
 #define Map(no) D_800AAA38[(no)]
-extern UCHAR D_800A9B04[];
-#define map_down_floor D_800A9B04
+extern UCHAR gMapSprtTbl[];
+#define map_down_floor gMapSprtTbl
 extern UCHAR D_800A9AEC[];
 #define map_up_floor D_800A9AEC
 

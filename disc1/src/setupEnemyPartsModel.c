@@ -55,8 +55,8 @@ void func_8002E1B4(void *tmd_top);
 void func_8002E240(void *tmd_top);
 void func_8002E1FC(void *tmd_top, void *p_top);
 void func_8002E288(void *tmd_top, void *p_top);
-u32 func_8002CBC4(void *pMw, u32 *G_packet, u32 Flg);
-u32 func_8002CD24(void *pMw, u32 *G_packet, u32 Flg);
+u32 buildModelGt3Primitives(void *pMw, u32 *G_packet, u32 Flg);
+u32 PresetObjectGT4_neo(void *pMw, u32 *G_packet, u32 Flg);
 
 /**
  * Builds an enemy's part models: copies the first part's TMD into gTmdCopyBuffer, rebases the
@@ -110,8 +110,8 @@ void setupEnemyPartsModel(ENEMY_WORK *pEm) {
     pWork = (PARTS_W *)gPartsWork;
     dstPtr = (u32)gPacketBuffer;
     do {
-        dstPtr = func_8002CBC4((void *)&pWork->Attribute, (u32 *)dstPtr, 0);
-        dstPtr = func_8002CD24((void *)&pWork->Attribute, (u32 *)dstPtr, 0);
+        dstPtr = buildModelGt3Primitives((void *)&pWork->Attribute, (u32 *)dstPtr, 0);
+        dstPtr = PresetObjectGT4_neo((void *)&pWork->Attribute, (u32 *)dstPtr, 0);
         func_8002E1FC(pWork->pTmd, (void *)pWork->pPacket);
         func_8002E288(pWork->pTmd2, (void *)pWork->pPacket2);
         pWork->Poly_rgb = 0xF0A0A0;

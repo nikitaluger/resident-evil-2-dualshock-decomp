@@ -1,8 +1,8 @@
 s32 func_8008BEDC(u8 *arg0, s32 arg1);
 s32 CdPosToInt(u8 *arg0);
 void mem_cpy(u8 *dst, u8 *src, s32 size);
-void func_8008CC78(s32 arg0);
-void func_8008CC8C(s32 arg0);
+void setDsCommandHook(s32 arg0);
+void setDsEventHook(s32 arg0);
 
 typedef struct SCd1376C {
     /* 0x000 */ s8 state;
@@ -48,8 +48,8 @@ void cdReadCallback(s32 arg0) {
     u8 *p;
 
     if ((arg0 & 0xFF) == 5) {
-        func_8008CC78(0);
-        func_8008CC8C(0);
+        setDsCommandHook(0);
+        setDsEventHook(0);
         g->state = 2;
         return;
     }
@@ -90,7 +90,7 @@ void cdReadCallback(s32 arg0) {
                 p += 0x200;
                 g->unk_20 += 0x200;
             } while (g->unk_20 < g->unk_10);
-            func_8008CC8C(0);
+            setDsEventHook(0);
             return;
         }
         if (D_800D5303[0] == 2) {
@@ -121,7 +121,7 @@ void cdReadCallback(s32 arg0) {
                     p += 0x200;
                     g->unk_20 += 0x200;
                 } while (g->unk_20 < g->unk_10);
-                func_8008CC8C(0);
+                setDsEventHook(0);
             }
             g->cnt858 += 1;
             if (g->cnt858 == 0xC) {

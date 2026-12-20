@@ -1,5 +1,5 @@
 extern u8 gCbufId[];
-extern void func_801C3A98(void);
+extern void checkMemoryCard(void);
 void addPrimToList(u8 *arg0, u8 *arg1);
 
 typedef struct SrcEntry {
@@ -46,7 +46,7 @@ void drawSelectMenuEntries(s8 *arg0) {
     color = 0x80;
     cbufId = gCbufId;
     otBase = gCbufId - 0x23B0;
-    spriteTable = (u8 *)((u8 *)&func_801C3A98 + 0x78) + arg0[0x784] * 6;
+    spriteTable = (u8 *)((u8 *)&checkMemoryCard + 0x78) + arg0[0x784] * 6;
     for (; (u32)(slot & 0xFF) < 0x12U; slot++) {
         entryNo = slot & 0xFF;
         spritePtr = (u8 *)(entryNo + (s32)spriteTable);

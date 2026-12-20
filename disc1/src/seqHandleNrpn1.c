@@ -15,35 +15,40 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8007C638(s32, s16);                        /* extern */
+s32 readSeqDeltaTime(s32, s16);                        /* extern */
 extern M2C_UNK gSeqChannels;
-extern s32 D_800EA2D0[][16];
+extern s32 gSeqNrpnHandler[][16];
 
-void seqHandleNrpn1(s16 arg0, s16 arg1, s8 arg2) {
+/**
+ * Handles an NRPN write to one channel of a sequence: stores the value in the channel's pending or
+ * current parameter slot, bumps the parameter counter, calls the registered per-channel handler when
+ * parameter 0x28 is active, and refreshes the channel's delta-time stamp via readSeqDeltaTime.
+ */
+void seqHandleNrpn1(s16 seqId, s16 channel, s8 value) {
     M2C_UNK (*temp_v0)(s16, s16, s32);
-    u8 temp_v1;
-    void *temp_s0;
+    u8 paramNo;
+    void *chan;
 
-    temp_s0 = ((s32 *)&gSeqChannels)[arg0] + (arg1 * 0xB0);
-    if ((M2C_FIELD(temp_s0, u8 *, 0x1C) == 1) && (M2C_FIELD(temp_s0, u8 *, 0x15) == 0)) {
-        M2C_FIELD(temp_s0, s8 *, 0x1D) = arg2;
-        M2C_FIELD(temp_s0, u8 *, 0x1C) = 0U;
-        M2C_FIELD(temp_s0, u8 *, 0x15) = 1U;
+    chan = ((s32 *)&gSeqChannels)[seqId] + (channel * 0xB0);
+    if ((M2C_FIELD(chan, u8 *, 0x1C) == 1) && (M2C_FIELD(chan, u8 *, 0x15) == 0)) {
+        M2C_FIELD(chan, s8 *, 0x1D) = value;
+        M2C_FIELD(chan, u8 *, 0x1C) = 0U;
+        M2C_FIELD(chan, u8 *, 0x15) = 1U;
     } else {
-        temp_v1 = M2C_FIELD(temp_s0, u8 *, 0x1B);
-        if (temp_v1 != 0x1E) {
-            if (temp_v1 != 0x14) {
-                M2C_FIELD(temp_s0, s8 *, 0x1A) = arg2;
-                M2C_FIELD(temp_s0, u8 *, 0x1C) = 0U;
-                M2C_FIELD(temp_s0, u8 *, 0x1F) = (u8) (M2C_FIELD(temp_s0, u8 *, 0x1F) + 1);
+        paramNo = M2C_FIELD(chan, u8 *, 0x1B);
+        if (paramNo != 0x1E) {
+            if (paramNo != 0x14) {
+                M2C_FIELD(chan, s8 *, 0x1A) = value;
+                M2C_FIELD(chan, u8 *, 0x1C) = 0U;
+                M2C_FIELD(chan, u8 *, 0x1F) = (u8) (M2C_FIELD(chan, u8 *, 0x1F) + 1);
             }
         }
     }
-    if (M2C_FIELD(temp_s0, u8 *, 0x1B) == 0x28) {
-        temp_v0 = D_800EA2D0[arg0][arg1];
+    if (M2C_FIELD(chan, u8 *, 0x1B) == 0x28) {
+        temp_v0 = gSeqNrpnHandler[seqId][channel];
         if (temp_v0 != NULL) {
-            temp_v0(arg0, arg1, arg2 & 0xFF);
+            temp_v0(seqId, channel, value & 0xFF);
         }
     }
-    M2C_FIELD(temp_s0, s32 *, 0x90) = func_8007C638((s16) arg0, arg1);
+    M2C_FIELD(chan, s32 *, 0x90) = readSeqDeltaTime((s16) seqId, channel);
 }

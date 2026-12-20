@@ -6,7 +6,7 @@ s16 SsVabTransCompleted(s16 arg0);
 s32 stageSoundEffect(s32 arg0, s32 arg1);
 s32 rcos(s32 arg0);
 void addPrimToList(s32 *arg0, s32 *arg1);
-void func_8008F9CC(void *arg0, s32 arg1);
+void setPrimSemiTrans(void *arg0, s32 arg1);
 
 typedef struct {
     s16 x;
@@ -192,7 +192,7 @@ void func_80192A00(void) {
                         gte_ldv0(&v[3]);
                         gte_rtps();
                         if ((s16)var30 < 0x29) {
-                            func_8008F9CC(pPoly, 1);
+                            setPrimSemiTrans(pPoly, 1);
                             pPoly->c0 = (u8)((s16)var30 * 6);
                             if ((s16)var30 < 0x14) {
                                 *(u16 *)((u8 *)WP_A00 + 0xEB56) = 1;

@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80053138(u16, u8);                     /* extern */
+M2C_UNK startSceTask(u16, u8);                     /* extern */
 extern s32 gStopFlags;
 
 s32 func_80051980(void *arg0) {
     if (!(gStopFlags & 0x02000000)) {
-        func_80053138(M2C_FIELD(arg0, u16 *, 0), M2C_FIELD(arg0, u8 *, 3));
+        startSceTask(M2C_FIELD(arg0, u16 *, 0), M2C_FIELD(arg0, u8 *, 3));
     }
     return 0;
 }

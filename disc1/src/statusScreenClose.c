@@ -2,7 +2,7 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr *)((s8 *)(expr) + (offset)))
 #endif
 
-extern u8 D_800D5BF8;
+extern u8 gEquipNo;
 extern u8 D_800D5BFA;
 extern char gStatus[];
 extern s16 D_800D47F0;
@@ -10,13 +10,13 @@ extern char gPlayerWork[];
 extern u16 D_800CFD06[];
 extern s32 gStatusFlags;
 extern char Inventory[];
-extern char D_800D4A3D[];
-extern u16 D_800CFD4C[];
+extern char gItemWork[];
+extern u16 gPlayerStatus[];
 extern s8 gMainVloop;
 extern s8 D_800DFC1B;
 extern s16 gCutNo[];
 extern u8 D_800D4E00;
-extern u8 D_800CFBF2;
+extern u8 gNextCutNo;
 extern void *pRoom;
 extern s32 D_800DCBCC;
 
@@ -54,7 +54,7 @@ void statusScreenClose(void) {
         do { oldWeapon = *(u8 *)(pStatus + 8); } while (0);
         oldWeapon2 = *(u8 *)(pStatus + 0xA);
         *(u8 *)(pStatus + 0xE03) = 1;
-        D_800D5BF8 = 0x80;
+        gEquipNo = 0x80;
         D_800D5BFA = 0;
         *(u8 *)(pStatus + 0xE04) = oldWeapon;
         *(u8 *)(pStatus + 0xE05) = oldWeapon2;
@@ -84,8 +84,8 @@ join_0:
     }
     if (*(u8 *)(pStatus + 0x10) == 2) { D_800DFC1B = (s8) (1); } else { D_800DFC1B = (s8) (2); }
     *(u8 *)(pStatus + 0x10) = 0;
-    if (*(u8 *)(D_800D4A3D + (*(u8 *)(pStatus + 8) * 4)) != 0) {
-        D_800CFD4C[0] |= 1;
+    if (*(u8 *)(gItemWork + (*(u8 *)(pStatus + 8) * 4)) != 0) {
+        gPlayerStatus[0] |= 1;
     }
     gMainVloop = 2;
     bgSetMode(0, 0);
@@ -93,7 +93,7 @@ join_0:
     pCutNo = &gCutNo[0];
     setGeomScreen(M2C_FIELD((s8 *)(*pCutNo << 5) + M2C_FIELD(pRoom, s32, 0x24), u16, 2) >> 7);
     *pCutNo = (s16)D_800D4E00;
-    D_800CFBF2 = D_800D4E00;
+    gNextCutNo = D_800D4E00;
     M2C_FIELD(pRoom, s32, 0x2C) = D_800DCBCC;
     func_8003210C(0, pRoom);
     func_80031FE4();

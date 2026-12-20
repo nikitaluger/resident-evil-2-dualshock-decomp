@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_8008AC54(void); /* matched callee */
-M2C_UNK func_80085EA0(M2C_UNK);                     /* extern */
+M2C_UNK vsyncService(M2C_UNK);                     /* extern */
 extern u8 D_800D5301;
 
 void func_80012CD8(void) {
     do {
-        func_80085EA0(0);
+        vsyncService(0);
         if (func_8008AC54() == 0) {
             D_800D5301 = 2;
         }

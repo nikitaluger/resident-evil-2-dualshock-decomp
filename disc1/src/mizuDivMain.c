@@ -65,8 +65,8 @@ extern GLOBAL gGame;
 #define G gGame
 extern SCE_PART gScePart;
 #define Sce gScePart
-extern MATRIX GsIDMATRIX;
-#define GsIDMATRIX GsIDMATRIX
+extern MATRIX gIdentityMatrix;
+#define gIdentityMatrix gIdentityMatrix
 extern MATRIX GsWSMATRIX;
 #define GsWSMATRIX GsWSMATRIX
 extern UCHAR gMizuDivCoordX0[13][8];
@@ -88,7 +88,7 @@ typedef struct { ULONG addr : 24; ULONG len : 8; } P_TAG;
 VOID RotMatrix(SVECTOR* v, MATRIX* m);
 VOID RotMatrixY(LONG ang, MATRIX* m);
 VOID ApplyMatrix(MATRIX* m, SVECTOR* v, VECTOR* out);
-ULONG func_8002C904(VECTOR* p, BOX* q);
+ULONG Hit_ck_box(VECTOR* p, BOX* q);
 VOID CompM(MATRIX* m0, MATRIX* m1, MATRIX* m2);
 VOID SetRotMatrix(MATRIX* m);
 VOID SetTransMatrix(MATRIX* m);
@@ -127,11 +127,11 @@ VOID mizuDivMain(OBJ_MODEL_WORK* pOwork, ULONG Size_x, ULONG Size_z, ENEMY_WORK*
     Svec[0].vx = (SHORT)(pEwork->Pos_x - pOwork->Workm.t[0]);
     Svec[0].vy = 0;
     Svec[0].vz = (SHORT)(pEwork->Pos_z - pOwork->Workm.t[2]);
-    m = GsIDMATRIX;
+    m = gIdentityMatrix;
     RotMatrixY(-pOwork->Cdir_y, &m);
     ApplyMatrix(&m, &Svec[0], &Vec1);
 
-    if (func_8002C904(&Vec1, &Box) == 0)
+    if (Hit_ck_box(&Vec1, &Box) == 0)
     {
         return;
     }
@@ -183,7 +183,7 @@ loop_out:
     D1 = pP0->tpage;
     pP0->tag &= Mask; // hide the original cell
 
-    m = GsIDMATRIX;
+    m = gIdentityMatrix;
     pP0 = Sce.pMizu_div;
     pP0 += G.Cbuf_id;
     pP0 += Sce.Mizu_div_ctr * 26;

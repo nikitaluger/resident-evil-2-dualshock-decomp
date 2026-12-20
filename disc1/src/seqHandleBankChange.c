@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8007C638(s16, s16);                        /* extern */
+s32 readSeqDeltaTime(s16, s16);                        /* extern */
 extern M2C_UNK gSeqChannels;
 
 void seqHandleBankChange(s16 arg0, s16 arg1) {
@@ -27,5 +27,5 @@ void seqHandleBankChange(s16 arg0, s16 arg1) {
     temp_v1 = M2C_FIELD(temp_s0, u8 **, 0);
     M2C_FIELD(temp_s0, u8 **, 0) = (u8 *) (temp_v1 + 1);
     M2C_FIELD(temp_s0, u8 *, 0x26) = (u8) *temp_v1;
-    M2C_FIELD(temp_s0, s32 *, 0x90) = func_8007C638(arg0, arg1);
+    M2C_FIELD(temp_s0, s32 *, 0x90) = readSeqDeltaTime(arg0, arg1);
 }

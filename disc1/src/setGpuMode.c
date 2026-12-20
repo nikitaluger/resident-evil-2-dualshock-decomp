@@ -1,32 +1,37 @@
-s32 func_80086200(s32 arg0);
+s32 setIntMask(s32 arg0);
 void fillBytes(s8 *arg0, s8 arg1, s32 arg2);
-s32 func_80092E6C(s32 arg0);
+s32 getGraphType(s32 arg0);
 extern volatile s32 *gGpuStatusReg;
 extern volatile s32 *gDma2ChcrReg;
 extern volatile s32 *gDmaDpcrReg;
 extern s32 gGpuTimeoutQueueA;
 extern volatile s32 gGpuTimeoutQueueB;
-extern s32 gGpuSavedDpcr;
-extern s8 D_800C3F5C[];
+extern s32 gGpuSavedIntMask;
+extern s8 gGpuCommandLog[];
 extern s8 D_800E8998[];
 
-s32 setGpuMode(s32 arg0) {
-    s32 temp_v1;
-    s32 var_v0;
-    s32 temp_v0;
+/**
+ * Reinitialises the GPU and its DMA channel for a video mode: resets the command
+ * queue, then for modes 0/5 resets the GPU and clears the command log and command
+ * ring, or for modes 1/3 acknowledges the GPU IRQ and resets the command buffer.
+ * Restores the interrupt mask and, for mode 0, returns the probed GPU type, else 0.
+ */
+s32 setGpuMode(s32 mode) {
+    s32 modeIndex;
+    s32 oldMask;
 
-    temp_v0 = func_80086200(0U);
+    oldMask = setIntMask(0U);
     gGpuTimeoutQueueB = 0;
-    gGpuSavedDpcr = (s32) temp_v0;
+    gGpuSavedIntMask = oldMask;
     gGpuTimeoutQueueA = gGpuTimeoutQueueB;
-    temp_v1 = arg0 & 7;
-    switch (temp_v1) {
+    modeIndex = mode & 7;
+    switch (modeIndex) {
     case 0:
     case 5:
         *gDma2ChcrReg = 0x401;
         *gDmaDpcrReg |= 0x800;
         *gGpuStatusReg = 0;
-        fillBytes(&D_800C3F5C[0], 0, 0x100);
+        fillBytes(&gGpuCommandLog[0], 0, 0x100);
         fillBytes(&D_800E8998[0], 0, 0x1800);
         break;
     case 1:
@@ -39,9 +44,9 @@ s32 setGpuMode(s32 arg0) {
     default:
         break;
     }
-    func_80086200(gGpuSavedDpcr);
-    if (!(arg0 & 7)) {
-        return func_80092E6C(arg0);
+    setIntMask(gGpuSavedIntMask);
+    if (!(mode & 7)) {
+        return getGraphType(mode);
     }
     return 0;
 }

@@ -1,5 +1,5 @@
 extern u8 gSystemFlg[];
-extern s8 D_800DFD57[];
+extern s8 gBgLoadActive[];
 extern u8 gTitleWork;
 extern u8 gTitleSubRoutine0;
 void func_80191B10(void);
@@ -11,7 +11,7 @@ void func_8019315C(void) {
     s32 *p1;
     s8 *p0;
 
-    p0 = D_800DFD57;
+    p0 = gBgLoadActive;
     p1 = gSystemFlg;
     *p0 = 0;
     *p1 |= 0x400;

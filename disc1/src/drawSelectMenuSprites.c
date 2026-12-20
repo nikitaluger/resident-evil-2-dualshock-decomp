@@ -57,14 +57,14 @@ extern USHORT D_801C3B00[4][2];
 #define SELECT_FLG_LOCK_CURSOR3 4
 
 #define AddPrim(ot, p) addPrimToList((ot), (void *)(p))
-#define SetSemiTrans(p, s) func_8008F9CC((p), (s))
+#define SetSemiTrans(p, s) setPrimSemiTrans((p), (s))
 #define GetTPage(a, b, c, d) getTPage((a), (b), (c), (d))
-#define SetDrawMode(p, a, b, t, r) func_800912AC((p), (a), (b), (t), (r))
+#define SetDrawMode(p, a, b, t, r) initDrawModePrim((p), (a), (b), (t), (r))
 
 void addPrimToList(void *ot, void *p);
-void func_8008F9CC(void *p, s32 s);
+void setPrimSemiTrans(void *p, s32 s);
 USHORT getTPage(s32, s32, s32, s32);
-void func_800912AC(void *p, s32, s32, s32, void *);
+void initDrawModePrim(void *p, s32, s32, s32, void *);
 void drawSelectMenuEntries(SELECT *pSel);
 
 /**

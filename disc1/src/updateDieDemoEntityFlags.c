@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #endif
 
 s32 SquareRoot0();
-extern s32 D_800CE334;
+extern s32 ppEnemyEnd;
 extern s32 gSystemFlg[];
 extern s32 gPlayerWork;
 extern s32 Player_Pos_x;
 extern s32 Player_Pos_z;
 extern void *pPlayerEnemy;
-extern void *D_800CFE18;
+extern void *pEnemy1;
 extern s32 dieDemo;
 
 /**
@@ -38,7 +38,7 @@ void updateDieDemoEntityFlags(void) {
 
     if ((gSystemFlg[0] & 4) != 0) {
         entityPtr = (s8 **)((s8 *)&gSystemFlg[0] + 0x2A4);
-        if ((s8 *)D_800CE334 != (s8 *)entityPtr) {
+        if ((s8 *)ppEnemyEnd != (s8 *)entityPtr) {
             flagMask = 0x80000;
             entityListEnd = (s32 *)((s8 *)gSystemFlg - 0x1840);
             do {
@@ -53,7 +53,7 @@ void updateDieDemoEntityFlags(void) {
         return;
     }
     entityPtr = (s8 **)((s8 *)&gSystemFlg[0] + 0x2A4);
-    if ((s8 *)D_800CE334 != (s8 *)entityPtr) {
+    if ((s8 *)ppEnemyEnd != (s8 *)entityPtr) {
         do {
             entity = *entityPtr;
             if ((M2C_FIELD(entity, s32 *, 0) & 1) != 0) {
@@ -67,7 +67,7 @@ void updateDieDemoEntityFlags(void) {
                         M2C_FIELD(entity, s32 *, 0) |= 0x80000;
                     }
                 } else {
-                    if (SquareRoot0((M2C_FIELD(D_800CFE18, s32 *, 0x38) - M2C_FIELD(entity, s32 *, 0x38)) * (M2C_FIELD(D_800CFE18, s32 *, 0x38) - M2C_FIELD(entity, s32 *, 0x38)) + (M2C_FIELD(D_800CFE18, s32 *, 0x40) - M2C_FIELD(entity, s32 *, 0x40)) * (M2C_FIELD(D_800CFE18, s32 *, 0x40) - M2C_FIELD(entity, s32 *, 0x40))) >= 0x1C21) {
+                    if (SquareRoot0((M2C_FIELD(pEnemy1, s32 *, 0x38) - M2C_FIELD(entity, s32 *, 0x38)) * (M2C_FIELD(pEnemy1, s32 *, 0x38) - M2C_FIELD(entity, s32 *, 0x38)) + (M2C_FIELD(pEnemy1, s32 *, 0x40) - M2C_FIELD(entity, s32 *, 0x40)) * (M2C_FIELD(pEnemy1, s32 *, 0x40) - M2C_FIELD(entity, s32 *, 0x40))) >= 0x1C21) {
                         if (M2C_FIELD(entity, u8 *, 8) != 41) {
                             M2C_FIELD(entity, s32 *, 0) |= 0x80000;
                         }
@@ -78,15 +78,15 @@ near_set:
                 }
             }
             entityPtr++;
-        } while (entityPtr != (s8 **)D_800CE334);
+        } while (entityPtr != (s8 **)ppEnemyEnd);
     }
     if ((M2C_FIELD(&dieDemo, u8 *, 0x1E8) & 1) == 0) {
         *(s32 *)pPlayerEnemy &= 0xFFF7FFFF;
         *(s32 *)pPlayerEnemy |= 8;
         return;
     }
-    *M2C_FIELD(D_800CFE18, s32 **, 0x1B4) &= 0xFFF7FFFF;
-    *M2C_FIELD(D_800CFE18, s32 **, 0x1B4) |= 8;
+    *M2C_FIELD(pEnemy1, s32 **, 0x1B4) &= 0xFFF7FFFF;
+    *M2C_FIELD(pEnemy1, s32 **, 0x1B4) |= 8;
     (*(s32 *)((s8 *)Room_player_flg + 0x2)) |= 0x80000;
-    M2C_FIELD(D_800CFE18, s32 *, 0) &= 0xFFF7FFFF;
+    M2C_FIELD(pEnemy1, s32 *, 0) &= 0xFFF7FFFF;
 }

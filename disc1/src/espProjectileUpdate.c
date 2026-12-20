@@ -21,7 +21,7 @@ s32 checkEnemyWeaponHit(s32 *arg0, s16 arg1, s32 *arg2, s32 arg3);
 s32 scaCheckFloor(s32 *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 scaCheckWaterHeight(s16 arg0, s16 arg1);
 extern s32 D_80010900[];
-extern void *GsIDMATRIX;
+extern void *gIdentityMatrix;
 extern s32 D_800CFB88;
 extern s32 D_800CFB8C;
 extern s32 D_800CFB90;
@@ -45,7 +45,7 @@ void espProjectileUpdate(void) {
     groundHeight = scaCheckWaterHeight(M2C_FIELD(gEspCurrent, s16 *, 0x34), M2C_FIELD(gEspCurrent, s16 *, 0x38));
     if ((groundHeight != 0) && (groundHeight < M2C_FIELD(gEspCurrent, s16 *, 0x36))) {
         M2C_FIELD(gEspCurrent, s16 *, 0x36) = M2C_FIELD(gEspCurrent, s16 *, 0x36) + 0x1F4;
-        espSpawn(0x1A051C00, M2C_FIELD(gEspCurrent, s16 *, 0x22), &GsIDMATRIX, (s8 *)gEspCurrent + 0x34);
+        espSpawn(0x1A051C00, M2C_FIELD(gEspCurrent, s16 *, 0x22), &gIdentityMatrix, (s8 *)gEspCurrent + 0x34);
         ((void (*)(void))gEspRoutines[M2C_FIELD(gEspCurrent, u8 *, 2) + M2C_FIELD(gEspCurrent, s8 *, 0x1B)])();
         return;
     }

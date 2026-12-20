@@ -26,7 +26,7 @@ typedef int s32_bool;
  * `extern` (for example `s32 D_8001B278;`): then the compiler reads them through $gp, like the game does.
  * With `extern`, it builds the full address instead and the function can't match. */
 
-u8 *func_800872A8(s32 arg0, u8 *arg1);
+u8 *cdIntToBcdPos(s32 arg0, u8 *arg1);
 
 /* func_80086A90 matched byte-identically: table base dmaChannelHandlers, flags pointer pDmaIrqControl.
  * pDmaIrqControl must point to volatile s32, or reorg moves the flags store into the jump delay slot. */

@@ -80,7 +80,7 @@ int readSeqEvent(short seq, short sep)
             seqCh->running_status = 0x90;
             data = *seqCh->read_ptr++;
             vel = *seqCh->read_ptr++;
-            seqCh->delta_time = func_8007C638(seq, sep);
+            seqCh->delta_time = readSeqDeltaTime(seq, sep);
             SsFCALL.noteon(seq, sep, data, vel);
             break;
         case 0xB0:
@@ -117,7 +117,7 @@ int readSeqEvent(short seq, short sep)
         {
         case 0x90:
             vel = *seqCh->read_ptr++;
-            seqCh->delta_time = func_8007C638(seq, sep);
+            seqCh->delta_time = readSeqDeltaTime(seq, sep);
             SsFCALL.noteon(seq, sep, status, vel);
             break;
         case 0xB0:

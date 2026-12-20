@@ -15,7 +15,7 @@ typedef struct {
 
 extern ESP_WORK *gEspCurrent;
 extern void (*gEspRoutines[])();
-extern u8 D_800CFDCB[];
+extern u8 gPlayerHitFlags[];
 extern s16 D_800CFE10;
 extern s8 D_800CFE12;
 extern u8 D_800D4B83[];
@@ -47,7 +47,7 @@ void updateEspEffect(void) {
             if (gEspCurrent->Type & 8) {
                 D_800CFE10 = 0x1518;
                 D_800CFE12 = 0x1E;
-                D_800CFDCB[0] |= 0x80;
+                gPlayerHitFlags[0] |= 0x80;
             }
             padVibSet0(8, 0);
             padVibFadeSet(0xE, 0xB4, 0x3C, 0);

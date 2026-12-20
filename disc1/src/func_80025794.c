@@ -220,12 +220,12 @@ extern GLOBAL gGame;
 #define G gGame
 extern MAIN D_800DFAE0;
 #define Main D_800DFAE0
-extern GAME D_800DF348;
-#define Game D_800DF348
+extern GAME gDoorDemoFlg;
+#define Game gDoorDemoFlg
 extern PDEMO D_800DF3C4;
 #define Demo D_800DF3C4
-extern MOJI D_800E2AB0;
-#define Moji D_800E2AB0
+extern MOJI gMojiDisp;
+#define Moji gMojiDisp
 extern STATUS gStatus;
 #define St gStatus
 extern UCHAR D_800DFAD6;
@@ -267,7 +267,7 @@ extern UCHAR D_800109B4[];
 #define SoundEffect(bank, no, mode, pVec) stageSoundEffect(SE_STAD(bank, no, mode), (VECTOR*)(pVec))
 #define RGB(r, g, b) ((r) | ((g) << 8) | ((b) << 16))
 #define FADE_ATTR(slot, blend) ((slot) | ((blend) << 8))
-#define FadeSet(slot, blend, add, mask, pri) func_8002C1A0(FADE_ATTR(slot, blend), (add), (mask), (pri))
+#define FadeSet(slot, blend, add, mask, pri) setFadeMode(FADE_ATTR(slot, blend), (add), (mask), (pri))
 #define FadeAdjust(slot, level, r, g, b, rect) func_8002C2B0((slot), (level), RGB(r, g, b), (rect))
 #define BgSetMode(mode, r, g, b) bgSetMode((mode), RGB(r, g, b))
 #define PRINT14_VA LONG (*)(ULONG, ULONG, ULONG, ULONG, UCHAR*, ...)
@@ -294,13 +294,13 @@ extern UCHAR D_800109B4[];
 #define Kage_work_sort drawKageWorkPrimitives
 #define Kage_work9_sort drawKageWork
 #define Esp_move espUpdateAllSlots
-#define Mirror_trans func_8002EAF8
+#define Mirror_trans drawMirrorEntityParts
 #define Mirror_matrix_set calcMirrorMatrix
-#define Cut_check func_8002C6B4
+#define Cut_check cutCheck
 #define Init_global func_8002C610
 #define Fade_status func_8002C350
 #define Fade_adjust func_8002C2B0
-#define Fade_set func_8002C1A0
+#define Fade_set setFadeMode
 #define Bg_set_mode bgSetMode
 #define Oba_ck_em2 func_800355C4
 #define Sca_ck_em func_8003567C
@@ -308,13 +308,13 @@ extern UCHAR D_800109B4[];
 #define Om_trans drawRoomObjectModels
 #define Pad_vib_init padVibInit
 #define Player_move Player_move
-#define Psp_trans func_80049CA8
+#define Psp_trans buildCutSceneSprites
 #define Sca_ck_hit Sca_ck_hit
 #define Sca_get_ground scaCheckFloor
-#define Sce_at func_8005264C
+#define Sce_at checkSceAotAll
 #define Sce_scheduler func_80053644
 #define Scr_effect func_8002AA28
-#define Snd_key_off_all func_800597A4
+#define Snd_key_off_all sndResetVoices
 #define Snd_se_stad stageSoundEffect
 #define Prim_trans func_80077874
 #define SquareRoot0 SquareRoot0
@@ -343,13 +343,13 @@ extern VOID func_800168B4(KAGE_WORK*, SHORT, SHORT, ULONG);
 extern VOID drawKageWorkPrimitives(VOID);
 extern VOID drawKageWork(VOID);
 extern VOID espUpdateAllSlots(VOID);
-extern VOID func_8002EAF8(ENEMY_WORK*);
+extern VOID drawMirrorEntityParts(ENEMY_WORK*);
 extern VOID calcMirrorMatrix(VOID);
-extern ULONG func_8002C6B4(ULONG);
+extern ULONG cutCheck(ULONG);
 extern VOID func_8002C610(VOID);
 extern ULONG func_8002C350(ULONG);
 extern VOID func_8002C2B0(ULONG, ULONG, ULONG, RECT*);
-extern VOID func_8002C1A0(USHORT, SHORT, ULONG, ULONG);
+extern VOID setFadeMode(USHORT, SHORT, ULONG, ULONG);
 extern VOID bgSetMode(ULONG, ULONG);
 extern VOID func_800355C4(ENEMY_WORK*);
 extern VOID func_8003567C(ENEMY_WORK*, ULONG);
@@ -357,13 +357,13 @@ extern VOID Om_move(VOID);
 extern VOID drawRoomObjectModels(VOID);
 extern VOID padVibInit(VOID);
 extern VOID Player_move(ENEMY_WORK*);
-extern VOID func_80049CA8(VOID);
+extern VOID buildCutSceneSprites(VOID);
 extern ULONG Sca_ck_hit(VECTOR*, LONG, ULONG, ULONG);
 extern LONG scaCheckFloor(VECTOR*, LONG, ULONG, ULONG);
-extern VOID func_8005264C(VOID);
+extern VOID checkSceAotAll(VOID);
 extern VOID func_80053644(VOID);
 extern VOID func_8002AA28(VOID);
-extern VOID func_800597A4(VOID);
+extern VOID sndResetVoices(VOID);
 extern VOID stageSoundEffect(ULONG, VECTOR*);
 extern VOID func_80077874(VOID);
 extern ULONG SquareRoot0(ULONG);

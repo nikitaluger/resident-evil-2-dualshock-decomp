@@ -131,7 +131,7 @@ struct struct_svm {
 
 struct SeqStruct* gSeqChannels[32];
 extern void (*D_800CBC7C[20])();
-extern void func_8007FA84(short, short, ProgAtr*);
+extern void getVabProgAttr(short, short, ProgAtr*);
 extern void svmGetToneAtr(short, short, short, VagAtr*);
 extern void setVagAtr(short, short, short, VagAtr*);
 /**
@@ -147,12 +147,12 @@ void SsSeqUpdateToneParam(s16 arg0, s16 arg1, u8 arg2)
     struct SeqStruct* score;
     score = &gSeqChannels[(s16)arg0][(s16)arg1];
     channel = score->channel_idx;
-    func_8007FA84(score->vab_id, score->programs[channel], &progAtr);
+    getVabProgAttr(score->vab_id, score->programs[channel], &progAtr);
     if (score->unk1C == 1 && score->unk15 == 0) {
         score->unk1D = arg2;
         score->unk1C = 0;
         score->unk15 = 1;
-        score->delta_value = func_8007C638(arg0, arg1);
+        score->delta_value = readSeqDeltaTime(arg0, arg1);
     } else if (score->unk1E == 2) {
         if (score->unk19 == 0) {
             toneNum = 0;
@@ -189,7 +189,7 @@ void SsSeqUpdateToneParam(s16 arg0, s16 arg1, u8 arg2)
                 toneNum++;
             }
         }
-        score->delta_value = (func_8007C638(arg0, arg1) + score->unk1C) - score->unk1C;
+        score->delta_value = (readSeqDeltaTime(arg0, arg1) + score->unk1C) - score->unk1C;
         score->unk1E = 0;
     } else if (score->unk1F == 2) {
         if (score->unk1B == 0x10) {
@@ -201,9 +201,9 @@ void SsSeqUpdateToneParam(s16 arg0, s16 arg1, u8 arg2)
             D_800CBC7C[score->fn_idx](score->vab_id, score->programs[channel],
                 score->unk1B, vagAtr, score->fn_idx, arg2);
         }
-        score->delta_value = (func_8007C638(arg0, arg1) + score->unk1C) - score->unk1C;
+        score->delta_value = (readSeqDeltaTime(arg0, arg1) + score->unk1C) - score->unk1C;
         score->unk1F = 0;
     } else {
-        score->delta_value = (func_8007C638(arg0, arg1) + score->unk1C) - score->unk1C;
+        score->delta_value = (readSeqDeltaTime(arg0, arg1) + score->unk1C) - score->unk1C;
     }
 }

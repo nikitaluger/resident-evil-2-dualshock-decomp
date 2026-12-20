@@ -119,7 +119,7 @@ extern ULONG (*D_800A73C4[])(void*);
 
 extern VOID Rot_vector(SHORT dir, SVECTOR* p, SVECTOR* q);
 extern ULONG Hit_ck_point4(VECTOR* p, VCUT* cp);
-extern ULONG func_8002C904(VECTOR* p, BOX* q);
+extern ULONG Hit_ck_box(VECTOR* p, BOX* q);
 
 /**
  * Checks scenario AOT triggers against an entity's current position and forward probe, dispatching the
@@ -217,7 +217,7 @@ ULONG checkSceAot(ENEMY_WORK* pEm, ULONG attribute, ULONG auto_flg)
             }
             else
             {
-                Hit_flg = func_8002C904((VECTOR*)&pEm->Pos_x, (BOX*)&Work[2]);
+                Hit_flg = Hit_ck_box((VECTOR*)&pEm->Pos_x, (BOX*)&Work[2]);
             }
             if (Hit_flg != 0)
             {
@@ -237,7 +237,7 @@ ULONG checkSceAot(ENEMY_WORK* pEm, ULONG attribute, ULONG auto_flg)
         }
         else
         {
-            Hit_flg = func_8002C904(&Vec, (BOX*)&Work[2]);
+            Hit_flg = Hit_ck_box(&Vec, (BOX*)&Work[2]);
         }
         if (!Hit_flg)
         {

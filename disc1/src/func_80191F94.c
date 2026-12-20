@@ -5,7 +5,7 @@ extern s16 gTitleTileKido;
 extern s16 gTitleBgY;
 extern s32 gTitleBgCount;
 void bgSetMode(s32, s32);
-void func_80195940(void);
+void updateTitleTilePrims(void);
 
 void func_80191F94(void) {
     u8 *p;
@@ -27,5 +27,5 @@ void func_80191F94(void) {
         gTitleNextSubRoutine = 0;
         break;
     }
-    func_80195940();
+    updateTitleTilePrims();
 }

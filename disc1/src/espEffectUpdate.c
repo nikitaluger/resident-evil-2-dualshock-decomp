@@ -38,7 +38,7 @@ typedef struct {
 } ESP_WORK;
 
 extern u8 D_8001093C[];
-extern u8 GsIDMATRIX[];
+extern u8 gIdentityMatrix[];
 extern ESP_WORK *gEspCurrent;
 
 s32 espSpawn(u32 arg0, s16 arg1, void *arg2, void *arg3);
@@ -87,16 +87,16 @@ void espEffectUpdate(void) {
             gEspCurrent->Add_x = -23;
             gEspCurrent->Add_y = 0;
         }
-        espSpawn(0x030F2000, gEspCurrent->DirY, &GsIDMATRIX, &gEspCurrent->Pos_x);
-        espSpawn(0x040C2000, gEspCurrent->DirY, &GsIDMATRIX, &gEspCurrent->Pos_x);
-        espSpawn(0x041D1800, gEspCurrent->DirY, &GsIDMATRIX, &gEspCurrent->Pos_x);
+        espSpawn(0x030F2000, gEspCurrent->DirY, &gIdentityMatrix, &gEspCurrent->Pos_x);
+        espSpawn(0x040C2000, gEspCurrent->DirY, &gIdentityMatrix, &gEspCurrent->Pos_x);
+        espSpawn(0x041D1800, gEspCurrent->DirY, &gIdentityMatrix, &gEspCurrent->Pos_x);
         break;
     case 1:
         gEspCurrent->Free3 = 2;
         if (gEspCurrent->Free2 == 0xFF) {
             gEspCurrent->Pos_y -= 600;
         }
-        espSpawn(0x031F2000, gEspCurrent->DirY, &GsIDMATRIX, &gEspCurrent->Pos_x);
+        espSpawn(0x031F2000, gEspCurrent->DirY, &gIdentityMatrix, &gEspCurrent->Pos_x);
         if (gEspCurrent->Free2 == 0xFF) {
             gEspCurrent->Pos_y -= 470;
         }
@@ -106,20 +106,20 @@ void espEffectUpdate(void) {
         if (gEspCurrent->Free2 == 0xFF) {
             gEspCurrent->Pos_y -= 600;
         }
-        espSpawn(0x03142000, gEspCurrent->DirY, &GsIDMATRIX, &gEspCurrent->Pos_x);
+        espSpawn(0x03142000, gEspCurrent->DirY, &gIdentityMatrix, &gEspCurrent->Pos_x);
         break;
     case 3:
         gEspCurrent->Free3 = 4;
         if (gEspCurrent->Free2 == 0xFF) {
             gEspCurrent->Pos_y -= 600;
         }
-        espSpawn(0x040D2800, gEspCurrent->DirY, &GsIDMATRIX, &gEspCurrent->Pos_x);
+        espSpawn(0x040D2800, gEspCurrent->DirY, &gIdentityMatrix, &gEspCurrent->Pos_x);
         break;
     case 4:
         if (gEspCurrent->Free2 == 0xFF) {
             gEspCurrent->Pos_y -= 600;
         }
-        espSpawn(0x030F2000, gEspCurrent->DirY, &GsIDMATRIX, &gEspCurrent->Pos_x);
+        espSpawn(0x030F2000, gEspCurrent->DirY, &gIdentityMatrix, &gEspCurrent->Pos_x);
         gEspCurrent->Be_flg = (gEspCurrent->Routine0 = (gEspCurrent->Routine1 = 0));
         break;
     }

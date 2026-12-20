@@ -1,4 +1,4 @@
-extern u8 *pNearEnemy0;
+extern u8 *gNearEnemies;
 extern u8 *pNearEnemy1;
 extern u16 D_800DFADA;
 
@@ -6,7 +6,7 @@ void func_80060E08(u8 *arg0) {
     u16 temp_v1;
     u8 *var_a1;
 
-    var_a1 = pNearEnemy0;
+    var_a1 = gNearEnemies;
     if (arg0[0x22A] == 0) {
         if ((var_a1 != NULL) && (*(s16 *)(var_a1 + 0x156) >= 0)) {
             temp_v1 = *(u16 *)(var_a1 + 0x10E);

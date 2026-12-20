@@ -1,50 +1,55 @@
-extern s16 D_800B1EAC[];
+extern s16 atanTable[];
 
-s32 ratan2(s32 arg0, s32 arg1) {
-    s32 var_v0;
-    s32 var_v1;
-    s32 var_a0;
-    s32 var_a1;
-    s32 var_a2;
-    s32 var_a3;
-    s32 var_v0_2;
-    s32 var_v0_3;
+/**
+ * Integer atan2: returns the angle of the vector (y, x) in 12-bit angle units (0x1000 = full turn),
+ * using the s16 atan table for the ratio of the smaller to the larger magnitude and mirroring it by
+ * quadrant (0x400 = quarter turn, 0x800 = half turn) from the sign flags.
+ */
+s32 ratan2(s32 y, s32 x) {
+    s32 unused;
+    s32 angle;
+    s32 absY;
+    s32 absX;
+    s32 xNegative;
+    s32 yNegative;
+    s32 ratioYX;
+    s32 ratioXY;
 
-    var_a0 = arg0;
-    var_a1 = arg1;
-    var_a2 = 0;
-    var_a3 = 0;
-    if (var_a1 < 0) {
-        var_a2 = 1;
-        var_a1 = -var_a1;
+    absY = y;
+    absX = x;
+    xNegative = 0;
+    yNegative = 0;
+    if (absX < 0) {
+        xNegative = 1;
+        absX = -absX;
     }
-    if (var_a0 < 0) {
-        var_a3 = 1;
-        var_a0 = -var_a0;
+    if (absY < 0) {
+        yNegative = 1;
+        absY = -absY;
     }
-    if ((var_a1 == 0) && (var_a0 == 0)) {
+    if ((absX == 0) && (absY == 0)) {
         return 0;
     }
-    if (var_a0 < var_a1) {
-        if (var_a0 & 0x7FE00000) {
-            var_v0_2 = var_a0 / (var_a1 >> 0xA);
+    if (absY < absX) {
+        if (absY & 0x7FE00000) {
+            ratioYX = absY / (absX >> 0xA);
         } else {
-            var_v0_2 = (var_a0 << 0xA) / var_a1;
+            ratioYX = (absY << 0xA) / absX;
         }
-        var_v1 = D_800B1EAC[var_v0_2];
+        angle = atanTable[ratioYX];
     } else {
-        if (var_a1 & 0x7FE00000) {
-            var_v0_3 = var_a1 / (var_a0 >> 0xA);
+        if (absX & 0x7FE00000) {
+            ratioXY = absX / (absY >> 0xA);
         } else {
-            var_v0_3 = (var_a1 << 0xA) / var_a0;
+            ratioXY = (absX << 0xA) / absY;
         }
-        var_v1 = 0x400 - D_800B1EAC[var_v0_3];
+        angle = 0x400 - atanTable[ratioXY];
     }
-    if (var_a2 != 0) {
-        var_v1 = 0x800 - var_v1;
+    if (xNegative != 0) {
+        angle = 0x800 - angle;
     }
-    if (var_a3 != 0) {
-        var_v1 = -var_v1;
+    if (yNegative != 0) {
+        angle = -angle;
     }
-    return var_v1;
+    return angle;
 }

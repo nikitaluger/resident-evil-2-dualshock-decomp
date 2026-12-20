@@ -18,10 +18,15 @@ extern f32 m2c_fbits;
 s32 Rnd();
 s32 espCall();
 s32 CompM();
-extern char GsIDMATRIX[];
+extern char gIdentityMatrix[];
 
-void Pl_water(void *arg0) {
-    s16 sp10[3];
+/**
+ * Spawns four water-splash effects around an actor standing in water: builds a position vector from
+ * the model work (at actor+0x198) and the actor's floor height, then calls espCall with jittered
+ * effect ids and angles relative to the actor's facing.
+ */
+void Pl_water(void *pActor) {
+    s16 pos[3];
     s32 temp_s0_2;
     s32 temp_s0_3;
     s32 temp_s0_4;
@@ -29,22 +34,22 @@ void Pl_water(void *arg0) {
     s32 temp_v0_3;
     s32 temp_v0_4;
     s32 temp_v0_5;
-    void *temp_s0;
+    void *pModel;
 
-    temp_s0 = M2C_FIELD(arg0, s32 **, 0x198);
-    CompM(arg0 + 0x24, temp_s0 + 0x18, temp_s0 + 0x48);
-    sp10[0] = (s16) M2C_FIELD(temp_s0, s32 *, 0x5C);
-    sp10[1] = M2C_FIELD(arg0, u16 *, 0x10C);
-    sp10[2] = (s16) M2C_FIELD(temp_s0, s32 *, 0x64);
+    pModel = M2C_FIELD(pActor, s32 **, 0x198);
+    CompM(pActor + 0x24, pModel + 0x18, pModel + 0x48);
+    pos[0] = (s16) M2C_FIELD(pModel, s32 *, 0x5C);
+    pos[1] = M2C_FIELD(pActor, u16 *, 0x10C);
+    pos[2] = (s16) M2C_FIELD(pModel, s32 *, 0x64);
     temp_s0_2 = ((Rnd() * 4) + 0x818) | 0x1A000000;
-    espCall(temp_s0_2, (s16) (M2C_FIELD(arg0, u16 *, 0x76) - (Rnd() * 4)), GsIDMATRIX, sp10);
+    espCall(temp_s0_2, (s16) (M2C_FIELD(pActor, u16 *, 0x76) - (Rnd() * 4)), gIdentityMatrix, pos);
     temp_s0_3 = ((Rnd() * 4) + 0x818) | 0x1A000000;
     temp_v0_3 = (Rnd() * 4) - 0x400;
-    espCall(temp_s0_3, (s16) (M2C_FIELD(arg0, u16 *, 0x76) - temp_v0_3), GsIDMATRIX, sp10);
+    espCall(temp_s0_3, (s16) (M2C_FIELD(pActor, u16 *, 0x76) - temp_v0_3), gIdentityMatrix, pos);
     temp_s0_4 = ((Rnd() * 4) + 0xC00) | 0x1A000000;
     temp_v0_4 = (Rnd() * 4) - 0x800;
-    espCall(temp_s0_4, (s16) (M2C_FIELD(arg0, u16 *, 0x76) - temp_v0_4), GsIDMATRIX, sp10);
+    espCall(temp_s0_4, (s16) (M2C_FIELD(pActor, u16 *, 0x76) - temp_v0_4), gIdentityMatrix, pos);
     temp_s0_5 = ((Rnd() * 4) + 0xC00) | 0x1A000000;
     temp_v0_5 = (Rnd() * 4) - 0xC00;
-    espCall(temp_s0_5, (s16) (M2C_FIELD(arg0, u16 *, 0x76) - temp_v0_5), GsIDMATRIX, sp10);
+    espCall(temp_s0_5, (s16) (M2C_FIELD(pActor, u16 *, 0x76) - temp_v0_5), gIdentityMatrix, pos);
 }

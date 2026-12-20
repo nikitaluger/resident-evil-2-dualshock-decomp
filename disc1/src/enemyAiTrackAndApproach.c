@@ -4,7 +4,7 @@ void turnAngleToward(u8 *, s16, s16);
 s32 Rnd(void);
 void playerClimbCheck(u8 *);
 s32 func_80015930(void *, void *);
-extern u8 *pNearEnemy0;
+extern u8 *gNearEnemies;
 extern u16 gNearEnemyDist;
 extern u8 D_800A8904[];
 extern void (*D_800A895C[])(u8 *, u16);
@@ -58,7 +58,7 @@ void enemyAiTrackAndApproach(u8 *arg0) {
     B *nearEnemy;
     u32 distToPlayer;
 
-    nearEnemy = (B *)pNearEnemy0;
+    nearEnemy = (B *)gNearEnemies;
     distToPlayer = gNearEnemyDist;
     if (((A *)arg0)->m110 & 1) {
         if (!(((A *)arg0)->m21C & 0x1000)) {

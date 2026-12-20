@@ -60,12 +60,12 @@ typedef struct GAME_PART
 } GAME_PART;
 extern GLOBAL gGame;
 #define G gGame
-extern MOJI_PART D_800E873C;
-#define Moji D_800E873C
+extern MOJI_PART gMessFlags;
+#define Moji gMessFlags
 extern STATUS_PART gStatus;
 #define St gStatus
-extern GAME_PART D_800DF348;
-#define Game D_800DF348
+extern GAME_PART gDoorDemoFlg;
+#define Game gDoorDemoFlg
 extern LONG D_800C3BA8;
 extern SCE_ITEM_DATA* D_800C3BAC;
 extern SCE_AOT* D_800C3BB0;
@@ -105,7 +105,7 @@ VOID removeInventoryItem(VOID);
 VOID setFlagBit(ULONG* p, ULONG x);
 VOID stageSoundEffect(ULONG code, VOID* pVec);
 VOID mojiSetMessage(ULONG pos, ULONG attr, ULONG no, ULONG stop);
-VOID func_8002C7AC(SHORT cut);
+VOID cutChange(SHORT cut);
 /**
  * Per-frame handler for the AOT drawer: asks whether to use the key, on confirm consumes the key item
  * and takes the stored item, then closes the drawer and restores the camera and object state.
@@ -182,7 +182,7 @@ VOID sceAotHikidashi(VOID)
         G.Status_flg &= ~STAT_PL_BUSY;
         G.Status_flg |= STAT_STATUS_SCREEN;
         Game.Doordemo_flg = DOORDEMO_WAIT;
-        func_8002C7AC(pG->SaveData.Cut_no_old);
+        cutChange(pG->SaveData.Cut_no_old);
         pG->SaveData.gCutNo = pG->SaveData.Cut_no_old;
         G.Status_flg |= STAT_CAM_LOCK;
         pG->Get_item_id = Moji.Mess_item = pItem_dat->iItem;

@@ -3,10 +3,10 @@ typedef struct {
     unsigned char *Data;
 } SCE_TASK;
 
-int func_8002ADDC(void);
+int endLineScreenOt(void);
 
 int func_800582B8(SCE_TASK *pSce) {
-    ((int (*)(void)) func_8002ADDC)();
+    ((int (*)(void)) endLineScreenOt)();
     pSce->Data++;
     return 1;
 }

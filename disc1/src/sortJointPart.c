@@ -85,7 +85,7 @@ typedef struct {
 extern u8 gCbufId[];
 extern u32 D_800CE338;
 extern MATRIX GsWSMATRIX;
-extern MATRIX GsIDMATRIX;
+extern MATRIX gIdentityMatrix;
 extern MATRIX gLightMatrix;
 extern MATRIX gColorMatrix;
 
@@ -128,9 +128,9 @@ void sortJointPart(ENEMY_WORK *pEm, PARTS_W *pPart) {
     if ((pPart->Be_flg & 1) != 0) {
         Gte_light((VECTOR *)(pEm->pSin_parts_ptr->Workm).t);
         SetColorMatrix(&gColorMatrix);
-        CompM(&GsWSMATRIX, &GsIDMATRIX, &worldM);
+        CompM(&GsWSMATRIX, &gIdentityMatrix, &worldM);
         lightM = &lightWork;
-        CompM(&gLightMatrix, &GsIDMATRIX, lightM);
+        CompM(&gLightMatrix, &gIdentityMatrix, lightM);
 
         if ((pPart->Be_flg & 0x400) != 0) {
             scaleM = pPart->Workm;
@@ -142,7 +142,7 @@ void sortJointPart(ENEMY_WORK *pEm, PARTS_W *pPart) {
             invScaleM.t[0] = 0;
             invScaleM.t[1] = 0;
             invScaleM.t[2] = 0;
-            tmpM = GsIDMATRIX;
+            tmpM = gIdentityMatrix;
             tmpM.t[0] = -scaleM.t[0];
             tmpM.t[1] = -scaleM.t[1];
             tmpM.t[2] = -scaleM.t[2];
@@ -152,7 +152,7 @@ void sortJointPart(ENEMY_WORK *pEm, PARTS_W *pPart) {
         }
 
         if ((pPart->Be_flg & 0x2000) != 0) {
-            scaleM = GsIDMATRIX;
+            scaleM = gIdentityMatrix;
             scaleM.t[0] = pPart->Workm.t[0];
             scaleM.t[1] = pPart->Workm.t[1];
             scaleM.t[2] = pPart->Workm.t[2];
@@ -160,7 +160,7 @@ void sortJointPart(ENEMY_WORK *pEm, PARTS_W *pPart) {
             scale.vy = (s32)pPart->Size_y;
             scale.vz = (s32)pPart->Size_z;
             ScaleMatrix(&scaleM, &scale);
-            invScaleM = GsIDMATRIX;
+            invScaleM = gIdentityMatrix;
             invScaleM.t[0] = -scaleM.t[0];
             invScaleM.t[1] = -scaleM.t[1];
             invScaleM.t[2] = -scaleM.t[2];

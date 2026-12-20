@@ -104,7 +104,7 @@ void RotMatrix(void *arg0, void *arg1);
 void CompM(void *arg0, void *arg1, void *arg2);
 extern GAME gGame[];
 extern OBJ_MODEL_WORK *gRoomObjectsEnd[];
-extern u8 GsIDMATRIX[];
+extern u8 gIdentityMatrix[];
 extern u8 D_800D7532[];
 
 /**
@@ -178,7 +178,7 @@ s32 setupSceObjectModel(SCE *pSce) {
     Sup_mode = Sup_flg & 0xC0;
     switch (Sup_mode) {
     case 0:
-        pOm->pSuper = GsIDMATRIX;
+        pOm->pSuper = gIdentityMatrix;
         break;
     case 0x40:
         pOm->pSuper = pG->f3A34;

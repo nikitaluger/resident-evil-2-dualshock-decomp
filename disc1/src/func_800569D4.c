@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8001D0AC(u8, u8, u8, s32);             /* extern */
-s32 func_80056A38(s8, s8);                          /* extern */
+s32 sceGetWorkMatrix(s8, s8);                          /* extern */
 
 s32 func_800569D4(void *arg0) {
     void *temp_s0;
 
     temp_s0 = M2C_FIELD(arg0, M2C_UNK **, 0x1C);
-    func_8001D0AC(M2C_FIELD(temp_s0, u8 *, 1), M2C_FIELD(temp_s0, u8 *, 2), M2C_FIELD(temp_s0, u8 *, 3), func_80056A38(M2C_FIELD(temp_s0, s8 *, 4), M2C_FIELD(temp_s0, s8 *, 5)));
+    func_8001D0AC(M2C_FIELD(temp_s0, u8 *, 1), M2C_FIELD(temp_s0, u8 *, 2), M2C_FIELD(temp_s0, u8 *, 3), sceGetWorkMatrix(M2C_FIELD(temp_s0, s8 *, 4), M2C_FIELD(temp_s0, s8 *, 5)));
     M2C_FIELD(arg0, M2C_UNK **, 0x1C) = (void *) (temp_s0 + 6);
     return 1;
 }

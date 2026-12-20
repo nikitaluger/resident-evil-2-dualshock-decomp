@@ -16,21 +16,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002C1A0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK setFadeMode(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 s32 func_8002C350(M2C_UNK);                         /* extern */
 M2C_UNK TaskSleep(M2C_UNK);                     /* extern */
-M2C_UNK func_801C1AFC();                            /* extern */
+M2C_UNK drawSelectMenuModels();                            /* extern */
 M2C_UNK updateMotionWorks();                            /* extern */
 M2C_UNK stepSelectMenuLoadSequence();                            /* extern */
-extern M2C_UNK D_800CFE14;
+extern M2C_UNK pEnemy;
 extern s8 gSelectMenuState;
-extern M2C_UNK func_801C3B50;
+extern M2C_UNK checkMemoryCardFormat;
 
 void func_801C0B78(void) {
     s8 var_v0;
     void *temp_a0;
 
-    temp_a0 = *(&D_800CFE14 + gSelectMenuState);
+    temp_a0 = *(&pEnemy + gSelectMenuState);
     if (gSelectMenuState != 0) {
         M2C_FIELD(temp_a0, s32 *, 0x14C) = 2;
         var_v0 = 3;
@@ -39,15 +39,15 @@ void func_801C0B78(void) {
         var_v0 = 1;
     }
     M2C_FIELD(temp_a0, s8 *, 6) = var_v0;
-    func_8002C1A0(0x100, -0x400, 7, 1);
+    setFadeMode(0x100, -0x400, 7, 1);
 loop_4:
     if (func_8002C350(0) == 0) {
         updateMotionWorks();
-        func_801C1AFC();
+        drawSelectMenuModels();
         stepSelectMenuLoadSequence();
         TaskSleep(1);
         goto loop_4;
     }
-    func_8002C1A0(0x200, 0xC00, 7, 1);
-    M2C_FIELD(&func_801C3B50, s8 *, 0x40) = 4;
+    setFadeMode(0x200, 0xC00, 7, 1);
+    M2C_FIELD(&checkMemoryCardFormat, s8 *, 0x40) = 4;
 }

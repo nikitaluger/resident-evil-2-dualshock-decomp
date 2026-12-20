@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80088484();                                /* extern */
+s32 initCdAudio();                                /* extern */
 M2C_UNK func_80088578();                            /* extern */
 s32 cdInit();                                /* extern */
 
@@ -29,7 +29,7 @@ s32 func_80086CE0(s32 arg0) {
         return 0;
     }
     if (arg0 == 1) {
-        if (func_80088484() != 0) {
+        if (initCdAudio() != 0) {
             return 0;
         }
     }

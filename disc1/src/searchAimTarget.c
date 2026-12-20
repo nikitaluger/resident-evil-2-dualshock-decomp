@@ -1,6 +1,6 @@
 /* cleaned from m2c draft */
 extern u8 gGame[];
-extern u8 D_800CFBF3;
+extern u8 gEnemyNum;
 
 typedef struct Entity {
     /* 0x000 */ s32 flags;
@@ -51,7 +51,7 @@ s32 searchAimTarget(Entity *player, u32 range) {
     best1 = 0x7FFFFFFF;
     found1 = NULL;
     base = gGame;
-    if (D_800CFBF3 != 0) {
+    if (gEnemyNum != 0) {
         ptr = (Entity **)(base + 0x3C34);
         if (range != 0) {
             best0 = range;

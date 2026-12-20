@@ -10,7 +10,7 @@ extern TitleWork gTitleWork;
 void func_8002C2B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 u32 func_8002C350(s32 arg0);
 void stageSoundEffect(s32 arg0, s32 arg1);
-void func_80195160(s32 arg0, s32 arg1, s32 arg2);
+void drawTitleLogoPrim(s32 arg0, s32 arg1, s32 arg2);
 
 /** Runs the title-screen logo intro. It fades the two logo shade values in,
  *  then slides the logo (gTitleKido by gTitleAdd) until the object reports it
@@ -29,7 +29,7 @@ void updateTitleLogo(void) {
     case 0:
         shade = gTitleSlideShade + 2;
         gTitleSlideShade = shade;
-        func_80195160(0, shade & 0xFF, 1);
+        drawTitleLogoPrim(0, shade & 0xFF, 1);
         if (gTitleSlideShade >= 0x80U) {
             gTitleSlideShade = 0x80;
             gTitleNextSubRoutine++;
@@ -38,7 +38,7 @@ void updateTitleLogo(void) {
     case 1:
         shade2 = gTitleSlideShade2 + 1;
         gTitleSlideShade2 = shade2;
-        func_80195160(shade2 & 0xFF, 0x80, 1);
+        drawTitleLogoPrim(shade2 & 0xFF, 0x80, 1);
         if (gTitleSlideShade2 >= 0x80U) {
             gTitleSlideShade2 = 0x80;
             startPos = -0x100;
@@ -48,7 +48,7 @@ void updateTitleLogo(void) {
         }
         break;
     case 2:
-        func_80195160(0x80, 0x80, 1);
+        drawTitleLogoPrim(0x80, 0x80, 1);
         logoPos = gTitleKido + gTitleAdd;
         gTitleKido = logoPos;
         func_8002C2B0(3, (s16) logoPos, 0, 0);

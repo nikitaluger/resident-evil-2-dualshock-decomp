@@ -7,7 +7,7 @@ extern s32 gKeyTrigger;
 extern s32 gPadTrigger;
 extern u16 gPadHeld;
 extern s32 gSelectMenuState;
-extern u8 func_801C3B50[];
+extern u8 checkMemoryCardFormat[];
 
 /**
  * Select-menu input handler for one frame: when the entry animation is idle it handles confirm
@@ -19,7 +19,7 @@ void updateSelectMenuInput(void) {
     u8 *menuBase;
     s8 sel;
 
-    menuBase = (u8 *)func_801C3B50 + 0x40;
+    menuBase = (u8 *)checkMemoryCardFormat + 0x40;
     if (gSelectMenuFlags & 1) {
         goto tail;
     }

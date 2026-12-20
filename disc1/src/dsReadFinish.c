@@ -22,10 +22,10 @@ M2C_UNK func_8008AB74();                            /* extern */
 M2C_UNK func_8008C8D8();                            /* extern */
 extern s32 gDsReadMode;
 extern s32 D_800AD318;
-extern s32 D_800AD324;
+extern s32 gDsReadBusy;
 
 void dsReadFinish(void) {
-    if (D_800AD324 == 1) {
+    if (gDsReadBusy == 1) {
         func_8008AB74();
         func_8008C8D8();
         if (gDsReadMode & 1) {
@@ -33,5 +33,5 @@ void dsReadFinish(void) {
         }
         dsCQEnqueue(9, 0, 0, -1);
     }
-    D_800AD324 = 0;
+    gDsReadBusy = 0;
 }

@@ -26,10 +26,10 @@ typedef int s32_bool;
  * `extern` (for example `s32 D_8001B278;`): then the compiler reads them through $gp, like the game does.
  * With `extern`, it builds the full address instead and the function can't match. */
 
-u8 *func_800872A8(s32 arg0, u8 *arg1);
+u8 *cdIntToBcdPos(s32 arg0, u8 *arg1);
 
-/* func_8007C638 matched byte-identically; it reads a packed byte stream and returns a scaled value. */
-s32 func_8007C638(s32 arg0, s16 arg1);
+/* readSeqDeltaTime matched byte-identically; it reads a packed byte stream and returns a scaled value. */
+s32 readSeqDeltaTime(s32 arg0, s16 arg1);
 
 /* DMA interrupt state shared by dmaInterruptHandler and func_80086A90: dmaChannelHandlers is the
  * per-channel callback table, pDmaIrqControl points at DICR (0x1F8010F4).
@@ -52,14 +52,14 @@ u32 func_80084E90(u8 arg0);
 
 extern u16 Room_player_flg[];
 
-/* func_80085EA0: timer/GPU sync helper. D_800ABBDC/D_800ABBE0 are pointers to hw regs. */
-extern volatile s32 *D_800ABBDC;
-extern volatile s32 *D_800ABBE0;
-extern s32 D_800ABBE4;
-extern s32 D_800ABBE8;
-extern volatile s32 D_800ACD00;
-s32 func_80085FE8(s32 arg0, s32 arg1);
-s32 func_80085EA0(s32 arg0);
+/* vsyncService: timer/GPU sync helper. pGpuStatus/pTimer1Counter are pointers to hw regs. */
+extern volatile s32 *pGpuStatus;
+extern volatile s32 *pTimer1Counter;
+extern s32 lastTimer1Value;
+extern s32 lastVsyncCount;
+extern volatile s32 vsyncCount;
+s32 waitForVsync(s32 arg0, s32 arg1);
+s32 vsyncService(s32 arg0);
 
 /* Collision actor work (partial). Used by SCA rect collision routines. */
 typedef struct ScaCollisionWork {
@@ -273,7 +273,7 @@ s32 get_mode(s32 arg0, s32 arg1, s32 arg2);
    stack-arg pointers. Prelude stsxy3 forms cover only $12-$14 offset triples. */
 #define gte_stsxy3_nclip(p3, p4, p5, p6) __asm__ volatile ("swc2 $12, 0(%0)\n\tswc2 $13, 0(%1)\n\tswc2 $14, 0(%2)\n\tswc2 $8, 0(%3)" :: "r" (p3), "r" (p4), "r" (p5), "r" (p6))
 
-/* func_8002D0E8: flag/SZ0 stores via memory operand so gcc prints swc2 $24/$7, off($sp)
+/* sortTmdGt3Flat: flag/SZ0 stores via memory operand so gcc prints swc2 $24/$7, off($sp)
    directly for a stack temp, instead of the prelude pointer forms which materialize
    &temp in a register (addiu $t5,$sp,4; swc2 $24,0($t5)). Same trusted context-macro
    mechanism as the other gte_* forms above. */
@@ -283,37 +283,37 @@ s32 get_mode(s32 arg0, s32 arg1, s32 arg2);
    address first (addiu $v0,$sp,0x50; swc2 $7,0($v0)). */
 #define gte_stotz_p(p) __asm__ volatile ("swc2 $7, 0(%0)" :: "r" (p) : "memory")
 
-/* func_8002D0E8 pinned locals (target: vecbase $t2, count $a2, tblbase $t4, p0 $a3, p1 $t3, p2 $a1) */
+/* sortTmdGt3Flat pinned locals (target: vecbase $t2, count $a2, tblbase $t4, p0 $a3, p1 $t3, p2 $a1) */
 #define gte_decl_vec_t2(p) register SVECTOR *p asm("$10")
 #define gte_decl_count_a2(p) register s32 p asm("$6")
 #define gte_decl_tbl_t4(p) register u8 *p asm("$12")
 #define gte_decl_p0_a3(p) register SVECTOR *p asm("$7")
 #define gte_decl_p1_t3(p) register SVECTOR *p asm("$11")
 #define gte_decl_p2_a1(p) register SVECTOR *p asm("$5")
-/* func_8002D0E8 mask 0x00FFFFFF materialized in $a0 in two volatile pieces (lui before the
+/* sortTmdGt3Flat mask 0x00FFFFFF materialized in $a0 in two volatile pieces (lui before the
    OT address computation, ori after loading *entry), matching target interleave; a plain
    literal is LICM-hoisted to the preheader by gcc-2.7.2-psx, volatile asm is not moved. */
 #define gte_maskhi_a0(v, dep) ({ register s32 _t asm("$4"); __asm__ volatile ("lui $a0, 0xff" : "=r" (_t) : "r" (dep) : "memory"); (v) = _t; })
-/* func_8002D0E8 SZ0 value pinned to $v0 through clamp/reload/entry computation */
+/* sortTmdGt3Flat SZ0 value pinned to $v0 through clamp/reload/entry computation */
 #define gte_decl_szv_v0(p) register s32 p asm("$2")
 #define gte_masklo_a0(v) ({ register s32 _t asm("$4"); _t = (v); __asm__ volatile ("ori $a0, $a0, 0xffff" : "=r" (_t) : "0" (_t) : "memory"); (v) = _t; })
 
-/* func_8002D0E8 index temporaries: lh into $v0/$v1, then sll/addu into pinned p regs */
+/* sortTmdGt3Flat index temporaries: lh into $v0/$v1, then sll/addu into pinned p regs */
 #define gte_idx_v0(p, a) ({ register s32 _t asm("$2"); _t = (a); (p) = _t; })
 #define gte_idx_v1(p, a) ({ register s32 _t asm("$3"); _t = (a); (p) = _t; })
 
-/* func_8002D0E8 poly copy pinned to $t0 */
+/* sortTmdGt3Flat poly copy pinned to $t0 */
 #define gte_decl_poly_t0(p) register u8 *p asm("$8")
 
-/* func_8002D0E8 idx pinned to $t1 (target lh offsets from $t1 throughout) */
+/* sortTmdGt3Flat idx pinned to $t1 (target lh offsets from $t1 throughout) */
 #define gte_decl_idx_t1(p) register s16 *p asm("$9")
 
-/* func_8002D0E8 OT base: target computes gCbufId address in $a1, its byte<<12 in $v1,
+/* sortTmdGt3Flat OT base: target computes gCbufId address in $a1, its byte<<12 in $v1,
    then addu $t4,$v1,$a1. A plain tblbase expression allocates addr $v1 / byte $v0 instead.
    Pinned-register statement expression (same mechanism as gte_idx_v0/v1 above). */
 #define gte_otbase_a1_v1(dst) ({ register u8 *_a asm("$5"); register s32 _b asm("$3"); _a = gCbufId; _b = _a[0]; _b <<= 12; _a -= 0x23B4; (dst) = (u8 *)((s32)_a + _b); })
 
-/* func_8002D0E8 second index temporary pinned to $v1 (target lh $v1,...; sll $v1) */
+/* sortTmdGt3Flat second index temporary pinned to $v1 (target lh $v1,...; sll $v1) */
 #define gte_decl_i1_v1(p) register s32 p asm("$3")
 
 /* func_8006C6E4: force &D_800D5CCC materialisation into a temp register before +0xD38;
@@ -330,7 +330,7 @@ s32 get_mode(s32 arg0, s32 arg1, s32 arg2);
 /* sortTmdGt3 (SortGT3_neo) pinned registers (target: s $t3, idx $t0, count $t2,
  * vec1 $a2, out $a1, tblbase $t5, p0 $t4, p1/q1 $t1, p2/q2 $a3, q0 $a0) and direct
  * stsxy3/strgb3 stores via memory operands so gcc folds displacements on the pinned
- * base (siblings func_8002D0E8/sortTmdGt4 use the same pinned-decl mechanism). */
+ * base (siblings sortTmdGt3Flat/sortTmdGt4 use the same pinned-decl mechanism). */
 #define gte_decl_s_t3(p) register S_arg0 *p asm("$11")
 #define gte_decl_idx_t0(p) register s16 *p asm("$8")
 #define gte_decl_count_t2(p) register s32 p asm("$10")
@@ -900,9 +900,9 @@ typedef struct S_80195A38 {
    maspsx expands the compiler pseudo lw through $at. */
 #define stack_95968_mask(v, p, idx) ({ register s32 *_p asm("$5"); register s32 _i asm("$4"); register s32 _t asm("$3"); _p = (p); _i = (idx); __asm__ volatile ("lui $2, %%hi(D_800C397C)\n\taddu $2, $2, $4\n\tlw $2, %%lo(D_800C397C)($2)\n\tlw $3, 4($5)\n\tnor $2, $0, $2\n\tand $3, $3, $2" : "=r" (_t) : "r" (_p), "r" (_i) : "$2", "memory"); (v) = _t; })
 
-/* func_8009040C checkRECT tail: emit the 4 rect field loads into a1/a2/a3/v0,
+/* checkRect checkRECT tail: emit the 4 rect field loads into a1/a2/a3/v0,
    load GPU_printf through v1, and store the 5th argument in the jalr delay slot. */
-#define checkrect_tail4(p, buf) __asm__ volatile ("lh $5, 0(%1)\n\tlh $6, 2(%1)\n\tlh $7, 4(%1)\n\tlh $2, 6(%1)\n\tlui $3, %%hi(gGpuPrintf)\n\tlw $3, %%lo(gGpuPrintf)($3)\n\tlui $4, %%hi(D_8001259C)\n\taddiu $4, $4, %%lo(D_8001259C)\n\tjalr $3\n\tsw $2, 16($29)" : "=m" (buf) : "r" (p) : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "$31", "memory")
+#define checkrect_tail4(p, buf) __asm__ volatile ("lh $5, 0(%1)\n\tlh $6, 2(%1)\n\tlh $7, 4(%1)\n\tlh $2, 6(%1)\n\tlui $3, %%hi(gGpuPrintf)\n\tlw $3, %%lo(gGpuPrintf)($3)\n\tlui $4, %%hi(gRectCoordMsg)\n\taddiu $4, $4, %%lo(gRectCoordMsg)\n\tjalr $3\n\tsw $2, 16($29)" : "=m" (buf) : "r" (p) : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "$31", "memory")
 
 /* spuSetKey final RMW: pinned target v0/v1 schedule. */
 #define spu79498_final284(v, a) do { register u32 _a asm("$5"); register s32 _v asm("$2"); _a = (u32)(a); __asm__ volatile ("lui $2, %%hi(gSpuKeyOnMirror)\n\tlw $2, %%lo(gSpuKeyOnMirror)($2)\n\tnor $3, $0, $5\n\tand $2, $2, $3" : "=r" (_v) : "r" (_a) : "$3", "memory"); (v) = _v; } while (0)
@@ -1029,12 +1029,15 @@ typedef struct SeqChannel {
     /* 0x0C */ u8 *loopStart;    /* loop point */
     /* 0x10 */ u8 *seqEnd;       /* end of the sequence data */
     /* 0x14 */ u8 playMode;
-    /* 0x15 */ u8 pad15;
+    /* 0x15 */ u8 paramStored;    /* 1 once the latched parameter has been stored */
     /* 0x16 */ u8 runningStatus; /* last MIDI status byte (running status) */
     /* 0x17 */ u8 channel;       /* MIDI channel, also indexes vol[] */
-    /* 0x18 */ u8 pad18[4];
-    /* 0x1C */ u8 unk1C;
-    /* 0x1D */ u8 pad1D[3];
+    /* 0x18 */ u8 pad18[3];
+    /* 0x1B */ u8 lastController; /* controller number of the last handled event */
+    /* 0x1C */ u8 paramLatch;     /* 1 while a parameter byte is expected */
+    /* 0x1D */ u8 paramCount;     /* remaining parameter bytes */
+    /* 0x1E */ u8 rpnByteCount;   /* bytes seen for the current RPN */
+    /* 0x1F */ u8 ctrlEventCount; /* non-NRPN controller events seen */
     /* 0x20 */ u8 repeatCount;
     /* 0x21 */ u8 repeatCur;
     /* 0x22 */ u8 nextSeq;       /* next sequence to play (0xFF = none) */
@@ -1127,7 +1130,17 @@ typedef struct SceWorkView {
     /* 0x14E */ s8 hokanFlg;
     /* 0x14F */ s8 pad14F[5];
     /* 0x154 */ s16 statusFlg;
-    /* 0x156 */ s8 pad156[0x6C];
+    /* 0x156 */ s8 pad156[0x1A];
+    /* 0x170 */ s16 neckPointX;  /* neck aim target/angle, overloaded per mode */
+    /* 0x172 */ s16 neckPointY;  /* 0x8000 marks neckPointX as an enemy id */
+    /* 0x174 */ s16 neckPointZ;
+    /* 0x176 */ s8 pad176[0x22];
+    /* 0x198 */ void *pSinParts; /* PARTS_W array base (0xAC bytes per part) */
+    /* 0x19C */ s8 pad19C[0x1C];
+    /* 0x1B8 */ void *pEnemyNeck; /* enemy the neck aims at */
+    /* 0x1BC */ s8 pad1BC[4];
+    /* 0x1C0 */ u8 neckFlg;       /* neck mode flags (see updateEnemyNeckAim) */
+    /* 0x1C1 */ u8 neckNo;        /* current neck part index in pSinParts */
     /* 0x1C2 */ s16 ground;
     /* 0x1C4 */ s16 destX;
     /* 0x1C6 */ s16 destZ;
@@ -1145,3 +1158,54 @@ typedef struct SceWorkView {
     /* 0x218 */ s16 free218;      /* halves of Free[1] */
     /* 0x21A */ s16 free21A;
 } SceWorkView;
+
+/* Status-screen ECG display: initEcgPrims fills these primitive buffers and
+ * statusDrawEcg draws them. Work RAM holds 4 SPRT heart/condition sprites at
+ * 0x80198100 and 64 LINE_F2 trace segments at 0x80198180. */
+typedef struct {
+    /* 0x00 */ u8 tag[4];   /* primitive link address + length */
+    /* 0x04 */ u8 r0, g0, b0;
+    /* 0x07 */ u8 code;     /* GPU primitive code (SPRT) */
+    /* 0x08 */ s16 x0, y0;
+    /* 0x0C */ u8 u0, v0;   /* texture page coordinates */
+    /* 0x0E */ u16 clut;
+    /* 0x10 */ u16 w, h;
+} SprtPrim;                /* 0x14 bytes */
+
+typedef struct {
+    /* 0x00 */ u8 tag[4];
+    /* 0x04 */ u8 r0, g0, b0;
+    /* 0x07 */ u8 code;     /* GPU primitive code (LINE_F2) */
+    /* 0x08 */ s16 x0, y0;
+    /* 0x0C */ s16 x1, y1;
+} LineF2Prim;              /* 0x10 bytes */
+
+#define ECG_SPRITE_PRIMS ((SprtPrim *)0x80198100)
+#define ECG_LINE_PRIMS   ((LineF2Prim *)0x80198180)
+
+/* ECG-related fields of the status-screen work area (gStatus), at the oracle
+ * STATUS offsets. */
+typedef struct {
+    /* 0x00 */ u8 pad00[0x3C];
+    /* 0x3C */ s16 statusPosX;  /* status window X origin */
+    /* 0x3E */ s16 statusPosY;  /* status window Y origin */
+    /* 0x40 */ u8 pad40[0x20];
+    /* 0x60 */ s16 ecgX;        /* ECG sweep head */
+    /* 0x62 */ s8 recoverType;  /* ECG animation type */
+    /* 0x63 */ s8 ecgReturn;    /* animation finished flag */
+    /* 0x64 */ s16 healX;       /* heal sweep position */
+    /* 0x66 */ s16 cureY;       /* cure sweep position */
+} StatusEcgView;
+
+/* Room RDT header fields used when starting the room scripts (see ROOM_WORK in
+ * Room_set): pScdx and pScd are the two SCD event offset tables. The pointers
+ * are kept as s32 because the script scheduler stores them in gSceneEvtPtr. */
+typedef struct RoomScriptTables {
+    /* 0x00 */ u8 pad00[0x48];
+    /* 0x48 */ s32 pScdx; /* first SCD event offset table */
+    /* 0x4C */ s32 pScd;  /* second SCD event offset table */
+} RoomScriptTables;
+
+/* Hand-written SDK delay loop at 0x80095660 (6 instructions): countdown
+ * 0x31FFFF held only in $t6, decrement in the branch delay slot. */
+#define delay_loop_31ffff() __asm__ volatile ("lui $14, 0x32\n\taddiu $14, $14, -1\n\t1:\n\tbnez $14, 1b\n\taddiu $14, $14, -1" ::: "$14")

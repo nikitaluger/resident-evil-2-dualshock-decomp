@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8006E120();                            /* extern */
-M2C_UNK func_8007526C();                            /* extern */
+M2C_UNK mapScreenDrawGrid();                            /* extern */
 extern M2C_UNK D_800A9B94;
 extern u8 gStatus_Sub_rtn0;
 extern u8 gStatus_Sub_rtn1;
@@ -27,5 +27,5 @@ void func_8006F164(void) {
     if (gStatus_Sub_rtn1 == 0) {
         func_8006E120();
     }
-    func_8007526C();
+    mapScreenDrawGrid();
 }

@@ -54,8 +54,8 @@ typedef struct ProgAtr
 } ProgAtr;
 
 extern ULONG gSystemFlg;
-extern SEQCTR D_800D75C0[3];
-#define Seq_ctr D_800D75C0
+extern SEQCTR gBgmChannel[3];
+#define Seq_ctr gBgmChannel
 extern UCHAR gVolumeBgm;
 #define Volume_Bgm gVolumeBgm
 extern ULONG* pVh_tbl[8];

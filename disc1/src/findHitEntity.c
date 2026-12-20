@@ -28,7 +28,7 @@ typedef struct {
 extern s32 gStatusFlags[];
 extern u16 D_800D4B84[];
 
-s32 func_800401D4(s32, s32);
+s32 applyPlayerDamage(s32, s32);
 u32 SquareRoot0(u32);
 
 /**
@@ -88,7 +88,7 @@ ENTITY *findHitEntity(VECTOR *pos, u32 range, s32 damage) {
                     if ((s16)found->hp < 0) {
                         found->state = 3;
                     }
-                } else if (func_800401D4(damage, 0) == 2) {
+                } else if (applyPlayerDamage(damage, 0) == 2) {
                     found->state = 3;
                 }
             }

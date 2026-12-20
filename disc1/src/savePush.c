@@ -13,7 +13,7 @@ extern u8 D_800D46AE;
 extern s16 D_800D46C6;
 extern s16 D_800D46CA;
 extern u8 File_tag_bk[];
-extern u8 D_800D5BF8;
+extern u8 gEquipNo;
 extern u8 D_800D5BFA;
 extern u8 D_800DFD56;
 extern u8 D_800E8768;
@@ -38,12 +38,12 @@ void savePush(void) {
     if (gSystemFlg[0] & 0x200000) {
         gGamePlayTime = 0;
     } else {
-        playTime = gGamePlayTime + (func_80085EA0(-1) - gLastVsync);
+        playTime = gGamePlayTime + (vsyncService(-1) - gLastVsync);
         gGamePlayTime = playTime;
-        gLastVsync = func_80085EA0(-1);
+        gLastVsync = vsyncService(-1);
     }
     pGame[0x84D4] = D_800D5BFA;                    /* SaveData.Equip_id     */
-    pGame[0x84D5] = D_800D5BF8;                    /* SaveData.Equip_no     */
+    pGame[0x84D5] = gEquipNo;                    /* SaveData.Equip_no     */
     if (gSystemFlg[0] & 0x01000000) {
         gStatusFlags |= 0x4000;                    /* EX battle: mark the save as EX */
         *(u16 *)(pGame + 0x84CE) = *(u16 *)(pGame + 0x8642);  /* Dummy16     = Sce_timer  */

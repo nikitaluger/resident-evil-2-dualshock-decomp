@@ -51,13 +51,13 @@ extern s32 gKeyHeld;
 extern s32 gRodemBufPtr[];
 extern u8 D_800CFB7C;
 extern s32 gStatusFlags;
-extern u8 D_800CFBF2;
+extern u8 gNextCutNo;
 extern u8 gRodemTerminalState;
 extern u8 gRodemTerminalSubstep;
 extern s16 gCutNo[];
 extern u8 Common_flg[];
 extern ITEM_WORK Inventory[];
-extern u8 D_800E873C[];
+extern u8 gMessFlags[];
 extern u8 gMessItemId;
 extern u8 D_800DFC1B;
 extern void *gRodemWorkBuf;
@@ -163,7 +163,7 @@ void func_8003A9F4(void) {
             gRodemTerminalState = 5;
             break;
         case 5:
-            temp_s0 = D_800E873C;
+            temp_s0 = gMessFlags;
             if ((temp_s0[0] & 0x80) == 0) {
                 if (findItemSlotById(0x35) >= 0) {
                     if ((temp_s0[0] & 1) == 0) {
@@ -196,7 +196,7 @@ void func_8003A9F4(void) {
             temp_a0 = (u8 *) gCutNo;
             var_s2 = *(s16 *) temp_a0;
             if (((gStatusFlags & 0x40000000) == 0) || (Check_event_flg((s32) (temp_a0 + 0x214), 0x11) == 0)) {
-                D_800CFBF2 = 9;
+                gNextCutNo = 9;
                 D_800DFC1B = 1;
                 for (var_s0 = 0; var_s0 < 60; var_s0++) {
                     TaskSleep(1);
@@ -206,7 +206,7 @@ void func_8003A9F4(void) {
                     TaskSleep(1);
                 }
             }
-            D_800CFBF2 = 2;
+            gNextCutNo = 2;
             D_800DFC1B = 1;
             for (var_s0 = 0; var_s0 < 60; var_s0++) {
                 TaskSleep(1);
@@ -216,7 +216,7 @@ void func_8003A9F4(void) {
                 TaskSleep(1);
             }
             if ((gStatusFlags & 0x40000000) != 0) {
-                D_800CFBF2 = 0xC;
+                gNextCutNo = 0xC;
                 D_800DFC1B = 1;
                 for (var_s0 = 0; var_s0 < 60; var_s0++) {
                     TaskSleep(1);
@@ -227,7 +227,7 @@ void func_8003A9F4(void) {
                 }
             }
             D_800DFC1B = 1;
-            D_800CFBF2 = var_s2;
+            gNextCutNo = var_s2;
             gRodemTerminalState = 8;
             break;
         case 8:

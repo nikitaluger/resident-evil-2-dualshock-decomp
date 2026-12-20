@@ -1,5 +1,5 @@
 /* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
-s32 func_8008D190(s32);                             /* extern */
+s32 atanFixed(s32);                             /* extern */
 
 s32 Snd_se_dir_ck(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_a0;
@@ -12,7 +12,7 @@ s32 Snd_se_dir_ck(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     temp_a0 = arg3 - arg1;
     if (temp_s0 != 0) {
         do {
-            temp_v1 = func_8008D190((s32) (temp_a0 << 0xC) / temp_s0);
+            temp_v1 = atanFixed((s32) (temp_a0 << 0xC) / temp_s0);
         } while (0);
         var_v0_2 = 0x1000;
         if (temp_s0 < 0) {

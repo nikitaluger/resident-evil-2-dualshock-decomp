@@ -1,11 +1,11 @@
-extern u8 *D_800CFE18;
+extern u8 *pEnemy1;
 extern u16 D_800D4B84;
 s32 isEnemyInFrontSector(u8 *arg0, u8 *arg1);
 
 u32 func_80065B9C(register u8 *pEm, register s32 Down_life, register u32 Mode) {
     u8 *pSpl;
 
-    pSpl = D_800CFE18;
+    pSpl = pEnemy1;
     if (pSpl[0x1D3] != 0) {
         return pSpl[0x1D3];
     }

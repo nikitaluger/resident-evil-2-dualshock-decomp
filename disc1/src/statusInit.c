@@ -128,8 +128,8 @@ extern VOID Mapping_tim(ULONG* pTim_Adr);
 #define Mapping_tim Mapping_tim
 extern VOID statusLoadItemIcon(ULONG set_no, ULONG* data_addr);
 #define Pix_trans statusLoadItemIcon
-extern VOID func_800912AC(DR_MODE* p, ULONG a, ULONG b, ULONG tpage, VOID* p2);
-#define SetDrawMode func_800912AC
+extern VOID initDrawModePrim(DR_MODE* p, ULONG a, ULONG b, ULONG tpage, VOID* p2);
+#define SetDrawMode initDrawModePrim
 extern VOID setFlagBit(ULONG* p, ULONG x);
 #define Flg_on setFlagBit
 

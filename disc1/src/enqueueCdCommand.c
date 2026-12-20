@@ -6,7 +6,7 @@ typedef struct {
 } CdlCmd8009245C;
 
 void func_800860E4(s32 arg0, s32 arg1);
-s32 func_80086200(s32 arg0);
+s32 setIntMask(s32 arg0);
 s32 processCdCommandQueue(void);
 void gpuResetTimeout(void);
 s32 gpuCheckTimeout(void);
@@ -39,7 +39,7 @@ s32 enqueueCdCommand(void (*callback)(s32 *arg1, s32 arg3), s32 *args, s32 argSi
         }
         processCdCommandQueue();
     }
-    D_800B280C.value = func_80086200(0);
+    D_800B280C.value = setIntMask(0);
     D_800B2708 = 1;
     if ((D_800B2701 == 0) || ((gGpuTimeoutQueueA == gGpuTimeoutQueueB) && !(*gDma2ChcrReg & 0x01000000) && (D_800B270C == 0))) {
         while (!(*gGpuStatusReg & 0x04000000)) {
@@ -48,7 +48,7 @@ s32 enqueueCdCommand(void (*callback)(s32 *arg1, s32 arg3), s32 *args, s32 argSi
         D_800B27F4[0] = (s32)callback;
         D_800B27F4[1] = (s32)args;
         D_800B27F4[2] = param;
-        func_80086200(D_800B280C.value);
+        setIntMask(D_800B280C.value);
         return 0;
     }
     func_800860E4(2, (s32)processCdCommandQueue);
@@ -63,7 +63,7 @@ s32 enqueueCdCommand(void (*callback)(s32 *arg1, s32 arg3), s32 *args, s32 argSi
     D_800E8998[gGpuTimeoutQueueA].a2 = param;
     D_800E8998[gGpuTimeoutQueueA].fn = callback;
     gGpuTimeoutQueueA = (gGpuTimeoutQueueA + 1) & 0x3F;
-    func_80086200(D_800B280C.value);
+    setIntMask(D_800B280C.value);
     processCdCommandQueue();
     return (gGpuTimeoutQueueA - gGpuTimeoutQueueB) & 0x3F;
 }

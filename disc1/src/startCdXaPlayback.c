@@ -96,11 +96,11 @@ extern fpos D_800988A4[];
 #define SS_MIX 0
 #define SS_SON 1
 INT dsCQEnqueue(INT, UCHAR*, UCHAR*, INT);
-VOID func_8008BF3C(ULONG, DslLOC*);
+VOID framesToTimecode(ULONG, DslLOC*);
 VOID func_8007CE70(INT, INT, INT);
 VOID func_80013B4C(ULONG);
 VOID func_8008AB74(VOID);
-VOID func_8008CC78(VOID (*)(UCHAR, UCHAR*));
+VOID setDsCommandHook(VOID (*)(UCHAR, UCHAR*));
 VOID func_80012D30(UCHAR, UCHAR*);
 /**
  * Starts CD-XA streaming playback for a selected XA segment, configuring the CD filter/position and
@@ -144,7 +144,7 @@ VOID startCdXaPlayback(ULONG mode, ULONG no)
     pCd->End_sector += ((ULONG)segEntry[XA_SEG_START] + segEntry[XA_SEG_LEN]) * XA_SEG_UNIT + segEntry[XA_SEG_CHAN] - XA_END_MARGIN;
 
     Cd.Current_sector = pCd->Start_sector;
-    func_8008BF3C(Cd.Start_sector, &Cd.Fpos);
+    framesToTimecode(Cd.Start_sector, &Cd.Fpos);
 
     func_8007CE70(SS_SERIAL_A, SS_MIX, SS_SON);
 
@@ -159,7 +159,7 @@ VOID startCdXaPlayback(ULONG mode, ULONG no)
     G.Status_flg |= STAT_VOICE_OVER;
 
     func_8008AB74();
-    func_8008CC78(func_80012D30);
+    setDsCommandHook(func_80012D30);
 
     while (dsCQEnqueue(DslPause, NULL, NULL, -1) == 0);
     while (dsCQEnqueue(DslSetfilter, &Cd.Filter.file, NULL, -1) == 0);

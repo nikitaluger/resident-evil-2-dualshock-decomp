@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 getTurnDirection();
 extern u8 D_800D4B83;
-extern s32 pNearEnemy0;
+extern s32 gNearEnemies;
 extern u16 gNearEnemyDist;
 
 /**
@@ -35,7 +35,7 @@ void enemyAiDecideChaseMotion(void *pEm) {
     u16 nearEnemyDist;
     u16 dist;
 
-    pNearEnemy = pNearEnemy0;
+    pNearEnemy = gNearEnemies;
     nearEnemyDist = gNearEnemyDist;
     turnDir = getTurnDirection(pEm, M2C_FIELD(pEm, s16 *, 0x218), M2C_FIELD(pEm, s16 *, 0x21A), 0x400);
     if (M2C_FIELD(pEm, u8 *, 6) == 0) {

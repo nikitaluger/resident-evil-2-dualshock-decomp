@@ -34,6 +34,10 @@ static inline void setFirstfile(char *name, int (*func)())
         } while (d < end);
     }
 }
+/**
+ * Wraps the BIOS firstfile handler to force a valid file descriptor, restore the original device
+ * firstfile callback, then forward the call.
+ */
 int firstfileHook(int *fd, int a1, int a2)
 {
     if (*fd == 0) {

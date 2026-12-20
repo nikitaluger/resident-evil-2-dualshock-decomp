@@ -179,7 +179,7 @@ VCUT* getRoomCut(ULONG Fc);
 VOID setupCutSprites(VOID);
 VOID func_80010000(ULONG* pBuf);
 INT func_80010084(VOID);
-VOID func_80010778(ULONG* dest, ULONG* source, INT size);
+VOID copyMem16(ULONG* dest, ULONG* source, INT size);
 ULONG CdRead(ULONG File_no, ULONG* Address, ULONG Mode, UCHAR* Mess);
 VOID Mapping_tim(ULONG* pTim_Adr);
 VOID setLookAtViewMatrix(LONG* pVp, LONG* pVr);
@@ -252,7 +252,7 @@ tim_desld:
         pBuf = (UCHAR*)i;
         do
         {
-            func_80010778((ULONG*)SCRATCHPAD, (ULONG*)(pBuf + (ULONG)BG_BS_BUF), 1024);
+            copyMem16((ULONG*)SCRATCHPAD, (ULONG*)(pBuf + (ULONG)BG_BS_BUF), 1024);
             pBuf += 0x400;
         } while (!func_80010084());
         {

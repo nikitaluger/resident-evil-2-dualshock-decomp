@@ -1,6 +1,6 @@
 extern u8 espEffectIds[];
 extern s32 *pEspdt[];
-extern s32 *D_800D4E18[];
+extern s32 *pEspmv[];
 
 u8 func_8001BCA0(u8 *ptr8, s32 *ptr32, u32 addr, u32 type) {
     u32 D0;
@@ -27,7 +27,7 @@ u8 func_8001BCA0(u8 *ptr8, s32 *ptr32, u32 addr, u32 type) {
         D1 = D0 >> 16;
         D0 &= 0xFFFF;
         addres += (D0 * 2 + D1 + 2) * 4;
-        D_800D4E18[id] = (s32 *)addres;
+        pEspmv[id] = (s32 *)addres;
     }
 
     return cnt0;

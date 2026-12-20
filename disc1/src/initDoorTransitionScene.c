@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8005B2E4(u8 arg0, s8 arg1);
+void Snd_bgm_fade(u8 arg0, s8 arg1);
 void Mapping_tim(void *arg0);
 void setPolyFT4(void *arg0);
 M2C_UNK startCdXaPlayback(M2C_UNK arg0, M2C_UNK arg1);
@@ -26,21 +26,21 @@ M2C_UNK doorExRcut();
 M2C_UNK updateCameraOrbitView();
 M2C_UNK func_800348D0();
 M2C_UNK func_80034918();
-M2C_UNK func_80034A84();
-s32 func_80085EA0(M2C_UNK arg0);
+M2C_UNK loadDoorSeVab();
+s32 vsyncService(M2C_UNK arg0);
 extern char D_80010AF8[];
 extern char D_80010B04[];
 extern char D_80010B10[];
-extern void *D_800CE330;
+extern void *gPlayerEm;
 extern s32 gLastVsync;
 extern s32 D_800CFBCC;
 extern s32 D_800CFBD0;
 extern s32 D_800CFBD4;
-extern s32 D_800CFBF0;
-extern void *D_800CFE14;
+extern s32 gTimVramXCursor;
+extern void *pEnemy;
 extern s32 gGamePlayTime;
 extern s32 D_800D46A8;
-extern s16 D_800D481C[];
+extern s16 Save_stage_no[];
 extern u8 D_800D48D8;
 extern s32 D_800D4C28;
 extern s32 D_800D4C2C;
@@ -79,9 +79,9 @@ void initDoorTransitionScene(void) {
 
     pEx = (s8 *)Dworkext;
     M2C_FIELD(pEx, u8 *, 0x3F) = 0;
-    M2C_FIELD(pEx, s32 *, 0x48) = (gGamePlayTime - D_800D46A8) + func_80085EA0(-1) - gLastVsync;
-    pEm = (s8 *)D_800CFE14;
-    D_800CE330 = pEm;
+    M2C_FIELD(pEx, s32 *, 0x48) = (gGamePlayTime - D_800D46A8) + vsyncService(-1) - gLastVsync;
+    pEm = (s8 *)pEnemy;
+    gPlayerEm = pEm;
 
     if (D_800D48D8 == 0xFF) {
         M2C_FIELD(pEx, u8 *, 0x3F) |= 0x40;
@@ -93,8 +93,8 @@ void initDoorTransitionScene(void) {
         D_800D4C30 = temp_v0;
         D_800CFBD4 = temp_v0;
     } else {
-        func_8005B2E4(0x5A, 0x10);
-        if ((M2C_FIELD(pEx, u8 *, 0x3F) = (D_800D481C[0] != 5)) != 0) {
+        Snd_bgm_fade(0x5A, 0x10);
+        if ((M2C_FIELD(pEx, u8 *, 0x3F) = (Save_stage_no[0] != 5)) != 0) {
             sndNo = 0x8C;
             pSnd = (M2C_UNK *)D_80010AF8;
             temp_v0 = (M2C_FIELD(pEx, u32 *, 0x48) / 60) * 60;
@@ -113,13 +113,13 @@ void initDoorTransitionScene(void) {
         updateMotionSequence(pEm, M2C_FIELD(pEm, s32 *, 0x180), M2C_FIELD(pEm, s32 *, 0x184), 0x100);
 
         CdRead(0xDC, 0x80190000, 0, (M2C_UNK *)D_80010B10);
-        func_80034A84();
+        loadDoorSeVab();
 
-        pStage = D_800D481C;
+        pStage = Save_stage_no;
         Stage_no = *(u8 *)pStage;
         *pStage = 7;
         startCdXaPlayback(0, 0);
-        *(u16 *)&D_800CFBF0 = 0x1F15;
+        *(u16 *)&gTimVramXCursor = 0x1F15;
         *pStage = Stage_no;
         Mapping_tim((void *)0x80190000);
         setPolyFT4(Door_ex_mark);

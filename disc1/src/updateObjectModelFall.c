@@ -181,7 +181,7 @@ VOID func_80038B84(ENEMY_WORK* pEm);
 VOID updateObjectModelFall(OBJ_MODEL_WORK* pOm);
 VOID Oma_set_at(OBJ_MODEL_WORK* pOm);
 ULONG Oma_ck_hit(ENEMY_WORK* pEm, OBJ_MODEL_WORK* pOm, ULONG Flg);
-ULONG Oma_pl_up(ENEMY_WORK* pEm, OBJ_MODEL_WORK* pOm);
+ULONG checkPlayerObjectOverlap(ENEMY_WORK* pEm, OBJ_MODEL_WORK* pOm);
 VOID Oma_Spl_up(ENEMY_WORK* pEm, OBJ_MODEL_WORK* pOm);
 ULONG Sca_ck_hit_om(OBJ_MODEL_WORK* pOm, ULONG Att, ULONG Exclude);
 VOID Om_fall_dir_ck(OBJ_MODEL_WORK* pOm);

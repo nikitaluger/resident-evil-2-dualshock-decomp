@@ -97,8 +97,8 @@ extern ESP_WORK *gEspCurrent;
 #define pESP gEspCurrent
 extern ENEMY_WORK *D_800CFDD0;
 typedef struct { UCHAR Doordemo_flg; UCHAR Plight_flg; } GAME_WORK;
-extern GAME_WORK D_800DF348;
-#define Game D_800DF348
+extern GAME_WORK gDoorDemoFlg;
+#define Game gDoorDemoFlg
 extern ATTACK_WORK D_800108D8;
 #define Esp_aw_0e D_800108D8
 extern ESP_WORK gEspSlots[];
@@ -110,7 +110,7 @@ LONG SquareRoot0(LONG);
 LONG Snd_se_dir_ck(LONG, LONG, LONG, LONG);
 UCHAR espSpawn(ULONG, SHORT, void *, SVECTOR *);
 LONG Rnd(VOID);
-VOID func_8002C1A0(ULONG, ULONG, ULONG, ULONG);
+VOID setFadeMode(ULONG, ULONG, ULONG, ULONG);
 VOID func_8002C324(ULONG);
 VOID func_8002C2B0(ULONG, ULONG, ULONG, void *);
 
@@ -203,7 +203,7 @@ VOID updateEspGunSpark(VOID)
             spawnPos.vy += 432;
             spawnPos.vx -= (SHORT)stepY;
         } while (sparkCount != 0);
-        func_8002C1A0(0x100, 0, 7, 1);
+        setFadeMode(0x100, 0, 7, 1);
         func_8002C2B0(0, 0x2000, 0x00808080, 0);
         break;
     case ESP_FLASH_STEP1:
@@ -216,7 +216,7 @@ VOID updateEspGunSpark(VOID)
         func_8002C324(0);
         goto next;
     case ESP_FLASH_RESTART:
-        func_8002C1A0(0x100, 0, 7, 1);
+        setFadeMode(0x100, 0, 7, 1);
         func_8002C2B0(0, 0x1400, 0x00808080, 0);
         break;
     case ESP_FLASH_STEP5:

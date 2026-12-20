@@ -70,11 +70,11 @@ u32 func_8004D484(Vec16 *pPos, s32 R, SData *pT_xz);
 u32 func_8004D940(Vec16 *pPos, s32 R, SData *pT_xz);
 u32 func_8004DDE8(Vec16 *pPos, s32 R, SData *pT_xz);
 u32 scaCheckOctagon(Vec16 *pPos, s32 R, SData *pT_xz);
-u32 func_8004ED84(Vec16 *pPos, s32 R, SData *pT_xz);
-u32 func_8004EF0C(Vec16 *pPos, s32 R, SData *pT_xz);
-u32 func_8004F17C(Vec16 *pPos, s32 R, SData *pT_xz);
+u32 scaCheckCircle(Vec16 *pPos, s32 R, SData *pT_xz);
+u32 scaCheckCapsuleX(Vec16 *pPos, s32 R, SData *pT_xz);
+u32 scaCheckCapsuleZHit(Vec16 *pPos, s32 R, SData *pT_xz);
 s32 scaGetFloorHeight(s32 vx, s32 vz, s32 R, SData *pT_xz);
-s32 func_8004FA28(Vec16 *pPos, s32 Low_y, s32 High_y, SData *pT_xz);
+s32 scaGetRampHeight(Vec16 *pPos, s32 Low_y, s32 High_y, SData *pT_xz);
 s32 func_8004FB38(Vec16 *pPos, s32 Low_y, s32 High_y, SData *pT_xz);
 
 #define FLOOR_LEVEL 0x708
@@ -196,17 +196,17 @@ loop2:
             }
             goto next;
         case 6:
-            if (func_8004ED84(pPos, R, pT_xz) != 0) {
+            if (scaCheckCircle(pPos, R, pT_xz) != 0) {
                 goto normal;
             }
             goto next;
         case 7:
-            if (func_8004EF0C(pPos, R, pT_xz) != 0) {
+            if (scaCheckCapsuleX(pPos, R, pT_xz) != 0) {
                 goto normal;
             }
             goto next;
         case 8:
-            if (func_8004F17C(pPos, R, pT_xz) != 0) {
+            if (scaCheckCapsuleZHit(pPos, R, pT_xz) != 0) {
                 goto normal;
             }
             goto next;
@@ -216,7 +216,7 @@ loop2:
             High_y += scaGetFloorHeight(pPos->vx, pPos->vz, R, pT_xz);
             goto ground;
         case 12:
-            High_y += func_8004FA28(pPos, Low_y, High_y, pT_xz);
+            High_y += scaGetRampHeight(pPos, Low_y, High_y, pT_xz);
             goto ground;
         case 13:
             High_y = func_8004FB38(pPos, Low_y, High_y, pT_xz);

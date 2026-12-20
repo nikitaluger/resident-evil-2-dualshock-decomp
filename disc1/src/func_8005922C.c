@@ -1,4 +1,4 @@
-extern u8 *D_800CFE14[];
+extern u8 *pEnemy[];
 s32 Sca_ck_line(s32 *arg0, s32 *arg1, u16 arg2, u8 arg3);
 
 u32 func_8005922C(u8 *pSce) {
@@ -10,8 +10,8 @@ u32 func_8005922C(u8 *pSce) {
     u32 Res;
 
     pData = *(u8 **)(pSce + 0x1C);
-    ppEm1 = &D_800CFE14[pData[1]];
-    ppEm2 = &D_800CFE14[pData[2]];
+    ppEm1 = &pEnemy[pData[1]];
+    ppEm2 = &pEnemy[pData[2]];
     Vec1[0] = *(s32 *)(*ppEm1 + 0x38);
     Vec1[1] = *(s32 *)(*ppEm1 + 0x3C);
     Vec1[2] = *(s32 *)(*ppEm1 + 0x40);

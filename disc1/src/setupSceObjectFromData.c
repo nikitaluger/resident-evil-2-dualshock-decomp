@@ -13,7 +13,7 @@ typedef struct {
 s32 Check_event_flg(u8 *pFlg, u32 No);
 void setFlagBit(s32 *pFlg, u32 No);
 s32 Rnd(void);
-u32 func_800534C4(s16 Stage_no, s16 Room_no);
+u32 getRoomId(s16 Stage_no, s16 Room_no);
 
 extern s32 D_800A78E8;
 extern s32 D_800A7950;
@@ -59,7 +59,7 @@ s32 setupSceObjectFromData(void *sce) {
         flagsB = D_800A7958;
     }
 
-    if (!Check_event_flg((u8 *)game + 0x8724, func_800534C4(*(s16 *)((u8 *)game + 0x8634), *(s16 *)((u8 *)game + 0x8636)))) {
+    if (!Check_event_flg((u8 *)game + 0x8724, getRoomId(*(s16 *)((u8 *)game + 0x8634), *(s16 *)((u8 *)game + 0x8636)))) {
         rate = cmd[0x16];
         if ((u32)((Rnd() * 100) / 256) < rate) {
             setFlagBit(flagsB, flagNo);

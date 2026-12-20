@@ -25,14 +25,14 @@ typedef struct ENEMY_WORK {
     void (*pTafter_func)(void *);  /* 0x208: callback after the parts are drawn */
 } ENEMY_WORK;
 
-extern void *D_800CE330;
-extern ENEMY_WORK *D_800CFE14;
+extern void *gPlayerEm;
+extern ENEMY_WORK *pEnemy;
 extern u8 D_800DCC1C;
 extern DOOR_EX Dworkext;
 
 s32 updateMotionSequence(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void setupEntityPartsMatrices(void *arg0, s32 arg1, s32 arg2, void *arg3);
-void func_8002C1A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void setFadeMode(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_8002C2B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void TaskSleep(s32 arg0);
 void updateCameraOrbitView(void);
@@ -50,8 +50,8 @@ void updateDoorTransition(void) {
     u8 *pCnt;
     void (*callback)(void *);
 
-    pPlayer = D_800CFE14;
-    D_800CE330 = pPlayer;
+    pPlayer = pEnemy;
+    gPlayerEm = pPlayer;
     pDoorEx = &Dworkext;
     if (D_800DCC1C != 0) {
         pCnt = &pDoorEx->cnt;
@@ -69,9 +69,9 @@ void updateDoorTransition(void) {
                     updateMotionSequence(pPlayer, pPlayer->pSub0_kan_t_ptr, pPlayer->pSub0_seq_t_ptr, 0x100);
                 }
             }
-            func_8002C1A0(0x200, 0, 6, 1);
+            setFadeMode(0x200, 0, 6, 1);
             func_8002C2B0(0, 0x400, 0xFFFFFF, 0);
-            func_8002C1A0(0x203, 0, 7, 3);
+            setFadeMode(0x203, 0, 7, 3);
             func_8002C2B0(3, 0x400, 0xFFFFFF, 0);
             updateCameraOrbitView();
             callback = pPlayer->pTbefore_func;

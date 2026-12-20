@@ -1,4 +1,4 @@
-extern u8 *D_800CFE14[];
+extern u8 *pEnemy[];
 extern u8 gRoomObjects[];
 extern u8 *gDoorWork[];
 
@@ -19,13 +19,13 @@ u32 func_80055904(u8 *pSce) {
     *(u8 **)(pSce + 0x1C) = pData + 3;
     switch (Kind) {
     case 1:
-        *(u8 **)(pSce + 0x154) = D_800CFE14[0];
+        *(u8 **)(pSce + 0x154) = pEnemy[0];
         break;
     case 2:
-        *(u8 **)(pSce + 0x154) = D_800CFE14[1];
+        *(u8 **)(pSce + 0x154) = pEnemy[1];
         break;
     case 3:
-        *(u8 **)(pSce + 0x154) = D_800CFE14[Idx + 2];
+        *(u8 **)(pSce + 0x154) = pEnemy[Idx + 2];
         break;
     case 4:
         *(u8 **)(pSce + 0x154) = gRoomObjects + Idx * 0x1F8;

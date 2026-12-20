@@ -9,21 +9,25 @@ extern u8 D_8009DF3C[];
 
 s32 Check_event_flg(void *, u32);
 
-void *getNameTextPtr(s32 arg0) {
-    u16 var_v1;
-    u32 temp_s0;
+/**
+ * Returns a pointer to the display-name text for an item, selecting between two text banks by system
+ * mode and using an alternate name when the item's event flag is set.
+ */
+void *getNameTextPtr(s32 itemId) {
+    u16 textOffset;
+    u32 eventFlag;
 
-    temp_s0 = D_800A9E1D[(arg0 & 0xFF) * 8];
+    eventFlag = D_800A9E1D[(itemId & 0xFF) * 8];
     if ((*(s32 *)gSystemFlg & 0x840) == 0x40) {
-        if ((temp_s0 != 0) && (Check_event_flg(gSystemFlg + 0x4D78, temp_s0) != 0)) {
-            return D_8009E550 + D_8009ECAE[temp_s0];
+        if ((eventFlag != 0) && (Check_event_flg(gSystemFlg + 0x4D78, eventFlag) != 0)) {
+            return D_8009E550 + D_8009ECAE[eventFlag];
         }
-        return D_8009E550 + D_8009EBAC[arg0 & 0xFF];
+        return D_8009E550 + D_8009EBAC[itemId & 0xFF];
     }
-    if ((temp_s0 != 0) && (Check_event_flg(gSystemFlg + 0x4D78, temp_s0) != 0)) {
-        var_v1 = D_8009E53A[temp_s0];
+    if ((eventFlag != 0) && (Check_event_flg(gSystemFlg + 0x4D78, eventFlag) != 0)) {
+        textOffset = D_8009E53A[eventFlag];
     } else {
-        var_v1 = D_8009E438[arg0 & 0xFF];
+        textOffset = D_8009E438[itemId & 0xFF];
     }
-    return D_8009DF3C + var_v1;
+    return D_8009DF3C + textOffset;
 }

@@ -17,24 +17,24 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80053470(void); /* matched callee */
-M2C_UNK func_80010778(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
-M2C_UNK func_80052CA0();                            /* extern */
-M2C_UNK func_80053138(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_800536C4();                            /* extern */
-extern M2C_UNK D_800A74C8;
+M2C_UNK copyMem16(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK updateRandom();                            /* extern */
+M2C_UNK startSceTask(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK execSceTasks();                            /* extern */
+extern M2C_UNK gSceneOpcodeTbl;
 extern void *pRoom;
 extern s32 gStopFlags;
-extern s32 D_800D8CBC;
-extern s8 D_800D8CC8;
+extern s32 gSceneEvtPtr;
+extern s8 gSceneTaskMode;
 
 void func_80053644(void) {
     func_80053470();
     if (!(gStopFlags & 0x02000000)) {
-        func_80010778(0x1F800000, &D_800A74C8, 0x400);
-        func_80052CA0();
-        D_800D8CC8 = 0;
-        D_800D8CBC = M2C_FIELD(pRoom, s32 *, 0x4C);
-        func_80053138(0, 1);
-        func_800536C4();
+        copyMem16(0x1F800000, &gSceneOpcodeTbl, 0x400);
+        updateRandom();
+        gSceneTaskMode = 0;
+        gSceneEvtPtr = M2C_FIELD(pRoom, s32 *, 0x4C);
+        startSceTask(0, 1);
+        execSceTasks();
     }
 }

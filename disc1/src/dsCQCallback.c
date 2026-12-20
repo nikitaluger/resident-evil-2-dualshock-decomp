@@ -1,8 +1,8 @@
-extern s32 D_800C3D88[];
-extern s8 D_800C3D8C;
+extern s32 gDsCmdResult[];
+extern s8 gDsCmdResultCode;
 extern s32 gDsQueueCurrent[];
 extern u8 gDsQueueCount[];
-extern void (*D_800DCCA8)(s32 arg0, u8 *arg1);
+extern void (*gDsCommandHook)(s32 arg0, u8 *arg1);
 void cdResultCopy(u8 *arg0);
 void dsCQPush(s32 arg0, s32 arg1, u8 *arg2);
 void dsCQPop(void);
@@ -34,9 +34,9 @@ void dsCQCallback(u8 event, u8 *param) {
     queueBase = (u8 *)queueIndex - 0xC4;
     cmdEntry = queueBase + *queueIndex * 0x18;
     if (*(s32 *)cmdEntry != 0) {
-        curCmd = D_800C3D88;
+        curCmd = gDsCmdResult;
         *curCmd = *(s32 *)cmdEntry;
-        D_800C3D8C = event;
+        gDsCmdResultCode = event;
         cdResultCopy((u8 *)curCmd + 5);
         switch (event & 0xFF) {
         case 2:
@@ -78,8 +78,8 @@ void dsCQCallback(u8 event, u8 *param) {
             break;
         }
     }
-    if (D_800DCCA8 != NULL) {
-        D_800DCCA8(event & 0xFF, param);
+    if (gDsCommandHook != NULL) {
+        gDsCommandHook(event & 0xFF, param);
     }
     cdStatus = CdSystemStatus(0);
     if (cdStatus == 1) {

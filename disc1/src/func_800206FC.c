@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK espSpawn(s32, M2C_UNK, M2C_UNK *, void *); /* extern */
-extern M2C_UNK GsIDMATRIX;
+extern M2C_UNK gIdentityMatrix;
 extern void *gEspCurrent;
 
 void func_800206FC(void) {
     M2C_FIELD(gEspCurrent, s8 *, 0) = 0x54;
     M2C_FIELD(gEspCurrent, s8 *, 1) = 0;
-    espSpawn(M2C_FIELD(gEspCurrent, u16 *, 0x3A) | 0x14000000, 0, &GsIDMATRIX, gEspCurrent + 0x34);
+    espSpawn(M2C_FIELD(gEspCurrent, u16 *, 0x3A) | 0x14000000, 0, &gIdentityMatrix, gEspCurrent + 0x34);
 }

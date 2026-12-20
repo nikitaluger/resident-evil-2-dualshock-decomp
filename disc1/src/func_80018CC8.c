@@ -1,4 +1,4 @@
-s32 func_8008D190(s32 arg0);
+s32 atanFixed(s32 arg0);
 
 s16 func_80018CC8(s16 rxz, s16 ry) {
     u32 Pos_side;
@@ -17,7 +17,7 @@ s16 func_80018CC8(s16 rxz, s16 ry) {
     if (y != 0) {
         x = (s32)rxz << 0xC;
         z = x / y;
-        z = func_8008D190(z);
+        z = atanFixed(z);
         rot = (s16)z;
         if (y < 0) {
             rot += 0x800;

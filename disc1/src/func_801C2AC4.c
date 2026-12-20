@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 
 void printText();
 extern char D_801BFAD8[];
-extern void *D_801C431C;
+extern void *gSelectMenuWork;
 
 void func_801C2AC4(s32 arg0, s32 arg1) {
-    if (M2C_FIELD(D_801C431C, u8 *, 1) == 0) {
+    if (M2C_FIELD(gSelectMenuWork, u8 *, 1) == 0) {
         printText(arg0, arg1, 0, 0, (s32) &D_801BFAD8, /* extra? */ 0);
     }
 }

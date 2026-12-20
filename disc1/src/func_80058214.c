@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002AE10(u8, u16);                     /* extern */
+M2C_UNK beginLineScreenOt(u8, u16);                     /* extern */
 
 typedef struct {
     char pad0[0x1C];
@@ -32,7 +32,7 @@ s32 func_80058214(void *arg0) {
     void *temp_v0;
 
     temp_v0 = (((Rec_func_80058214_arg0 *) arg0)->m1C);
-    func_8002AE10((((Rec_func_80058214_temp_v0 *) temp_v0)->m1), (((Rec_func_80058214_temp_v0 *) temp_v0)->m2));
+    beginLineScreenOt((((Rec_func_80058214_temp_v0 *) temp_v0)->m1), (((Rec_func_80058214_temp_v0 *) temp_v0)->m2));
     (((Rec_func_80058214_arg0 *) arg0)->m1C) = (void *) ((((Rec_func_80058214_arg0 *) arg0)->m1C) + 4);
     return 1;
 }

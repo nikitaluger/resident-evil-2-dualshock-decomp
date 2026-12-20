@@ -1,8 +1,8 @@
 extern u8 gGame[];
 extern s32 gSystemFlg;
 extern s32 gStatusFlags;
-extern s32 D_800DFC10;
-extern u8 D_800DFC1C[];
+extern s32 gSlideWork;
+extern u8 gFadeWork[];
 extern u8 D_800DFD55[];
 extern u8 D_8009DBAC[];
 extern u8 D_8009DBB2[];
@@ -24,7 +24,7 @@ void updateFadePrimitives(void) {
     u16 fadeValue;
     u8 *game;
 
-    prim = D_800DFC1C;
+    prim = gFadeWork;
     game = gGame;
     remaining = 4;
     do {
@@ -73,6 +73,6 @@ void updateFadePrimitives(void) {
         addPrimToList((u8 *)*(s32 *)(game + 0x40) + 0x10, prim + ((*(u8 *)(game + 0x23F8)) << 4));
         overlayPrim = prim + 0x20;
         addPrimToList((u8 *)*(s32 *)(game + 0x40) + 0x10, overlayPrim + ((*(u8 *)(game + 0x23F8)) << 4));
-        addPrimToList((u8 *)*(s32 *)(game + 0x40) + 0x10, (u8 *)D_800DFC10 + 0x70);
+        addPrimToList((u8 *)*(s32 *)(game + 0x40) + 0x10, (u8 *)gSlideWork + 0x70);
     }
 }

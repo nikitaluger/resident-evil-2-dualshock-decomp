@@ -4,9 +4,9 @@ void SetColorMatrix(void *arg0);
 extern u8 D_801C4320[];
 extern s32 gLightMatrix[];
 extern s32 gColorMatrix[];
-extern u8 func_801C382C;
-extern u8 func_801C394C;
-extern void (*func_801C3B50[])(void *, void *);
+extern u8 readMemoryCardFile;
+extern u8 readMemoryCardDirectory;
+extern void (*checkMemoryCardFormat[])(void *, void *);
 
 typedef struct { s32 w[8]; } Blk;
 
@@ -41,13 +41,13 @@ void drawSelectMenuEntry(S_selectWork *arg0) {
     u8 *pColorTbl;
 
     entry = (S_selectEntry *)(D_801C4320 + arg0->Entry_no * 0x10);
-    func_801C3B50[entry->Func_no](arg0, entry);
+    checkMemoryCardFormat[entry->Func_no](arg0, entry);
     entry->Pos_x = arg0->Pos_x + 0x4B0;
     entry->Pos_y = arg0->Pos_y - 0x3E8;
     entry->Pos_z = arg0->Pos_z;
     drawAttenuatedMarker(arg0->Draw_work + 0x5C, arg0);
-    pColorTbl = (u8 *)&func_801C394C + 0x5C;
+    pColorTbl = (u8 *)&readMemoryCardDirectory + 0x5C;
     SetColorMatrix(pColorTbl + (arg0->Entry_no << 5));
-    *(Blk *)gLightMatrix = *(Blk *)((u8 *)&func_801C382C + 0xFC + (arg0->Entry_no << 5));
+    *(Blk *)gLightMatrix = *(Blk *)((u8 *)&readMemoryCardFile + 0xFC + (arg0->Entry_no << 5));
     *(Blk *)gColorMatrix = *(Blk *)(pColorTbl + (arg0->Entry_no << 5));
 }

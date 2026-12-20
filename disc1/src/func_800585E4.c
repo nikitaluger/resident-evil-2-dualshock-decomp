@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 findItemSlotById();
 s32 removeInventoryItem();
 extern char Inventory[];
-extern char D_800D4A3D[];
+extern char gItemWork[];
 extern char gItemSlotSize[];
 
 s32 func_800585E4(void *arg0) {
@@ -29,7 +29,7 @@ s32 func_800585E4(void *arg0) {
     temp_v0 = findItemSlotById(M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x1C), u8 *, 1));
     if (temp_v0 >= 0) {
         *(Inventory + temp_v0 * 4) = 0;
-        *(D_800D4A3D + temp_v0 * 4) = 0;
+        *(gItemWork + temp_v0 * 4) = 0;
         *(gItemSlotSize + temp_v0 * 4) = 0;
     }
     removeInventoryItem();

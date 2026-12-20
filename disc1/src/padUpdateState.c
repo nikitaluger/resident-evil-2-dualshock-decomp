@@ -1,4 +1,4 @@
-s32 func_80096DD4(void *arg0);
+s32 padReceiveActData(void *arg0);
 s32 func_8009871C(void *arg0);
 extern s32 (*D_800C39A0)(void *);
 
@@ -7,7 +7,7 @@ extern s32 (*D_800C39A0)(void *);
  * byte of the received packet (keeping the previous mode when that byte's high nibble is 0xF),
  * refreshes the processed packet copy, calls the pad callback when the packet or the mode
  * changes, and advances the protocol state machine (the analog/config handshake states are
- * driven by func_80096DD4).
+ * driven by padReceiveActData).
  */
 void padUpdateState(PadWork *p) {
     s32 (*handlerFn)(void *);
@@ -66,7 +66,7 @@ void padUpdateState(PadWork *p) {
                     if (handlerFn != NULL) {
                         p->state = (u8)(p->state + handlerFn(p));
                     } else {
-                        p->state = (u8)(p->state + func_80096DD4(p));
+                        p->state = (u8)(p->state + padReceiveActData(p));
                     }
             }
             break;

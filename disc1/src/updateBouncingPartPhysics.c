@@ -5,7 +5,7 @@ s32 Sca_ck_hit(void *, s32, s32, s32);
 s32 scaCheckFloor(void *, s32, s32, s32);
 void ApplyMatrixSV(void *, u16 *, void *);
 void RotMatrix(u16 *, void *);
-extern u32 *D_800CE330;
+extern u32 *gPlayerEm;
 
 /**
  * Updates a bouncing part/projectile's motion and rotation. Initializes velocity from orientation,
@@ -22,7 +22,7 @@ void updateBouncingPartPhysics(void *arg0, void *arg1) {
     void *rotBase;
     u32 *globalPtr;
 
-    globalPtr = D_800CE330;
+    globalPtr = gPlayerEm;
     if (*(s16 *)((s8 *)arg0 + 0x86) == 0) {
         sp30[1] = *(u16 *)((s8 *)arg0 + 0x38);
         sp30[2] = 0;

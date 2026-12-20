@@ -1,13 +1,13 @@
 void DrawSync(s32);
 s32 CdRead(s32, s32, s32, void *);
-s32 func_8002C1A0(s32, s32, s32, s32);
+s32 setFadeMode(s32, s32, s32, s32);
 s32 func_8002C350(s32);
 s32 TaskSleep(s32);
 s32 stageSoundEffect(s32, s32);
 void initMapScreenSprtBlocks(void);
 void func_8006E120(void);
 s8 getRoomBgmId(s16, s16);
-void func_8007526C(void);
+void mapScreenDrawGrid(void);
 void LoadImage(s16 *, s32);
 extern u8 D_800AAA3E[];
 extern u8 D_800A9414[];
@@ -17,8 +17,8 @@ extern u8 D_800A941B[];
 extern u32 cdMsgMapFile;
 extern u16 D_80098E00;
 extern u8 D_80098E02;
-extern s16 D_800D481C;
-extern s16 D_800D481E;
+extern s16 Save_stage_no;
+extern s16 Room_no;
 extern s32 D_800D5308;
 extern s32 D_800D5314;
 extern s16 D_800D531C;
@@ -42,7 +42,7 @@ void initMapScreen(void) {
 
     gStatus = 1;
     gStatus_Sub_rtn0 = 2;
-    bgmId = getRoomBgmId(D_800D481C, D_800D481E);
+    bgmId = getRoomBgmId(Save_stage_no, Room_no);
     D_800D5C0A = bgmId;
     mapBase = (D_80098E02 << 0x10) + D_80098E00;
     entryOfs = *(u16 *)(&D_800AAA3E[(bgmId & 0xFF) * 8]) * 8;
@@ -61,11 +61,11 @@ void initMapScreen(void) {
     D_800D5C48 = 0;
     D_800D5C4A = 0;
     initMapScreenSprtBlocks();
-    func_8002C1A0(0x200, -0x1800, 7, 1);
+    setFadeMode(0x200, -0x1800, 7, 1);
     do {
         TaskSleep(1);
         func_8006E120();
-        func_8007526C();
+        mapScreenDrawGrid();
     } while (func_8002C350(0) == 0);
     stageSoundEffect(0x04090000, 0);
 }

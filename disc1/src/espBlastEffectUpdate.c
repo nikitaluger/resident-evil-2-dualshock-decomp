@@ -25,7 +25,7 @@ extern u8 gEspBlastHitOffsets[];
 
 void stageSoundEffect(s32 arg0, s32 *arg1);
 void checkEnemyWeaponHit(s32 *arg0, s16 arg1, u8 *arg2, u32 arg3);
-extern u8 GsIDMATRIX[];
+extern u8 gIdentityMatrix[];
 void espSpawn(u32 arg0, s32 arg1, u8 *arg2, void *arg3);
 
 /**
@@ -65,9 +65,9 @@ void espBlastEffectUpdate(void) {
         }
         angle = angleBase & 0xFFFF;
         angleHi = angle + 0x1700;
-        espSpawn(0x031F0000 | angleHi, 0, GsIDMATRIX, &gEspCurrent->Pos_x);
-        espSpawn(0x040C0000 | (angle + 0x1F00), 0, GsIDMATRIX, &gEspCurrent->Pos_x);
-        espSpawn(0x041D0000 | angleHi, 0, GsIDMATRIX, &gEspCurrent->Pos_x);
+        espSpawn(0x031F0000 | angleHi, 0, gIdentityMatrix, &gEspCurrent->Pos_x);
+        espSpawn(0x040C0000 | (angle + 0x1F00), 0, gIdentityMatrix, &gEspCurrent->Pos_x);
+        espSpawn(0x041D0000 | angleHi, 0, gIdentityMatrix, &gEspCurrent->Pos_x);
         gEspCurrent->field12 = 1;
         break;
     case 1:
@@ -83,7 +83,7 @@ void espBlastEffectUpdate(void) {
         if (gEspCurrent->fieldB == 0xFF) {
             gEspCurrent->Pos_y -= 0x258;
         }
-        espSpawn(0x04152700, 0, GsIDMATRIX, &gEspCurrent->Pos_x);
+        espSpawn(0x04152700, 0, gIdentityMatrix, &gEspCurrent->Pos_x);
         gEspCurrent->Be_flg = gEspCurrent->Routine0 = gEspCurrent->Routine1 = 0;
         break;
     }

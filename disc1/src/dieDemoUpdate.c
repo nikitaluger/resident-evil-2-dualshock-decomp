@@ -93,7 +93,7 @@ extern GLOBAL_MIN gGame;
 
 extern DIEDEMO D_80193870;
 #define Diedemo D_80193870
-extern UCHAR GsIDMATRIX[];
+extern UCHAR gIdentityMatrix[];
 
 #define SysFlag(mask) (G.System_flg & (mask))
 #define StatFlag(mask) (G.Status_flg & (mask))
@@ -122,18 +122,18 @@ extern UCHAR GsIDMATRIX[];
 #define FADE_BLEND_ADD 1
 #define FADE_MASK_RGB 7
 #define FADE_ATTR(slot, blend) (((blend) << 8) | (slot))
-#define FadeSet(slot, blend, add, mask, pri) func_8002C1A0(FADE_ATTR((slot), (blend)), (add), (mask), (pri))
+#define FadeSet(slot, blend, add, mask, pri) setFadeMode(FADE_ATTR((slot), (blend)), (add), (mask), (pri))
 #define RGB(r, g, b) (((r) << 16) | ((g) << 8) | (b))
 #define FadeAdjust(slot, level, r, g, b, rect) func_8002C2B0((slot), (level), RGB((r), (g), (b)), (rect))
 #define BgSetMode(mode, r, g, b) bgSetMode((mode), RGB((r), (g), (b)))
 #define BG_MODE_CLEAR 2
 
-void func_801932B0(void);
+void readDieDemoFile(void);
 void initDieDemoBloodCamera(void);
 void func_801909C4(void);
 void func_8001D07C(void);
 void func_8001CFFC(void);
-void func_8002C1A0(s32, s32, s32, s32);
+void setFadeMode(s32, s32, s32, s32);
 s32 func_8002C2B0(s32, s32, s32, void *);
 void bgSetMode(s32, s32);
 void TaskSleep(s32);
@@ -203,7 +203,7 @@ VOID dieDemoUpdate(VOID)
     {
         Diedemo.Free2 = 0;
         G.Vib_stop_flg = 1;
-        func_801932B0();
+        readDieDemoFile();
         G.Vib_stop_flg = 0;
 
         G.System_flg |= SYS_PSP_OFF;
@@ -226,7 +226,7 @@ VOID dieDemoUpdate(VOID)
             Ctr2++;
         }
 
-        if ((G.Player.pEnemy_ptr->Id == EMD_23) && (G.Ob_model[1].pSuper != (void *)GsIDMATRIX))
+        if ((G.Player.pEnemy_ptr->Id == EMD_23) && (G.Ob_model[1].pSuper != (void *)gIdentityMatrix))
         {
             G.Ob_model[1].Be_flg &= ~DISP_OFF;
         }

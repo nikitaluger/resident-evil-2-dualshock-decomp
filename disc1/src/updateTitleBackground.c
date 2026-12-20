@@ -58,7 +58,7 @@ typedef struct {
 extern TITLE_WORK gTitleWork;
 extern UCHAR gCbufId[];
 extern ULONG *gOtWork;
-extern SHORT D_800DFC1C;
+extern SHORT gFadeWork;
 
 typedef struct {
     UCHAR pad0[0x40];
@@ -110,7 +110,7 @@ VOID updateTitleBackground(VOID)
     AddPrim(G.pOt0 + OT_TITLE_BG, (VOID*)&TitleDm(CELL_BG + 1));
     AddPrim(G.pOt0 + OT_TITLE_BG, (VOID*)&TitleSp(CELL_BG + 2));
     AddPrim(G.pOt0 + OT_TITLE_BG, (VOID*)&TitleDm(CELL_BG + 2));
-    if ((Ti.Bg_cnt < 0) && (D_800DFC1C < 1))
+    if ((Ti.Bg_cnt < 0) && (gFadeWork < 1))
     {
         if (Ti.Fade_val < 0x100)
         {

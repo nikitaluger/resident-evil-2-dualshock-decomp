@@ -259,8 +259,8 @@ typedef struct GLOBAL
 } GLOBAL;
 extern GLOBAL gGame;
 #define G gGame
-extern MATRIX GsIDMATRIX;
-#define GsIDMATRIX GsIDMATRIX
+extern MATRIX gIdentityMatrix;
+#define gIdentityMatrix gIdentityMatrix
 extern BOW_HIT_PARTS D_800A6B88[48];
 #define Pl_bow_hit_parts D_800A6B88
 extern SHORT D_800A7060[4];
@@ -315,10 +315,10 @@ VOID func_8008D934(MATRIX* a, MATRIX* b);
 VOID MulMatrix0(MATRIX* a, MATRIX* b, MATRIX* c);
 VOID func_8008DBA4(MATRIX* a, SVECTOR* b, SVECTOR* c);
 ULONG SquareRoot0(LONG x);
-ENEMY_WORK* func_8004618C(VECTOR* pV, SHORT Cdir_y, ULONG Lim, SHORT Dir);
-ULONG func_80047858(ENEMY_WORK* pTa, MATRIX* pM, BOW_HIT_PARTS* pBow_t);
+ENEMY_WORK* findNearestEnemyInSector(VECTOR* pV, SHORT Cdir_y, ULONG Lim, SHORT Dir);
+ULONG bowGotoPartsNo(ENEMY_WORK* pTa, MATRIX* pM, BOW_HIT_PARTS* pBow_t);
 VOID func_80046F98(SVECTOR* pTs, SVECTOR* pRot);
-LONG func_80046F44(LONG Tdir, LONG Pdir, LONG Add_dir, SHORT* pDir);
+LONG limitTurnDirection(LONG Tdir, LONG Pdir, LONG Add_dir, SHORT* pDir);
 ENEMY_WORK* checkEnemyWeaponHit(VECTOR* pP, SHORT Cdir_y, ATTACK_WORK* pAtw, ULONG W_no);
 LONG scaCheckWaterHeight(LONG Pos_x, LONG Pos_z);
 ULONG espCall(ULONG bit, LONG dir_y, MATRIX* pmat, SVECTOR* svec);
@@ -426,14 +426,14 @@ VOID func_80046304(ENEMY_WORK* pEm)
 
                 if (!pP_ptr->Pos_z)
                 {
-                    pTgt = func_8004618C((VECTOR*)pP_ptr->Workm.t, ang_cur.vy, 10000, 800);
+                    pTgt = findNearestEnemyInSector((VECTOR*)pP_ptr->Workm.t, ang_cur.vy, 10000, 800);
                 }
                 else
                 {
-                    pTgt = func_8004618C((VECTOR*)pP_ptr->Workm.t, ang_cur.vy, 5000, 800);
+                    pTgt = findNearestEnemyInSector((VECTOR*)pP_ptr->Workm.t, ang_cur.vy, 5000, 800);
                 }
 
-                rng_no = (USHORT)func_80047858(pTgt, &pP_ptr->Workm, Pl_bow_hit_parts);
+                rng_no = (USHORT)bowGotoPartsNo(pTgt, &pP_ptr->Workm, Pl_bow_hit_parts);
 
                 pP_tgt = pTgt->pSin_parts_ptr + rng_no;
                 dir_vec.vx = (pP_tgt->Workm.t[0] - pP_ptr->Workm.t[0]) >> 3;
@@ -443,9 +443,9 @@ VOID func_80046304(ENEMY_WORK* pEm)
 
                 if (pTgt != pEm && pP_ptr->Timer0)
                 {
-                    func_80046F44(ang_tgt.vy, ang_cur.vy, 32, &goto_out);
+                    limitTurnDirection(ang_tgt.vy, ang_cur.vy, 32, &goto_out);
                     ang_cur.vy = goto_out;
-                    func_80046F44(ang_tgt.vz, ang_cur.vz, 88, &goto_out);
+                    limitTurnDirection(ang_tgt.vz, ang_cur.vz, 88, &goto_out);
                     ang_cur.vz = goto_out;
                     RotMatrix(&ang_cur, &pP_ptr->Workm);
 
@@ -484,7 +484,7 @@ VOID func_80046304(ENEMY_WORK* pEm)
 
                 if (BowParts->pAe)
                 {
-                    rng_no = func_80047858(BowParts->pAe, &pP_ptr->Workm, Pl_bow_hit_parts);
+                    rng_no = bowGotoPartsNo(BowParts->pAe, &pP_ptr->Workm, Pl_bow_hit_parts);
                     rng_no &= 0xFFFF;
                 }
 
@@ -514,7 +514,7 @@ VOID func_80046304(ENEMY_WORK* pEm)
                         spd_vec.vx = pP_ptr->Workm.t[0];
                         spd_vec.vy = water_h;
                         spd_vec.vz = pP_ptr->Workm.t[2];
-                        EspCall(0x1A, 5, 0, Rnd() * 2 + 0x418, 0, &GsIDMATRIX, &spd_vec);
+                        EspCall(0x1A, 5, 0, Rnd() * 2 + 0x418, 0, &gIdentityMatrix, &spd_vec);
                     }
                 }
 

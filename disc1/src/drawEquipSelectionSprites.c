@@ -18,7 +18,7 @@ typedef struct
 
 extern GLOBAL_WORK gGame;
 #define G gGame
-extern UCHAR D_800D5BF8;
+extern UCHAR gEquipNo;
 extern UCHAR St_type;
 extern SHORT D_800D5C24;
 extern SHORT D_800D5C26;
@@ -63,7 +63,7 @@ VOID drawEquipSelectionSprites(VOID)
     i = 7;
     cbuf_id = G.Cbuf_id;
     pOt = &G.Ot0[cbuf_id][OT_EQUIP];
-    equip_load = (ULONG)&D_800D5BF8;
+    equip_load = (ULONG)&gEquipNo;
     equip_load = *(UCHAR*)equip_load;
     equip_no = equip_load;
     equip_no = -(-(equip_no + 256UL) + 256UL);
@@ -117,7 +117,7 @@ VOID drawEquipSelectionSprites(VOID)
     setUV0(sp, (equip_no % 2) * 40, (equip_no >> 1) * 30);
     equip_clut = getClut(0, 485);
     do { sp->clut = equip_clut; } while (0);
-    icon_ref = (ULONG)&D_800D5BF8;
+    icon_ref = (ULONG)&gEquipNo;
     equip_item_no = *(UCHAR*)icon_ref;
     icon_ref = (ULONG)sp;
     if (equip_item_no != 0x80)

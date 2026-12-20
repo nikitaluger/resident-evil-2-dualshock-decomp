@@ -10,8 +10,8 @@ struct SndSeqTickEnv {
     u8 pad;
     int unk14;
 };
-extern struct SndSeqTickEnv D_800ABA28;
-#define _snd_seq_tick_env D_800ABA28
+extern struct SndSeqTickEnv gSeqTickMode;
+#define _snd_seq_tick_env gSeqTickMode
 #define SS_NOTICK0 0
 #define SS_TICKVSYNC 5
 #define SS_TICK120 3

@@ -1,4 +1,4 @@
-extern void *pNearEnemy0;
+extern void *gNearEnemies;
 extern u16 gNearEnemyDist;
 void turnTowardPoint(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 
@@ -11,7 +11,7 @@ void func_80064EBC(u8 *arg0) {
     u16 temp_d;
     void *p;
 
-    p = pNearEnemy0;
+    p = gNearEnemies;
     temp_d = gNearEnemyDist;
     if (arg0[6] == 0) {
         *(s16 *)(arg0 + 0x158) = 0x32;

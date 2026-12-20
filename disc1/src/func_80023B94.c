@@ -19,7 +19,7 @@ void *findHitEntity(s32 *arg0, s32 arg1, s32 arg2);
 void padVibSet0(s32 arg0, s32 arg1);
 void padVibFadeSet(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 espSpawn(s32 arg0, s16 arg1, void *arg2, void *arg3);
-extern void *GsIDMATRIX;
+extern void *gIdentityMatrix;
 extern s16 D_800CFE10;
 extern s8 D_800CFE12;
 extern u8 D_800D4B83[];
@@ -44,6 +44,6 @@ void func_80023B94(void) {
             pDummy = D_800D4B83;
             *pDummy |= 1;
         }
-        espSpawn(0x030F2000, M2C_FIELD(gEspCurrent, s16 *, 0x22), &GsIDMATRIX, (s8 *)gEspCurrent + 0x34);
+        espSpawn(0x030F2000, M2C_FIELD(gEspCurrent, s16 *, 0x22), &gIdentityMatrix, (s8 *)gEspCurrent + 0x34);
     }
 }

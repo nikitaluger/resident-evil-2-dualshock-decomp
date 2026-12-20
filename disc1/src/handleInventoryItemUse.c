@@ -22,7 +22,7 @@ void drawItemIcon();
 extern u8 gGame[];
 extern u8 gStatus[];
 extern s32 D_800CFBE0;
-extern u8 D_800E873C;
+extern u8 gMessFlags;
 
 typedef struct {
     u8 pad0[0x8854];
@@ -106,7 +106,7 @@ if (((SSaveField *)(pSave + ((*(u8 *)((s8 *)pSt + 0xC)) + ((*(u8 *)((s8 *)pSt + 
             }
             break;
         case 1:
-            if ((D_800E873C & 0x80) == 0) {
+            if ((gMessFlags & 0x80) == 0) {
                 (*(u8 *)((s8 *)pSt + 2)) = 4;
                 (*(u8 *)((s8 *)pSt + 3)) = 0;
             }

@@ -20,12 +20,12 @@ M2C_UNK func_80095754(s32);                         /* extern */
 M2C_UNK func_80095764(M2C_UNK);                     /* extern */
 M2C_UNK func_800957A4();                            /* extern */
 M2C_UNK func_800957B4();                            /* extern */
-extern void *D_800D7824;
+extern void *gCurCdAsyncSlot;
 
 void func_8003208C(s32 arg0) {
     void *temp_s0;
 
-    temp_s0 = D_800D7824;
+    temp_s0 = gCurCdAsyncSlot;
     M2C_FIELD(temp_s0, s16 *, 0) = 2;
     M2C_FIELD(temp_s0, s32 *, 4) = arg0;
     func_800957A4();

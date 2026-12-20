@@ -1,50 +1,55 @@
 extern s32 Hit_ck_point4(s32 *, void *);
-extern s32 func_8002C904(s32 *, void *);
-extern u8 D_800D4230[];
+extern s32 Hit_ck_box(s32 *, void *);
+extern u8 nSceAot[];
 
+/**
+ * Returns the water height at a point, or 0 when there is none. It walks the SCA entries, keeps only
+ * water entries, and tests the point against either the four-corner quad (Hit_ck_point4) or the
+ * bounding box (Hit_ck_box); a hit returns the entry's height.
+ */
 s16 scaCheckWaterHeight(s32 arg0, s32 arg1) {
-    s32 sp10[4];
-    u16 sp20[16];
-    u32 i;
-    u8 n;
-    void **p;
-    u8 *e;
+    s32 point[4];
+    u16 work[16];
+    u32 count;
+    u8 entryCount;
+    void **pAot;
+    u8 *aot;
 
-    sp10[0] = arg0;
-    sp10[1] = 0;
-    sp10[2] = arg1;
-    n = D_800D4230[0];
-    i = 0;
-    if (n != 0) {
-        p = (void **) ((u8 *) D_800D4230 - 0x5CD8);
+    point[0] = arg0;
+    point[1] = 0;
+    point[2] = arg1;
+    entryCount = nSceAot[0];
+    count = 0;
+    if (entryCount != 0) {
+        pAot = (void **) ((u8 *) nSceAot - 0x5CD8);
         do {
-            e = (u8 *) *p;
-            p++;
-            if (e == NULL) {
+            aot = (u8 *) *pAot;
+            pAot++;
+            if (aot == NULL) {
                 continue;
             }
-            do { i++; } while (0);
-            if (e[0] != 7) {
+            do { count++; } while (0);
+            if (aot[0] != 7) {
                 continue;
             }
-            if (e[1] & 0x80) {
-                sp20[2] = *(u16 *) (e + 4);
-                sp20[3] = *(u16 *) (e + 6);
-                sp20[4] = *(u16 *) (e + 8);
-                sp20[5] = *(u16 *) (e + 0xA);
-                sp20[6] = *(u16 *) (e + 0xC);
-                sp20[7] = *(u16 *) (e + 0xE);
-                sp20[8] = *(u16 *) (e + 0x10);
-                sp20[9] = *(u16 *) (e + 0x12);
-                if (Hit_ck_point4(sp10, sp20) != 0) {
-                    return *(s16 *) (e + 0x14);
+            if (aot[1] & 0x80) {
+                work[2] = *(u16 *) (aot + 4);
+                work[3] = *(u16 *) (aot + 6);
+                work[4] = *(u16 *) (aot + 8);
+                work[5] = *(u16 *) (aot + 0xA);
+                work[6] = *(u16 *) (aot + 0xC);
+                work[7] = *(u16 *) (aot + 0xE);
+                work[8] = *(u16 *) (aot + 0x10);
+                work[9] = *(u16 *) (aot + 0x12);
+                if (Hit_ck_point4(point, work) != 0) {
+                    return *(s16 *) (aot + 0x14);
                 }
             } else {
-                if (func_8002C904(sp10, e + 4) != 0) {
-                    return *(s16 *) (e + 0xC);
+                if (Hit_ck_box(point, aot + 4) != 0) {
+                    return *(s16 *) (aot + 0xC);
                 }
             }
-        } while (i < n);
+        } while (count < entryCount);
     }
     return 0;
 }

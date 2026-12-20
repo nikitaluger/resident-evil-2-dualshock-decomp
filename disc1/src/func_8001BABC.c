@@ -2,7 +2,7 @@ u32 CdRead(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 u8 func_8001BCA0(u8 *arg0, s32 *arg1, u32 arg2, u32 arg3);
 extern u8 espEffectIds[];
 extern s32 *pEspdt[];
-extern s32 *D_800D4E18[];
+extern s32 *pEspmv[];
 extern char gEspSlots[];
 extern s32 D_800108CC;
 
@@ -30,7 +30,7 @@ u8 func_8001BABC(void) {
     while (D0) {
         D0--;
         pEspdt[D0] = (s32 *)-1;
-        D_800D4E18[D0] = (s32 *)-1;
+        pEspmv[D0] = (s32 *)-1;
     }
 
     D0 = CdRead(0x90, 0x801FC400, 1, &D_800108CC);

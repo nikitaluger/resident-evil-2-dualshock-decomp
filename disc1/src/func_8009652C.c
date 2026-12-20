@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_800957A4();                            /* extern */
 M2C_UNK func_800957B4();                            /* extern */
-M2C_UNK func_80095854(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK changeClearRCnt(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_80096D24(M2C_UNK, M2C_UNK *);          /* extern */
 extern M2C_UNK D_800C40A8;
 
 void func_8009652C(void) {
     func_800957A4();
-    func_80095854(3, 1);
+    changeClearRCnt(3, 1);
     func_80096D24(2, &D_800C40A8);
     func_800957B4();
 }

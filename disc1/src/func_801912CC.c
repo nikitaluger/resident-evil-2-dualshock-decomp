@@ -1,6 +1,6 @@
 extern s32 gSystemFlg[];
 extern s32 dieDemo;
-void func_80059514(s32 *);
+void closeBgmAndVabs(s32 *);
 void func_80031FE4(void);
 void func_801912CC(void) {
     s32 *p;
@@ -15,6 +15,6 @@ void func_801912CC(void) {
     v &= m1;
     v &= m2;
     *p = v;
-    func_80059514(p);
+    closeBgmAndVabs(p);
     func_80031FE4();
 }

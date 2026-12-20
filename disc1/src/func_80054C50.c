@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK D_800CE558;
-extern u8 D_800D4230;
+extern u8 nSceAot;
 
 typedef struct {
     char pad0[0x1C];
@@ -35,7 +35,7 @@ s32 func_80054C50(void *arg0) {
 
     temp_v1 = (void **) ((M2C_FIELD((((Rec_func_80054B60_arg0 *) arg0)->m1C), u8 *, 1) * 4) + (s8 *) &D_800CE558);
     if (*temp_v1 == NULL) {
-        D_800D4230 += 1;
+        nSceAot += 1;
     }
     *temp_v1 = (((Rec_func_80054B60_arg0 *) arg0)->m1C) + 2;
     temp_v1_2 = (((Rec_func_80054B60_arg0 *) arg0)->m1C);

@@ -1,4 +1,4 @@
-void func_8008CE30(void *arg0, void *arg1);
+void orthoNormalizeMatrixXY(void *arg0, void *arg1);
 
 /**
  * Linearly interpolates the 3x3 rotation part of two matrices with the GTE
@@ -42,5 +42,5 @@ void gteLerpMatrixRot(void *srcA, void *srcB, void *dst, s32 t) {
     *(u16 *)((u8 *)dst + 6) = tmp[0];
     *(u16 *)((u8 *)dst + 0xE) = tmp[1];
     *(u16 *)((u8 *)dst + 0x10) = tmp[2];
-    func_8008CE30(dst, dst);
+    orthoNormalizeMatrixXY(dst, dst);
 }

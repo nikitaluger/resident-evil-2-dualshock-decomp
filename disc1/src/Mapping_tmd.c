@@ -1,50 +1,55 @@
 void func_8002CFD8(u32 *p);
-void func_80010778(void *dst, void *src, u32 size);
+void copyMem16(void *dst, void *src, u32 size);
 
-u32 Mapping_tmd(u32 Mode, u32 *pTmd_adr, u32 Ctp, u32 Ccl) {
+/**
+ * Maps a TMD model's primitive block: relocates the model's internal pointers, adds the texture-page
+ * and colour attributes to every primitive, and in mode 0 copies the primitives into the buffer below
+ * 0x80190000 and repoints each object at the copy. Returns the TMD id.
+ */
+u32 Mapping_tmd(u32 mode, u32 *pTmd, u32 texPage, u32 colorCode) {
     u32 *pPrim;
-    u32 *pPrim2;
-    u32 *pTmd;
+    u32 *pPrimSrc;
+    u32 *pObjTbl;
     u32 i;
     u32 nObj;
     u32 nPoly;
-    u32 Length;
-    u32 Psize;
-    u32 *pNp;
-    u32 tmd_id;
+    u32 primWords;
+    u32 totalSize;
+    u32 *pObj;
+    u32 tmdId;
 
-    tmd_id = pTmd_adr[0];
-    func_8002CFD8(pTmd_adr + 1);
-    nObj = pTmd_adr[2];
-    pTmd_adr += 3;
-    pTmd = pTmd_adr;
-    pPrim2 = (u32 *)pTmd[6];
-    Psize = 0;
-    Ctp <<= 16;
-    Ccl <<= 22;
+    tmdId = pTmd[0];
+    func_8002CFD8(pTmd + 1);
+    nObj = pTmd[2];
+    pTmd += 3;
+    pObjTbl = pTmd;
+    pPrimSrc = (u32 *)pObjTbl[6];
+    totalSize = 0;
+    texPage <<= 16;
+    colorCode <<= 22;
     for (i = 0; i < nObj; i++) {
-        pNp = pTmd + 5;
-        pPrim = (u32 *)pNp[i * 7 + 1];
-        nPoly = pNp[i * 7];
-        Length = (i & 1) + 3;
-        Psize += Length * nPoly * 4;
+        pObj = pObjTbl + 5;
+        pPrim = (u32 *)pObj[i * 7 + 1];
+        nPoly = pObj[i * 7];
+        primWords = (i & 1) + 3;
+        totalSize += primWords * nPoly * 4;
         while (nPoly) {
-            pPrim[1] += Ctp;
-            pPrim[0] += Ccl;
-            pPrim += Length;
+            pPrim[1] += texPage;
+            pPrim[0] += colorCode;
+            pPrim += primWords;
             nPoly--;
         }
     }
-    if (Mode == 0) {
-        pPrim = (u32 *)(0x8018FFF0 - Psize);
-        func_80010778(pPrim, pPrim2, Psize);
+    if (mode == 0) {
+        pPrim = (u32 *)(0x8018FFF0 - totalSize);
+        copyMem16(pPrim, pPrimSrc, totalSize);
         for (i = 0; i < nObj; i++) {
-            pNp = pTmd + 5;
-            pNp[i * 7 + 1] = (u32)pPrim;
-            nPoly = pNp[i * 7];
-            Length = (i & 1) + 3;
-            pPrim += Length * nPoly;
+            pObj = pObjTbl + 5;
+            pObj[i * 7 + 1] = (u32)pPrim;
+            nPoly = pObj[i * 7];
+            primWords = (i & 1) + 3;
+            pPrim += primWords * nPoly;
         }
     }
-    return tmd_id;
+    return tmdId;
 }

@@ -1,12 +1,12 @@
 void DrawSync(s32);
 s32 CdRead(s32, s32, s32, void *);
-s32 func_8002C1A0(s32, s32, s32, s32);
+s32 setFadeMode(s32, s32, s32, s32);
 s32 func_8002C350(s32);
 s32 TaskSleep(s32);
 s32 stageSoundEffect(s32, s32);
 void initMapScreenSprtBlocks(void);
 void mapScreenDrawRooms(void);
-void func_8007526C(void);
+void mapScreenDrawGrid(void);
 void LoadImage(s16 *, s32);
 
 /* Map-screen status block (gStatus). */
@@ -93,11 +93,11 @@ s32 mapScreenRun(void) {
     LoadImage(imageRect, 0x801A0000);
     DrawSync(0);
     initMapScreenSprtBlocks();
-    func_8002C1A0(0x200, -0x1800, 7, 1);
+    setFadeMode(0x200, -0x1800, 7, 1);
     do {
         TaskSleep(1);
         mapScreenDrawRooms();
-        func_8007526C();
+        mapScreenDrawGrid();
     } while (func_8002C350(0) == 0);
     return stageSoundEffect(0x04090000, 0);
 }

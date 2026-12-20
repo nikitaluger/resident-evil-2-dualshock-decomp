@@ -2,13 +2,13 @@ s32 MessPrint(s32 arg0, s32 arg1, void *arg2, s32 arg3);
 extern s32 D_801C3E1C;
 extern u16 D_801C42E4;
 extern u16 D_801C42E6;
-extern u8 *D_801C431C;
+extern u8 *gSelectMenuWork;
 
 void func_801C2CDC(void) {
     u8 *p;
     s8 temp;
 
-    p = D_801C431C;
+    p = gSelectMenuWork;
     temp = p[0x11D6] + p[0x11D7];
     p[0x11D6] = temp;
     if ((temp == 0xF) || (temp == 0)) {

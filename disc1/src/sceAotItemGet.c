@@ -3,15 +3,15 @@ s32 Check_event_flg(s32, u32);
 s32 mojiSetMessage(s32, s32, s32, s32);
 s32 stageSoundEffect(s32, s32);
 s32 findItemSlotById(u8);
-s32 func_80051718(void);
+s32 itemUseFrontFunc(void);
 
 extern s32 gGame;
 extern void *D_800CE550;
 extern s32 gStatusFlags;
 extern s32 gStopFlags;
 extern s32 D_800CFDDC;
-extern void *D_800CFE18;
-extern s8 D_800DF348;
+extern void *pEnemy1;
+extern s8 gDoorDemoFlg;
 extern u8 gMessItemId;
 
 /**
@@ -33,7 +33,7 @@ s32 sceAotItemGet(void *pItem) {
     if (D_800CFDDC != 0) {
         return 0;
     }
-    if (((gStatusFlags & 0x90000000) == 0x90000000) && ((*(s32 *)D_800CFE18 & 1) != 0) && ((*(u16 *)((u8 *)D_800CFE18 + 0x21C) & 0x2000) != 0)) {
+    if (((gStatusFlags & 0x90000000) == 0x90000000) && ((*(s32 *)pEnemy1 & 1) != 0) && ((*(u16 *)((u8 *)pEnemy1 + 0x21C) & 0x2000) != 0)) {
         messNo = 8;
         mojiSetMessage(0, 0x100, messNo, 0xFF000000);
         return 0;
@@ -58,7 +58,7 @@ s32 sceAotItemGet(void *pItem) {
                 gMessItemId = itemId;
                 mojiSetMessage(0, 0x100, 5, 0xFF000000);
                 stageSoundEffect(0x02250000, 0);
-                *(void **)(pG + 0x82B0) = (void *) &func_80051718;
+                *(void **)(pG + 0x82B0) = (void *) &itemUseFrontFunc;
                 *(s8 *)(pG + 0x8061) = (s8)(slot + 1);
 do_7730c:
                 setFlagBit((s32)(pG + 0x884C), pDat[0xF] & 0x3F);
@@ -70,7 +70,7 @@ do_7730c:
             return 0;
         }
     }
-    D_800DF348 = 1;
+    gDoorDemoFlg = 1;
     D_800CE550 = pItem;
     gStopFlags |= 0xFF000000;
     return 0;

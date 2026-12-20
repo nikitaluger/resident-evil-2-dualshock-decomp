@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8009040C(M2C_UNK *, s32);              /* extern */
+M2C_UNK checkRect(M2C_UNK *, s32);              /* extern */
 extern M2C_UNK D_800125CC;
 extern void *pGpuJumpTable;
 
 void func_800906C8(s32 arg0, M2C_UNK arg1) {
-    func_8009040C(&D_800125CC, arg0);
+    checkRect(&D_800125CC, arg0);
     M2C_FIELD(pGpuJumpTable, M2C_UNK (**)(s32, s32, M2C_UNK, M2C_UNK), 8)(M2C_FIELD(pGpuJumpTable, s32 *, 0x1C), arg0, 8, arg1);
 }

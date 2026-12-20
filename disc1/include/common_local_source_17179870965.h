@@ -26,7 +26,7 @@ typedef int s32_bool;
  * `extern` (for example `s32 D_8001B278;`): then the compiler reads them through $gp, like the game does.
  * With `extern`, it builds the full address instead and the function can't match. */
 
-u8 *func_800872A8(s32 arg0, u8 *arg1);
+u8 *cdIntToBcdPos(s32 arg0, u8 *arg1);
 
 /* func_80084E90 verified by a byte-identical match: parameter is u8 (target starts with
  * andi $v1,$a0,0xFF, a zero-extension). gSvMaxVoice is a byte global the game addresses

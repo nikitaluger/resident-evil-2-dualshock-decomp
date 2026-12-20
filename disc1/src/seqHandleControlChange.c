@@ -1,5 +1,5 @@
 extern s32 *gSeqChannels[];
-s32 func_8007C638(s32 arg0, s16 arg1);
+s32 readSeqDeltaTime(s32 arg0, s16 arg1);
 extern void (*D_800CBC50)(s16, s16, u8);
 extern void (*D_800CBC54)(s16, s16, u8);
 extern void (*D_800CBC58)(s16, s16, u8);
@@ -37,7 +37,7 @@ void seqHandleControlChange(s16 arg0, s16 arg1, s32 arg2) {
     switch (ctrlNo) {
     case 0x0:
         *(pVoice + 0x26) = value;
-        *(s32 *)(pVoice + 0x90) = func_8007C638(a0s, a1s);
+        *(s32 *)(pVoice + 0x90) = readSeqDeltaTime(a0s, a1s);
         return;
     case 0x6:
         D_800CBC50(a0s, a1s, value);
@@ -73,7 +73,7 @@ void seqHandleControlChange(s16 arg0, s16 arg1, s32 arg2) {
         ((void (*)(s16, s16))D_800CBC78)(a0s, a1s);
         return;
     default:
-        *(s32 *)(pVoice + 0x90) = func_8007C638((s16)arg0, (s16)arg1);
+        *(s32 *)(pVoice + 0x90) = readSeqDeltaTime((s16)arg0, (s16)arg1);
         return;
     }
 }

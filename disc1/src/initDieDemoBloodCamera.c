@@ -70,7 +70,7 @@ extern Global_8019070C dieDemo;
 extern s32 updateTitleLogo;
 extern s32 *D_800CFD90;
 extern Enemy_8019070C *pPlayerEnemy;
-extern Enemy_8019070C *D_800CFE18;
+extern Enemy_8019070C *pEnemy1;
 extern u16 Player_Cdir_y[];
 
 s32 isEnemyInFrontSector(void *arg0, void *arg1);
@@ -127,7 +127,7 @@ void initDieDemoBloodCamera(void) {
         if ((dieDemo.s.flag & 1) == 0) {
             targetPos = (EntPos_8019070C *)((s8 *)D_800CFD90 + cut->index * 172 + 0x48);
         } else {
-            targetPos = (EntPos_8019070C *)((s8 *)D_800CFE18->base + cut->index * 172 + 0x48);
+            targetPos = (EntPos_8019070C *)((s8 *)pEnemy1->base + cut->index * 172 + 0x48);
         }
         break;
     case 1:

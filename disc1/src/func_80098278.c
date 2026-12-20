@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800C4168;
+extern M2C_UNK padPorts;
 
 s32 func_80098278(s32 arg0) {
     M2C_UNK *var_v1;
@@ -26,7 +26,7 @@ s32 func_80098278(s32 arg0) {
 
     var_a1 = 0;
     var_a2 = 0x10;
-    var_v1 = &D_800C4168;
+    var_v1 = &padPorts;
 loop_1:
     if (arg0 == var_v1)
     {

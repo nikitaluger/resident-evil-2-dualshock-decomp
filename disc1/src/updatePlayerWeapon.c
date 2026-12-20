@@ -17,9 +17,9 @@ void Pl_weapon_vib(u8 *);
 s32 Check_event_flg(s32, u32);
 M2C_UNK spawnGunFlashEffect(u8 *, void *);
 M2C_UNK Weapon_at_ck(u8 *, s32, void *);
-M2C_UNK Hand_ck(u8 *, s32, s32);
+M2C_UNK checkHandAim(u8 *, s32, s32);
 M2C_UNK Pl_water(u8 *);
-s32 Tama_ck_i(s32);
+s32 checkEquippedItemUsable(s32);
 M2C_UNK Tama_decrease_i(s32, M2C_UNK);
 extern S11010 motTblSeed;
 extern u8 Pl_weapon_tbl[];
@@ -53,7 +53,7 @@ void updatePlayerWeapon(u8 *pEm, u32 pKan, u32 pSeq, s32 Key) {
         M2C_FIELD(pEm, s32 *, 0x144) = 0;
         M2C_FIELD(pEm, s16 *, 0x148) = 0;
     }
-    Hand_ck(pEm, M2C_FIELD(M2C_FIELD(pEm, M2C_UNK **, 0x198), s32 *, 0x9C8), M2C_FIELD(pEm, u16 *, 0x10E) & 0xFFF);
+    checkHandAim(pEm, M2C_FIELD(M2C_FIELD(pEm, M2C_UNK **, 0x198), s32 *, 0x9C8), M2C_FIELD(pEm, u16 *, 0x10E) & 0xFFF);
     jtg = M2C_FIELD(pEm, u32 *, 0) >> 0x1D;
     if (Check_event_flg((s32) &Common_flg, 0x7EU) != 0) {
         if (M2C_FIELD(pEm, u8 *, 0x14D) == 3) {
@@ -63,7 +63,7 @@ void updatePlayerWeapon(u8 *pEm, u32 pKan, u32 pSeq, s32 Key) {
     }
     if (M2C_FIELD(pEm, u8 *, 0x14D) != 0) {
         if ((M2C_FIELD(pEm, u8 *, 0x14D) == 3) || (M2C_FIELD(pEm, u8 *, 0x14D) == 6)) {
-            if (!(Key & 0x40) || (Tama_ck_i(M2C_FIELD(pEm, u16 *, 0x10E) & 0xFFF) == 0)) {
+            if (!(Key & 0x40) || (checkEquippedItemUsable(M2C_FIELD(pEm, u16 *, 0x10E) & 0xFFF) == 0)) {
                 M2C_FIELD(pEm, u8 *, 0x14D) = 0xAU;
                 M2C_FIELD(pEm, s8 *, 0x14E) = 3;
             } else {

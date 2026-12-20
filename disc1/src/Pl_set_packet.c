@@ -34,53 +34,59 @@ typedef struct {
 
 extern GSt gPlayerWork;
 #define G gPlayerWork
-extern u32 *D_800D7840;
-extern u32 *D_800D8CEC;
-extern u32 *D_800D7660;
-extern u32 *D_800D7858;
+extern u32 *gAltPartsTmd;
+extern u32 *gAltPartsTmd2;
+extern u32 *gAltPartsPacket;
+extern u32 *gAltPartsPacket2;
 
-void func_8002CBC4(void *a, u32 *b, u32 c);
-void func_8002CD24(void *a, u32 *b, u32 c);
+void buildModelGt3Primitives(void *a, u32 *b, u32 c);
+void PresetObjectGT4_neo(void *a, u32 *b, u32 c);
 u32 Check_event_flg(u32 *a, u32 b);
 void Texture_Move(void *a, u32 b, u32 c, s32 d);
 
+/**
+ * Rebuilds the draw packets of all player model parts and retargets their textures. It temporarily
+ * swaps part 11's TMD/packet pointers for the alternate buffers, re-emits the GT3/GT4 packets for
+ * every part, restores part 11, and, for a player with Id 0 or 2 when event flag 0x3E is set, moves
+ * the textures to the player's current page and CLUT.
+ */
 void Pl_set_packet(void) {
-    PARTS_W *pP_ptr;
-    PARTS_W *pP_save;
-    PARTS_W *pP_restore;
+    PARTS_W *pParts;
+    PARTS_W *pPartsSaved;
+    PARTS_W *pPartsRestore;
     u32 *Save_tmd;
     u32 *Save_tmd2;
     u32 *Save_pac;
     u32 *Save_pac2;
-    PLAYER_WORK *pPl;
+    PLAYER_WORK *pPlayer;
     s32 Parts_num;
 
-    pPl = &G.Player;
+    pPlayer = &G.Player;
     Parts_num = G.Player.Parts_num;
     if (G.Player.pTmd != 0) {
-        pP_save = G.Player.pSin_parts_ptr;
-        Save_tmd = pP_save[11].pTmd;
-        Save_tmd2 = pP_save[11].pTmd2;
-        Save_pac = pP_save[11].pPacket;
-        Save_pac2 = pP_save[11].pPacket2;
-        pP_save[11].pTmd = D_800D7840;
-        pP_save[11].pTmd2 = D_800D8CEC;
-        pP_save[11].pPacket = D_800D7660;
-        pP_save[11].pPacket2 = D_800D7858;
-        pP_ptr = G.Player.pSin_parts_ptr;
+        pPartsSaved = G.Player.pSin_parts_ptr;
+        Save_tmd = pPartsSaved[11].pTmd;
+        Save_tmd2 = pPartsSaved[11].pTmd2;
+        Save_pac = pPartsSaved[11].pPacket;
+        Save_pac2 = pPartsSaved[11].pPacket2;
+        pPartsSaved[11].pTmd = gAltPartsTmd;
+        pPartsSaved[11].pTmd2 = gAltPartsTmd2;
+        pPartsSaved[11].pPacket = gAltPartsPacket;
+        pPartsSaved[11].pPacket2 = gAltPartsPacket2;
+        pParts = G.Player.pSin_parts_ptr;
         while (Parts_num-- != 0) {
-            func_8002CBC4((void *)&pP_ptr->Attribute, pP_ptr->pPacket, 1);
-            func_8002CD24((void *)&pP_ptr->Attribute, pP_ptr->pPacket2, 1);
-            pP_ptr++;
+            buildModelGt3Primitives((void *)&pParts->Attribute, pParts->pPacket, 1);
+            PresetObjectGT4_neo((void *)&pParts->Attribute, pParts->pPacket2, 1);
+            pParts++;
         }
-        pP_restore = G.Player.pSin_parts_ptr;
-        pP_restore[11].pTmd = Save_tmd;
-        pP_restore[11].pTmd2 = Save_tmd2;
-        pP_restore[11].pPacket = Save_pac;
-        pP_restore[11].pPacket2 = Save_pac2;
-        if ((pPl->Id == 0 || pPl->Id == 2) && Check_event_flg(G.SaveData.Common_flg, 0x3E) != 0) {
-            pP_ptr = pPl->pSin_parts_ptr;
-            Texture_Move((void *)&pP_ptr->Attribute, pPl->Tpage + 2, 0, pPl->Clut + 0x1E2);
+        pPartsRestore = G.Player.pSin_parts_ptr;
+        pPartsRestore[11].pTmd = Save_tmd;
+        pPartsRestore[11].pTmd2 = Save_tmd2;
+        pPartsRestore[11].pPacket = Save_pac;
+        pPartsRestore[11].pPacket2 = Save_pac2;
+        if ((pPlayer->Id == 0 || pPlayer->Id == 2) && Check_event_flg(G.SaveData.Common_flg, 0x3E) != 0) {
+            pParts = pPlayer->pSin_parts_ptr;
+            Texture_Move((void *)&pParts->Attribute, pPlayer->Tpage + 2, 0, pPlayer->Clut + 0x1E2);
         }
     }
 }

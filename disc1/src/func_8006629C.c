@@ -1,7 +1,7 @@
 extern u8 D_800A8D00[];
 extern u8 D_800D4874;
 void setFlagBit(s32 arg0, u32 arg1);
-s32 func_80066BCC(u8 *arg0);
+s32 updateClimbMove(u8 *arg0);
 
 void func_8006629C(u8 *arg0) {
     s32 var_v0;
@@ -34,7 +34,7 @@ void func_8006629C(u8 *arg0) {
     *(s16 *)(arg0 + 0x148) = 0;
     arg0[6] = 1;
 block_6:
-    if (func_80066BCC(arg0) & 0xFF)
+    if (updateClimbMove(arg0) & 0xFF)
     {
         setFlagBit((s32)&D_800D4874, arg0[0x1CB]);
         arg0[5] = 6;

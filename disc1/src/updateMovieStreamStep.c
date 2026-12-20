@@ -3,7 +3,7 @@ void func_8007CE70(s32 arg0, s32 arg1, s32 arg2);
 void func_800906C8(void *arg0, s32 arg1);
 void DrawSync(s32 arg0);
 u32 startMovieStream(u32 arg0);
-void func_80032984(void);
+void stopMoviePlayback(void);
 void func_8002C324(s32 arg0);
 void bgSetMode(u32 arg0, u32 arg1);
 
@@ -15,10 +15,10 @@ extern u16 gVmDispAttribute;
 extern u16 gVmDispIsRgb24;
 extern u16 D_800D767E;
 extern u8 gVmWork[];
-extern u8 D_800D7680;
+extern u8 gVmRno;
 extern u8 D_800D7685;
 extern u8 D_800D7686;
-extern u16 D_800D7688;
+extern u16 gVmFrame;
 
 typedef struct {
     s16 v[4];
@@ -56,7 +56,7 @@ void updateMovieStreamStep(void) {
             DrawSync(0);
         }
         if (startMovieStream(gMovieId) != 0) {
-            func_80032984();
+            stopMoviePlayback();
             movieWork[0x15] = 1;
             movieWork[0x10] = movieWork[0x10] + 2;
             return;
@@ -67,23 +67,23 @@ void updateMovieStreamStep(void) {
         return;
     }
     if (D_800D7686 != 0) {
-        func_80032984();
-        D_800D7680 += 2;
+        stopMoviePlayback();
+        gVmRno += 2;
     } else {
         func_800333C4(D_800D767E);
         func_8007CE70(0, 0, 1);
         if (startMovieStream(gMovieId) != 0) {
-            func_80032984();
+            stopMoviePlayback();
             D_800D7685 = 1;
-            D_800D7680 += 2;
+            gVmRno += 2;
         } else {
             D_800D7685 = 0;
             if (gVmDispAttribute & 1) {
                 func_8002C324(0);
                 bgSetMode(1, 0);
             }
-            D_800D7688 = 0;
-            D_800D7680 += 1;
+            gVmFrame = 0;
+            gVmRno += 1;
         }
     }
 }

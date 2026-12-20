@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800CE330;
+extern void *gPlayerEm;
 
 s32 func_80051A2C(u16 *arg0) {
-    M2C_FIELD(D_800CE330, u16 *, 0x10C) = (u16) *arg0;
+    M2C_FIELD(gPlayerEm, u16 *, 0x10C) = (u16) *arg0;
     return 0;
 }

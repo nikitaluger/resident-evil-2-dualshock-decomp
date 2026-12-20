@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #endif
 
 extern s32 gStatusFlags;
-extern u8 D_800E873C;
+extern u8 gMessFlags;
 
 s32 func_80053AC0(void *arg0) {
     void *temp_v1;
 
-    if (!(gStatusFlags & 0x20) && !(D_800E873C & 0x80)) {
+    if (!(gStatusFlags & 0x20) && !(gMessFlags & 0x80)) {
         temp_v1 = arg0 + M2C_FIELD(arg0, s8 *, 2);
         M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) + 1);
         M2C_FIELD(temp_v1, u8 *, 8) = (u8) (M2C_FIELD(temp_v1, u8 *, 8) - 1);

@@ -100,7 +100,7 @@ typedef struct GLOBAL
 extern GLOBAL gGame;
 #define G gGame
 extern USHORT Plw_no[16];
-extern MATRIX GsIDMATRIX;
+extern MATRIX gIdentityMatrix;
 extern VOID (*Pl_weapon_init[])(ENEMY_WORK*);
 static const CHAR WepDataStr[16] = "WEP DATA\0\0\0\0\0\0\0";
 #define CD_READ_VSYNC 0
@@ -117,8 +117,8 @@ TIM_IMAGE* ReadTIM(TIM_IMAGE* pTim);
 LONG LoadImage(RECT* pRect, ULONG* paddr);
 VOID DrawSync(LONG mode);
 VOID Mapping_tmd(LONG mode, ULONG* pTmd, LONG tpage, LONG clut);
-ULONG func_8002CBC4(MODEL_WORK* pMw, ULONG* pPacket, ULONG flg);
-ULONG func_8002CD24(MODEL_WORK* pMw, ULONG* pPacket, ULONG flg);
+ULONG buildModelGt3Primitives(MODEL_WORK* pMw, ULONG* pPacket, ULONG flg);
+ULONG PresetObjectGT4_neo(MODEL_WORK* pMw, ULONG* pPacket, ULONG flg);
 /**
  * Loads the player weapon model for the current character/weapon and attaches it.
  * Reads the weapon PLW file, uploads its TIM texture/clut, initializes weapon parts
@@ -203,7 +203,7 @@ VOID Pl_weapon_chg(ENEMY_WORK* pEm)
 
     do
     {
-        pP_ptr->pSuper = (ULONG*)&GsIDMATRIX;
+        pP_ptr->pSuper = (ULONG*)&gIdentityMatrix;
         pP_ptr->pOya_parts = 0;
         pP_ptr->Pos_x = pP_ptr->Old_x = 0;
         pP_ptr->Pos_y = pP_ptr->Old_y = 0;
@@ -233,10 +233,10 @@ VOID Pl_weapon_chg(ENEMY_WORK* pEm)
         pP_ptr->Parts_no = Parts_no;
 
         pP_ptr->pPacket = (ULONG*)Pac;
-        Pac = func_8002CBC4((MODEL_WORK*)&pP_ptr->Attribute, (ULONG*)Pac, 1);
+        Pac = buildModelGt3Primitives((MODEL_WORK*)&pP_ptr->Attribute, (ULONG*)Pac, 1);
 
         pP_ptr->pPacket2 = (ULONG*)Pac;
-        Pac = func_8002CD24((MODEL_WORK*)&pP_ptr->Attribute, (ULONG*)Pac, 1);
+        Pac = PresetObjectGT4_neo((MODEL_WORK*)&pP_ptr->Attribute, (ULONG*)Pac, 1);
 
         Parts_no++;
         pP_ptr++;

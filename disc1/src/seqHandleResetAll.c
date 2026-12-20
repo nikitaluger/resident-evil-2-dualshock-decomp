@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void func_80081328(void); /* matched callee */
 void resetSvDamper(void); /* matched callee */
-s32 func_8007C638(s16, s16);                        /* extern */
+s32 readSeqDeltaTime(s16, s16);                        /* extern */
 extern M2C_UNK gSeqChannels;
 
 void seqHandleResetAll(s16 arg0, s16 arg1) {
@@ -34,5 +34,5 @@ void seqHandleResetAll(s16 arg0, s16 arg1) {
     M2C_FIELD(temp_s0, s8 *, 0x19) = 0;
     M2C_FIELD(((M2C_FIELD(temp_s0, u8 *, 0x17) * 2) + temp_s0), s16 *, 0x60) = 0x7F;
     M2C_FIELD((temp_s0 + M2C_FIELD(temp_s0, u8 *, 0x17)), s8 *, 0x27) = 0x40;
-    M2C_FIELD(temp_s0, s32 *, 0x90) = func_8007C638(arg0, arg1);
+    M2C_FIELD(temp_s0, s32 *, 0x90) = readSeqDeltaTime(arg0, arg1);
 }

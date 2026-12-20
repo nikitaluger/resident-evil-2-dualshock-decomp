@@ -11,7 +11,7 @@ typedef struct Work {
 #define F32(e, o) (*(s32 *)((u8 *)(e) + (o)))
 
 s32 Rnd(void);
-void func_80015CB8(u8 *, u32, u32, u32);
+void setEntityBonePosition(u8 *, u32, u32, u32);
 s32 espCall(s32, s32, s16 *, s16 *);
 u32 updateMotionSequence(u8 *, u32, u32, u32);
 
@@ -54,7 +54,7 @@ body:
         }
     }
     F16(pEnemy, 0x76) += F16(pEnemy, 0x158);
-    func_80015CB8(pEnemy, F32(pEnemy, 0x188), F32(pEnemy, 0x18C), 0);
+    setEntityBonePosition(pEnemy, F32(pEnemy, 0x188), F32(pEnemy, 0x18C), 0);
     F16(pEnemy, 0x76) -= F16(pEnemy, 0x158);
     F8(pEnemy, 6) += updateMotionSequence(pEnemy, F32(pEnemy, 0x188), F32(pEnemy, 0x18C), 0x100);
     motionNo = F8(pEnemy, 0x14D);

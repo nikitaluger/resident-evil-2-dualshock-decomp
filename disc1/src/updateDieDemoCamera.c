@@ -53,7 +53,7 @@ typedef struct EntityHolder {
 extern DieDemoGlobal dieDemo;
 extern s32 *D_800CFD90;
 extern EntityHolder *pPlayerEnemy;
-extern EntityHolder *D_800CFE18;
+extern EntityHolder *pEnemy1;
 extern s32 GsWSMATRIX[];
 
 s32 rsin(s32 arg0);
@@ -78,7 +78,7 @@ void updateDieDemoCamera(void) {
         if ((s->flag & 1) == 0) {
             targetPos = (EntityPos *)((s8 *)D_800CFD90 + s->cut->index * 172 + 0x48);
         } else {
-            targetPos = (EntityPos *)((s8 *)D_800CFE18->base + s->cut->index * 172 + 0x48);
+            targetPos = (EntityPos *)((s8 *)pEnemy1->base + s->cut->index * 172 + 0x48);
         }
         break;
     case 1:

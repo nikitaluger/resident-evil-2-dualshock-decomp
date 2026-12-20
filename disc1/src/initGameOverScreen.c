@@ -1,18 +1,18 @@
-void func_8008F9CC(void *arg0, s32 arg1);
+void setPrimSemiTrans(void *arg0, s32 arg1);
 void func_8008FB34(void *arg0);
 void func_80191B10(void);
 s32 bgSetMode(s32 arg0, s32 arg1, s32 *arg2);
-s32 func_8002C1A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 setFadeMode(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_8002C2B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void setGeomOffset(s32 arg0, s32 arg1);
-void func_800912AC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void initDrawModePrim(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 initTitleSprites(void);
 extern u8 D_800CE5E1;
 extern s32 gSystemFlg;
-extern s32 D_800D46CC;
+extern s32 gEventFlags;
 extern s8 gMainVloop;
-extern s8 D_800DFD57;
-extern s32 D_80196A9C;
+extern s8 gBgLoadActive;
+extern s32 gTitleTilePrims;
 extern u8 gTitleWork;
 extern s8 gTitleSubRoutine0;
 extern s8 gTitleNextSubRoutine;
@@ -25,7 +25,7 @@ extern s8 gTitleBlinkCounter;
 extern s8 gTitleBlinkStep;
 extern s8 D_8019700D;
 extern s8 D_8019700E;
-extern s16 D_80197010;
+extern s16 gTitleTimer;
 extern s16 gTitleKido;
 extern s16 gTitleAdd;
 extern s16 gTitleTileKido;
@@ -50,7 +50,7 @@ void initGameOverScreen(void) {
     u32 rowOffset;
 
     setGeomOffset(0xA0, 0x78);
-    D_800DFD57 = 1;
+    gBgLoadActive = 1;
     gTitleBgY = -0x2E;
     gTitleBgCount = -1;
     gMainVloop = 0;
@@ -63,7 +63,7 @@ void initGameOverScreen(void) {
     gTitleSubPhase = 0;
     gTitleSubRoutine3 = 0;
     D_80197005 = 0;
-    D_80197010 = 0;
+    gTitleTimer = 0;
     D_8019700D = 0;
     D_8019700E = 0;
     gTitleTileKido = 0;
@@ -76,21 +76,21 @@ void initGameOverScreen(void) {
         (*pFlags) &= ~2;
         bgSetMode(2, 0, pFlags);
         func_80191B10();
-        func_8002C1A0(0x100, 0, 7, 1);
+        setFadeMode(0x100, 0, 7, 1);
         func_8002C2B0(0, 0x7F80, 0, 0);
         gTitleBgY = 0xF0;
         gTitleSubRoutine0 = 6;
     } else {
         bgSetMode(0, 0, pFlags);
         func_80191B10();
-        func_8002C1A0(0x200, 0, 7, 1);
+        setFadeMode(0x200, 0, 7, 1);
         func_8002C2B0(0, 0x7C00, 0, 0);
         gTitleAdd = -0x400;
         gTitleKido = 0x7C00;
         gTitleSubRoutine0 = 1;
     }
     row = 0;
-    sprBase = (u8 *)&D_80196A9C;
+    sprBase = (u8 *)&gTitleTilePrims;
     do {
         col = 0;
         rowOffset = row << 5;
@@ -99,19 +99,19 @@ void initGameOverScreen(void) {
             entry = (u8 *)rowOffset;
             entry += (s32)spr;
             func_8008FB34(entry);
-            func_8008F9CC(entry, 1);
+            setPrimSemiTrans(entry, 1);
             col += 1;
             spr += 0x10;
         } while (col < 2);
         row += 1;
     } while (row < 2);
-    func_800912AC(state + 0x20, 0, 0, 0xC8, 0);
-    func_800912AC(state + 0x2C, 0, 0, 0xC8, 0);
+    initDrawModePrim(state + 0x20, 0, 0, 0xC8, 0);
+    initDrawModePrim(state + 0x2C, 0, 0, 0xC8, 0);
     initTitleSprites();
     *state += 1;
     if (D_800CE5E1 & 0x20) {
-        D_800D46CC |= ~0x20FF;
+        gEventFlags |= ~0x20FF;
     } else {
-        D_800D46CC &= 0x2001;
+        gEventFlags &= 0x2001;
     }
 }

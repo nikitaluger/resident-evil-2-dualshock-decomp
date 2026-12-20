@@ -13,7 +13,7 @@ typedef struct {
 } ESP_WORK;
 
 extern ESP_WORK *gEspCurrent;
-extern unsigned char GsIDMATRIX;
+extern unsigned char gIdentityMatrix;
 extern unsigned char D_800D8CF2[];
 
 int scaCheckWaterHeight(short, short);
@@ -30,7 +30,7 @@ void func_800229E4(void) {
         wk->Routine1 = 0;
         wk->Routine0 = 0;
         wk->Be_flg = 0;
-        temp_v1 = espSpawn(((gEspCurrent->Mag * 0x8C) / 100) | 0x0F010000, gEspCurrent->DirY, (void *) &GsIDMATRIX, (void *) &gEspCurrent->Pos_x) & 0xFF;
+        temp_v1 = espSpawn(((gEspCurrent->Mag * 0x8C) / 100) | 0x0F010000, gEspCurrent->DirY, (void *) &gIdentityMatrix, (void *) &gEspCurrent->Pos_x) & 0xFF;
         if (temp_v1 < 0xFF) {
             D_800D8CF2[temp_v1 * 0x7C] = 3;
         }

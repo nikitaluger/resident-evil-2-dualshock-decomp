@@ -59,11 +59,11 @@ extern s32 gKeyTrigger;
 extern u8 D_800D5C06;
 extern u8 gStatus_Sub_rtn0;
 extern s8 D_800D5C15;
-extern u8 D_800E873C;
+extern u8 gMessFlags;
 
 void stageSoundEffect(s32 arg0, s32 arg1);
 void func_800693D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_80069C40(u32 arg0, u32 arg1, s32 arg2);
+void loadImageTile(u32 arg0, u32 arg1, s32 arg2);
 void func_800703B8(void);
 void drawItemListCursor(s32 arg0);
 
@@ -154,14 +154,14 @@ void func_8006FC58(void) {
                 stageSoundEffect(0x02140000, 0);
                 pSt->Sub_rtn1 = 2;
                 temp = pG->Arr8880[(pSt->field_24 - 1) & 0x3F].field0;
-                func_80069C40(7, temp, temp * 0x4B0 + 0x8019C000);
+                loadImageTile(7, temp, temp * 0x4B0 + 0x8019C000);
                 goto fin;
             }
             if ((pG->Padd1 & 0x4000) != 0) {
                 stageSoundEffect(0x02140000, 0);
                 pSt->Sub_rtn1 = 3;
                 temp = pG->Arr8880[(pSt->field_24 + 5) & 0x3F].field0;
-                func_80069C40(7, temp, temp * 0x4B0 + 0x8019C000);
+                loadImageTile(7, temp, temp * 0x4B0 + 0x8019C000);
                 goto fin;
             }
             if ((pG->Padd1 & 0x4) != 0) {
@@ -208,10 +208,10 @@ void func_8006FC58(void) {
         pSt->field_24 = tmp24_a3 & 0x3F;
 draw5:
             temp = pG->Arr8880[(pSt->field_24 - 1) & 0x3F].field0;
-            func_80069C40(7, temp, temp * 0x4B0 + 0x8019C000);
+            loadImageTile(7, temp, temp * 0x4B0 + 0x8019C000);
             for (i = 0; i < 5; i++) {
                 temp = pG->Arr8880[(pSt->field_24 + i) & 0x3F].field0;
-                func_80069C40(i * 3 + 10, temp, temp * 0x4B0 + 0x8019C000);
+                loadImageTile(i * 3 + 10, temp, temp * 0x4B0 + 0x8019C000);
             }
         } else {
             pSt->field_25 += 3;
@@ -241,10 +241,10 @@ draw5:
             pSt->Sub_rtn2 = 0;
             pSt->field_24 = (pSt->field_24 + 1) & 0x3F;
             temp = pG->Arr8880[(pSt->field_24 + 5) & 0x3F].field0;
-            func_80069C40(7, temp, temp * 0x4B0 + 0x8019C000);
+            loadImageTile(7, temp, temp * 0x4B0 + 0x8019C000);
             for (i = 0; i < 5; i++) {
                 temp = pG->Arr8880[(pSt->field_24 + i) & 0x3F].field0;
-                func_80069C40(i * 3 + 10, temp, temp * 0x4B0 + 0x8019C000);
+                loadImageTile(i * 3 + 10, temp, temp * 0x4B0 + 0x8019C000);
             }
         } else {
             pSt->field_25 -= 3;
@@ -265,7 +265,7 @@ draw5:
     }
     case 5: {
         pSt->Exit_flg = 0;
-        if ((D_800E873C & 0x80) == 0) {
+        if ((gMessFlags & 0x80) == 0) {
             pSt->Sub_rtn1 = 1;
         }
         goto end;

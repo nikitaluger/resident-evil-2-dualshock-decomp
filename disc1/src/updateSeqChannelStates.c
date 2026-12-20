@@ -6,7 +6,7 @@ void func_8007E914(s32, s32);
 void resetSeqChannel(s32, s32);
 void updateSeqChannelVolume(s32, s32);
 void updateSpuVoices(void);
-extern s32 D_800D7658;
+extern s32 gSndEvFlag;
 extern u32 gSsSeqOpenFlag;
 extern s32 gSeqChannels;
 extern s16 gSeqCount;
@@ -28,8 +28,8 @@ void updateSeqChannelStates(void) {
     s32 seqId;
     s32 pad[4];
 
-    if (D_800D7658 != 1) {
-        D_800D7658 = 1;
+    if (gSndEvFlag != 1) {
+        gSndEvFlag = 1;
         seqIdx = 0;
         updateSpuVoices();
         if (gSeqCount > 0) {
@@ -80,6 +80,6 @@ void updateSeqChannelStates(void) {
                 seqIdx += 1;
             } while (seqIdx < gSeqCount);
         }
-        D_800D7658 = 0;
+        gSndEvFlag = 0;
     }
 }

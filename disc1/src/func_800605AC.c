@@ -15,8 +15,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80060650(void *arg0, u32 arg1, u32 arg2);
-void func_80063BEC(void *arg0, u32 arg1, u32 arg2);
+void enemyAiUpdateTurnMode(void *arg0, u32 arg1, u32 arg2);
+void enemyAiSelectAction(void *arg0, u32 arg1, u32 arg2);
 
 void func_800605AC(void *pEm, u32 Kan, u32 Seq) {
     u32 blink;
@@ -36,8 +36,8 @@ void func_800605AC(void *pEm, u32 Kan, u32 Seq) {
         M2C_FIELD(pEm, u8 *, 0x22A) = (u8)(cool - 1);
     }
     if ((M2C_FIELD(pEm, u8 *, 8) == 0x45) || (M2C_FIELD(pEm, u8 *, 8) == 0x4F)) {
-        func_80063BEC(pEm, Kan, Seq);
+        enemyAiSelectAction(pEm, Kan, Seq);
     } else {
-        func_80060650(pEm, Kan, Seq);
+        enemyAiUpdateTurnMode(pEm, Kan, Seq);
     }
 }

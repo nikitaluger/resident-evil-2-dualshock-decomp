@@ -1,6 +1,6 @@
 extern u16 D_800A3FE4[];
-extern u8 D_800CFBF0;
-extern u8 D_800CFBF1;
+extern u8 gTimVramXCursor;
+extern u8 gTimClutYCursor;
 extern u8 gRoomObjects[];
 extern s32 D_80198008;
 extern s32 D_8019800C;
@@ -28,8 +28,8 @@ void func_80069210(register u8 *pEm) {
     pBase = (u32 *)(0x801CD414 + *(s32 *)(temp_a2 + 0x80198008));
     *(u32 *)(pEm + 0x14) = (u32)(pBase + 3);
     *(u32 *)(pEm + 0x1C) = (u32)(pBase + 10);
-    D_800CFBF1 = temp_a1;
-    D_800CFBF0 = 0x17;
+    gTimClutYCursor = temp_a1;
+    gTimVramXCursor = 0x17;
     Mapping_tim((u32 *)(Buf_top + *(s32 *)(temp_a2 + 0x8019800C)), temp_a1);
     DrawSync(0);
 }

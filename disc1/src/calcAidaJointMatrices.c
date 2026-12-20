@@ -7,7 +7,7 @@ typedef struct S190_Top {
 } S190_Top;
 s32 RotMatrix();
 s32 CompM();
-s32 func_80085EA0();
+s32 vsyncService();
 void jointsTrans(void *arg0, void *arg1, u8 *arg2);
 s32 sortAidaJointParts();
 void copyAidaMirrorParts(void *arg0);
@@ -44,13 +44,13 @@ void calcAidaJointMatrices(void *arg0) {
     CompM(limbMatrix, parts + 0x374, parts + 0x3A4);
     CompM(jointMatrix, parts + 0x624, parts + 0x654);
     CompM(jointMatrix, parts + 0x828, parts + 0x858);
-    func_80085EA0(1);
+    vsyncService(1);
     jointsTrans(arg0, parts, (u8 *)gAidaJhHead01);
     jointsTrans(arg0, parts, (u8 *)gAidaJhHead12);
     jointsTrans(arg0, parts, (u8 *)gAidaJhHead15);
     jointsTrans(arg0, parts, (u8 *)gAidaJhHead09);
     jointsTrans(arg0, parts, (u8 *)gAidaJhHead0C);
-    func_80085EA0(1);
+    vsyncService(1);
     sortAidaJointParts(arg0);
     if ((gStatusFlags & 0x10000) && (gMirrorFlag == 2 || checkMirrorCutPlane(pRoom->f24 + (gCutNo << 5), gMirrorFlag, (u8 *)arg0 + 0x38) != 0)) {
         s8 *savedParts;

@@ -179,10 +179,10 @@ VOID TaskSleep(ULONG n);
 ULONG CdRead(ULONG fno, ULONG* buf, ULONG mode, UCHAR* name);
 VOID Mapping_tim();
 VOID Pl_set_packet(VOID);
-VOID func_8002C7AC(ULONG Fc);
+VOID cutChange(ULONG Fc);
 UCHAR Esp_init_R(VOID);
 VOID Snd_sys_room_set(VOID);
-VOID Sce_model_init(VOID);
+VOID initRoomModels(VOID);
 VOID Snd_bgm_play_ck(VOID);
 VOID Player_move(ENEMY_WORK* pEm);
 VOID Sce_scheduler_set(VOID);
@@ -335,10 +335,10 @@ VOID Room_set(VOID)
         (pG->pRoom)->pOmodel[i].Tmd_adr = (ULONG*)((INT)(pG->pRoom)->pOmodel[i].Tmd_adr + (INT)pG->pRoom);
     }
 
-    func_8002C7AC((INT)pG->SaveData.gCutNo);
+    cutChange((INT)pG->SaveData.gCutNo);
     Esp_init_R();
     Snd_sys_room_set();
-    Sce_model_init();
+    initRoomModels();
     Snd_bgm_play_ck();
 
     if ((pG->pRoom)->pVb0 != NULL)

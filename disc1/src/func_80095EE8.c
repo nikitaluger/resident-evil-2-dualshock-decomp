@@ -1,8 +1,8 @@
-extern void *(*D_800C39B0)(void);
+extern void *(*pPadGetPort)(void);
 u8 func_80095EE8(s32 arg0, s32 arg1, s32 arg2) {
     u8 *pad;
     u8 *act;
-    pad = D_800C39B0();
+    pad = pPadGetPort();
     if (arg1 < 0) {
         return pad[0xE9];
     }

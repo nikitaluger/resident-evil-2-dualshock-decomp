@@ -77,16 +77,16 @@ extern VOID DoorExFt4Trans(POLY_FT4* pFt4);
 #define Door_ex_ft4_trans DoorExFt4Trans
 extern VOID bgSetMode(ULONG Mode, ULONG Rgb);
 #define Bg_set_mode bgSetMode
-extern VOID func_8002C1A0(USHORT Attr, INT Add, ULONG Mask, ULONG Pri);
-#define Fade_set func_8002C1A0
+extern VOID setFadeMode(USHORT Attr, INT Add, ULONG Mask, ULONG Pri);
+#define Fade_set setFadeMode
 extern VOID stageSoundEffect(ULONG bits, VECTOR* pVec);
 #define Snd_se_stad stageSoundEffect
 extern VOID MessPrint(ULONG Pos_x, ULONG Pos_y, UCHAR* pMess, ULONG Attr);
 #define Mess_print MessPrint
 extern VOID TaskSleep(ULONG Sleep_counter);
 #define Task_sleep TaskSleep
-extern INT func_80085EA0(INT mode);
-#define VSync func_80085EA0
+extern INT vsyncService(INT mode);
+#define VSync vsyncService
 extern VOID FlgOff(ULONG* p, ULONG x);
 #define Flg_off FlgOff
 

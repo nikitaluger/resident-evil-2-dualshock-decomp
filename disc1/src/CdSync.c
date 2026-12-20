@@ -1,8 +1,8 @@
 s32 biosB0Printf(char *);
 s32 biosA0Printf(char *, ...);
-s32 func_80085EA0(s32);
+s32 vsyncService(s32);
 s32 func_800861D8(void);
-void func_800883A4(void);
+void cdReset(void);
 s32 CdInterrupt(void);
 
 typedef struct {
@@ -29,11 +29,11 @@ extern void (*gCdCallbackSync)(u8, u8 *);
 extern void (*gCdCallbackReady)(u8, u8 *);
 extern u8 gCdCommand;
 extern s32 gCdComstr[];
-extern s32 D_800ACE94[];
+extern s32 gCdStatusNameTable[];
 extern volatile u8 *gCdReg0;
 extern volatile Intr_t gCdIntrSyncStatus[];
 extern Result_t gCdResultTable[3];
-extern Alarm_t D_800C3D58;
+extern Alarm_t gCdAlarm;
 
 static __inline__ void rescpy(void *_dst, void *_src, u32 _size) {
     char *pDst = (char *)_dst;
@@ -49,19 +49,19 @@ static __inline__ void rescpy(void *_dst, void *_src, u32 _size) {
 }
 
 static __inline__ void set_alarm(char *name) {
-    ((Alarm_t *)&D_800C3D58)->unk0 = func_80085EA0(-1) + 0x3C0;
-    ((Alarm_t *)&D_800C3D58)->unk4 = 0;
-    ((Alarm_t *)&D_800C3D58)->unk8 = name;
+    ((Alarm_t *)&gCdAlarm)->unk0 = vsyncService(-1) + 0x3C0;
+    ((Alarm_t *)&gCdAlarm)->unk4 = 0;
+    ((Alarm_t *)&gCdAlarm)->unk8 = name;
 }
 
 static __inline__ s32 get_alarm(void) {
-    if (((Alarm_t *)&D_800C3D58)->unk0 < func_80085EA0(-1) ||
-        ((Alarm_t *)&D_800C3D58)->unk4++ > 0x3C0000) {
+    if (((Alarm_t *)&gCdAlarm)->unk0 < vsyncService(-1) ||
+        ((Alarm_t *)&gCdAlarm)->unk4++ > 0x3C0000) {
         biosB0Printf(D_80012100);
-        biosA0Printf(D_80012110, ((Alarm_t *)&D_800C3D58)->unk8,
-                      gCdComstr[gCdCommand], D_800ACE94[gCdIntrSyncStatus[0].sync],
-                      D_800ACE94[gCdIntrSyncStatus[0].ready]);
-        func_800883A4();
+        biosA0Printf(D_80012110, ((Alarm_t *)&gCdAlarm)->unk8,
+                      gCdComstr[gCdCommand], gCdStatusNameTable[gCdIntrSyncStatus[0].sync],
+                      gCdStatusNameTable[gCdIntrSyncStatus[0].ready]);
+        cdReset();
         return -1;
     } else {
         return 0;

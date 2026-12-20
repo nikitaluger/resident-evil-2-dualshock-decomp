@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002CBC4();
-s32 func_8002CD24();
+s32 buildModelGt3Primitives();
+s32 PresetObjectGT4_neo();
 s32 Mapping_tmd();
 extern s32 gRodemBufPtr;
 extern s32 D_800CE54C;
@@ -38,9 +38,9 @@ void func_80035710(s32 arg0, s32 arg1) {
     M2C_FIELD(temp_s1, s32 *, 4) = 0;
     M2C_FIELD(temp_s1, s32 *, 0x1C) = (s32) (arg1 + 0x28);
     M2C_FIELD(temp_s1, s32 *, 0x7C) = 0x808080;
-    temp_v0 = func_8002CBC4(temp_s0, gRodemBufPtr, 0);
+    temp_v0 = buildModelGt3Primitives(temp_s0, gRodemBufPtr, 0);
     gRodemBufPtr = temp_v0;
-    gRodemBufPtr = func_8002CD24(temp_s0, temp_v0, 0);
+    gRodemBufPtr = PresetObjectGT4_neo(temp_s0, temp_v0, 0);
 }
 
 

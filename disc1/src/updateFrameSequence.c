@@ -9,7 +9,7 @@ struct G_OT {
     u8 Ot2[0x3B0];
     u8 Cbuf_id;
 };
-extern u8 *D_800CE330;
+extern u8 *gPlayerEm;
 extern struct G_OT G_pOt1;
 void buildSpritePrim(s32 *arg0, struct RECT *arg1, u32 arg2, u32 arg3);
 
@@ -34,7 +34,7 @@ void updateFrameSequence(u8 *frameData, u8 *seqTable, s32 *prim, u8 *frameTimer,
             *seqNo = 0;
         }
         *frameTimer = seqTable[*seqNo * 2 + 1];
-        tpage = ((u8 *)D_800CE330)[0x104];
+        tpage = ((u8 *)gPlayerEm)[0x104];
         frameDesc = frameData + seqTable[*seqNo * 2] * 8;
         yOffset = 0;
         if (0xF < tpage) {

@@ -22,7 +22,7 @@ struct Obj {
     s32 f40;
 };
 
-extern struct Obj *D_800CE330;
+extern struct Obj *gPlayerEm;
 extern s32 Player_Pos_x;
 extern s32 Player_Pos_z;
 extern u16 Player_Cdir_y;
@@ -56,15 +56,15 @@ u32 calcClosestAimPoint(s16 arg0, s32 arg1, s32 arg2, void *arg3) {
     offset.z = 0;
     offset.y = 0;
     ApplyMatrixSV(&mtx, &offset, &pos1);
-    dx = (s16) (D_800CE330->f38 - (pos1.x + Player_Pos_x));
-    dy = (s16) (D_800CE330->f40 - (pos1.y + Player_Pos_z));
-    dist1 = SquareRoot0(dx * dx + dy * dy, D_800CE330, dx * dx);
+    dx = (s16) (gPlayerEm->f38 - (pos1.x + Player_Pos_x));
+    dy = (s16) (gPlayerEm->f40 - (pos1.y + Player_Pos_z));
+    dist1 = SquareRoot0(dx * dx + dy * dy, gPlayerEm, dx * dx);
     rot.y = Player_Cdir_y + arg2;
     RotMatrix(&rot, &mtx);
     ApplyMatrixSV(&mtx, &offset, &pos2);
-    dx = (s16) (D_800CE330->f38 - (pos2.x + Player_Pos_x));
-    dy = (s16) (D_800CE330->f40 - (pos2.y + Player_Pos_z));
-    dist2 = SquareRoot0(dx * dx + dy * dy, D_800CE330, dx * dx);
+    dx = (s16) (gPlayerEm->f38 - (pos2.x + Player_Pos_x));
+    dy = (s16) (gPlayerEm->f40 - (pos2.y + Player_Pos_z));
+    dist2 = SquareRoot0(dx * dx + dy * dy, gPlayerEm, dx * dx);
     *(s16 *) arg3 = pos1.x + Player_Pos_x;
     *(s16 *) ((s8 *) arg3 + 4) = pos1.y + Player_Pos_z;
     if (dist2 < dist1) {

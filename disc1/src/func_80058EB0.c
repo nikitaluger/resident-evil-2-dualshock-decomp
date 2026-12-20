@@ -16,15 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800CFE18;
+extern void *pEnemy1;
 extern s8 D_800D4B83;
 extern s16 D_800D4B84;
 
 s32 func_80058EB0(void *arg0) {
     D_800D4B83 = 0;
     D_800D4B84 = 0xC8;
-    *(s16 *) ((s8 *) *(void * volatile *) &D_800CFE18 + 0x156) = 0xC8;
-    *(s16 *) ((s8 *) *(void * volatile *) &D_800CFE18 + 0x162) = 0xC8;
+    *(s16 *) ((s8 *) *(void * volatile *) &pEnemy1 + 0x156) = 0xC8;
+    *(s16 *) ((s8 *) *(void * volatile *) &pEnemy1 + 0x162) = 0xC8;
     M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) + 1);
     return 1;
 }

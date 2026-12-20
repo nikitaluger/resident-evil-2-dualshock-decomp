@@ -1,6 +1,6 @@
 extern char gSeqChannels[];
 void seqNoteOn(s16 arg0, u8 arg1, u8 arg2, s32 arg3, s32 arg4, s32 arg5);
-void func_80082CD8(s16 arg0, u8 arg1, u8 arg2, s32 arg3);
+void svmKeyOffMatchingVoices(s16 arg0, u8 arg1, u8 arg2, s32 arg3);
 
 void seqHandleNoteOn(s32 arg0, s16 arg1, s32 arg2, s32 arg3) {
     u8 *score;
@@ -19,6 +19,6 @@ void seqHandleNoteOn(s32 arg0, s16 arg1, s32 arg2, s32 arg3) {
             seqNoteOn((s16)(arg0 | (arg1 << 8)), score[0x26], temp_a2[0x37], arg2 & 0xFF, velocity, pan);
         }
     } else {
-        func_80082CD8((s16)(arg0 | (arg1 << 8)), score[0x26], temp_a2[0x37], arg2 & 0xFF);
+        svmKeyOffMatchingVoices((s16)(arg0 | (arg1 << 8)), score[0x26], temp_a2[0x37], arg2 & 0xFF);
     }
 }

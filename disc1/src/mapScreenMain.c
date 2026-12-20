@@ -6,14 +6,14 @@ void DrawSync(s32 arg0);
 void initMapScreenSprtBlocks(void);
 void func_8006E120(void);
 s32 getRoomBgmId(u32 arg0, u32 room);
-void func_8007526C(void);
+void mapScreenDrawGrid(void);
 extern u8 gStatus;
 extern u8 gStatus_Sub_rtn1;
 extern u8 D_800D5C06;
 extern u8 gGame[];
 extern s32 gSystemFlg[];
 extern u8 D_800A9AEC[];
-extern u8 D_800A9B04[];
+extern u8 gMapSprtTbl[];
 extern u8 D_800AAA3E[];
 extern u8 D_800A9414[];
 extern u8 D_800A9418[];
@@ -27,8 +27,8 @@ extern s32 D_800D5314;
 extern s16 D_800D531C;
 extern u8 D_800D531E;
 extern u8 cdMsgMapFile[];
-extern s16 D_800D481C;
-extern s16 D_800D481E;
+extern s16 Save_stage_no;
+extern s16 Room_no;
 
 /**
  * Map screen state machine: state 0 loads the map TIM from CD and sets up the draw environment, states
@@ -58,7 +58,7 @@ void mapScreenMain(void) {
     D_800D5C06 = 0;
     switch (gStatus_Sub_rtn1) {
     case 0:
-        temp_a1 = getRoomBgmId(D_800D481C, D_800D481E);
+        temp_a1 = getRoomBgmId(Save_stage_no, Room_no);
         *(pBF0 + 0x1A) = temp_a1;
         temp_a2_0 = *(u16 *)(D_800AAA3E + (*(pBF0 + 0x1A) << 3)) * 8;
         temp_v1_0 = (D_80098E02 << 0x10) + D_80098E00;
@@ -124,9 +124,9 @@ void mapScreenMain(void) {
                 }
             }
             if (*(u16 *)(pCC + 0x211C) & 0x4000) {
-                temp_a1 = *(D_800A9B04 + *(pBF0 + 0x1A));
+                temp_a1 = *(gMapSprtTbl + *(pBF0 + 0x1A));
                 if ((temp_a1 >= 2) && (Check_event_flg((s32)&D_800D4908, (u32)temp_a1) != 0)) {
-                    *(pBF0 + 0x1A) = *(D_800A9B04 + *(pBF0 + 0x1A));
+                    *(pBF0 + 0x1A) = *(gMapSprtTbl + *(pBF0 + 0x1A));
                 }
             }
             if (temp_s2 != *(pBF0 + 0x1A)) {
@@ -164,5 +164,5 @@ void mapScreenMain(void) {
         *(pBF0 + 0x2) = 3;
         break;
     }
-    func_8007526C();
+    mapScreenDrawGrid();
 }

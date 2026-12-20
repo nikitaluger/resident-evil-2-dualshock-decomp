@@ -158,13 +158,13 @@ typedef struct ST_MIN
 
 extern GLOBAL gGame;
 extern PDEMO D_800DF390;
-extern GAME_MIN D_800DF348;
+extern GAME_MIN gDoorDemoFlg;
 extern MAIN_MIN gMainVloop;
-extern ST_MIN D_800D5BF8;
+extern ST_MIN gEquipNo;
 extern UCHAR D_800D7654;
 extern UCHAR D_800DFD5B;
 extern UCHAR D_800DFAD6;
-extern UCHAR D_800E873C;
+extern UCHAR gMessFlags;
 extern UCHAR D_80197043;
 extern UCHAR D_80196A8C[];
 extern UCHAR D_80196794[];
@@ -172,9 +172,9 @@ extern USHORT D_80196A70[6];
 
 #define G gGame
 #define Demo D_800DF390
-#define Game D_800DF348
+#define Game gDoorDemoFlg
 #define Main gMainVloop
-#define St D_800D5BF8
+#define St gEquipNo
 #define Ex_demo_skip D_800D7654
 #define SkipState D_800DFD5B
 #define Key_idx_last_2 D_800DFAD6
@@ -239,7 +239,7 @@ extern USHORT D_80196A70[6];
 
 #define SysFlag(mask) (G.System_flg & (mask))
 #define StatFlag(mask) (G.Status_flg & (mask))
-#define MessageFlag(mask) (D_800E873C & (mask))
+#define MessageFlag(mask) (gMessFlags & (mask))
 #define MessageSet(x, y, attr, no, stop) mojiSetMessage(((x) | ((y) << 16)), (attr), (ULONG)(no), (stop))
 #define OpeningMessage(i) (D_80196794 + D_80196A70[(i)])
 #define BgSetMode(mode, r, g, b) bgSetMode((mode), (((r) << 16) | ((g) << 8) | (b)))
@@ -247,15 +247,15 @@ extern USHORT D_80196A70[6];
 #define Task_lexecute(a, b) func_80031E80((a), (b))
 #define Task_sleep(n) TaskSleep((n))
 #define Memcpy(d, s, n) mem_cpy((d), (s), (n))
-#define VSync(x) func_80085EA0((x))
+#define VSync(x) vsyncService((x))
 #define Snd_sys_core_set(a, b) loadCoreSoundVab((a), (b))
-#define Cut_change(no) func_8002C7AC((no))
-#define Cut_check(no) func_8002C6B4((no))
+#define Cut_change(no) cutChange((no))
+#define Cut_check(no) cutCheck((no))
 
 void bgSetMode(s32, s32);
 void func_8002C324(s32);
-void func_8002C6B4(s32);
-void func_8002C7AC(s32);
+void cutCheck(s32);
+void cutChange(s32);
 void func_80031E80(s32, s32);
 void TaskSleep(s32);
 void mojiSetMessage(s32, s32, ULONG, s32);
@@ -268,15 +268,15 @@ void func_8007769C(void);
 void Player_set(void *);
 void func_800776D8(void);
 void func_8005E41C(void);
-void func_8001633C(void);
+void initKagePrims(void);
 void func_8001645C(void);
 void func_800529B4(void);
 void Room_set(void);
 void initPlayerInventory(void);
 void statusInit(void);
 void mem_cpy(void *, void *, s32);
-s32 func_80085EA0(s32);
-void func_800529FC(void);
+s32 vsyncService(s32);
+void initExBattleRandomMask(void);
 void func_80193FB4(void);
 
 VOID func_80195A38(VOID)
@@ -402,7 +402,7 @@ VOID func_80195A38(VOID)
             g->Player.Pos_y = 0;
             g->Player.nFloor = 0;
             g->Player.Life = 200;
-            func_800529FC();
+            initExBattleRandomMask();
         }
         else
         {
@@ -547,7 +547,7 @@ VOID func_80195A38(VOID)
     Player_set(&g->Player);
     func_800776D8();
     func_8005E41C();
-    func_8001633C();
+    initKagePrims();
     func_8001645C();
     func_800529B4();
     Room_set();
@@ -556,11 +556,11 @@ VOID func_80195A38(VOID)
         TaskSleep(1);
     }
     G.System_flg |= SYS_IN_GAME;
-    g->Game_time_offset = func_80085EA0(-1);
+    g->Game_time_offset = vsyncService(-1);
     Main.Vloop = 2;
     BgSetMode(BG_MODE_ROOM, 0, 0, 0);
     Main.Bg_chg_flg = BG_CHG_NEW_CUT;
-    func_8002C7AC((LONG)g->SaveData.gCutNo);
-    func_8002C6B4(1);
+    cutChange((LONG)g->SaveData.gCutNo);
+    cutCheck(1);
     Ex_demo_skip = 0;
 }

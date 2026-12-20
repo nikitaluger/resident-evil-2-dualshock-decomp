@@ -268,7 +268,7 @@ extern VOID (*pl_mv05_t2_spr[])(ENEMY_WORK*);
 #define ESP_TYPE(move, clut) (((clut) << ESP_TYPE_CLUT_SHIFT) + (move))
 #define EspCall(id, move, clut, mag, dir_y, pmat, svec) Esp_call(ESP_BIT(id, ESP_TYPE(move, clut), mag), dir_y, pmat, svec)
 VOID SetMove_dummy(void);
-VOID Hand_ck(ENEMY_WORK* pEm, LONG Ck_pos_y, SHORT Type);
+VOID checkHandAim(ENEMY_WORK* pEm, LONG Ck_pos_y, SHORT Type);
 VOID init_Weapon_at(ENEMY_WORK* pEm, ATTACK_WEAPON_TBL* At_tbl_top);
 ULONG Weapon_at_ck(ENEMY_WORK* pEm, ULONG W_no, ATTACK_WEAPON_TBL* At_tbl_top);
 VOID spawnGunFlashEffect(ENEMY_WORK* pEm, PARTS_W* pParts);
@@ -289,7 +289,7 @@ UCHAR espCall(ULONG bit, LONG dir_y, MATRIX* pmat, SVECTOR* svec);
 VOID updatePlayerAimFire(ENEMY_WORK *pEm, ULONG Kan, ULONG Seq, ULONG Key)
 {
     register PARTS_W* pP_ptr;    // parts array
-    register USHORT Jtg_no;      // EM_BE_AIM_* field set by Hand_ck (1 below, 2 inside, 4 above), indexes gunJtgIndex
+    register USHORT Jtg_no;      // EM_BE_AIM_* field set by checkHandAim (1 below, 2 inside, 4 above), indexes gunJtgIndex
     ULONG rnd_r;                 // random value in the EspCall id
     ULONG ck_ret;                // JointMove result
     USHORT hand_tp;              // PlWeapon(pEm)
@@ -311,11 +311,11 @@ VOID updatePlayerAimFire(ENEMY_WORK *pEm, ULONG Kan, ULONG Seq, ULONG Key)
         pl_mv05_t2_init[PlWeapon(pEm)](pEm);
         if (((pEm->Id == PLD_08) || (pEm->Id == PLD_0A)) && (PlWeapon(pEm) == ITEM_02))
         {
-            Hand_ck(pEm, pEm->pSin_parts_ptr[0xB].Workm.t[1], PlWeapon(pEm));
+            checkHandAim(pEm, pEm->pSin_parts_ptr[0xB].Workm.t[1], PlWeapon(pEm));
         }
         else
         {
-            Hand_ck(pEm, pEm->pSin_parts_ptr[0xE].Workm.t[1], PlWeapon(pEm));
+            checkHandAim(pEm, pEm->pSin_parts_ptr[0xE].Workm.t[1], PlWeapon(pEm));
         }
         init_Weapon_at(pEm, &Pl_weapon_tbl[PlWeapon(pEm)][gunJtgIndex[pEm->Be_flg >> EM_BE_AIM_SHIFT]]);
         *(UINT*)&pEm->Spd_x = 0; // Spd_x and Spd_y

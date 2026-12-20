@@ -6,10 +6,10 @@ extern u8 gGame[];
 extern s32 gStatusFlags;
 extern s32 gStopFlags;
 extern u8 D_800D423B;
-extern u8 D_800D424A;
+extern u8 gBackFuncRtn;
 extern s8 St_type;
-extern s8 D_800DF348;
-extern s32 D_800DF38C;
+extern s8 gDoorDemoFlg;
+extern s32 gStopFlagsBak;
 
 typedef struct {
     char pad0[0x78];
@@ -31,14 +31,14 @@ void aotHikidashiMotion(void) {
     u8 *pGame;
 
     pGame = gGame;
-    switch (D_800D424A) {
+    switch (gBackFuncRtn) {
     case 0:
         D_800C3B9C = 1;
         D_800C3BA0 = 3;
-        D_800DF38C = gStopFlags;
+        gStopFlagsBak = gStopFlags;
         gStopFlags |= 0x7F000000;
         stageSoundEffect(0x02150000, 0);
-        D_800D424A = 1;
+        gBackFuncRtn = 1;
         D_800C3BA4 = (D_800D423B * 0x1F8) + 0x413C + pGame;
         /* fallthrough */
     case 1:
@@ -62,9 +62,9 @@ void aotHikidashiMotion(void) {
         __repair_phase_ptr->m78 = __repair_phase_ptr->m78 - oldVel;
         if ((newVel << 16) <= 0) {
             St_type = 1;
-            D_800DF348 = 1;
+            gDoorDemoFlg = 1;
             D_800C3B9C = 0;
-            D_800D424A = 3;
+            gBackFuncRtn = 3;
             gStatusFlags |= 0x8000;
             /* fallthrough */
         } else {

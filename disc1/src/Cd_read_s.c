@@ -92,16 +92,16 @@ extern ULONG D_800D7668;
 #define DiscLBA0(f) (((f).sec_high << 16) + (f).sector)
 
 VOID func_8008AB74(VOID);
-VOID func_8008BF3C(ULONG sector, DslLOC* pLoc);
-VOID func_8008CC78(VOID (*cb)(UCHAR, UCHAR*));
-VOID func_8008CC8C(VOID (*cb)(UCHAR, UCHAR*));
+VOID framesToTimecode(ULONG sector, DslLOC* pLoc);
+VOID setDsCommandHook(VOID (*cb)(UCHAR, UCHAR*));
+VOID setDsEventHook(VOID (*cb)(UCHAR, UCHAR*));
 LONG dsCQEnqueue(LONG cmd, VOID* arg1, VOID* arg2, LONG arg3);
 LONG func_8008AC04(VOID);
 ULONG func_8008AC64(VOID);
 VOID CdSyncCallback(UCHAR intr, UCHAR* result);
 VOID cdReadCallback(UCHAR intr, UCHAR* result);
 SHORT SsVabTransCompleted(LONG immediate);
-SHORT func_80085BE4(UCHAR* p, USHORT size, SHORT vab_id);
+SHORT SsVabTransBodyPartly(UCHAR* p, USHORT size, SHORT vab_id);
 VOID func_800957A4(VOID);
 VOID func_800956D4(ULONG a, LONG b);
 VOID func_800957B4(VOID);
@@ -158,14 +158,14 @@ retry:
         pCd->Fsize_now = pCd->Fsize;
 
         func_8008AB74();
-        func_8008BF3C(pCd->Current_sector, &Cd.Fpos);
-        func_8008CC78(CdSyncCallback);
+        framesToTimecode(pCd->Current_sector, &Cd.Fpos);
+        setDsCommandHook(CdSyncCallback);
 
         while (dsCQEnqueue(DslPause, NULL, NULL, -1) == 0);
         while (dsCQEnqueue(DslSetmode, &cdmode, NULL, -1) == 0);
         while (dsCQEnqueue(DslSeekL, &Cd.Fpos.minute, NULL, -1) == 0);
 
-        func_8008CC8C(cdReadCallback);
+        setDsEventHook(cdReadCallback);
 
         while (dsCQEnqueue(DslReadN, &Cd.Fpos.minute, NULL, -1) == 0);
 
@@ -219,7 +219,7 @@ retry:
                     pCd->First_flg = 1;
                 }
 
-                i = (SHORT)func_80085BE4((UCHAR*)(pCd->Buff_adr + pCd->Write_ctr * SECTOR_SIZE), pCd->Ring_size[pCd->Write_ctr], (SHORT)Vab_id);
+                i = (SHORT)SsVabTransBodyPartly((UCHAR*)(pCd->Buff_adr + pCd->Write_ctr * SECTOR_SIZE), pCd->Ring_size[pCd->Write_ctr], (SHORT)Vab_id);
 
                 if (i == (LONG)Vab_id)
                 {
@@ -269,8 +269,8 @@ retry:
 
 spu_error:
 
-    func_8008CC78(NULL);
-    func_8008CC8C(NULL);
+    setDsCommandHook(NULL);
+    setDsEventHook(NULL);
 
     while (SsVabTransCompleted(SS_IMEDIATE) == 0);
 

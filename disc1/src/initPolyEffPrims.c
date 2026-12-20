@@ -1,6 +1,6 @@
 s32 getTPage(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 getClut(s32 arg0, s32 arg1);
-void func_8008F9CC(void *arg0, s32 arg1);
+void setPrimSemiTrans(void *arg0, s32 arg1);
 extern char D_800A70C8[];
 extern s32 *gPolyEff;
 extern s16 D_800DBB9C;
@@ -45,8 +45,8 @@ extern u8 D_800DBC15;
  * unit quad table. Used by the effect draw and reset routines.
  */
 void initPolyEffPrims(void) {
-    func_8008F9CC(D_800DBBB0, 1);
-    func_8008F9CC(D_800DBBB0 + 0x34, 1);
+    setPrimSemiTrans(D_800DBBB0, 1);
+    setPrimSemiTrans(D_800DBBB0 + 0x34, 1);
     D_800DBBCA = getTPage(2, 0, 0x40, 0xF0);
     D_800DBBBE = getClut(0, 0x1E2);
     D_800DBBFE = getTPage(2, 0, 0x40, 0);

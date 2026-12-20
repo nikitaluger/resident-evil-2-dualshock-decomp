@@ -19,20 +19,20 @@ extern f32 m2c_fbits;
 void func_80031FE4(void); /* matched callee */
 M2C_UNK bgSetMode(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_8003210C(M2C_UNK);                     /* extern */
-M2C_UNK func_80059514();                            /* extern */
-M2C_UNK func_8005B2E4(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK closeBgmAndVabs();                            /* extern */
+M2C_UNK Snd_bgm_fade(M2C_UNK, M2C_UNK);            /* extern */
 extern u8 D_800CFC00;
-extern s8 D_800DFD57;
+extern s8 gBgLoadActive;
 extern s8 gSelectMenuState;
-extern M2C_UNK func_801C2B0C;
+extern M2C_UNK buildSaveSlotIndex;
 
 void func_801C1148(void) {
-    func_8005B2E4(0x1E, 0x18);
-    func_80059514();
-    D_800CFC00 = *((s8 *)((s8 *)&func_801C2B0C + 0x86 + (gSelectMenuState * 0x14)));
+    Snd_bgm_fade(0x1E, 0x18);
+    closeBgmAndVabs();
+    D_800CFC00 = *((s8 *)((s8 *)&buildSaveSlotIndex + 0x86 + (gSelectMenuState * 0x14)));
     bgSetMode(2, 0);
     bgSetMode(1, 0);
-    D_800DFD57 = 0;
+    gBgLoadActive = 0;
     func_8003210C(0);
     func_80031FE4();
 }

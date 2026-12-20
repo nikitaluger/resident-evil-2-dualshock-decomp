@@ -1,12 +1,12 @@
 u32 updateMotionSequence(u8 *arg0, u32 arg1, u32 arg2, u32 arg3);
-extern void *D_800CFE14;
-extern void *D_800CE330;
+extern void *pEnemy;
+extern void *gPlayerEm;
 
 /**
  * Per-frame update of the four motion works: for each work it dispatches on the work mode (0, 1, 11,
  * 14) and the sequence state (0-4), starts or advances the current keyframe through
  * updateMotionSequence, and latches the finished state. The work being processed is published as
- * D_800CE330 for the kan-frame code.
+ * gPlayerEm for the kan-frame code.
  */
 void updateMotionWorks(void) {
     u8 *pWork;
@@ -15,10 +15,10 @@ void updateMotionWorks(void) {
     s32 mode;
     s32 seqState;
 
-    pWork = (u8 *)D_800CFE14;
+    pWork = (u8 *)pEnemy;
     pState = pWork + 6;
     for (slot = 0; slot < 4; slot++) {
-        D_800CE330 = (void *)pWork;
+        gPlayerEm = (void *)pWork;
         mode = *(u8 *)(pState + 2);
         switch (mode) {
         case 0:

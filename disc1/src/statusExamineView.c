@@ -8,14 +8,14 @@ s32 func_80032138();
 u32 func_800692DC();
 s32 CdRead();
 s32 bgSetMode();
-s32 func_8002C1A0();
+s32 setFadeMode();
 s32 TaskSleep();
 s32 stageSoundEffect();
 s32 func_80069538();
 s32 statusItemDisp();
 s32 drawMenuStatusPrims();
-s32 func_80073ED0();
-s32 func_80074014();
+s32 drawStatusWindow();
+s32 initWindowFramePrims();
 s32 drawWindowFrame();
 s32 drawStatusGaugePrims();
 s32 drawItemListPanel();
@@ -30,7 +30,7 @@ extern char D_80011D5C[];
 extern u16 D_80098DF8;
 extern u8 D_80098DFA;
 extern char D_800A7AB8[];
-extern s16 D_800CFBF0;
+extern s16 gTimVramXCursor;
 extern u8 gItemGet;
 extern s32 D_800D5308;
 extern s32 D_800D5314;
@@ -41,7 +41,7 @@ extern s8 gStatusSelFile;
 extern s8 D_800D5C03;
 extern s8 D_800D5C05;
 extern s8 D_800D5C09;
-extern s32 file_moji_load;
+extern s32 fileMojiLoad;
 /**
  * Displays the status-screen examine view for an item or file, loading the needed assets and running
  * the appropriate display loop until exit.
@@ -50,7 +50,7 @@ void statusExamineView(void) {
     u32 fileInfo;
     s16 *primCtl;
     signed char *status;
-    primCtl = &D_800CFBF0;
+    primCtl = &gTimVramXCursor;
     status = &gStatus;
     if ((u8) gItemGet < 0x68U) {
         status[0] = 1;
@@ -61,11 +61,11 @@ void statusExamineView(void) {
         D_800D5314 = (D_80098DFA << 0x10) + D_80098DF8 + (gItemGet * 6);
         D_800D531E = *(D_800A7AB8 + gItemGet);
         CdRead(0xAA, 0x801A0000, 2, D_80011D5C);
-        D_800CFBF0 = 0x817;
+        gTimVramXCursor = 0x817;
         Mapping_tim(0x801A0000);
         initItemIconPrims(1);
-        func_80074014(0);
-        func_8002C1A0(0x200, -0x1800, 7, 1);
+        initWindowFramePrims(0);
+        setFadeMode(0x200, -0x1800, 7, 1);
         do {
             TaskSleep(1);
             drawStatusItemPrim(1);
@@ -74,7 +74,7 @@ void statusExamineView(void) {
             drawEquipSelectionSprites();
             statusDrawEcg(func_80069538());
             drawMenuStatusPrims();
-            func_80073ED0();
+            drawStatusWindow();
             drawWindowFrame(0);
             drawStatusGaugePrims();
         } while (func_8002C350(0) == 0);
@@ -86,11 +86,11 @@ void statusExamineView(void) {
     D_800D5C03 = 0;
     D_800D5C09 = 1;
     D_800D5C05 = 0;
-    func_80031F6C(2, (s32) &file_moji_load);
+    func_80031F6C(2, (s32) &fileMojiLoad);
     do {
         TaskSleep(1);
     } while (func_80032138(2) != 0);
-    primCtl = &D_800CFBF0;
+    primCtl = &gTimVramXCursor;
     *primCtl = 0x917;
     Mapping_tim(0x801A0000);
     *primCtl = 0xA17;
@@ -101,7 +101,7 @@ void statusExamineView(void) {
     status[0] = 1;
     status[1] = 4;
     status[2] = 3;
-    func_8002C1A0(0x200, -0x1800, 7, 1);
+    setFadeMode(0x200, -0x1800, 7, 1);
     do {
         TaskSleep(1);
         drawFilePageNavigation();

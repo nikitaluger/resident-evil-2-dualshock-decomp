@@ -41,7 +41,7 @@ struct tagENEMY_WORK {
     u8 Neck_no;
 };
 
-void func_8001820C(VECTOR *arg0, VECTOR *arg1, SVECTOR *arg2, s32 arg3);
+void calcAimAngles(VECTOR *arg0, VECTOR *arg1, SVECTOR *arg2, s32 arg3);
 void RotMatrix(SVECTOR *arg0, MATRIX *arg1);
 
 /**
@@ -79,7 +79,7 @@ void updateEnemyNeckAimYaw(ENEMY_WORK *pPm, s16 Cdir_y) {
         pEn_p = &pEn_parts[Enemy_neck_no];
         Neck_tgt = *(VECTOR *)pEn_p->Workm.t;
         Dir_sum = Cdir_y + Body_dir_y;
-        func_8001820C((VECTOR *)pOwn_p->Workm.t, &Neck_tgt, &Neck_rot, Dir_sum);
+        calcAimAngles((VECTOR *)pOwn_p->Workm.t, &Neck_tgt, &Neck_rot, Dir_sum);
         if ((pPm->Neck_flg & 2) != 0) {
             Neck_rot.vy = Cdir_y + pOwn_p->Cdir_y + Body_dir_y;
         }

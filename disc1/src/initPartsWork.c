@@ -57,61 +57,66 @@ typedef struct {
     PARTS_W *pSin_parts_ptr;
 } ENEMY_WORK;
 
-extern MATRIX GsIDMATRIX;
+extern MATRIX gIdentityMatrix;
 
+/**
+ * Initializes the per-part work array of an enemy model: sets the super matrix/vector to identity,
+ * points each PARTS_W at its matrices, resets matrices, colour, angle and flags, and loads each part's
+ * position from the KAN table into Pos_* and Old_*.
+ */
 void initPartsWork(ENEMY_WORK *pEm) {
     volatile s32 Rsv[30];
-    u16 *pPos;
-    PARTS_W *pCur;
-    u32 n;
+    u16 *pSrcPos;
+    PARTS_W *pPart;
+    u32 partCount;
 
     (void)Rsv;
 
-    n = pEm->Parts_num;
-    pPos = &((u16 *)pEm->pKan_t_ptr)[4];
-    pCur = pEm->pSin_parts_ptr;
+    partCount = pEm->Parts_num;
+    pSrcPos = &((u16 *)pEm->pKan_t_ptr)[4];
+    pPart = pEm->pSin_parts_ptr;
 
-    pCur->pSuper = (u32 *)&pEm->M;
-    pCur->pOya_parts = (u8 *)&pEm->Be_flg;
+    pPart->pSuper = (u32 *)&pEm->M;
+    pPart->pOya_parts = (u8 *)&pEm->Be_flg;
     *(u32 *)&pEm->Super_vector.vx = 0;
     pEm->Super_vector.vz = 0;
-    pEm->Super_matrix = GsIDMATRIX;
+    pEm->Super_matrix = gIdentityMatrix;
     pEm->pSuper = (u32 *)&pEm->Super_matrix;
 
-    while (n-- > 0) {
-        *(u32 *)&pCur->Workm.m[0][0] = 0x1000;
-        *(u32 *)&pCur->Workm.m[0][2] = 0;
-        *(u32 *)&pCur->Workm.m[1][1] = 0x1000;
-        *(u32 *)&pCur->Workm.m[2][0] = 0;
-        *(u32 *)&pCur->Workm.m[2][2] = 0x1000;
-        pCur->Workm.t[0] = 0;
-        pCur->Workm.t[1] = 0;
-        pCur->Workm.t[2] = 0;
-        *(u32 *)&pCur->M[0][0] = 0x1000;
-        *(u32 *)&pCur->M[0][2] = 0;
-        *(u32 *)&pCur->M[1][1] = 0x1000;
-        *(u32 *)&pCur->M[2][0] = 0;
-        *(u32 *)&pCur->M[2][2] = 0x1000;
-        pCur->Attribute = 0;
-        pCur->Poly_rgb = 0x808080;
-        *(u32 *)&pCur->Cdir_x = 0;
-        pCur->Cdir_z = 0;
-        pCur->Be_flg = 1;
-        *(s16 *)&pCur->Workm.t[0] = 0;
-        pCur->Free[0] = 0;
-        pCur->Free[1] = 0;
-        pCur->Free[2] = 0;
-        pCur->Free[3] = 0;
-        pCur->Free[4] = 0;
-        pCur->Free[5] = 0;
+    while (partCount-- > 0) {
+        *(u32 *)&pPart->Workm.m[0][0] = 0x1000;
+        *(u32 *)&pPart->Workm.m[0][2] = 0;
+        *(u32 *)&pPart->Workm.m[1][1] = 0x1000;
+        *(u32 *)&pPart->Workm.m[2][0] = 0;
+        *(u32 *)&pPart->Workm.m[2][2] = 0x1000;
+        pPart->Workm.t[0] = 0;
+        pPart->Workm.t[1] = 0;
+        pPart->Workm.t[2] = 0;
+        *(u32 *)&pPart->M[0][0] = 0x1000;
+        *(u32 *)&pPart->M[0][2] = 0;
+        *(u32 *)&pPart->M[1][1] = 0x1000;
+        *(u32 *)&pPart->M[2][0] = 0;
+        *(u32 *)&pPart->M[2][2] = 0x1000;
+        pPart->Attribute = 0;
+        pPart->Poly_rgb = 0x808080;
+        *(u32 *)&pPart->Cdir_x = 0;
+        pPart->Cdir_z = 0;
+        pPart->Be_flg = 1;
+        *(s16 *)&pPart->Workm.t[0] = 0;
+        pPart->Free[0] = 0;
+        pPart->Free[1] = 0;
+        pPart->Free[2] = 0;
+        pPart->Free[3] = 0;
+        pPart->Free[4] = 0;
+        pPart->Free[5] = 0;
 
-        pCur->Pos_x = (s32)(s16)pPos[0];
-        pCur->Old_x = (s16)pCur->Pos_x;
-        pCur->Pos_y = (s32)(s16)pPos[1];
-        pCur->Old_y = (s16)pCur->Pos_y;
-        pCur->Pos_z = (s32)(s16)pPos[2];
-        pCur->Old_z = (s16)pCur->Pos_z;
-        pPos += 3;
-        pCur++;
+        pPart->Pos_x = (s32)(s16)pSrcPos[0];
+        pPart->Old_x = (s16)pPart->Pos_x;
+        pPart->Pos_y = (s32)(s16)pSrcPos[1];
+        pPart->Old_y = (s16)pPart->Pos_y;
+        pPart->Pos_z = (s32)(s16)pSrcPos[2];
+        pPart->Old_z = (s16)pPart->Pos_z;
+        pSrcPos += 3;
+        pPart++;
     }
 }

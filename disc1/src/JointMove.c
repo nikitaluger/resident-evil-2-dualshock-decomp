@@ -242,7 +242,7 @@ extern GLOBAL gGame;
     gte_stlvl(out); \
 }
 VOID RotMatrix(SVECTOR* v, MATRIX* m);
-VOID func_8008D070(MATRIX* src, MATRIX* dst);
+VOID orthoNormalizeMatrixZX(MATRIX* src, MATRIX* dst);
 VOID gteLerpMatrixRot(MATRIX* m0, MATRIX* m1, MATRIX* dst, ULONG late);
 /** * Applies one animation frame from a KAN/sequence stream to an enemy's joint parts. * * Unpacks the packed bone rotation data for the current sequence keyframe into * each part, optionally interpolates position/rotation from the previous pose * (Hokan), builds rotation matrices, advances Move_cnt, and returns 1 when the * move reaches its last frame (0 otherwise). */ ULONG JointMove(ULONG Kan_t_ptr, ULONG Seq_t_ptr, ULONG* pSeq_ptr, ULONG Late_flg)
 {
@@ -406,7 +406,7 @@ VOID gteLerpMatrixRot(MATRIX* m0, MATRIX* m1, MATRIX* dst, ULONG late);
         do
         {
             RotMatrix((SVECTOR*)&pP_ptr->Rot_x, (MATRIX*)pP_ptr->M);
-            func_8008D070((MATRIX*)pP_ptr->M, (MATRIX*)pP_ptr->M);
+            orthoNormalizeMatrixZX((MATRIX*)pP_ptr->M, (MATRIX*)pP_ptr->M);
             Parts_cnt--;
             pP_ptr++;
         } while (Parts_cnt != 0);

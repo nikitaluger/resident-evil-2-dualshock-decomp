@@ -17,21 +17,21 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK TaskSleep(M2C_UNK);                     /* extern */
-M2C_UNK func_801C1AFC();                            /* extern */
+M2C_UNK drawSelectMenuModels();                            /* extern */
 M2C_UNK updateMotionWorks();                            /* extern */
 M2C_UNK stepSelectMenuLoadSequence();                            /* extern */
-extern M2C_UNK func_801C3A98;
-extern M2C_UNK func_801C3B50;
+extern M2C_UNK checkMemoryCard;
+extern M2C_UNK checkMemoryCardFormat;
 
 void func_801BFAA8(void) {
-    M2C_FIELD(&func_801C3B50, u8 *, 0x40) = 0U;
-    M2C_FIELD(&func_801C3B50, s8 *, 0x41) = 0;
-    M2C_FIELD(&func_801C3B50, s8 *, 0x42) = 0;
-    M2C_FIELD(&func_801C3B50, s8 *, 0x43) = 0;
+    M2C_FIELD(&checkMemoryCardFormat, u8 *, 0x40) = 0U;
+    M2C_FIELD(&checkMemoryCardFormat, s8 *, 0x41) = 0;
+    M2C_FIELD(&checkMemoryCardFormat, s8 *, 0x42) = 0;
+    M2C_FIELD(&checkMemoryCardFormat, s8 *, 0x43) = 0;
     while (1) {
-        (*(void (**)())((u8 *)&func_801C3A98 + 0xA0 + M2C_FIELD(&func_801C3B50, u8 *, 0x40) * 4))();
+        (*(void (**)())((u8 *)&checkMemoryCard + 0xA0 + M2C_FIELD(&checkMemoryCardFormat, u8 *, 0x40) * 4))();
         updateMotionWorks();
-        func_801C1AFC();
+        drawSelectMenuModels();
         stepSelectMenuLoadSequence();
         TaskSleep(1);
     }

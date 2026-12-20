@@ -81,8 +81,8 @@ extern GLOBAL gGame;
 #define G gGame
 extern CD D_800D5300;
 #define Cd D_800D5300
-extern GAME D_800DF348;
-#define Game D_800DF348
+extern GAME gDoorDemoFlg;
+#define Game gDoorDemoFlg
 extern TILE D_8009DBEC[2];
 #define Pause D_8009DBEC
 extern UCHAR D_800CBC20[];
@@ -161,9 +161,9 @@ extern VOID addPrimToList(ULONG* ot, VOID* prim);
 #define AddPrim addPrimToList
 extern LONG printText(ULONG x, ULONG y, ULONG c, ULONG p, UCHAR* pPtr);
 #define Print14 printText
-extern VOID func_8005CE30(INT Resume);
-#define Snd_bgm_pause func_8005CE30
-#define VSync func_80085EA0
+extern VOID sndBgmPause(INT Resume);
+#define Snd_bgm_pause sndBgmPause
+#define VSync vsyncService
 extern VOID DrawSync(ULONG mode);
 #define DrawSync DrawSync
 extern VOID func_80086084(VOID);
@@ -174,8 +174,8 @@ extern VOID bgSetMode(ULONG mode, ULONG rgb);
 #define Bg_set_mode bgSetMode
 extern VOID func_80032030(ULONG task);
 #define Task_kill func_80032030
-extern VOID func_80059514(VOID);
-#define Snd_sys_init2 func_80059514
+extern VOID closeBgmAndVabs(VOID);
+#define Snd_sys_init2 closeBgmAndVabs
 extern VOID func_8007A280(VOID);
 #define SsEnd func_8007A280
 extern VOID func_8007CBC8(VOID);
@@ -184,22 +184,22 @@ extern VOID func_80059438(VOID);
 #define Snd_sys_init func_80059438
 extern VOID func_8002C610(VOID);
 #define Init_global func_8002C610
-extern VOID func_80031BF0(VOID);
-#define Moji_mode_init func_80031BF0
+extern VOID initMojiMode(VOID);
+#define Moji_mode_init initMojiMode
 extern VOID func_800778F8(VOID);
 #define Trans_pointer_set func_800778F8
 extern VOID func_80031E80(ULONG task, ULONG no);
 #define Task_lexecute func_80031E80
-extern VOID func_80031D8C(VOID);
-#define Scheduler func_80031D8C
+extern VOID updateCdAsyncSlots(VOID);
+#define Scheduler updateCdAsyncSlots
 extern ULONG func_8002C350(ULONG no);
 #define Fade_status func_8002C350
 extern VOID func_8002C2B0(ULONG no, ULONG kido, ULONG rgb, RECT* rect);
 #define Fade_adjust func_8002C2B0
 extern VOID PutDispEnv(DISPENV* disp);
 #define PutDispEnv PutDispEnv
-extern VOID func_800912AC(DR_MODE* p, ULONG a, ULONG b, ULONG tpage, VOID* p2);
-#define SetDrawMode func_800912AC
+extern VOID initDrawModePrim(DR_MODE* p, ULONG a, ULONG b, ULONG tpage, VOID* p2);
+#define SetDrawMode initDrawModePrim
 extern VOID func_800909A0(ULONG* ot);
 #define DrawOTag func_800909A0
 extern VOID func_8003022C(VOID);

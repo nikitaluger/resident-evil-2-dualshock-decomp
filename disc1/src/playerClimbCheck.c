@@ -125,7 +125,7 @@ typedef struct ENEMY_WORK
 extern OBJ_MODEL_WORK gRoomObjects[32];
 extern OBJ_MODEL_WORK* gRoomObjectsEnd;
 extern ULONG gStatusFlags;
-extern ENEMY_WORK* D_800CFE18;
+extern ENEMY_WORK* pEnemy1;
 extern USHORT D_800A262C[32];
 extern SHORT D_800A258C[4];
 extern USHORT D_800A266C[16];
@@ -207,7 +207,7 @@ ULONG playerClimbCheck(ENEMY_WORK* pEm)
 
     if (((Hit & SCA_HIT_CLIMB_BIT) != 0) && (pEm->nFloor < 0x1F) && (Add_pos.vy >= (SHORT)scaCheckFloor(&Add_pos, pEm->Atd[0].At_w, SCA_GROUND(pEm->Sc_id), SCA_GROUND_OM)) && ((Ground_in_flg & GROUND_IN_SOLID) == 0) && (func_800389E8(&Add_pos, pEm) == 0))
     {
-        if ((gStatusFlags & STAT_SUB_PLAYER) && (pEm == D_800CFE18))
+        if ((gStatusFlags & STAT_SUB_PLAYER) && (pEm == pEnemy1))
         {
             pEm->Routine_1 = PL_R1_MV_CLIMB;
         }
@@ -286,7 +286,7 @@ ULONG playerClimbCheck(ENEMY_WORK* pEm)
             goto Fail;
         }
 
-        if ((gStatusFlags & STAT_SUB_PLAYER) && (pEm == D_800CFE18))
+        if ((gStatusFlags & STAT_SUB_PLAYER) && (pEm == pEnemy1))
         {
             pEm->Routine_1 = PL_R1_MV_CLIMB;
         }

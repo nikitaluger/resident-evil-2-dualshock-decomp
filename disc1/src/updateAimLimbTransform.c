@@ -2,7 +2,7 @@ typedef struct { s32 w[8]; } Mat18728;
 typedef struct { s16 vx; s16 vy; s16 vz; s16 pad; } Sv18728;
 typedef struct { s32 vx; s32 vy; s32 vz; s32 pad; } Vec18728;
 extern s32 *D_800CFD90[];
-extern s32 GsIDMATRIX[];
+extern s32 gIdentityMatrix[];
 void RotMatrixYXZ(void *arg0, void *arg1);
 void RotMatrixY(s32 arg0, void *arg1);
 void RotMatrixZ(s32 arg0, void *arg1);
@@ -58,7 +58,7 @@ void updateAimLimbTransform(void *arg0, s32 *arg1, u16 arg2, s32 arg3, s16 arg4,
     CompM((s32 *)((u8 *)&D_800CFD90 - 0x174), (s32 *)((u8 *)pGlobal + 0x18), pMat68);
     CompM(pMat68, (s32 *)((u8 *)pGlobal + 0x578), (s32 *)((u8 *)pGlobal + 0x5A8));
     pGlobal = (s32 *)((u8 *)pGlobal + 0x5A8);
-    mat68 = *(Mat18728 *)GsIDMATRIX;
+    mat68 = *(Mat18728 *)gIdentityMatrix;
     mat68.w[5] = vec1.vx;
     mat68.w[6] = vec1.vy;
     mat68.w[7] = vec1.vz;
@@ -81,7 +81,7 @@ void updateAimLimbTransform(void *arg0, s32 *arg1, u16 arg2, s32 arg3, s16 arg4,
     *(s32 *)((u8 *)arg0 + 0x5C) = (vec3.vx >> 4) + arg1[5];
     *(s32 *)((u8 *)arg0 + 0x60) = (vec3.vy >> 4) + arg1[6];
     *(s32 *)((u8 *)arg0 + 0x64) = (vec3.vz >> 4) + arg1[7];
-    mat10 = *(Mat18728 *)GsIDMATRIX;
+    mat10 = *(Mat18728 *)gIdentityMatrix;
     RotMatrixY(-*(s16 *)((u8 *)arg0 + 0x6A), &mat10);
     *(s32 *)&sv.vx = ((*(s32 *)((u8 *)arg0 + 0x60) - vec1.vy) << 18) | (((*(s32 *)((u8 *)arg0 + 0x5C) - vec1.vx) & 0xFFFF) << 2);
     sv.vz = (*(s32 *)((u8 *)arg0 + 0x64) - vec1.vz) << 2;

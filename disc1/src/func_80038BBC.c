@@ -47,8 +47,8 @@ extern GLOBAL gGame;
 #define G gGame
 extern MAIN2 D_800DFC14;
 #define Main D_800DFC14
-extern MOJI2 D_800E873C;
-#define Moji D_800E873C
+extern MOJI2 gMessFlags;
+#define Moji gMessFlags
 extern PDEMO2 D_800DF3C4;
 #define demo_tbl0 D_800DF3C4
 
@@ -81,8 +81,8 @@ extern UCHAR D_800A2704;
 
 extern int func_80095D30(int);
 #define PadGetState func_80095D30
-extern int func_80095DF0(int, int, int);
-#define PadInfoMode func_80095DF0
+extern int padInfoMode(int, int, int);
+#define PadInfoMode padInfoMode
 extern int func_800960E4(int, UCHAR*, int);
 #define PadSetAct func_800960E4
 extern int func_80096064(int, UCHAR*);

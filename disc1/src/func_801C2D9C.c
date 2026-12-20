@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_801C3DA4(s32);                             /* extern */
-extern void *D_801C431C;
+extern void *gSelectMenuWork;
 
 s32 func_801C2D9C(s32 arg0) {
     s32 ret;
     void *temp_s0;
 
-    temp_s0 = D_801C431C;
+    temp_s0 = gSelectMenuWork;
     if (func_801C3DA4(arg0 * 0x10) != 0) {
         M2C_FIELD(temp_s0, s8 *, 0x1D) = 1;
         return M2C_FIELD(temp_s0, u8 *, 0x1E) != 0;

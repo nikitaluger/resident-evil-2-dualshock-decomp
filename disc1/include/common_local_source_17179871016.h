@@ -26,10 +26,10 @@ typedef int s32_bool;
  * `extern` (for example `s32 D_8001B278;`): then the compiler reads them through $gp, like the game does.
  * With `extern`, it builds the full address instead and the function can't match. */
 
-u8 *func_800872A8(s32 arg0, u8 *arg1);
+u8 *cdIntToBcdPos(s32 arg0, u8 *arg1);
 
-/* func_8007C638 matched byte-identically; it reads a packed byte stream and returns a scaled value. */
-s32 func_8007C638(s32 arg0, s16 arg1);
+/* readSeqDeltaTime matched byte-identically; it reads a packed byte stream and returns a scaled value. */
+s32 readSeqDeltaTime(s32 arg0, s16 arg1);
 
 /* func_80086A90 matched byte-identically: table base dmaChannelHandlers, flags pointer pDmaIrqControl.
  * pDmaIrqControl must point to volatile s32, or reorg moves the flags store into the jump delay slot. */
@@ -51,14 +51,14 @@ u32 func_80084E90(u8 arg0);
 
 extern u16 Room_player_flg[];
 
-/* func_80085EA0: timer/GPU sync helper. D_800ABBDC/D_800ABBE0 are pointers to hw regs. */
-extern volatile s32 *D_800ABBDC;
-extern volatile s32 *D_800ABBE0;
-extern s32 D_800ABBE4;
-extern s32 D_800ABBE8;
-extern volatile s32 D_800ACD00;
-s32 func_80085FE8(s32 arg0, s32 arg1);
-s32 func_80085EA0(s32 arg0);
+/* vsyncService: timer/GPU sync helper. pGpuStatus/pTimer1Counter are pointers to hw regs. */
+extern volatile s32 *pGpuStatus;
+extern volatile s32 *pTimer1Counter;
+extern s32 lastTimer1Value;
+extern s32 lastVsyncCount;
+extern volatile s32 vsyncCount;
+s32 waitForVsync(s32 arg0, s32 arg1);
+s32 vsyncService(s32 arg0);
 
 typedef struct S_func_8004C858_arg0 {
     /* 0x00 */ u8 pad0[0x84];
@@ -268,44 +268,44 @@ s32 get_mode(s32 arg0, s32 arg1, s32 arg2);
    stack-arg pointers. Prelude stsxy3 forms cover only $12-$14 offset triples. */
 #define gte_stsxy3_nclip(p3, p4, p5, p6) __asm__ volatile ("swc2 $12, 0(%0)\n\tswc2 $13, 0(%1)\n\tswc2 $14, 0(%2)\n\tswc2 $8, 0(%3)" :: "r" (p3), "r" (p4), "r" (p5), "r" (p6))
 
-/* func_8002D0E8: flag/SZ0 stores via memory operand so gcc prints swc2 $24/$7, off($sp)
+/* sortTmdGt3Flat: flag/SZ0 stores via memory operand so gcc prints swc2 $24/$7, off($sp)
    directly for a stack temp, instead of the prelude pointer forms which materialize
    &temp in a register (addiu $t5,$sp,4; swc2 $24,0($t5)). Same trusted context-macro
    mechanism as the other gte_* forms above. */
 #define gte_stflg_m(p) __asm__ volatile ("swc2 $24, %0" :: "m" (*(p)) : "memory")
 #define gte_stotz_m(p) __asm__ volatile ("swc2 $7, %0" :: "m" (*(p)) : "memory")
 
-/* func_8002D0E8 pinned locals (target: vecbase $t2, count $a2, tblbase $t4, p0 $a3, p1 $t3, p2 $a1) */
+/* sortTmdGt3Flat pinned locals (target: vecbase $t2, count $a2, tblbase $t4, p0 $a3, p1 $t3, p2 $a1) */
 #define gte_decl_vec_t2(p) register SVECTOR *p asm("$10")
 #define gte_decl_count_a2(p) register s32 p asm("$6")
 #define gte_decl_tbl_t4(p) register u8 *p asm("$12")
 #define gte_decl_p0_a3(p) register SVECTOR *p asm("$7")
 #define gte_decl_p1_t3(p) register SVECTOR *p asm("$11")
 #define gte_decl_p2_a1(p) register SVECTOR *p asm("$5")
-/* func_8002D0E8 mask 0x00FFFFFF materialized in $a0 in two volatile pieces (lui before the
+/* sortTmdGt3Flat mask 0x00FFFFFF materialized in $a0 in two volatile pieces (lui before the
    OT address computation, ori after loading *entry), matching target interleave; a plain
    literal is LICM-hoisted to the preheader by gcc-2.7.2-psx, volatile asm is not moved. */
 #define gte_maskhi_a0(v, dep) ({ register s32 _t asm("$4"); __asm__ volatile ("lui $a0, 0xff" : "=r" (_t) : "r" (dep) : "memory"); (v) = _t; })
-/* func_8002D0E8 SZ0 value pinned to $v0 through clamp/reload/entry computation */
+/* sortTmdGt3Flat SZ0 value pinned to $v0 through clamp/reload/entry computation */
 #define gte_decl_szv_v0(p) register s32 p asm("$2")
 #define gte_masklo_a0(v) ({ register s32 _t asm("$4"); _t = (v); __asm__ volatile ("ori $a0, $a0, 0xffff" : "=r" (_t) : "0" (_t) : "memory"); (v) = _t; })
 
-/* func_8002D0E8 index temporaries: lh into $v0/$v1, then sll/addu into pinned p regs */
+/* sortTmdGt3Flat index temporaries: lh into $v0/$v1, then sll/addu into pinned p regs */
 #define gte_idx_v0(p, a) ({ register s32 _t asm("$2"); _t = (a); (p) = _t; })
 #define gte_idx_v1(p, a) ({ register s32 _t asm("$3"); _t = (a); (p) = _t; })
 
-/* func_8002D0E8 poly copy pinned to $t0 */
+/* sortTmdGt3Flat poly copy pinned to $t0 */
 #define gte_decl_poly_t0(p) register u8 *p asm("$8")
 
-/* func_8002D0E8 idx pinned to $t1 (target lh offsets from $t1 throughout) */
+/* sortTmdGt3Flat idx pinned to $t1 (target lh offsets from $t1 throughout) */
 #define gte_decl_idx_t1(p) register s16 *p asm("$9")
 
-/* func_8002D0E8 OT base: target computes gCbufId address in $a1, its byte<<12 in $v1,
+/* sortTmdGt3Flat OT base: target computes gCbufId address in $a1, its byte<<12 in $v1,
    then addu $t4,$v1,$a1. A plain tblbase expression allocates addr $v1 / byte $v0 instead.
    Pinned-register statement expression (same mechanism as gte_idx_v0/v1 above). */
 #define gte_otbase_a1_v1(dst) ({ register u8 *_a asm("$5"); register s32 _b asm("$3"); _a = gCbufId; _b = _a[0]; _b <<= 12; _a -= 0x23B4; (dst) = (u8 *)((s32)_a + _b); })
 
-/* func_8002D0E8 second index temporary pinned to $v1 (target lh $v1,...; sll $v1) */
+/* sortTmdGt3Flat second index temporary pinned to $v1 (target lh $v1,...; sll $v1) */
 #define gte_decl_i1_v1(p) register s32 p asm("$3")
 
 /* func_8006C6E4: force &D_800D5CCC materialisation into a temp register before +0xD38;
@@ -322,7 +322,7 @@ s32 get_mode(s32 arg0, s32 arg1, s32 arg2);
 /* sortTmdGt3 (SortGT3_neo) pinned registers (target: s $t3, idx $t0, count $t2,
  * vec1 $a2, out $a1, tblbase $t5, p0 $t4, p1/q1 $t1, p2/q2 $a3, q0 $a0) and direct
  * stsxy3/strgb3 stores via memory operands so gcc folds displacements on the pinned
- * base (siblings func_8002D0E8/sortTmdGt4 use the same pinned-decl mechanism). */
+ * base (siblings sortTmdGt3Flat/sortTmdGt4 use the same pinned-decl mechanism). */
 #define gte_decl_s_t3(p) register S_arg0 *p asm("$11")
 #define gte_decl_idx_t0(p) register s16 *p asm("$8")
 #define gte_decl_count_t2(p) register s32 p asm("$10")

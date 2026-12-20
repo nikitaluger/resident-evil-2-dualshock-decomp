@@ -1,4 +1,4 @@
-s32 func_8008B1DC(s32 arg0, s8 *arg1);
+s32 issueCdCommand(s32 arg0, s8 *arg1);
 typedef struct {
     s32 f0;
     u8 pad04[0x40];
@@ -9,14 +9,14 @@ extern s32 cdControlState;
 extern s32 cdMode;
 extern s32 cdPhase;
 extern s32 cdSubPhase;
-extern s32 D_800AD260;
+extern s32 cdCommandBusy;
 extern u8 D_800AD26C;
 extern u8 D_800AD26E;
-extern u8 D_800AD26F;
+extern u8 cdMotorOn;
 extern s32 cdCmdTimeout;
 extern s32 cdWaitTimer;
 extern s32 D_800AD300;
-extern void (*volatile D_800C3F08)(void);
+extern void (*volatile gCdIssueCallback)(void);
 
 /**
  * Advances the CD control state machine, issuing CD commands based on current mode/status flags and
@@ -36,45 +36,45 @@ void updateCdControlState(void) {
             if (D_800AD300 != 0) {
                 s8 *p10 = &param;
                 param = 0;
-                if (D_800AD260 == 0) {
+                if (cdCommandBusy == 0) {
                     cdControlState = 0x20;
-                    func_8008B1DC(0xE, p10);
+                    issueCdCommand(0xE, p10);
                 }
                 D_800AD300 = 0;
             } else {
-                if (D_800AD260 == 0) {
+                if (cdCommandBusy == 0) {
                     cdControlState = 0x20;
-                    func_8008B1DC(1, NULL);
+                    issueCdCommand(1, NULL);
                 }
                 D_800AD300 = 1;
             }
         } else if (cdPhase == 0xD) {
             D_800AD300 = 0;
-            if (D_800AD260 == 0) {
+            if (cdCommandBusy == 0) {
                 cdControlState = 0x20;
-                func_8008B1DC(1, NULL);
+                issueCdCommand(1, NULL);
             }
         } else if (cdPhase == 0xE) {
             if (cdSubPhase == 0x15) {
-                if (D_800AD260 == 0) {
+                if (cdCommandBusy == 0) {
                     cdControlState = 0x20;
-                    func_8008B1DC(1, NULL);
+                    issueCdCommand(1, NULL);
                 }
             } else if (cdSubPhase == 0x16) {
                 cdCmdTimeout += 1;
-                if (D_800AD260 == 0) {
+                if (cdCommandBusy == 0) {
                     cdControlState = 0x20;
-                    func_8008B1DC(1, NULL);
+                    issueCdCommand(1, NULL);
                 }
             } else if (cdSubPhase == 0x17) {
-                if (D_800AD260 == 0) {
+                if (cdCommandBusy == 0) {
                     cdControlState = 0x20;
-                    func_8008B1DC(0x13, NULL);
+                    issueCdCommand(0x13, NULL);
                 }
             } else if (cdSubPhase == 0x18) {
-                if (D_800AD260 == 0) {
+                if (cdCommandBusy == 0) {
                     cdControlState = 0x20;
-                    func_8008B1DC(1, NULL);
+                    issueCdCommand(1, NULL);
                 }
             }
         } else if (cdPhase == 0xF) {
@@ -86,25 +86,25 @@ void updateCdControlState(void) {
             if (D_800AD26C != 0) {
                 cdMode = 1;
                 cdPhase = 0xB;
-            } else if (D_800AD260 == 0) {
+            } else if (cdCommandBusy == 0) {
                 cdControlState = 0x20;
-                func_8008B1DC(1, NULL);
+                issueCdCommand(1, NULL);
             }
         } else if (cdPhase == 0x11) {
             if (D_800AD26E != 0) {
                 cdMode = 1;
                 cdPhase = 0xB;
-            } else if (D_800AD260 == 0) {
+            } else if (cdCommandBusy == 0) {
                 cdControlState = 0x20;
-                func_8008B1DC(1, NULL);
+                issueCdCommand(1, NULL);
             }
         }
     }
-    if ((D_800C3F08 != NULL) && (D_800AD238.f0 != 0)) {
-        D_800C3F08();
+    if ((gCdIssueCallback != NULL) && (D_800AD238.f0 != 0)) {
+        gCdIssueCallback();
     }
-    if ((cdMode == 1) && (D_800AD26F == 0) && (D_800AD260 == 0)) {
+    if ((cdMode == 1) && (cdMotorOn == 0) && (cdCommandBusy == 0)) {
         cdControlState = 0x21;
-        func_8008B1DC(1, NULL);
+        issueCdCommand(1, NULL);
     }
 }

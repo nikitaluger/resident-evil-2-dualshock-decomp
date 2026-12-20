@@ -13,7 +13,7 @@ extern u8 gGame[];
 extern s32 gSystemFlg;
 extern s32 gKeyTrigger;
 extern u8 D_800A9AEC[];
-extern u8 D_800A9B04[];
+extern u8 gMapSprtTbl[];
 extern u8 D_800AAA3E[];
 extern u8 D_800A9414[];
 extern u8 D_800A9418[];
@@ -72,9 +72,9 @@ void updateMapScreenMenu(void) {
                 }
             }
             if (*(u16 *)(pCC + 0x211C) & 0x4000) {
-                temp_a1 = *(D_800A9B04 + *(pBF0 + 0x1A));
+                temp_a1 = *(gMapSprtTbl + *(pBF0 + 0x1A));
                 if ((temp_a1 >= 2) && (Check_event_flg((s32)&D_800D4908, (u32)temp_a1) != 0)) {
-                    *(pBF0 + 0x1A) = *(D_800A9B04 + *(pBF0 + 0x1A));
+                    *(pBF0 + 0x1A) = *(gMapSprtTbl + *(pBF0 + 0x1A));
                 }
             }
             if (temp_s2 != *(pBF0 + 0x1A)) {

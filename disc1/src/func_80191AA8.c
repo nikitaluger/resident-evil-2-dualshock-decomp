@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 
 M2C_UNK CdRead(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
 M2C_UNK Mapping_tim(M2C_UNK);                     /* extern */
-extern s16 D_800CFBF0;
+extern s16 gTimVramXCursor;
 extern M2C_UNK D_80190044;
 
 void func_80191AA8(void) {
     CdRead(0xE5, 0x80132420, 0, &D_80190044);
     CdRead(0xE6, 0x8011A000, 0, "Tmoji BG");
-    D_800CFBF0 = 0x1E08;
+    gTimVramXCursor = 0x1E08;
     Mapping_tim(0x8011A000);
 }

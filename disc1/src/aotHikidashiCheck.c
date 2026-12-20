@@ -69,12 +69,12 @@ typedef struct GAME_PART
 } GAME_PART;
 extern GLOBAL gGame;
 #define G gGame
-extern MOJI_PART D_800E873C;
-#define Moji D_800E873C
+extern MOJI_PART gMessFlags;
+#define Moji gMessFlags
 extern STATUS_PART gStatus;
 #define St gStatus
-extern GAME_PART D_800DF348;
-#define Game D_800DF348
+extern GAME_PART gDoorDemoFlg;
+#define Game gDoorDemoFlg
 extern SCE_AOT* D_800EAD94;
 #define pCAot D_800EAD94
 #define SCE_RET_NONE 0
@@ -103,7 +103,7 @@ LONG findItemSlotById(ULONG id);
 LONG Check_event_flg(ULONG* p, ULONG x);
 VOID stageSoundEffect(ULONG code, VOID* pVec);
 VOID mojiSetMessage(ULONG pos, ULONG attr, ULONG no, ULONG stop);
-VOID func_8002C7AC(USHORT cut);
+VOID cutChange(USHORT cut);
 /**
  * Handles the drawer AOT interaction: checks lock/item state, shows locked/empty messages, or opens
  * the drawer cutscene and arms the drawer front function.
@@ -150,7 +150,7 @@ ULONG aotHikidashiCheck(VOID* pAot)
                 SoundEffect(SE_BANK_ROOM, 0x28, SE_2D, NULL);
                 pItem = (SCE_ITEM_DATA*)&pG->Sce_aot[pDat[1]]->Data;
                 pG->Ob_model[pItem->Om_no].Be_flg |= (OM_ENABLED | OM_FORCE_DRAW);
-                func_8002C7AC(pDat[2]);
+                cutChange(pDat[2]);
                 Game.Stop_bak = G.Stop_flg;
                 G.Stop_flg |= STOP_MASK;
                 G.Status_flg |= STAT_PL_BUSY;

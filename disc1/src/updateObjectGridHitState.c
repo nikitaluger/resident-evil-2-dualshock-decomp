@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 
 s32 Hit_ck_point4(void *arg0, s32 arg1);
 s32 sortTmdGt4(void *arg0, void *arg1, s32 arg2, s32 arg3);
-void func_8002F29C(void *arg0, u32 arg1, u32 arg2);
+void mizuDivAll(void *arg0, u32 arg1, u32 arg2);
 extern u8 D_8009DCA0[][2];
 extern u8 D_8009DCC0[];
 extern u16 D_8009DCD0[];
@@ -117,5 +117,5 @@ void updateObjectGridHitState(void *arg0, s32 arg1) {
         }
         break;
     }
-    func_8002F29C(arg0, Dx, Dz);
+    mizuDivAll(arg0, Dx, Dz);
 }

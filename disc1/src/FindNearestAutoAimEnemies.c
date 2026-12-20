@@ -21,11 +21,11 @@ typedef struct { void *ent[3]; } NEAREST3;
 
 extern NEAREST3 D_80011A38;
 extern u8 gGame[];
-extern u8 D_800CFBF3;
+extern u8 gEnemyNum;
 extern u16 Gat_angle[];
-extern void *pNearEnemy0;
+extern void *gNearEnemies;
 extern void *pNearEnemy1;
-extern void *pNearEnemy2;
+extern void *gNearEnemySlot2;
 extern s16 gNearEnemyDist;
 extern s16 D_800DFADA;
 extern s16 D_800DFADC;
@@ -54,11 +54,11 @@ void FindNearestAutoAimEnemies(ENEMY_WORK *arg0) {
     L1max = 0x7FFFFFFF;
     L2max = 0x7FFFFFFF;
     near = D_80011A38;
-    pNearEnemy0 = NULL;
+    gNearEnemies = NULL;
     pNearEnemy1 = NULL;
-    pNearEnemy2 = NULL;
+    gNearEnemySlot2 = NULL;
     pG = gGame;
-    if (D_800CFBF3 != 0) {
+    if (gEnemyNum != 0) {
         ppEm = (ENEMY_WORK **)(pG + 0x3C34);
         do {
             pAem = *ppEm;
@@ -108,9 +108,9 @@ void FindNearestAutoAimEnemies(ENEMY_WORK *arg0) {
         gNearEnemyDist = (s16)L0max;
         D_800DFADA = (s16)L1max;
         D_800DFADC = (s16)L2max;
-        pNearEnemy0 = near.ent[0];
+        gNearEnemies = near.ent[0];
         pNearEnemy1 = near.ent[1];
-        pNearEnemy2 = near.ent[2];
+        gNearEnemySlot2 = near.ent[2];
 
         if (near.ent[0] != NULL) {
             Gat_angle[0] = getDirectionAngle(arg0->Pos_x, arg0->Pos_z,

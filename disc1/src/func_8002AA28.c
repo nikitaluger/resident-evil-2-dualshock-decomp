@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002AA6C(M2C_UNK);                     /* extern */
+M2C_UNK updateSlideEffect(M2C_UNK);                     /* extern */
 extern s32 gStatusFlags;
 
 void func_8002AA28(void) {
@@ -29,6 +29,6 @@ void func_8002AA28(void) {
     var_a0 = 2;
     if (gStatusFlags & 4) {
 block_3:
-        func_8002AA6C(var_a0);
+        updateSlideEffect(var_a0);
     }
 }

@@ -15,7 +15,7 @@ typedef struct {
 
 extern ESP_WORK gEspSlots[];
 
-void *func_80056A38(signed char, signed char);
+void *sceGetWorkMatrix(signed char, signed char);
 void func_8001D07C(void);
 
 int func_80056930(SCE_TASK *pSce) {
@@ -28,7 +28,7 @@ int func_80056930(SCE_TASK *pSce) {
     pData = pSce->Data;
     Kind = pData[1];
     if (Kind != 6) {
-        pMat = func_80056A38((signed char) Kind, (signed char) pData[2]);
+        pMat = sceGetWorkMatrix((signed char) Kind, (signed char) pData[2]);
         for (i = 0; i < 0x60; i++) {
             pEsp = &gEspSlots[i];
             if (pEsp->pMat == pMat) {

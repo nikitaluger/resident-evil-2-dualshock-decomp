@@ -81,13 +81,13 @@ extern SCHAR Vab_id[16];
 extern ULONG* pVh_tbl[8];
 extern UCHAR Reverb_flg;
 extern SEENTRY D_800D4CA0[24];
-extern REQUEST D_800D4F18[24];
+extern REQUEST gSpuVoiceTable[24];
 #define pEdt_adr pEdt_adr
 #define Vab_id Vab_id
 #define pVh_tbl pVh_tbl
 #define Reverb_flg Reverb_flg
 #define Se_pri D_800D4CA0
-#define Entory D_800D4F18
+#define Entory gSpuVoiceTable
 
 UCHAR sndSePriorityCheck(UCHAR, UCHAR);
 

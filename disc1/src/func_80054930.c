@@ -17,9 +17,9 @@ typedef struct {
 } ROOM;
 
 extern ROOM *pRoom;
-extern unsigned char *D_800CE33C;
+extern unsigned char *pCcutNext;
 
-void func_8002C7AC(u8 arg0);
+void cutChange(u8 arg0);
 
 u32 func_80054930(SCE_TASK *pSce) {
     VCUT *pCcut;
@@ -49,8 +49,8 @@ u32 func_80054930(SCE_TASK *pSce) {
             c = pCcut->Fcut;
         } while (c != 0xFF);
     }
-    if (D_800CE33C[2] == from) {
-        func_8002C7AC(to);
+    if (pCcutNext[2] == from) {
+        cutChange(to);
     }
     pSce->Data += 3;
     return 1;

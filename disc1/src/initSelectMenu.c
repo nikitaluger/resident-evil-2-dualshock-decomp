@@ -91,16 +91,16 @@ typedef struct {
 extern SELECT D_801C3B90;
 extern GLOBAL_FULL gGame;
 extern MAIN_WORK gMainVloop;
-extern SEQCTR D_800D75C0[3];
-extern UCHAR *D_800DFD64;
+extern SEQCTR gBgmChannel[3];
+extern UCHAR *pBgm;
 extern SELECT_EM_SET D_801C2B80[4];
 
 #define Select_wk D_801C3B90
 #define G gGame
 #define Main gMainVloop
-#define Seq_ctr D_800D75C0
+#define Seq_ctr gBgmChannel
 #define Select_pl_init D_801C2B80
-#define pBgm D_800DFD64
+#define pBgm pBgm
 #define SELECT_HEAP_BASE 0x80100000
 #define SELECT_FLG_LOCK_CURSOR0 2
 #define SELECT_FLG_LOCK_CURSOR3 4
@@ -120,7 +120,7 @@ extern SELECT_EM_SET D_801C2B80[4];
 
 void func_800320E0(s32);
 void bgSetMode(s32, s32);
-void func_80059514(void);
+void closeBgmAndVabs(void);
 void Snd_bgm_main_set(void);
 void bgmControl(s32);
 void loadCoreSoundVab(s32, s32);
@@ -131,7 +131,7 @@ void func_801BFDCC(ENEMY_WORK *);
 UCHAR *initSelectPlayerModel(ENEMY_WORK *, UCHAR *, UCHAR, UCHAR);
 void initSelectMenuEntry(ENEMY_WORK *, s32);
 void func_801C16E4(ENEMY_WORK *);
-void func_8002C1A0(s32, s32, s32, s32);
+void setFadeMode(s32, s32, s32, s32);
 
 /**
  * Initializes the Extreme Battle character-select screen: sets up BGM/display, allocates and
@@ -154,7 +154,7 @@ VOID initSelectMenu(VOID)
 
     Select_wk.pHeap = (UCHAR *)SELECT_HEAP_BASE;
     bgSetMode(BG_MODE_CLEAR, 0);
-    func_80059514();
+    closeBgmAndVabs();
 
     pG = &G;
     pFree = pG->pFree_work;
@@ -218,7 +218,7 @@ VOID initSelectMenu(VOID)
         break;
     }
 
-    func_8002C1A0(0x200, -3072, 7, 1);
+    setFadeMode(0x200, -3072, 7, 1);
     bgSetMode(BG_MODE_ROOM, 0);
     pWk->Main_rtn = 1;
 }

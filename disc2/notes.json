@@ -2569,5 +2569,451 @@
   "score_before": 265,
   "score_after": 0,
   "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:248979eacd30d3e1672573f466432b0dd7aecbc6cc3a1733ed402917ab835296:9683ca40d320d3941f565418a49cdd7ab6f57a6295a4fcfb2f4f482396add084"
+ },
+ {
+  "function": "func_8008B010",
+  "text": "Matched from Disc 1 dsCQIssue C; data shift here is -0x44.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797697620.265583,
+  "score_before": 300,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:248979eacd30d3e1672573f466432b0dd7aecbc6cc3a1733ed402917ab835296:3d9b568d859c5a389ccbea5f6b42bc5b2088a831b79c998e86f4becd653d7c1f"
+ },
+ {
+  "function": "func_800906E4",
+  "text": "Matched from Disc 1 MoveImage C; WORK base D_800B2794 maps to D_800B2750.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797697731.2975686,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:248979eacd30d3e1672573f466432b0dd7aecbc6cc3a1733ed402917ab835296:bc4c63141d6bfe3353e66adada6eec5c9e2a8e6ce55df53a92b51d4ed570dfb8"
+ },
+ {
+  "function": "func_8009744C",
+  "text": "SDK port needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797697880.9549341,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:2863c076c572582159f1b35a2300c70bc0a0c86302b99048dbadb1541e097204:039798a8a8d40b64fc8ffde3e479ddfeb8efb9563bb6f1e7e57c95e93793bb11"
+ },
+ {
+  "function": "func_80097C2C",
+  "text": "SDK port needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797697881.1660614,
+  "score_before": 660,
+  "score_after": 660
+ },
+ {
+  "function": "func_8009598C",
+  "text": "SDK port needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797697881.5429583,
+  "score_before": 1280,
+  "score_after": 1280,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:2863c076c572582159f1b35a2300c70bc0a0c86302b99048dbadb1541e097204:1c7123d0244062e671d0faa07a8ee877eaa6282ebaabd936d1f8fd7ef9e5694d"
+ },
+ {
+  "function": "func_800903C4",
+  "text": "SDK port needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797697882.3712194,
+  "score_before": 1250,
+  "score_after": 1250,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:2863c076c572582159f1b35a2300c70bc0a0c86302b99048dbadb1541e097204:42b3008a1a0148f0884e7289ea2306de877db5ec444fea2ff2f4ed8f8f865ce3"
+ },
+ {
+  "function": "func_80092FE4",
+  "text": "SDK port needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797697882.672056,
+  "score_before": 1775,
+  "score_after": 1775
+ },
+ {
+  "function": "func_80079450",
+  "text": "SDK port needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797697883.5449905,
+  "score_before": 1550,
+  "score_after": 1550,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:2863c076c572582159f1b35a2300c70bc0a0c86302b99048dbadb1541e097204:264727c1da399a7fe15de8482909d9ea7f0918da1a7f5db05a954b7d4943cd8d"
+ },
+ {
+  "function": "func_80079714",
+  "text": "SDK port needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797697884.347503,
+  "score_before": 9395,
+  "score_after": 9395
+ },
+ {
+  "function": "func_8007A84C",
+  "text": "SDK port needs follow-up.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797697885.0562649,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:2863c076c572582159f1b35a2300c70bc0a0c86302b99048dbadb1541e097204:d5837082143a08780630afce1326ba0aa819056f9759096f7e8183e2b2a44a4a"
+ },
+ {
+  "function": "func_8009744C",
+  "text": "Inspect mismatch later",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797697912.090624,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:2863c076c572582159f1b35a2300c70bc0a0c86302b99048dbadb1541e097204:039798a8a8d40b64fc8ffde3e479ddfeb8efb9563bb6f1e7e57c95e93793bb11"
+ },
+ {
+  "function": "func_8007A84C",
+  "text": "Inspect mismatch later",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797697912.3608336,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:2863c076c572582159f1b35a2300c70bc0a0c86302b99048dbadb1541e097204:d5837082143a08780630afce1326ba0aa819056f9759096f7e8183e2b2a44a4a"
+ },
+ {
+  "function": "func_8007A84C",
+  "text": "Matched from Disc 1 _SsContDataEntry C; uses reg_use_7a macro (v22).",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797698087.5366054,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:2140d5473051909803fe17ee95d29f43fc8dcfaf5dd1ee7cdbf38ce37d8d389e:d5837082143a08780630afce1326ba0aa819056f9759096f7e8183e2b2a44a4a"
+ },
+ {
+  "function": "func_8001B710",
+  "text": "Ported D1 Em_bin_load C is close (137 insns) but Disc 2 target uses the DISC2 branch (CDEMD1_EMS=470 and cdemd1_pos/sum tables at D_8009B840/D_80099710); adapt that branch next.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797698423.8817387,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:2140d5473051909803fe17ee95d29f43fc8dcfaf5dd1ee7cdbf38ce37d8d389e:169994581104cdfc5b892b4f9cad1b5b510ded3df8d71c3e0e1e557a8911f1c0"
+ },
+ {
+  "function": "func_8001B710",
+  "text": "follow-up",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797698619.6126776,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:2140d5473051909803fe17ee95d29f43fc8dcfaf5dd1ee7cdbf38ce37d8d389e:169994581104cdfc5b892b4f9cad1b5b510ded3df8d71c3e0e1e557a8911f1c0"
+ },
+ {
+  "function": "func_8003640C",
+  "text": "Matched from Disc 1 drawRoomObjectModels C; helper names remapped.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797699041.4361188,
+  "score_before": 300,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:2140d5473051909803fe17ee95d29f43fc8dcfaf5dd1ee7cdbf38ce37d8d389e:563f8411b448d0c4549e59116d2eda6dbf00fd2042bd22a2bc3a1f7f301e073b"
+ },
+ {
+  "function": "func_800634FC",
+  "text": "Matched from Disc 1 updatePlayerDropDown C; table D_800A2608, helpers func_8002959C/func_800152C8.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797699399.806833,
+  "score_before": 600,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:2140d5473051909803fe17ee95d29f43fc8dcfaf5dd1ee7cdbf38ce37d8d389e:3bea83b634fc83e1a8994eaa6cf8a2d711e7132de64806c2eee45ac423fa5756"
+ },
+ {
+  "function": "func_8002BDF4",
+  "text": "Saved best 1365 is close: D2 differences are RDT_BSS_OFS=0x239 and Rect/static D8009DBDC handling; making Rect extern D_8009DBDC fixes those refs but worsens early scheduling (1570). Next inspect target vs best around initial Act/G flags.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797699728.465089,
+  "score_before": 1515,
+  "score_after": 1365,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:2140d5473051909803fe17ee95d29f43fc8dcfaf5dd1ee7cdbf38ce37d8d389e:12b49844b64e8489236516cf7afc2e93dee311eab2782c810b8cdfee36648aae"
+ },
+ {
+  "function": "func_8002C610",
+  "text": "Score 540/close. pG base D_800CC1A0+0x39F0 matches target; remaining diff is the System_flg mask constant scheduling: target has lui a0,0x100 at row 8, then ori a0,0x8d9 later at row ~31; candidate emits ori immediately after lui. Try original bio2-ds exact source structure for Init_global.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797700306.4861963,
+  "score_before": 800,
+  "score_after": 540,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:2140d5473051909803fe17ee95d29f43fc8dcfaf5dd1ee7cdbf38ce37d8d389e:a7f5e0357f50d4929f46f4f905a5e140843b70dca62479e4e609817c0680495b"
+ },
+ {
+  "function": "func_80096404",
+  "text": "Confirmed hand-written asm _padChkVsync in bio2-ds/Bio2/lib/PADMAIN.S; store in jr delay slot is deliberate ASPSX output.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797700703.8428147,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:2140d5473051909803fe17ee95d29f43fc8dcfaf5dd1ee7cdbf38ce37d8d389e:40b3a6b638876099c9b05b1e71ebef520ce315229cd5f8852b24eeac3606cc6c"
+ },
+ {
+  "function": "func_8009744C",
+  "text": "Original progress/best source scores 160/95.7% and matches 37/38 insns. Only mismatch: target puts final addiu sp,sp,0x28 in jr ra delay slot; our compiler emits addiu sp before jr + nop. C variants (single ret, else, inverted guard, ret var) all fail to move sp restore into delay slot. Likely PSY-Q 4.0 compiled SDK _padSetMainMode epilogue.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797701134.0420945,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:2140d5473051909803fe17ee95d29f43fc8dcfaf5dd1ee7cdbf38ce37d8d389e:039798a8a8d40b64fc8ffde3e479ddfeb8efb9563bb6f1e7e57c95e93793bb11"
+ },
+ {
+  "function": "func_80095618",
+  "text": "Matched 6-instruction t6 delay loop via delay_loop_31ffff macro.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797702260.7579982,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:90099e7c78d86fae37a358c97ba135b6311e60f2849161d0a02136a179ee66ef:568cdd08e62aff332e9840047ee1972ce5ade99a1d7348dbc2cfabe0e32db928"
+ },
+ {
+  "function": "func_8009828C",
+  "text": "C source score160, all insns match except final store must sit in jr ra delay slot (candidate emits sw before jr + nop). No noreturn attr in gcc 2.7.2 to suppress epilogue for asm body. Disc1 twin func_800982D4 is an asm set-aside.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797702704.6429734,
+  "score_before": 2000,
+  "score_after": 160,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:bfe98c5f75c8505fbf4175af550b772ff43c4e16a3fe4a25a9e65b9acab8906a:db89cebcf4b2ba667bbe95c86e83f2bbb62eafe2eb88e33b752c7990cf8c96dd"
+ },
+ {
+  "function": "func_8008E6CC",
+  "text": "Matched rotMatrixX with rte_rot_y_head4 + rte_rot_y_rows_t.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797703167.2200975,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:2fdb6d27913a105245516cd320c93c0e0eb9ead96beeb42b8a46e304162e6687:ae3dcf79740da315311bdf5116946d77f61c59db9839943f1c06a764b19ff78e"
+ },
+ {
+  "function": "func_8008E86C",
+  "text": "Matched RotMatrixY using D1 rte_rot_y_head5/rte_rot_y_rows2 macros.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797703211.5190842,
+  "score_before": 1110,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:2fdb6d27913a105245516cd320c93c0e0eb9ead96beeb42b8a46e304162e6687:53f51f7e7522301393505839a2efd8613b02fdc6fc670bd7677f45ded6ab7f60"
+ },
+ {
+  "function": "func_8008EA0C",
+  "text": "Matched RotMatrixZ using D1 macros.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797703260.229298,
+  "score_before": 1110,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:2fdb6d27913a105245516cd320c93c0e0eb9ead96beeb42b8a46e304162e6687:3fbb05f7fe3650886532d639acadd067d131fc2b282cc96799f4919671ce6e61"
+ },
+ {
+  "function": "func_8008E43C",
+  "text": "Matched RotMatrixYXZ using D1 rte_rot484_body macro.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797703356.1175656,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:2fdb6d27913a105245516cd320c93c0e0eb9ead96beeb42b8a46e304162e6687:4d409fc3431ec0f0bf40ecf256187a938ea1911d277031e6c125d3e7b6fd1b7f"
+ },
+ {
+  "function": "func_80097C2C",
+  "text": "Matched with padInitDirect in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.8.1-psx -O2 -G8 -mno-split-addresses (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797703357.322128,
+  "score_before": 660,
+  "score_after": 0,
+  "handoff_inputs": "49cec983bc88503968a1ca0b4fce01be969afd61bd305c1ba5acefaed9740ae4:2fdb6d27913a105245516cd320c93c0e0eb9ead96beeb42b8a46e304162e6687:97cd6b7567f4173fa14956b886f4d56175d09917abaa32e3b8afa8ef94f7b0ed"
+ },
+ {
+  "function": "func_800903C4",
+  "text": "Matched with checkrect_tail4 macro adapted to D2 addresses.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797703818.1711493,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d438f793eed803ac86707bfefe03d9670f2a6edd480e4993599fb625c13f7be1:42b3008a1a0148f0884e7289ea2306de877db5ec444fea2ff2f4ed8f8f865ce3"
+ },
+ {
+  "function": "func_8009744C",
+  "text": "Matched with func_80097494 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1)'s C under its own profile, gcc-2.91.66-psx -Os -G8 -mno-split-addresses (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797703819.0781307,
+  "score_before": 160,
+  "score_after": 0,
+  "handoff_inputs": "20a5c55649824bc1623933bf2848c7343eb49af2ca64fd2e3ed483eb1511a700:d438f793eed803ac86707bfefe03d9670f2a6edd480e4993599fb625c13f7be1:039798a8a8d40b64fc8ffde3e479ddfeb8efb9563bb6f1e7e57c95e93793bb11"
+ },
+ {
+  "function": "func_8008E1AC",
+  "text": "Best 1330/91.8% (163/163 insns) from rte_rot484_body. Target differs in internal register allocation (e.g. target uses t8 for sin at one path, subu t7,t9,t6); needs a RotMatrix-specific variant of rte_rot484_body macro.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797706189.660256,
+  "score_before": 1330,
+  "score_after": 1330,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:d438f793eed803ac86707bfefe03d9670f2a6edd480e4993599fb625c13f7be1:d655336adc4a05c33805992ca8d821fd5c07412b517996410c87f21d49cae9ce"
+ },
+ {
+  "function": "func_80092FE4",
+  "text": "Matched readTmdRecord from Disc 1 C; D_800C401C/4020/4024 and func_80093548.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797706885.5686986,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:20d9353de1b49e41f2ac45939766d29ae340d9c468b25b11936fbc1beb2eae62:efabcd074b48c9ffac58dd54272b7fff55146717c1a6463e875f70ed143ddbd0"
+ },
+ {
+  "function": "func_80079450",
+  "text": "Matched SpuSetKey with D_800AB240 key-on mirror macro.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797707103.8139675,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:ce7485121e08d9f1bdd64bde619ba52cf1caa19ec11668688b68c9cc7b90757b:264727c1da399a7fe15de8482909d9ea7f0918da1a7f5db05a954b7d4943cd8d"
+ },
+ {
+  "function": "func_80079714",
+  "text": "Matched SpuGetVoiceAttr from Disc 1 source; D800AB1D8/AB200/AB270 and func_80079CC4.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797707288.9239728,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:ce7485121e08d9f1bdd64bde619ba52cf1caa19ec11668688b68c9cc7b90757b:87f666b599efbfe9dcb308c47eeb9ab5176d95cdc17e0d5c545eb236ac042f34"
+ },
+ {
+  "function": "func_8009870C",
+  "text": "Score 160; only mismatch is final store in jr ra delay slot vs sw before jr+nop; gcc 2.7.2 cannot reproduce target jr delay slot scheduling. Disc 1 twin func_80098754 is asm set-aside.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797707589.8885176,
+  "score_before": 410,
+  "score_after": 160,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:ce7485121e08d9f1bdd64bde619ba52cf1caa19ec11668688b68c9cc7b90757b:292038a597137b19d8349620b3bc429ebd09ec76d9e63830f16f5f58f005e4a6"
+ },
+ {
+  "function": "func_80190B84",
+  "text": "Matched title overlay state handler; reordered clear before func_800769E0 and restored status OR.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797707986.8166466,
+  "score_before": 830,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:ce7485121e08d9f1bdd64bde619ba52cf1caa19ec11668688b68c9cc7b90757b:72330516490fe2c183fca5e7cbd45aaa572a18fd71f969b1958a4dc50f282da6"
+ },
+ {
+  "function": "func_80191820",
+  "text": "Matched title overlay init; Ex_room_work at D_80196F24.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797708099.4528387,
+  "score_before": 1200,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:ce7485121e08d9f1bdd64bde619ba52cf1caa19ec11668688b68c9cc7b90757b:58e5f99df57ff8efc7e382dc0c482a5f7362b47ff12af79c33f42c2ebc4dfb4a"
+ },
+ {
+  "function": "func_801C1828",
+  "text": "Matched memory card overlay; G base D_800CC1A0, pOt0 D_800CC1E0.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797708472.0570593,
+  "score_before": 600,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:ce7485121e08d9f1bdd64bde619ba52cf1caa19ec11668688b68c9cc7b90757b:2f3cf46e60220916d485b485f6c6ee34af35f230aaa0539f05d9e9c4fd8ff331"
+ },
+ {
+  "function": "func_8009673C",
+  "text": "Best original m2c source score 855: target keeps &D_800C399C in a1 and passes no arg to temp_v0 callback; candidate still materializes count separately. Try original libpad C form and call signature.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797709037.5395086,
+  "score_before": 855,
+  "score_after": 855,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:72a75f1bd0028dd19b49fe955d9c6b8961f240c271d801bc2b53303437d3137c:8b197af3d8868e8f0cdca22aa5bd08081169ccc8481262b78625f19f951961b6"
+ },
+ {
+  "function": "func_80190AA4",
+  "text": "Matched die-demo entity flags routine; flag at 0x801938A4.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797711344.987266,
+  "score_before": 2910,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:72a75f1bd0028dd19b49fe955d9c6b8961f240c271d801bc2b53303437d3137c:f3582599b3b528ca9e8a181f32474856b1cc4da943228ba3a020291143e77030"
+ },
+ {
+  "function": "func_801BFF10",
+  "text": "Matched memory card main loop from D1 source; D2 uses even-Pl_id error with EMESS_8.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797712042.656692,
+  "score_before": 450,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:72a75f1bd0028dd19b49fe955d9c6b8961f240c271d801bc2b53303437d3137c:c8d922ac120d60cfd5ed9db0834bb8785b7f7b5faacbc20cc6e8a93983fe6cf6"
+ },
+ {
+  "function": "func_8001B274",
+  "text": "Matched initEnemyMoveTable using D1 C and force_ptr_from barrier macro.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797717224.786557,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:980a4d3257b27902f43c821165f54f554e8c7b65c5b6e63d4adda3afb718e3f6:8da6a80c4313a39cc3d5808002cf5816e4afca0d95e1e30f24969294a3641a17"
+ },
+ {
+  "function": "func_8009673C",
+  "text": "Best score 160: target places final sw in j delay slot; all other instructions match. Candidate uses pinned a1 pointer and v1 index with pin_ptr_a1/pad97494_decl_v1 macros.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797718384.5363827,
+  "score_before": 195,
+  "score_after": 160,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:64dafaee122619c12767abf07c379e288bd1e23bca59cf300e132857831c3986:8b197af3d8868e8f0cdca22aa5bd08081169ccc8481262b78625f19f951961b6"
+ },
+ {
+  "function": "func_8002C610",
+  "text": "Matched Init_global using single GLOBAL struct layout (status 0x39F0, system 0x398C, save fields, fade).",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797718410.2850528,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:64dafaee122619c12767abf07c379e288bd1e23bca59cf300e132857831c3986:a7f5e0357f50d4929f46f4f905a5e140843b70dca62479e4e609817c0680495b"
+ },
+ {
+  "function": "func_800408E4",
+  "text": "Matched Pl_weapon_chg; D2 uses single CD file formula for non-PLD_0F.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797718503.4060094,
+  "score_before": 2615,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:64dafaee122619c12767abf07c379e288bd1e23bca59cf300e132857831c3986:60ff30609b3a976f647fca7dfc87bdfe94e0af33505c38d89cdbd73200ae592e"
+ },
+ {
+  "function": "func_800689D8",
+  "text": "Matched statusScreenMain; D2 omits Scenario_flg 0xA2 item-47 special case.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797718671.3499382,
+  "score_before": 1655,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:64dafaee122619c12767abf07c379e288bd1e23bca59cf300e132857831c3986:50bf435d8a0dc8082ea5bc6b21906212470866c5b36ae9f5fea404fe755522b6"
+ },
+ {
+  "function": "func_8006845C",
+  "text": "Matched statusInit.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797719266.7229311,
+  "score_before": 19119,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:64dafaee122619c12767abf07c379e288bd1e23bca59cf300e132857831c3986:62dec0e67f5b38349845c5f97ebff67cf24ece6b428543dcfdc46193ddc2c19f"
+ },
+ {
+  "function": "func_80096298",
+  "text": "D1 twin func_800962E0 is asm set-aside; D2 target needs branch-delay store scheduling not achievable with current C/compiler; set aside as SDK.",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797719835.7323565,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:82abe8abdf891667f57be62aede1d16b65c5aac920550ebfb3878269289b6de1:400b62014354a40a08f1b38ba785441dfa2c62e256eafa758764fcc657066e80"
+ },
+ {
+  "function": "func_8019009C",
+  "text": "Triage: this tracked function row was missing from Disc 2 even though its bytes were present in asm/nonmatchings/ovl_diedemo and Disc 1 has the matched twin. Added row (64 bytes, rom 0xF10AC), matched via Disc 1 twin adjusted to Disc 2 TaskSleep (func_80031FB0).",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797723463.5734832,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "ce65cf593e7adf790007e168c2a786f1200c3d7ff21a3186680bd6a3f4174260:82abe8abdf891667f57be62aede1d16b65c5aac920550ebfb3878269289b6de1:b5b5f7e083897cf5777bc7a9dda75f95acf2f27937fad48833b2b1678f38b09a"
+ },
+ {
+  "function": "func_801900DC",
+  "text": "Triage: this tracked function row was missing from Disc 2 even though its bytes were present in asm/nonmatchings/ovl_diedemo and Disc 1 has the matched twin. Added row (60 bytes, rom 0xF10EC); matched via local match library (Disc 1 D_801936BC+0x18 = Disc 2 func_801936D4).",
+  "by": "manual-f30603d44ffb484e",
+  "created_at": 1797723463.5827663,
+  "score_before": 0,
+  "score_after": 0
  }
 ]

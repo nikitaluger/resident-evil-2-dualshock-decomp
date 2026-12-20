@@ -112,21 +112,21 @@ extern ULONG gKeyTrigger;
 #define FADE_BLEND_SUB 2
 #define FADE_MASK_RGB 7
 #define FADE_ATTR(slot, blend) (((blend) << 8) | (slot))
-#define FadeSet(slot, blend, add, mask, pri) func_8002C1A0(FADE_ATTR((slot), (blend)), (add), (mask), (pri))
+#define FadeSet(slot, blend, add, mask, pri) setFadeMode(FADE_ATTR((slot), (blend)), (add), (mask), (pri))
 #define RGB(r, g, b) (((r) << 16) | ((g) << 8) | (b))
 #define FadeAdjust(slot, level, r, g, b, rect) func_8002C2B0((slot), (level), RGB((r), (g), (b)), (rect))
 #define SoundEffect(a, b, c, d) stageSoundEffect(((a) * 0x1000000UL) + ((b) * 0x10000UL) + ((c) * 0x100UL), 0)
 #define Pad_vib_set0(a, b) padVibSet0((a), (b))
 #define Pad_vib_set1(a, b, c) padVibSet1((a), (b), (c))
 #define Pad_vib_fade_set(a, b, c, d) padVibFadeSet((a), (b), (c), (d))
-#define Title_logo_disp(a, b, c) func_80195160((a), (b), (c))
+#define Title_logo_disp(a, b, c) drawTitleLogoPrim((a), (b), (c))
 #define Moji_spy_disp() drawTitleSelectSprites()
 #define Title_disp_flicker() updateTitleMenuBlink()
 #define Title_bg_reload() func_80191B10()
 #define Task_sleep(x) TaskSleep((x))
 #define Fade_status(slot) func_8002C350((slot))
 
-void func_8002C1A0(s32, s32, s32, s32);
+void setFadeMode(s32, s32, s32, s32);
 s32 func_8002C2B0(s32, s32, s32, s32);
 s32 func_8002C350(s32);
 void TaskSleep(s32);
@@ -135,7 +135,7 @@ void padVibSet1(s32, s32, s32);
 void padVibFadeSet(s32, s32, s32, s32);
 void loadCoreSoundVab(s32, s32);
 void stageSoundEffect(s32, s32);
-void func_80195160(ULONG, ULONG, LONG);
+void drawTitleLogoPrim(ULONG, ULONG, LONG);
 void drawTitleSelectSprites(void);
 void updateTitleMenuBlink(void);
 void func_80191B10(void);

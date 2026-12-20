@@ -19,11 +19,11 @@ extern f32 m2c_fbits;
 M2C_UNK func_80095444();                            /* extern */
 M2C_UNK func_800957A4();                            /* extern */
 M2C_UNK func_800957B4();                            /* extern */
-M2C_UNK func_80095834(M2C_UNK);                     /* extern */
+M2C_UNK changeClearPad(M2C_UNK);                     /* extern */
 
 void func_800953CC(void) {
     func_800957A4();
     func_80095444();
-    func_80095834(0);
+    changeClearPad(0);
     func_800957B4();
 }

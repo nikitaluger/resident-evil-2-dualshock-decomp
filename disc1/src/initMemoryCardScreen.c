@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void func_80076A28(s32 *, s32); /* matched callee */
 M2C_UNK CdRead(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
 M2C_UNK bgSetMode(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_8002C1A0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK setFadeMode(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_8002C2B0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 s32 func_8002C350(M2C_UNK);                         /* extern */
 M2C_UNK TaskSleep(M2C_UNK);                     /* extern */
@@ -28,7 +28,7 @@ s32 func_801BFD9C(M2C_UNK, M2C_UNK);                /* extern */
 s16 func_801BFE5C(M2C_UNK);                         /* extern */
 extern s32 gSystemFlg;
 extern s8 gMainVloop;
-extern s32 *D_801C431C;
+extern s32 *gSelectMenuWork;
 
 /**
  * Initializes the memory card screen: clears work memory, sets fades and loads the memory card
@@ -39,18 +39,18 @@ void initMemoryCardScreen(s32 arg0) {
     s16 textX;
     s32 *work;
 
-    work = D_801C431C;
-    func_8002C1A0(0x101, 0, 7, 3);
+    work = gSelectMenuWork;
+    setFadeMode(0x101, 0, 7, 3);
     func_8002C2B0(1, 0, 0, 0);
-    func_8002C1A0(0x102, 0, 7, 3);
+    setFadeMode(0x102, 0, 7, 3);
     func_8002C2B0(2, 0, 0, 0);
-    func_8002C1A0(0x103, 0, 7, 1);
+    setFadeMode(0x103, 0, 7, 1);
     func_8002C2B0(3, 0, 0, 0);
     func_80076A28(work, 0x47B);
     gMainVloop = 2;
     CdRead(0xE8, 0x80198000, 0, "MEMORY CARD BG");
     bgSetMode(0, 0);
-    func_8002C1A0(0x200, -0x1800, 7, 1);
+    setFadeMode(0x200, -0x1800, 7, 1);
 loop_1:
     if (func_8002C350(0) == 0) {
         TaskSleep(1);

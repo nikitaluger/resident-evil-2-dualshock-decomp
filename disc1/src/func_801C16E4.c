@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern s8 D_801C4320[];
-extern M2C_UNK func_801C2B0C;
+extern M2C_UNK buildSaveSlotIndex;
 
 void func_801C16E4(void *arg0) {
     void *temp_a1;
@@ -29,7 +29,7 @@ void func_801C16E4(void *arg0) {
     M2C_FIELD(temp_a1, s8 *, 5) = 0;
     M2C_FIELD(temp_a1, s8 *, 6) = 0;
     M2C_FIELD(temp_a1, s8 *, 7) = 0;
-    M2C_FIELD(temp_a1, s16 *, 8) = (s16) (*((M2C_UNK *)((s8 *)&func_801C2B0C + 0x74 + (M2C_FIELD(arg0, u8 *, 4) * 0x14))) + 0x4B0);
-    M2C_FIELD(temp_a1, s16 *, 0xA) = (s16) (*((M2C_UNK *)((s8 *)&func_801C2B0C + 0x78 + (M2C_FIELD(arg0, u8 *, 4) * 0x14))) - 0x3E8);
-    M2C_FIELD(temp_a1, s16 *, 0xC) = (s16) *((M2C_UNK *)((s8 *)&func_801C2B0C + 0x7C + (M2C_FIELD(arg0, u8 *, 4) * 0x14)));
+    M2C_FIELD(temp_a1, s16 *, 8) = (s16) (*((M2C_UNK *)((s8 *)&buildSaveSlotIndex + 0x74 + (M2C_FIELD(arg0, u8 *, 4) * 0x14))) + 0x4B0);
+    M2C_FIELD(temp_a1, s16 *, 0xA) = (s16) (*((M2C_UNK *)((s8 *)&buildSaveSlotIndex + 0x78 + (M2C_FIELD(arg0, u8 *, 4) * 0x14))) - 0x3E8);
+    M2C_FIELD(temp_a1, s16 *, 0xC) = (s16) *((M2C_UNK *)((s8 *)&buildSaveSlotIndex + 0x7C + (M2C_FIELD(arg0, u8 *, 4) * 0x14)));
 }

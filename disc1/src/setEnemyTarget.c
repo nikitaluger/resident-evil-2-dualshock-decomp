@@ -1,5 +1,5 @@
-extern u8 D_800CFBF3;
-extern u8 D_800CFE14[];
+extern u8 gEnemyNum;
+extern u8 pEnemy[];
 
 typedef struct Entity {
     /* 0x000 */ s32 flags;
@@ -44,14 +44,14 @@ void setEnemyTarget(Entity *self) {
     u8 *entTable;
 
     idx = 2;
-    remaining = D_800CFBF3;
+    remaining = gEnemyNum;
     targetCount = 0;
     selectedIdx = 0;
     prevSelectedIdx = 0;
     totalCount = remaining;
     if (remaining == 0)
         goto block_21;
-    candidate = *(Entity **)(D_800CFE14 + idx * 4);
+    candidate = *(Entity **)(pEnemy + idx * 4);
     if (!(candidate->flags & 1))
         goto loop_3;
     targetCount = 1;
@@ -60,7 +60,7 @@ loop_3:
     idx++;
     if (remaining == 0)
         goto block_7;
-    candidate = *(Entity **)(D_800CFE14 + idx * 4);
+    candidate = *(Entity **)(pEnemy + idx * 4);
     if (!(candidate->flags & 1))
         goto loop_3;
     targetCount++;
@@ -76,7 +76,7 @@ block_7:
     idx = 2;
 block_9:
     remaining = totalCount;
-    entTable = D_800CFE14;
+    entTable = pEnemy;
     entPtr = (Entity **)(entTable + idx * 4);
 loop_10:
     candidate = *entPtr;
@@ -112,6 +112,6 @@ block_21:
     } else {
         if (currentIdx == selectedIdx && prevSelectedIdx != 0)
             selectedIdx = prevSelectedIdx;
-        self->unk1B4 = *(Entity **)(D_800CFE14 + selectedIdx * 4);
+        self->unk1B4 = *(Entity **)(pEnemy + selectedIdx * 4);
     }
 }

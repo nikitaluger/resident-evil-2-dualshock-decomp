@@ -22,7 +22,7 @@ s32 getTurnDirection(void *, s32, s32, M2C_UNK);
 s32 Rnd();
 M2C_UNK playerClimbCheck(void *);
 extern u8 gPlayerWork[];
-extern void *pNearEnemy0;
+extern void *gNearEnemies;
 extern u16 gNearEnemyDist;
 
 /**
@@ -40,7 +40,7 @@ void updateEnemyPursuitAI(void *em) {
     u16 dist;
     void *nearEnemy;
 
-    nearEnemy = pNearEnemy0;
+    nearEnemy = gNearEnemies;
     nearDist = gNearEnemyDist;
     if (M2C_FIELD(em, s32 *, 0x110) & 1) {
         if (!(M2C_FIELD(em, u16 *, 0x21C) & 0x1000)) {

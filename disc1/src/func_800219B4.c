@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK espSpawn(M2C_UNK, M2C_UNK, M2C_UNK *, void *); /* extern */
 M2C_UNK stageSoundEffect(M2C_UNK, s32 *);              /* extern */
-extern M2C_UNK GsIDMATRIX;
+extern M2C_UNK gIdentityMatrix;
 extern void *gEspCurrent;
 
 void func_800219B4(void) {
@@ -29,7 +29,7 @@ void func_800219B4(void) {
     sp10[1] = (s32) M2C_FIELD(gEspCurrent, s16 *, 0x36);
     sp10[2] = (s32) M2C_FIELD(gEspCurrent, s16 *, 0x38);
     stageSoundEffect(0x03060001, sp10);
-    espSpawn(0x030F1400, 0, &GsIDMATRIX, gEspCurrent + 0x34);
+    espSpawn(0x030F1400, 0, &gIdentityMatrix, gEspCurrent + 0x34);
     pEsp = gEspCurrent;
     M2C_FIELD(pEsp, s8 *, 9) = 0;
     M2C_FIELD(pEsp, s8 *, 8) = 0;

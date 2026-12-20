@@ -11,7 +11,7 @@ extern struct S801C431C {
     u8 pad11E[2];
     void *f120;
     u8 *f124;
-} *D_801C431C;
+} *gSelectMenuWork;
 
 /**
  * Advances select-menu text parsing/typing. Parses control codes from the
@@ -21,7 +21,7 @@ extern struct S801C431C {
 u32 stepSelectMenuText(u32 typeOneChar, u8 *text, u32 *doneFlag) {
     u8 *dst;
     u8 emittedChar;
-    struct S801C431C *menuText = D_801C431C;
+    struct S801C431C *menuText = gSelectMenuWork;
 
     if (*doneFlag != 0) {
         return 0;

@@ -19,10 +19,10 @@ extern f32 m2c_fbits;
 void func_8005990C(s32); /* matched callee */
 void func_8007A42C(void); /* matched callee */
 void func_80081348(void); /* matched callee */
-M2C_UNK func_80059654();                            /* extern */
+M2C_UNK initSoundWork();                            /* extern */
 s32 spuClearReverbWorkArea(M2C_UNK);                         /* extern */
 M2C_UNK initSeqChannels(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_8007EE20(M2C_UNK);                     /* extern */
+M2C_UNK seqSetTempoMode(M2C_UNK);                     /* extern */
 M2C_UNK func_800810CC(s16, s16);                    /* extern */
 M2C_UNK func_80081164(M2C_UNK);                     /* extern */
 M2C_UNK func_80084E90(M2C_UNK);                     /* extern */
@@ -31,10 +31,10 @@ extern s16 D_800D8CE6;
 extern M2C_UNK D_800E8770;
 
 void func_80059438(void) {
-    func_80059654();
+    initSoundWork();
     func_8007A42C();
     initSeqChannels(&D_800E8770, 3, 1);
-    func_8007EE20(1);
+    seqSetTempoMode(1);
     func_80081164(3);
     do {
 

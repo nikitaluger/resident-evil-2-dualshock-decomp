@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800669B0();
+s32 updateScriptedMotion();
 
 void func_80065DD0(void *arg0) {
-    func_800669B0(arg0, M2C_FIELD(arg0, s32 *, 0x190), M2C_FIELD(arg0, s32 *, 0x194));
+    updateScriptedMotion(arg0, M2C_FIELD(arg0, s32 *, 0x190), M2C_FIELD(arg0, s32 *, 0x194));
 }

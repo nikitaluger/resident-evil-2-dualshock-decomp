@@ -15,48 +15,55 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u32 scaCalcRectAxisPushOut(s8 *pEm, s32 R, s8 *pScd);
+u32 scaCalcRectAxisPushOut(ScaCollisionWork *pEm, s32 zRadius, ScaData *pScd);
 
-u32 scaResolveRectAxisCollision(s8 *pEm, s32 R, s8 *pScd) {
-    register s32 Gap_x;
-    register s32 Gap_z;
-    register u32 Side;
-    register s32 Span_x;
-    register s32 Span_z;
-    register s32 Pos;
-    register s32 Dold;
+/**
+ * Resolves an actor's collision box against one SCA rectangle on the X/Z axes.
+ * It measures the gap and the combined span on each axis; if the box is inside
+ * on both axes it hands the push-out to scaCalcRectAxisPushOut. Otherwise it
+ * pushes the actor's X and/or Z position to the near rectangle edge, choosing
+ * the side from the sign of the previous displacement, and returns 1.
+ */
+u32 scaResolveRectAxisCollision(ScaCollisionWork *pEm, s32 zRadius, ScaData *pScd) {
+    register s32 gapX;
+    register s32 gapZ;
+    register u32 side;
+    register s32 spanX;
+    register s32 spanZ;
+    register s32 pos;
+    register s32 delta;
 
-    Gap_x = M2C_FIELD(pEm, s16 *, 0x118) + M2C_FIELD(pEm, u16 *, 0x90) - M2C_FIELD(pScd, s16 *, 0);
-    Gap_z = M2C_FIELD(pEm, s16 *, 0x11A) + M2C_FIELD(pEm, u16 *, 0x92) - M2C_FIELD(pScd, s16 *, 2);
-    Span_x = M2C_FIELD(pEm, u16 *, 0x90) * 2 + M2C_FIELD(pScd, u16 *, 4);
-    Span_z = M2C_FIELD(pEm, u16 *, 0x92) * 2 + M2C_FIELD(pScd, u16 *, 6);
+    gapX = pEm->unk_118 + pEm->unk_90 - pScd->X;
+    gapZ = pEm->unk_11A + pEm->unk_92 - pScd->Z;
+    spanX = pEm->unk_90 * 2 + pScd->W;
+    spanZ = pEm->unk_92 * 2 + pScd->D;
 
-    Side = ((u32)Gap_x >= Span_x) << 1;
-    Side |= (u32)Gap_z >= Span_z;
+    side = ((u32)gapX >= spanX) << 1;
+    side |= (u32)gapZ >= spanZ;
 
-    if (Gap_x == -1 || Gap_x == Span_x + 1) {
-        Side = 2;
+    if (gapX == -1 || gapX == spanX + 1) {
+        side = 2;
     }
 
-    if (Gap_z == -1 || Gap_z == M2C_FIELD(pScd, u16 *, 6) + M2C_FIELD(pEm, u16 *, 0x92) * 2 + 1) {
-        Side = 1;
+    if (gapZ == -1 || gapZ == pScd->D + pEm->unk_92 * 2 + 1) {
+        side = 1;
     }
 
-    if (Side == 0) {
-        return scaCalcRectAxisPushOut(pEm, R, pScd);
+    if (side == 0) {
+        return scaCalcRectAxisPushOut(pEm, zRadius, pScd);
     }
 
-    if (Side & 2) {
-        Dold = M2C_FIELD(pEm, s32 *, 0x84) - M2C_FIELD(pEm, s16 *, 0x118);
-        Span_x = M2C_FIELD(pEm, u16 *, 0x90) + (M2C_FIELD(pScd, u16 *, 4) >> 1) + 1;
-        Pos = M2C_FIELD(pScd, s16 *, 0) + (M2C_FIELD(pScd, u16 *, 4) >> 1);
-        M2C_FIELD(pEm, s32 *, 0x84) = (Dold >= 0) ? Pos - Span_x : Pos + Span_x;
+    if (side & 2) {
+        delta = pEm->unk_84 - pEm->unk_118;
+        spanX = pEm->unk_90 + (pScd->W >> 1) + 1;
+        pos = pScd->X + (pScd->W >> 1);
+        pEm->unk_84 = (delta >= 0) ? pos - spanX : pos + spanX;
     }
-    if (Side & 1) {
-        Dold = M2C_FIELD(pEm, s32 *, 0x8C) - M2C_FIELD(pEm, s16 *, 0x11A);
-        Span_z = M2C_FIELD(pEm, u16 *, 0x92) + (M2C_FIELD(pScd, u16 *, 6) >> 1) + 1;
-        Pos = M2C_FIELD(pScd, s16 *, 2) + (M2C_FIELD(pScd, u16 *, 6) >> 1);
-        M2C_FIELD(pEm, s32 *, 0x8C) = (Dold >= 0) ? Pos - Span_z : Pos + Span_z;
+    if (side & 1) {
+        delta = pEm->unk_8C - pEm->unk_11A;
+        spanZ = pEm->unk_92 + (pScd->D >> 1) + 1;
+        pos = pScd->Z + (pScd->D >> 1);
+        pEm->unk_8C = (delta >= 0) ? pos - spanZ : pos + spanZ;
     }
     return 1;
 }

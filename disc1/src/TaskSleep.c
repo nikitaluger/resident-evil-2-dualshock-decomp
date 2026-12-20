@@ -5,7 +5,7 @@ typedef struct {
     s32 pPc;
 } TASK;
 
-extern void *D_800D7824;
+extern void *gCurCdAsyncSlot;
 extern s32 D_800C3AB8;
 
 void func_80095764(s32 arg0);
@@ -13,7 +13,7 @@ void func_80095764(s32 arg0);
 void TaskSleep(u32 Sleep_counter) {
     TASK *pCt;
 
-    pCt = (TASK *)D_800D7824;
+    pCt = (TASK *)gCurCdAsyncSlot;
     pCt->Tcb_sleep_ctr = (s16)Sleep_counter;
     pCt->Tcb_status = 1;
     task_store_ra(&D_800C3AB8);

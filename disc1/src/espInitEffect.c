@@ -44,7 +44,7 @@ typedef struct {
 } ESP_WORK;
 
 extern ESP_WORK *gEspCurrent;
-extern u8 GsIDMATRIX[];
+extern u8 gIdentityMatrix[];
 s32 espSpawn(s32, s16, u8 *, void *);
 void stageSoundEffect(s32, s32 *);
 
@@ -90,7 +90,7 @@ void espInitEffect(void) {
         /* sound: bank 3, cue 0x1D, 3D mode */
         stageSoundEffect(0x031D0001, pos);
         /* spawn effect id 4, type 9, magnitude 0x1800 at the slot position */
-        espSpawn(0x04091800, gEspCurrent->DirY, GsIDMATRIX, &gEspCurrent->Pos_x);
+        espSpawn(0x04091800, gEspCurrent->DirY, gIdentityMatrix, &gEspCurrent->Pos_x);
         return;
     case 1:
         gEspCurrent->Padd0 = 3;

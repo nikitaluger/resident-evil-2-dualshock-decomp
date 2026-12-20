@@ -149,7 +149,7 @@ typedef struct MWORK
 } MWORK;
 
 extern GLOBAL gGame;
-extern MWORK *D_801C431C;
+extern MWORK *gSelectMenuWork;
 extern UCHAR D_801C3E1C[];
 extern USHORT D_801C4260[];
 extern UCHAR D_801C42F8[];
@@ -160,7 +160,7 @@ extern UCHAR D_801BFA40[];
 extern UCHAR D_801BFA50[];
 
 #define G gGame
-#define pMwork D_801C431C
+#define pMwork gSelectMenuWork
 #define card_mes_data D_801C3E1C
 #define card_mes_ofs D_801C4260
 #define Input_wait_tbl D_801C42F8
@@ -180,23 +180,23 @@ extern UCHAR D_801BFA50[];
 #define Card_poll(port) func_801C2D9C((port))
 #define Card_mess_make(mess, save, cursor) buildResultTextLine((void*)(mess), (ULONG)(save), (UCHAR)(cursor))
 #define Save_push() savePush()
-#define Load_pop() func_801C348C()
+#define Load_pop() applySystemOptions()
 #define Card_write(head, port, name, title, cap) writeMemoryCardFile((void*)(head), (UCHAR)(port), (CHAR*)(name), (CHAR*)(title), (UINT)(cap))
-#define Card_read(head, name, cap, ofs) func_801C382C((s32)(head), (s32)(name), (s32)(cap), (s32)(ofs))
-#define Card_search(port, buf, pat) func_801C394C((s32)(port), (CFILE_INFO*)(buf), (CHAR*)(pat))
-#define Card_check(port) func_801C3A98((port))
-#define Card_format_check(port) func_801C3B50((port))
+#define Card_read(head, name, cap, ofs) readMemoryCardFile((s32)(head), (s32)(name), (s32)(cap), (s32)(ofs))
+#define Card_search(port, buf, pat) readMemoryCardDirectory((s32)(port), (CFILE_INFO*)(buf), (CHAR*)(pat))
+#define Card_check(port) checkMemoryCard((port))
+#define Card_format_check(port) checkMemoryCardFormat((port))
 #define Card_format(port) func_801C3BC4((port))
 #define Get_card_event() func_801C3C1C()
-#define Check_card(fnum) func_801C2B98((UCHAR*)(fnum))
+#define Check_card(fnum) loadSaveSlots((UCHAR*)(fnum))
 #define Flg_ck(p, x) Check_event_flg((ULONG*)(p), (x))
 #define Inventory(i) (G.SaveData.Item_work[(i)])
 #define Search_item_id(id) findItemSlotById((id))
 #define Sort_item() removeInventoryItem()
-#define memcpy16(d, s, n) func_80010778((ULONG*)(d), (ULONG*)(s), (n))
+#define memcpy16(d, s, n) copyMem16((ULONG*)(d), (ULONG*)(s), (n))
 #define strcpy(d, s) biosStrcpy((char*)(d), (char*)(s))
 #define memcpy(d, s, n) __builtin_memcpy((d), (s), (n))
-#define VSync(x) func_80085EA0((x))
+#define VSync(x) vsyncService((x))
 #define Task_sleep(x) TaskSleep((x))
 #define SoundEffect(bank, no, mode, pVec) stageSoundEffect((((bank) << 24) | ((no) << 16) | ((mode) << 8)), (s32)(pVec))
 #define AddPrim(ot, p) addPrimToList((void*)(ot), (void*)(p))
@@ -285,22 +285,22 @@ s32 func_801C2DE8(void);
 s32 func_801C2D9C(s32);
 void buildResultTextLine(void*, ULONG, UCHAR);
 void savePush(void);
-void func_801C348C(void);
+void applySystemOptions(void);
 s32 writeMemoryCardFile(void*, UCHAR, CHAR*, CHAR*, UINT);
-s32 func_801C382C(s32, s32, s32, s32);
-void func_801C394C(s32, CFILE_INFO*, CHAR*);
-s32 func_801C3A98(s32);
-s32 func_801C3B50(s32);
+s32 readMemoryCardFile(s32, s32, s32, s32);
+void readMemoryCardDirectory(s32, CFILE_INFO*, CHAR*);
+s32 checkMemoryCard(s32);
+s32 checkMemoryCardFormat(s32);
 s32 func_801C3BC4(s32);
 s32 func_801C3C1C(void);
-s32 func_801C2B98(UCHAR*);
+s32 loadSaveSlots(UCHAR*);
 s32 findItemSlotById(s32);
 void removeInventoryItem(void);
 ULONG Check_event_flg(ULONG*, ULONG);
-void func_80010778(ULONG*, ULONG*, s32);
+void copyMem16(ULONG*, ULONG*, s32);
 char *biosStrcpy(char*, char*);
 s32 TaskSleep(s32);
-s32 func_80085EA0(s32);
+s32 vsyncService(s32);
 s32 stageSoundEffect(s32, s32);
 void addPrimToList(void*, void*);
 void func_8002C2B0(s32, s32, s32, void*);

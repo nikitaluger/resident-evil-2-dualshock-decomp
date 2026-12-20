@@ -22,7 +22,7 @@ typedef struct {
 } ESP_WORK;
 
 extern ESP_WORK *gEspCurrent;
-extern unsigned char D_800DF349;
+extern unsigned char gPlightFlag;
 
 void stageSoundEffect(int, VECTOR *);
 void updateEspCurrentAnim(void);
@@ -41,7 +41,7 @@ void func_8001E154(void) {
         stageSoundEffect(0x031F0001, &vec);
     } else {
         stageSoundEffect((int) bits, &vec);
-        D_800DF349 = 1;
+        gPlightFlag = 1;
     }
     updateEspCurrentAnim();
 }

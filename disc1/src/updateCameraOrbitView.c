@@ -41,7 +41,7 @@ typedef struct Blk32_t {
     s32 w[8];
 } Blk32_t;
 
-extern S39_Obj *D_800CFE14;
+extern S39_Obj *pEnemy;
 extern Blk32_t GsWSMATRIX;
 extern S39_G2 Dworkext;
 extern s32 D_800DCC00;
@@ -78,7 +78,7 @@ void updateCameraOrbitView(void) {
         angle = (((max - cur) << 11) / max) - 0x400;
     }
 
-    targetPos = (s32 *)(D_800CFE14->m198 + 0x48);
+    targetPos = (s32 *)(pEnemy->m198 + 0x48);
     sinVal = rsin(angle) + 0x1000;
 
     cam = &Dworkext;

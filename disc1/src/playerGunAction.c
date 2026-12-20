@@ -8,7 +8,7 @@ void init_Weapon_at(void *arg0, void *arg1);
 s32 espCall(s32 arg0, s32 arg1, void *arg2, void *arg3);
 u32 updateMotionSequence(u8 *arg0, u32 arg1, u32 arg2, u32 arg3);
 s32 Weapon_at_ck(void *arg0, s32 arg1, void *arg2);
-void Hand_ck(void *arg0, s32 arg1, s16 arg2);
+void checkHandAim(void *arg0, s32 arg1, s16 arg2);
 void Pl_water(void *arg0);
 
 /**
@@ -32,7 +32,7 @@ void playerGunAction(void *arg0, s32 arg1, s32 arg2) {
         *(u8 *)((u8 *)arg0 + 7) = 1;
         *(s32 *)((u8 *)arg0 + 0x14C) = (s32)(motionOfs[(u16)*(u16 *)((u8 *)arg0 + 0x154) >> 0xD] + 0x70000);
         *(u8 *)((u8 *)arg0 + 8) = 1;
-        Hand_ck(arg0, *(s32 *)((u8 *)*(void **)((u8 *)arg0 + 0x198) + 0x9C8), 3);
+        checkHandAim(arg0, *(s32 *)((u8 *)*(void **)((u8 *)arg0 + 0x198) + 0x9C8), 3);
         *(u8 *)((u8 *)arg0 + 8) = savedFlg;
         init_Weapon_at(arg0, (u8 *)attackWeaponTbl + (gunJtgIndex[(u32)*(u32 *)((u8 *)arg0 + 0) >> 0x1D] * 8));
         *(u16 *)((u8 *)arg0 + 0x21C) &= 0xBFFF;

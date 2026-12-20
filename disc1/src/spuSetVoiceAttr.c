@@ -15,7 +15,7 @@ extern union SpuUnion* spuRegs;
 #define _spu_RXX spuRegs
 extern USHORT gSpuVoiceNote[];
 #define _spu_voice_centerNote gSpuVoiceNote
-SHORT func_80079BD0(LONG a0, LONG a1, LONG a2, LONG a3);
+SHORT spuCalcPitch(LONG a0, LONG a1, LONG a2, LONG a3);
 ULONG func_80078FF4(ULONG a0, ULONG a1);
 typedef struct
 {
@@ -99,7 +99,7 @@ void spuSetVoiceAttr(SpuVoiceAttr* attr)
         }
         if (setAll || mask & SPU_VOICE_NOTE)
         {
-            _spu_RXX->raw[regOffset + 2] = func_80079BD0(
+            _spu_RXX->raw[regOffset + 2] = spuCalcPitch(
                 _spu_voice_centerNote[voice] >> 8, _spu_voice_centerNote[voice] & 0xFF,
                 attr->note >> 8, attr->note & 0xFF);
         }

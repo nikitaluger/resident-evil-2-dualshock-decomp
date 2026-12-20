@@ -1,5 +1,5 @@
 extern void *pRoom;
-extern void *D_800CFE14;
+extern void *pEnemy;
 extern s16 gCutNo;
 
 void func_80034918(void) {
@@ -9,7 +9,7 @@ void func_80034918(void) {
     u8 *q;
     s32 add_4;
 
-    q = (u8 *)((*(s32 *)((u8 *)D_800CFE14 + 0x198)) + 0x5A8);
+    q = (u8 *)((*(s32 *)((u8 *)pEnemy + 0x198)) + 0x5A8);
     p = (u8 *)((*(s32 *)((u8 *)pRoom + 0x2C)) + (gCutNo * 0x28));
 
     p[0xF] = 0x80;

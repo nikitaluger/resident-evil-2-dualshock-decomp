@@ -31,18 +31,18 @@ extern u8 D_800AD240;
 extern s32 cdMode;
 extern s32 cdPhase;
 extern s32 cdSubPhase;
-extern s32 D_800AD260;
+extern s32 cdCommandBusy;
 extern s32 cdWaitTimer;
 extern s32 D_800AD27C;
-extern s32 D_800C3F08;
+extern s32 gCdIssueCallback;
 extern s32 cdCommandCallback;
-extern s32 D_800C3F10;
+extern s32 gCdEventHandler;
 
 void func_8008BDD0(void) {
     biosA0Printf(&D_800122F8);
     biosA0Printf(&D_80012318, cdMode, cdPhase, cdSubPhase);
     biosA0Printf(&D_80012334, (s32) cdStatus, (s32) cdStatusDetail, (s32) D_800AD23E, (s32) D_800AD23F, (s32) D_800AD240);
-    biosA0Printf(&D_8001235C, D_800AD260);
+    biosA0Printf(&D_8001235C, cdCommandBusy);
     biosA0Printf(&D_80012374, cdWaitTimer, D_800AD27C);
-    biosA0Printf(&D_8001238C, D_800C3F08, cdCommandCallback, D_800C3F10);
+    biosA0Printf(&D_8001238C, gCdIssueCallback, cdCommandCallback, gCdEventHandler);
 }

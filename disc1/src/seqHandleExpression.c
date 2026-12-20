@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8007C638(s16, s16);                        /* extern */
+s32 readSeqDeltaTime(s16, s16);                        /* extern */
 M2C_UNK func_80083F1C(u8, u8, s32);                 /* extern */
 M2C_UNK svmSetVoiceVolPan(s16, u8, u8, u16, s32);       /* extern */
 extern M2C_UNK gSeqChannels;
@@ -31,5 +31,5 @@ void seqHandleExpression(s16 arg0, s16 arg1, s32 arg2) {
     temp_s3 = temp_s0 + temp_s1;
     func_80083F1C(M2C_FIELD(temp_s0, u8 *, 0x26), M2C_FIELD(temp_s3, u8 *, 0x37), arg2 & 0xFF);
     svmSetVoiceVolPan((s16) (arg0 | (arg1 << 8)), M2C_FIELD(temp_s0, u8 *, 0x26), M2C_FIELD(temp_s3, u8 *, 0x37), M2C_FIELD(((temp_s1 * 2) + temp_s0), u16 *, 0x60), (s32) M2C_FIELD(temp_s3, u8 *, 0x27));
-    M2C_FIELD(temp_s0, s32 *, 0x90) = func_8007C638(arg0, arg1);
+    M2C_FIELD(temp_s0, s32 *, 0x90) = readSeqDeltaTime(arg0, arg1);
 }

@@ -1,4 +1,4 @@
-extern u8 D_800D5BF8;
+extern u8 gEquipNo;
 extern u8 D_800D5BFA;
 extern u8 Inventory[];
 extern u8 *D_800A9E20[];
@@ -8,7 +8,7 @@ s32 func_8006A23C(void) {
     register u8 *tbl_ptr;
     s32 itemIdx;
 
-    tbl_ptr = *(u8 **)((u8 *)D_800A9E20 + Inventory[D_800D5BF8 * 4] * 8);
+    tbl_ptr = *(u8 **)((u8 *)D_800A9E20 + Inventory[gEquipNo * 4] * 8);
     itemIdx = findItemSlotById(tbl_ptr[0]);
     if (D_800D5BFA != 0x11) {
         return itemIdx >= 0;

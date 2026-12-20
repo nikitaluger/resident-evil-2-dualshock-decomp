@@ -2,7 +2,7 @@ extern void *pDoor;
 extern s32 D_800C3A84;
 extern void *D_800CE550;
 extern s32 gSystemFlg[];
-extern s16 D_800CFBF0;
+extern s16 gTimVramXCursor;
 extern s16 D_800D4804;
 extern s16 D_800D4806;
 extern s16 D_800D4808;
@@ -18,7 +18,7 @@ typedef struct { s32 m0; s32 m4; u8 pad8[4]; s32 mC; s32 m10; s32 m14; u8 pad18[
 void func_80015064(void);
 s32 Mapping_tim(s32 arg0);
 s32 Mapping_tmd(s32 arg0, s32 *arg1, s32 arg2, s32 arg3);
-void func_800530EC(u8 *pSce, u32 Evt_no);
+void startSceneEvent(u8 *pSce, u32 Evt_no);
 void setGeomScreen(s32 arg0);
 void setLookAtViewMatrix(void *arg0, void *arg1);
 void bgSetMode(s32 arg0, s32 arg1);
@@ -56,7 +56,7 @@ void initDoorModelResources(void) {
             var_v1 += 1;
         } while ((u32)(gDoorWork.m24 + 0x146) >= (u32)var_v1);
     }
-    D_800CFBF0 = 0x1F15;
+    gTimVramXCursor = 0x1F15;
     var_a0 = *(s32 *)0x801A1004;
     var_a0 += 0x801A1000;
     *(s32 *)0x801A1004 = var_a0;
@@ -95,7 +95,7 @@ void initDoorModelResources(void) {
         var_a1 += 0x174;
     } while (++var_a2 < 0xE);
     D_800D86E8.pScd = (s32 *)0x801A1008;
-    func_800530EC((u8 *)&D_800D86E8, 0);
+    startSceneEvent((u8 *)&D_800D86E8, 0);
     setGeomScreen(0x122);
     setLookAtViewMatrix(&buf.m4, &buf.m10);
     bgSetMode(2, 0);

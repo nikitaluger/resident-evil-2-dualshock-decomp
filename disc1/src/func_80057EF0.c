@@ -15,9 +15,9 @@ typedef struct {
     unsigned char pad[0x4A];
 } FADE;
 
-extern FADE D_800DFC1C[];
+extern FADE gFadeWork[];
 
-void func_8002C1A0(int, short, unsigned char, int);
+void setFadeMode(int, short, unsigned char, int);
 void func_8002C2B0(unsigned char, int, int, RECT *);
 
 int func_80057EF0(SCE_TASK *pSce) {
@@ -36,9 +36,9 @@ int func_80057EF0(SCE_TASK *pSce) {
     Rc.x = 0;
     Rc.y = 0;
     Rc.h = 0xF0;
-    func_8002C1A0((unsigned short) (Idx | (pData[2] << 8)), Add, pData[3], 7);
+    setFadeMode((unsigned short) (Idx | (pData[2] << 8)), Add, pData[3], 7);
     func_8002C2B0(pData[1], 0, 0, &Rc);
-    pFade = &D_800DFC1C[Idx].Kido;
+    pFade = &gFadeWork[Idx].Kido;
     if (Add != 0) {
         if (Add < 1) {
             *pFade = (short) (Add_u - 0x8000);

@@ -1,5 +1,5 @@
 extern u8 *pRoom;
-s32 func_8002C904(s32 *arg0, s16 *arg1);
+s32 Hit_ck_box(s32 *arg0, s16 *arg1);
 
 u8 func_800528E8(s32 check_x, s32 check_z, u32 nfloor) {
     register s16 *A0;
@@ -15,7 +15,7 @@ u8 func_800528E8(s32 check_x, s32 check_z, u32 nfloor) {
     while (D0-- > 0U) {
         A0 -= 6;
         D1 = A0[5];
-        if ((D1 & 0x80) == 0 && nfloor == (D1 & 0x7F) && func_8002C904(Vec, A0) != 0) {
+        if ((D1 & 0x80) == 0 && nfloor == (D1 & 0x7F) && Hit_ck_box(Vec, A0) != 0) {
             return ((u8 *)A0)[8];
         }
     }

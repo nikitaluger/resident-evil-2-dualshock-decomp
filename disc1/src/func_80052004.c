@@ -2,13 +2,13 @@
 extern s32 gStatusFlags;
 extern s32 gStopFlags;
 extern s8 St_type;
-extern s8 D_800DF348;
-extern s32 D_800DF38C;
+extern s8 gDoorDemoFlg;
+extern s32 gStopFlagsBak;
 
 s32 func_80052004(void) {
-    D_800DF348 = 1;
+    gDoorDemoFlg = 1;
     St_type = 0;
-    D_800DF38C = gStopFlags;
+    gStopFlagsBak = gStopFlags;
     gStatusFlags |= 0x8000;
     return 0;
 }

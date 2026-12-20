@@ -33,42 +33,48 @@ void updateCcTextureFrame(void *, void *, unsigned int);
 void buildSpritePrim(void *, void *, unsigned int, unsigned int);
 void addPrimToList(void *, void *);
 
+/**
+ * Draws the active Cc parts: for each of Ccol_no entries it advances the
+ * part's animation frame (parts or texture mode), builds a sprite primitive
+ * at the part's screen position and links it into the current
+ * ordering-table bucket.
+ */
 void Cc_work(void) {
-    CC_PARTS_WORK *pCcp;
+    CC_PARTS_WORK *pPart;
     DR_MOVE *pMove;
     RECT *pRect;
     unsigned int (*pOt)[16];
-    unsigned int i;
-    unsigned int D0;
-    unsigned int D1;
-    unsigned int x;
-    unsigned int y;
-    unsigned char Ctr;
+    unsigned int partIndex;
+    unsigned int bufId;
+    unsigned int partCount;
+    unsigned int screenX;
+    unsigned int screenY;
+    unsigned char ctrl;
 
-    D1 = D_800D6C48.Ccol_no;
-    if (D1 == 0) {
+    partCount = D_800D6C48.Ccol_no;
+    if (partCount == 0) {
         return;
     }
-    D0 = D_800CE230.Cbuf_id;
-    pCcp = D_800D6C48.Cc_parts;
-    pOt = D_800CE230.Ot2 + D0;
-    i = 0;
+    bufId = D_800CE230.Cbuf_id;
+    pPart = D_800D6C48.Cc_parts;
+    pOt = D_800CE230.Ot2 + bufId;
+    partIndex = 0;
     do {
-        pMove = &pCcp->Cc_dr_move[D0];
-        pRect = &pCcp->Cc_dr_rect[D0];
-        Ctr = pCcp->Cc_ctr;
-        if ((Ctr & 0x80) != 0) {
-            updateCcPartsFrame(pCcp, pRect, Ctr & 0x7F);
-            x = 0x130;
-            y = i + 0x1E0;
-            buildSpritePrim(pMove, pRect, x, y);
-        } else if ((Ctr & 0x40) != 0) {
-            updateCcTextureFrame(pCcp, pRect, Ctr & 0xBF);
-            x = pCcp->Cc_pos_x;
-            y = pCcp->Cc_pos_y;
-            buildSpritePrim(pMove, pRect, x, y);
+        pMove = &pPart->Cc_dr_move[bufId];
+        pRect = &pPart->Cc_dr_rect[bufId];
+        ctrl = pPart->Cc_ctr;
+        if ((ctrl & 0x80) != 0) {
+            updateCcPartsFrame(pPart, pRect, ctrl & 0x7F);
+            screenX = 0x130;
+            screenY = partIndex + 0x1E0;
+            buildSpritePrim(pMove, pRect, screenX, screenY);
+        } else if ((ctrl & 0x40) != 0) {
+            updateCcTextureFrame(pPart, pRect, ctrl & 0xBF);
+            screenX = pPart->Cc_pos_x;
+            screenY = pPart->Cc_pos_y;
+            buildSpritePrim(pMove, pRect, screenX, screenY);
         }
         addPrimToList(pOt, pMove);
-        pCcp++;
-    } while (++i < D1);
+        pPart++;
+    } while (++partIndex < partCount);
 }

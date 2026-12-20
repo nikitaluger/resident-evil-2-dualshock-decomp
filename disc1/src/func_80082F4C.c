@@ -1,4 +1,4 @@
-extern u16 D_800ABA40[];
+extern u16 gSvPitchTable[];
 extern u8 D_800DCC32;
 extern u8 D_800DCC40;
 extern u8 D_800DCC41;
@@ -20,7 +20,7 @@ s32 func_80082F4C(void) {
     if (fine >= 0x10) {
         fine = 0xF;
     }
-    pitch = (*(u16 *)(((r * 16 + (u16)fine) << 1) + (u8 *)D_800ABA40));
+    pitch = (*(u16 *)(((r * 16 + (u16)fine) << 1) + (u8 *)gSvPitchTable));
     oct = note / 12 - 5;
     if (oct > 0) {
         pitch <<= oct;

@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800DFC1C;
+extern M2C_UNK gFadeWork;
 
 u32 func_8002C350(s32 arg0) {
-    return (u32) *(s16 *) (&D_800DFC1C + arg0 * 0x13) >> 0x1F;
+    return (u32) *(s16 *) (&gFadeWork + arg0 * 0x13) >> 0x1F;
 }
 
 

@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8007F358(M2C_UNK);                     /* extern */
+M2C_UNK svmResetAllVoices(M2C_UNK);                     /* extern */
 
 void func_80059634(void) {
-    func_8007F358(0);
+    svmResetAllVoices(0);
 }

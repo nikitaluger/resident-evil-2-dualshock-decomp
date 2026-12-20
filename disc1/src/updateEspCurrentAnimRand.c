@@ -1,38 +1,44 @@
 s32 Rnd();
 typedef struct {
     char pad0[2];
-    u8 f02;
+    u8 variantBase;
     char pad03[8];
-    u8 f0B;
+    u8 frameStep;
     char pad0C[6];
-    u16 f12;
-    u16 f14;
-    u16 f16;
-    u16 f18;
+    u16 animId;
+    u16 animFlags;
+    u16 variantCount;
+    u16 prevAnimId;
     char pad1A[5];
-    u8 f1F;
-    u8 f20;
-    u8 f21;
+    u8 frameIndex;
+    u8 spriteId;
+    u8 variantIndex;
     char pad22[8];
-    u16 f2A;
+    u16 flags;
     char pad2C[0x44];
-    u8 *f70;
+    u8 *variantTable;
     s32 pad74;
-    u8 *f78;
+    u8 *frameTable;
 } Obj;
 
-typedef struct { char b[24]; } Copy24;
+typedef struct { u8 b[24]; } EspAnimHeader;
 
 extern Obj *gEspCurrent;
 
+/**
+ * Advances the current ESP effect's animation: saves the frame's animation id,
+ * merges its flag bits into the persistent flags, picks a random variant of the
+ * frame (updating the sprite id from the variant table), advances the frame
+ * index by the frame step and copies the next 24-byte animation header in.
+ */
 void updateEspCurrentAnimRand(void) {
     u8 *entry;
 
-    gEspCurrent->f18 = gEspCurrent->f12;
-    gEspCurrent->f2A |= gEspCurrent->f14;
-    gEspCurrent->f21 = gEspCurrent->f02 + (Rnd() % (gEspCurrent->f16 + 1));
-    entry = gEspCurrent->f70 + gEspCurrent->f21 * 8;
-    gEspCurrent->f20 = entry[2];
-    gEspCurrent->f1F += gEspCurrent->f0B;
-    *(Copy24 *)gEspCurrent = *(Copy24 *)(gEspCurrent->f78 + gEspCurrent->f1F * 24);
+    gEspCurrent->prevAnimId = gEspCurrent->animId;
+    gEspCurrent->flags |= gEspCurrent->animFlags;
+    gEspCurrent->variantIndex = gEspCurrent->variantBase + (Rnd() % (gEspCurrent->variantCount + 1));
+    entry = gEspCurrent->variantTable + gEspCurrent->variantIndex * 8;
+    gEspCurrent->spriteId = entry[2];
+    gEspCurrent->frameIndex += gEspCurrent->frameStep;
+    *(EspAnimHeader *)gEspCurrent = *(EspAnimHeader *)(gEspCurrent->frameTable + gEspCurrent->frameIndex * 24);
 }

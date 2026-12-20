@@ -22,10 +22,10 @@ M2C_UNK func_8009553C();                            /* extern */
 M2C_UNK func_800955F4();                            /* extern */
 M2C_UNK func_800957A4();                            /* extern */
 M2C_UNK func_800957B4();                            /* extern */
-M2C_UNK func_80095834(M2C_UNK);                     /* extern */
+M2C_UNK changeClearPad(M2C_UNK);                     /* extern */
 
 void func_80095378(s32 arg0) {
-    func_80095834(0);
+    changeClearPad(0);
     func_800957A4();
     func_80095434(arg0);
     func_8009553C();

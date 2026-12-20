@@ -5,7 +5,7 @@ struct SV3 {
 };
 extern struct SV3 D_80011A44;
 extern u8 D_800D4874;
-s32 func_80066AFC(u8 *arg0, s32 arg1, s32 arg2);
+s32 updateClimbTurn(u8 *arg0, s32 arg1, s32 arg2);
 void setFlagBit(s32 arg0, u32 arg1);
 
 void func_8006637C(u8 *arg0) {
@@ -23,7 +23,7 @@ void func_8006637C(u8 *arg0) {
     *(s32 *)(arg0 + 0x14C) = sp10.a + 0x70000;
     arg0[6] = 1;
 block_4:
-    if (func_80066AFC(arg0, *(s32 *)(arg0 + 0x180), *(s32 *)(arg0 + 0x184)) & 0xFF) {
+    if (updateClimbTurn(arg0, *(s32 *)(arg0 + 0x180), *(s32 *)(arg0 + 0x184)) & 0xFF) {
         setFlagBit((s32)&D_800D4874, arg0[0x1CB]);
         arg0[5] = 6;
         arg0[6] = 0;

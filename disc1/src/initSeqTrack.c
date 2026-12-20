@@ -10,13 +10,13 @@ struct SeqStruct {
     u32 unk94; unsigned int flags; int v_time_l; int v_time_r; u32 unkA4; s32 unkA8; s32 unkAC;
 };
 extern struct SeqStruct *gSeqChannels[32];
-extern u32 D_800EA228;
+extern u32 gSeqTempo;
 extern char D_80011E44[];
 extern char D_80011E5C[];
 extern void biosA0Printf();
 #define _ss_score gSeqChannels
-#define _SsReadDeltaValue func_8007C638
-#define VBLANK_MINUS D_800EA228
+#define _SsReadDeltaValue readSeqDeltaTime
+#define VBLANK_MINUS gSeqTempo
 /**
  * Initializes a sequence channel's playback state from SEQ header data, including tempo, rhythm, and
  * timing parameters.

@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80079FF8(s16, s16, s16);               /* extern */
+M2C_UNK SsVmSetChanVol(s16, s16, s16);               /* extern */
 
 void func_8007A154(s16 arg0, s16 arg1, s16 arg2) {
-    func_80079FF8(arg0, arg1, arg2);
+    SsVmSetChanVol(arg0, arg1, arg2);
 }

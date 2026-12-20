@@ -1,5 +1,5 @@
-extern u8 D_800D5BF8;
-extern u8 D_800D4A3D[];
+extern u8 gEquipNo;
+extern u8 gItemWork[];
 
 s32 func_80058528(void *arg0) {
     u8 *pData;
@@ -9,8 +9,8 @@ s32 func_80058528(void *arg0) {
 
     pData = *(u8 **)((u8 *)arg0 + 0x1C);
     a1 = 0;
-    if ((D_800D5BF8 & 0x80) == 0) {
-        a1 = D_800D4A3D[D_800D5BF8 * 4];
+    if ((gEquipNo & 0x80) == 0) {
+        a1 = gItemWork[gEquipNo * 4];
     }
     *(u8 * volatile *)((u8 *)arg0 + 0x1C) = (u8 *)(*(u8 * volatile *)((u8 *)arg0 + 0x1C) + 3);
     op = pData[1];

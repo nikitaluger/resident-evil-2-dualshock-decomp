@@ -242,7 +242,7 @@ extern GLOBAL gGame;
     gte_stlvl(out); \
 }
 VOID RotMatrix(SVECTOR* v, MATRIX* m);
-VOID func_8008D070(MATRIX* src, MATRIX* dst);
+VOID orthoNormalizeMatrixZX(MATRIX* src, MATRIX* dst);
 VOID gteLerpMatrixRot(MATRIX* m0, MATRIX* m1, MATRIX* dst, ULONG late);
 #define KAN_XY0(a)          (((a) & 0xFFF) | (((a) & 0xFFF000) << 4))         // KAN_XYn / KAN_Zn: rotation X|Y (one word) and Z of part n of a group of 8 parts in 9 packed words
 #define KAN_XY1(a)          ((((a) & 0xFFF0) >> 4) | ((a) & 0xFFF0000))

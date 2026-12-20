@@ -6,7 +6,7 @@ typedef struct {
 } CdlCmd;
 
 void func_800860E4(s32 arg0, s32 arg1);
-s32 func_80086200(s32 arg0);
+s32 setIntMask(s32 arg0);
 
 extern volatile s32 *gGpuStatusReg;
 extern volatile s32 *gDma2ChcrReg;
@@ -30,7 +30,7 @@ s32 processCdCommandQueue(void) {
     if (*gDma2ChcrReg & 0x01000000) {
         return 1;
     }
-    D_800B2810 = func_80086200(0);
+    D_800B2810 = setIntMask(0);
     if ((gGpuTimeoutQueueA != gGpuTimeoutQueueB) && !(*gDma2ChcrReg & 0x01000000)) {
         statusReg = &D_800B27F4;
         do {
@@ -46,7 +46,7 @@ s32 processCdCommandQueue(void) {
             gGpuTimeoutQueueB = (gGpuTimeoutQueueB + 1) & 0x3F;
         } while ((gGpuTimeoutQueueA != gGpuTimeoutQueueB) && !(*gDma2ChcrReg & 0x01000000));
     }
-    func_80086200(D_800B2810);
+    setIntMask(D_800B2810);
     if ((gGpuTimeoutQueueA == gGpuTimeoutQueueB) && !(*gDma2ChcrReg & 0x01000000) && (D_800B2708[0] != 0) && (D_800B270C != NULL)) {
         volatile s32 *pendingFlag;
 

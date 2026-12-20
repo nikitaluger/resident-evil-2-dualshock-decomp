@@ -140,7 +140,7 @@ extern SCHAR Vab_id[16];
 extern ULONG* pVh_tbl[8];
 extern UCHAR Reverb_flg;
 extern SEENTRY D_800D4CA0[24];
-extern REQUEST D_800D4F18[24];
+extern REQUEST gSpuVoiceTable[24];
 typedef struct { UCHAR pad[0x3A86]; SHORT Cdir_y; } GLOBAL_TAIL;
 extern GLOBAL_TAIL gGame;
 #define GDIR (gGame.Cdir_y)
@@ -150,7 +150,7 @@ extern GLOBAL_TAIL gGame;
 #define pVh_tbl pVh_tbl
 #define Reverb_flg Reverb_flg
 #define Se_pri D_800D4CA0
-#define Entory D_800D4F18
+#define Entory gSpuVoiceTable
 
 #define EspCallMacro(id, move, clut, mag, dir_y, pmat, svec) espCall((((ULONG)(id)) << 24) | (((ULONG)(((clut) << 3) + (move))) << 16) | (ULONG)(mag), dir_y, pmat, svec)
 

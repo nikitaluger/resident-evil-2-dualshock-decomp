@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #endif
 
 void func_801C07F0(void *);
-M2C_UNK func_801C06D4();
+M2C_UNK initSelectPlayerParts();
 extern M2C_UNK func_801C2B90;
-extern M2C_UNK func_801C2B0C;
-extern M2C_UNK func_801C394C;
+extern M2C_UNK buildSaveSlotIndex;
+extern M2C_UNK readMemoryCardDirectory;
 
 /**
  * Initializes one select-menu entry work: clears its sub-work state, seeds its position, size and
@@ -49,18 +49,18 @@ void initSelectMenuEntry(void *pWork, u32 entryNo) {
     M2C_FIELD(pSub, s16 *, 0x5FA) = 0;
     M2C_FIELD(pSub, s16 *, 0x602) = 0x138;
     if (M2C_FIELD(pWork, u8 *, 8) == 1) {
-        func_801C06D4();
+        initSelectPlayerParts();
     }
     if (M2C_FIELD(pWork, u8 *, 8) == 0xE) {
         func_801C07F0(pWork);
     }
     tmp = entryNo * 4;
     tblOfs = (tmp + entryNo) * 4;
-    M2C_FIELD(pWork, s32 *, 0x38) = (s32) *((M2C_UNK *)((s8 *)&func_801C2B0C + 0x74 + tblOfs));
-    M2C_FIELD(pWork, s32 *, 0x3C) = (s32) *((M2C_UNK *)((s8 *)&func_801C2B0C + 0x78 + tblOfs));
-    M2C_FIELD(pWork, s32 *, 0x40) = (s32) *((M2C_UNK *)((s8 *)&func_801C2B0C + 0x7C + tblOfs));
-    M2C_FIELD(pWork, u16 *, 0x74) = *(u16 *)((s8 *)&func_801C2B0C + 0x80 + tblOfs);
-    M2C_FIELD(pWork, u16 *, 0x76) = *(u16 *)((s8 *)&func_801C2B0C + 0x82 + tblOfs);
+    M2C_FIELD(pWork, s32 *, 0x38) = (s32) *((M2C_UNK *)((s8 *)&buildSaveSlotIndex + 0x74 + tblOfs));
+    M2C_FIELD(pWork, s32 *, 0x3C) = (s32) *((M2C_UNK *)((s8 *)&buildSaveSlotIndex + 0x78 + tblOfs));
+    M2C_FIELD(pWork, s32 *, 0x40) = (s32) *((M2C_UNK *)((s8 *)&buildSaveSlotIndex + 0x7C + tblOfs));
+    M2C_FIELD(pWork, u16 *, 0x74) = *(u16 *)((s8 *)&buildSaveSlotIndex + 0x80 + tblOfs);
+    M2C_FIELD(pWork, u16 *, 0x76) = *(u16 *)((s8 *)&buildSaveSlotIndex + 0x82 + tblOfs);
     M2C_FIELD(pWork, u16 *, 0x78) = *(u16 *)((s8 *)&func_801C2B90 + tblOfs);
     M2C_FIELD(pWork, s8 *, 4) = entryNo;
     M2C_FIELD(pWork, s8 *, 5) = 0;
@@ -90,6 +90,6 @@ done3:
     tblOfs2 = entryNo * 2;
 end:
     M2C_FIELD(pWork, s16 *, 0x146) = 0;
-    M2C_FIELD(pWork, u16 *, 0x15E) = *(u16 *)((s8 *)&func_801C394C + 0x124 + tblOfs2);
+    M2C_FIELD(pWork, u16 *, 0x15E) = *(u16 *)((s8 *)&readMemoryCardDirectory + 0x124 + tblOfs2);
     M2C_FIELD(pWork, s32 *, 0x14C) = 0;
 }

@@ -128,8 +128,8 @@ typedef struct ESP_BODY_W
 } ESP_BODY_W;
 extern ULONG* pEspdt[64];
 #define pEspdt pEspdt
-extern ULONG* D_800D4E18[64];
-#define pEspmv D_800D4E18
+extern ULONG* pEspmv[64];
+#define pEspmv pEspmv
 extern ESP_WORK gEspSlots[96];
 #define Esp gEspSlots
 #define EspData(pData) ((ESP_DATA_HDR*)(pData))

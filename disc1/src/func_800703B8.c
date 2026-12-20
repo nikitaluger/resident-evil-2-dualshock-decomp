@@ -69,8 +69,8 @@ extern VOID shiftItemWork(ULONG type);
 #define Shift_item shiftItemWork
 extern VOID statusLoadItemIcon(ULONG set_no, ULONG* data_addr);
 #define Pix_trans statusLoadItemIcon
-extern VOID func_80069C40(ULONG set_no, ULONG id, ULONG* data_addr);
-#define Pix_trans_pl func_80069C40
+extern VOID loadImageTile(ULONG set_no, ULONG id, ULONG* data_addr);
+#define Pix_trans_pl loadImageTile
 extern LONG mojiSetMessage(ULONG Pos_xy, USHORT Attr, ULONG Mess_no, ULONG Stop_data);
 VOID func_800703B8(VOID)
 {

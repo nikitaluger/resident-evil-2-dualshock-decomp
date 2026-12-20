@@ -19,40 +19,46 @@ void DrawSync(s32); /* matched callee */
 s32 OpenTIM(s32); /* matched callee */
 s32 ReadTIM(s32); /* matched callee */
 M2C_UNK LoadImage(void *, s32);                 /* extern */
-extern u8 D_800CFBF0[];
-extern u8 D_800CFBF1;
+extern u8 gTimVramXCursor[];
+extern u8 gTimClutYCursor;
 
+/**
+ * Uploads one TIM image into VRAM using the global X and CLUT-Y cursors: fills the image rectangle
+ * origin from the X cursor (wrapping to the next 256-line page past 1024), loads the image data,
+ * advances the X cursor by the rounded-up width, and when CLUT data is present loads it too and
+ * advances the CLUT Y cursor by its height. Waits for the GPU at the end.
+ */
 void Mapping_tim(s32 arg0) {
-    u8 sp10[0x18];
-    s16 *temp_a1;
-    s16 temp_v0;
-    s16 temp_v0_2;
-    s16 var_v0;
-    s32 var_v1;
-    void *temp_s0;
+    u8 timImage[0x18];
+    s16 *pImageRect;
+    s16 cursorX;
+    s16 imageW;
+    s16 imageX;
+    s32 xSpan;
+    void *pTim;
 
     OpenTIM(arg0);
-    temp_s0 = ReadTIM((s32) sp10);
-    temp_a1 = M2C_FIELD(temp_s0, s16 **, 0xC);
-    temp_v0 = D_800CFBF0[0] << 6;
-    if ((u8) D_800CFBF0[0] >= 0x10U) {
-        var_v0 = temp_v0 - 0x400;
+    pTim = ReadTIM((s32) timImage);
+    pImageRect = M2C_FIELD(pTim, s16 **, 0xC);
+    cursorX = gTimVramXCursor[0] << 6;
+    if ((u8) gTimVramXCursor[0] >= 0x10U) {
+        imageX = cursorX - 0x400;
     } else {
-        var_v0 = temp_v0;
+        imageX = cursorX;
     }
-    M2C_FIELD(temp_a1, s16 *, 0) = var_v0;
-    M2C_FIELD(M2C_FIELD(temp_s0, M2C_UNK **, 0xC), s16 *, 2) = (s16) (((u8) D_800CFBF0[0] >= 0x10U) << 8);
-    LoadImage(M2C_FIELD(temp_s0, M2C_UNK **, 0xC), M2C_FIELD(temp_s0, s32 *, 0x10));
-    temp_v0_2 = M2C_FIELD(M2C_FIELD(temp_s0, M2C_UNK **, 0xC), s16 *, 4);
-    var_v1 = temp_v0_2 + 0x3F;
-    if (var_v1 < 0) {
-        var_v1 = temp_v0_2 + 0x7E;
+    M2C_FIELD(pImageRect, s16 *, 0) = imageX;
+    M2C_FIELD(M2C_FIELD(pTim, M2C_UNK **, 0xC), s16 *, 2) = (s16) (((u8) gTimVramXCursor[0] >= 0x10U) << 8);
+    LoadImage(M2C_FIELD(pTim, M2C_UNK **, 0xC), M2C_FIELD(pTim, s32 *, 0x10));
+    imageW = M2C_FIELD(M2C_FIELD(pTim, M2C_UNK **, 0xC), s16 *, 4);
+    xSpan = imageW + 0x3F;
+    if (xSpan < 0) {
+        xSpan = imageW + 0x7E;
     }
-    D_800CFBF0[0] += var_v1 >> 6;
-    if (M2C_FIELD(temp_s0, s32 *, 8) != 0) {
-        M2C_FIELD(M2C_FIELD(temp_s0, M2C_UNK **, 4), s16 *, 2) = (s16) (D_800CFBF1 + 0x1E0);
-        LoadImage(M2C_FIELD(temp_s0, M2C_UNK **, 4), M2C_FIELD(temp_s0, s32 *, 8));
-        D_800CFBF1 += M2C_FIELD(M2C_FIELD(temp_s0, M2C_UNK **, 4), u8 *, 6);
+    gTimVramXCursor[0] += xSpan >> 6;
+    if (M2C_FIELD(pTim, s32 *, 8) != 0) {
+        M2C_FIELD(M2C_FIELD(pTim, M2C_UNK **, 4), s16 *, 2) = (s16) (gTimClutYCursor + 0x1E0);
+        LoadImage(M2C_FIELD(pTim, M2C_UNK **, 4), M2C_FIELD(pTim, s32 *, 8));
+        gTimClutYCursor += M2C_FIELD(M2C_FIELD(pTim, M2C_UNK **, 4), u8 *, 6);
     }
     DrawSync(0);
 }

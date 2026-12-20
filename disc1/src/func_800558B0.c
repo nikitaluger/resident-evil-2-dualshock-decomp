@@ -21,7 +21,7 @@ typedef struct {
     void *pSuper;
 } WORK;
 
-extern unsigned char GsIDMATRIX;
+extern unsigned char gIdentityMatrix;
 
 int func_800558B0(SCE_TASK *pSce) {
     int Cdir_x;
@@ -38,7 +38,7 @@ int func_800558B0(SCE_TASK *pSce) {
     Wm_x = pEm->wm0;
     Wm_y = pEm->wm1;
     Wm_z = pEm->wm2;
-    pEm->pSuper = (void *) &GsIDMATRIX;
+    pEm->pSuper = (void *) &gIdentityMatrix;
     pEm->Pos_x = Wm_x;
     pEm->Pos_y = Wm_y;
     pEm->Pos_z = Wm_z;

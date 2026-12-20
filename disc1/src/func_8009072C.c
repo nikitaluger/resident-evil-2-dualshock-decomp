@@ -11,7 +11,7 @@ extern s32 D_800B27B0;
 extern s32 D_800B27B4;
 extern s32 D_800B27B8;
 
-void func_8009040C(s32 *arg0, void *arg1);
+void checkRect(s32 *arg0, void *arg1);
 
 typedef struct { s16 x; s16 y; s16 w; s16 h; } RECT;
 
@@ -19,7 +19,7 @@ typedef struct { u8 pad00[0x14]; s32 f14; s32 f18; s32 xy0; s32 xy1; s32 xy2; } 
 extern WORK D_800B2794;
 
 s32 func_8009072C(RECT *rect, s32 arg1, s32 arg2) {
-    func_8009040C(&D_800125D8, rect);
+    checkRect(&D_800125D8, rect);
     if (rect->w == 0) {
         return -1;
     }

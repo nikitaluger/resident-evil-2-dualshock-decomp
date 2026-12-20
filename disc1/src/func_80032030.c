@@ -19,14 +19,14 @@ extern f32 m2c_fbits;
 s32 func_80095754();
 s32 func_800957A4();
 s32 func_800957B4();
-extern char D_800D76A4[];
+extern char gCdAsyncSlots[];
 
 void func_80032030(s32 arg0) {
     s32 temp_a0;
     void *temp_s0;
 
     temp_a0 = arg0 << 7;
-    temp_s0 = temp_a0 + D_800D76A4;
+    temp_s0 = temp_a0 + gCdAsyncSlots;
     if (M2C_FIELD(temp_s0, u16 *, 0) != 0) {
         M2C_FIELD(temp_s0, u16 *, 0) = 0U;
         func_800957A4(temp_a0);

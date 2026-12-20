@@ -1,37 +1,42 @@
-extern s8 D_800D8CC8;
-extern s32 D_800D8CBC;
-extern u8 D_800D7860[];
-extern u32 (*D_800A74C8[])(u8 *arg0);
+extern s8 gSceneTaskMode;
+extern s32 gSceneEvtPtr;
+extern u8 gSceneTasks[];
+extern u32 (*gSceneOpcodeTbl[])(u8 *arg0);
 
+/**
+ * Runs one frame of the scene/event interpreter over tasks 10-13. It switches to the high task pool,
+ * then for each active task executes opcode handlers until the task yields, finishes, or pops a nested
+ * block's return address.
+ */
 void runSceneTasks(void) {
-    s32 Ifel_idx;
-    u32 Op_result;
+    s32 ifelLevel;
+    u32 opResult;
     u8 *pSce;
-    u32 Task_idx;
+    u32 taskIdx;
 
-    D_800D8CC8 = 1;
-    D_800D8CBC = 0x801A1008;
-    for (Task_idx = 10; Task_idx < 0xE; Task_idx++) {
-        pSce = D_800D7860 + Task_idx * 0x174;
+    gSceneTaskMode = 1;
+    gSceneEvtPtr = 0x801A1008;
+    for (taskIdx = 10; taskIdx < 0xE; taskIdx++) {
+        pSce = gSceneTasks + taskIdx * 0x174;
         if (pSce[1] == 0) {
             continue;
         }
         while (1) {
-            Op_result = D_800A74C8[*(u8 *)*(u8 **)(pSce + 0x1C)](pSce);
-            if (Op_result == 1) {
+            opResult = gSceneOpcodeTbl[*(u8 *)*(u8 **)(pSce + 0x1C)](pSce);
+            if (opResult == 1) {
                 continue;
             }
-            if (Op_result == 2) {
+            if (opResult == 2) {
                 break;
             }
             if (((s8 *)(pSce + *(s8 *)(pSce + 2)))[4] < 0) {
                 break;
             }
-            Op_result = (u32)*(u32 **)(pSce + 0x140);
-            *(u32 **)(pSce + 0x140) = (u32 *)(Op_result - 4);
-            Ifel_idx = *(s8 *)(pSce + 2);
+            opResult = (u32)*(u32 **)(pSce + 0x140);
+            *(u32 **)(pSce + 0x140) = (u32 *)(opResult - 4);
+            ifelLevel = *(s8 *)(pSce + 2);
             *(u8 **)(pSce + 0x1C) = (u8 *)**(u32 ***)(pSce + 0x140);
-            ((s8 *)(pSce + Ifel_idx))[4]--;
+            ((s8 *)(pSce + ifelLevel))[4]--;
         }
     }
 }

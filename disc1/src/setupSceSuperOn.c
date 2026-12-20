@@ -60,8 +60,8 @@ typedef struct GLOBAL
 } GLOBAL;
 extern GLOBAL gGame;
 #define G gGame
-extern MATRIX GsIDMATRIX;
-#define GsIDMATRIX GsIDMATRIX
+extern MATRIX gIdentityMatrix;
+#define gIdentityMatrix gIdentityMatrix
 typedef struct SCE_TASK
 {
     UCHAR pad[0x1C];
@@ -112,7 +112,7 @@ ULONG setupSceSuperOn(SCE_TASK* pTask)
     switch (parentKind & ON_KIND_MASK)
     {
     case ON_WORLD:
-        parentMatrix = &GsIDMATRIX;
+        parentMatrix = &gIdentityMatrix;
         break;
     case ON_PL:
         if ((parentPartNo & ON_PARTS) != 0)

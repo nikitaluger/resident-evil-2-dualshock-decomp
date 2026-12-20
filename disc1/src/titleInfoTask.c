@@ -56,14 +56,14 @@ extern UCHAR gTitleWork;
 #define MOVIE_R200_3 5
 
 void func_800320E0(s32 arg0);
-void func_8002C1A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void setFadeMode(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_8002C2B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_8002C350(s32 arg0);
 void TaskSleep(s32 arg0);
 void func_8008FB34(void *arg0);
-void func_8008F9CC(void *arg0, s32 arg1);
+void setPrimSemiTrans(void *arg0, s32 arg1);
 u32 getTPage(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_800912AC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void initDrawModePrim(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void addPrimToList(ULONG *arg0, void *arg1);
 void stageSoundEffect(s32 arg0, s32 arg1);
 void bgSetMode(s32 arg0, s32 arg1);
@@ -71,7 +71,7 @@ void initMovieWork(s32 arg0);
 void func_8003210C(s32 arg0);
 void func_80031FE4(void);
 
-#define FadeSet(slot, blend, add, mask, pri) func_8002C1A0(((blend) << 8) | (slot), (add), (mask), (pri))
+#define FadeSet(slot, blend, add, mask, pri) setFadeMode(((blend) << 8) | (slot), (add), (mask), (pri))
 #define FadeAdjust(slot, level, r, g, b, rect) func_8002C2B0((slot), (level), ((r) << 16) | ((g) << 8) | (b), 0)
 #define Fade_status(slot) func_8002C350((slot))
 #define Task_suspend(level) func_800320E0((level))
@@ -79,9 +79,9 @@ void func_80031FE4(void);
 #define Task_signal(level) func_8003210C((level))
 #define Task_exit() func_80031FE4()
 #define SetTile(p) func_8008FB34((p))
-#define SetSemiTrans(p, s) func_8008F9CC((p), (s))
+#define SetSemiTrans(p, s) setPrimSemiTrans((p), (s))
 #define GetTPage(a, b, c, d) getTPage((a), (b), (c), (d))
-#define SetDrawMode(p, a, b, c, d) func_800912AC((p), (a), (b), (c), 0)
+#define SetDrawMode(p, a, b, c, d) initDrawModePrim((p), (a), (b), (c), 0)
 #define AddPrim(ot, p) addPrimToList((ot), (void *)(p))
 #define SoundEffect(bank, no, flg, ptr) stageSoundEffect(((bank) * 0x1000000UL) + ((no) * 0x10000UL) + ((flg) * 0x100UL), 0)
 #define BgSetMode(mode, a, b, c) bgSetMode((mode), 0)

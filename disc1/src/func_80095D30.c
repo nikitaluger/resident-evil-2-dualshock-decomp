@@ -1,10 +1,10 @@
-extern void *(*D_800C39B0)();
+extern void *(*pPadGetPort)();
 
 u8 func_80095D30(void) {
     u8 *p;
     u8 s;
 
-    p = D_800C39B0();
+    p = pPadGetPort();
     if ((*(u32 *)(p + 0x34) & 0xFFFF0000) ||
         (p != *(u8 **)(p + 0x10) && p[0x38] != 0) ||
         (*(*(u8 **)(p + 0x30)) != 0)) {

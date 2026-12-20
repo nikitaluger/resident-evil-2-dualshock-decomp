@@ -25,8 +25,8 @@ typedef unsigned int u32;
 
 void VectorNormal(s32, s32 *);              /* extern */
 extern u8 D_801C4320[];
-extern u8 func_801C382C[];
-extern u8 func_801C394C[];
+extern u8 readMemoryCardFile[];
+extern u8 readMemoryCardDirectory[];
 
 void func_801C1968(s32 arg0, s32 arg1, u8 *arg2) {
     s32 sp10[3];
@@ -37,8 +37,8 @@ void func_801C1968(s32 arg0, s32 arg1, u8 *arg2) {
 
     temp_s1 = (arg0 * 0x10) + D_801C4320;
     temp_s0 = arg0 << 5;
-    temp_s2 = temp_s0 + &func_801C382C[0xFC];
-    temp_s0_2 = temp_s0 + &func_801C394C[0x5C];
+    temp_s2 = temp_s0 + &readMemoryCardFile[0xFC];
+    temp_s0_2 = temp_s0 + &readMemoryCardDirectory[0x5C];
     VectorNormal(arg1, sp10);
     *(s16 *)(temp_s2 + 0) = (s16)(sp10[0] * -(s32)temp_s1[4]);
     *(s16 *)(temp_s2 + 2) = (s16)(sp10[1] * -(s32)temp_s1[4]);

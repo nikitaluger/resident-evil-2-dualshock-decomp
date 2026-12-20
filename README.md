@@ -49,8 +49,8 @@ counts because it matches, not because a file says so.
 
 | Disc | Matched | Completion | Set aside |
 |------|---------|------------|-----------|
-| Disc 1 | 1,905 / 1,905 | 100% | 98 |
-| Disc 2 | 1,848 / 1,929 | 95.8% | 71 |
+| Disc 1 | 1,906 / 1,906 | 100% | 97 |
+| Disc 2 | 1,906 / 1,906 | 100% | 97 |
 
 Numbers follow the snapshots at the last commit; each disc's own README has
 the detailed counts.

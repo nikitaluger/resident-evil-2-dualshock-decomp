@@ -1,4 +1,4 @@
-extern void *D_800CE330;
+extern void *gPlayerEm;
 
 void func_80028EA4(void *arg0) {
     u16 temp_v1;
@@ -16,7 +16,7 @@ void func_80028EA4(void *arg0) {
             *(s8 *)((u8 *)arg0 + 0x79) = 0x1E;
             *(s16 *)((u8 *)arg0 + 0x3E) = 0;
             *(s32 *)arg0 |= 0x1062;
-            *(u16 *)((u8 *)arg0 + 0x40) = *(u16 *)((u8 *)D_800CE330 + 0x76);
+            *(u16 *)((u8 *)arg0 + 0x40) = *(u16 *)((u8 *)gPlayerEm + 0x76);
             *(s16 *)((u8 *)arg0 + 0x42) = 0x400;
         }
     }

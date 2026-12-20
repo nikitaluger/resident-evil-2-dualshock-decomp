@@ -16,17 +16,17 @@ extern f32 m2c_fbits;
 #endif
 
 s32 spuClearReverbWorkArea();
-s32 func_8007F358();
+s32 svmResetAllVoices();
 s32 func_8007D298();
 s16 SsIsEos(s16 arg0, s32 arg1);
 void SsSeqStop(s16 arg0);
 extern s32 gSystemFlg;
-extern u8 D_800D75C0[];
+extern u8 gBgmChannel[];
 extern u8 D_800DBB70;
 extern u16 D_800DCB9C[];
 extern u8 D_800DF340;
 extern u8 D_800DFADF;
-extern u8 D_800D75C2[];
+extern u8 gBgmSeqId[];
 
 /**
  * Advances BGM fade/stop state machine: ticks per-slot stop timers, fades and stops sequences, then
@@ -41,27 +41,27 @@ void updateBgmFadeState(void) {
     if ((gSystemFlg & 0x2000) == 0) {
         switch (D_800DBB70) {
         case 0:
-            if (D_800D75C0[0] >= 6) {
-                if (--D_800D75C0[0] == 5) {
-                    D_800D75C0[0] = 0;
-                    if (SsIsEos(*(s8 *)(D_800D75C0 + 2), 0) != 0) {
-                        SsSeqStop(*(s8 *)(D_800D75C0 + 2));
+            if (gBgmChannel[0] >= 6) {
+                if (--gBgmChannel[0] == 5) {
+                    gBgmChannel[0] = 0;
+                    if (SsIsEos(*(s8 *)(gBgmChannel + 2), 0) != 0) {
+                        SsSeqStop(*(s8 *)(gBgmChannel + 2));
                     }
                 }
             }
-            if (D_800D75C0[8] >= 6) {
-                if (--D_800D75C0[8] == 5) {
-                    D_800D75C0[8] = 0;
-                    if (SsIsEos(*(s8 *)(D_800D75C0 + 10), 0) != 0) {
-                        SsSeqStop(*(s8 *)(D_800D75C0 + 10));
+            if (gBgmChannel[8] >= 6) {
+                if (--gBgmChannel[8] == 5) {
+                    gBgmChannel[8] = 0;
+                    if (SsIsEos(*(s8 *)(gBgmChannel + 10), 0) != 0) {
+                        SsSeqStop(*(s8 *)(gBgmChannel + 10));
                     }
                 }
             }
-            if (D_800D75C0[16] >= 6) {
-                if (--D_800D75C0[16] == 5) {
-                    D_800D75C0[16] = 0;
-                    if (SsIsEos(*(s8 *)(D_800D75C0 + 18), 0) != 0) {
-                        SsSeqStop(*(s8 *)(D_800D75C0 + 18));
+            if (gBgmChannel[16] >= 6) {
+                if (--gBgmChannel[16] == 5) {
+                    gBgmChannel[16] = 0;
+                    if (SsIsEos(*(s8 *)(gBgmChannel + 18), 0) != 0) {
+                        SsSeqStop(*(s8 *)(gBgmChannel + 18));
                     }
                 }
             }
@@ -75,7 +75,7 @@ void updateBgmFadeState(void) {
             }
             if (D_800DFADF == 1) {
                 cnt = 3;
-                base = D_800D75C2;
+                base = gBgmSeqId;
                 var_s1 = base + 0x18;
                 var_s0 = base + 0x16;
                 do {
@@ -97,7 +97,7 @@ void updateBgmFadeState(void) {
             }
             break;
         case 2:
-            func_8007F358(0);
+            svmResetAllVoices(0);
             while (spuClearReverbWorkArea(3) == -1) {
             }
             D_800DFADF = 0;

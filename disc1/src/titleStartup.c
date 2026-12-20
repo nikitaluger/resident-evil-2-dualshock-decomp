@@ -1,0 +1,61 @@
+void func_80191AA8(void);
+void func_80191B10(void);
+void TaskSleep(s32);
+void initMovieWork(s32);
+void closeBgmAndVabs(void);
+void loadCoreSoundVab(s32, s32);
+
+extern s32 gSystemFlg;
+extern s8 gBgLoadActive;
+extern u8 gBgLoadState;
+extern u8 D_800DFD5B;
+extern s8 gTitleWork;
+
+/**
+ * Title startup routine. Initializes the sound driver and core sound bank,
+ * kicks the movie state, and when the system requests it runs the opening
+ * movie to completion and clears the request flag. It then loads the title
+ * background/resources and selects the next title main routine (1, 3 or 5)
+ * from the system flags.
+ */
+void titleStartup(void) {
+    u8 *pMovieState;
+    s32 sysFlags;
+    s8 *pMainRoutine;
+
+    closeBgmAndVabs();
+    loadCoreSoundVab(0x11, 0);
+    pMovieState = &gBgLoadState;
+    *pMovieState = 2;
+    TaskSleep(1);
+    if (gSystemFlg & 2) {
+        func_80191AA8();
+        if (*pMovieState != 0) {
+            do {
+                TaskSleep(1);
+            } while (gBgLoadState != 0);
+        }
+        initMovieWork(0);
+        while (gSystemFlg & 0x200) {
+            TaskSleep(1);
+        }
+        func_80191B10();
+        if (D_800DFD5B == 2) {
+            s32 *pSysFlags = &gSystemFlg;
+            *pSysFlags &= ~2;
+        }
+    } else {
+        func_80191AA8();
+        func_80191B10();
+    }
+    gBgLoadActive = 1;
+    sysFlags = gSystemFlg;
+    pMainRoutine = &gTitleWork;
+    *pMainRoutine = 1;
+    if (sysFlags & 8) {
+        *pMainRoutine = 3;
+    }
+    if (sysFlags & 0x01000000) {
+        *pMainRoutine = 5;
+    }
+}

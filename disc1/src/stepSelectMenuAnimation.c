@@ -1,4 +1,4 @@
-extern s32 D_800CFE14;
+extern s32 pEnemy;
 extern u8 gSelectMenuFlags[];
 s32 rsin(s32 arg0);
 s32 rcos(s32 arg0);
@@ -20,7 +20,7 @@ void stepSelectMenuAnimation(void) {
     u8 *entryBase;
     u8 *menuFlags;
 
-    entryBase = (u8 *)(D_800CFE14 + 0x76);
+    entryBase = (u8 *)(pEnemy + 0x76);
     for (i = 0; i < 4U; i++) {
         entry = entryBase + i * 0x248;
         angleX = *(u32 *)(entry + 0x17A);

@@ -4,8 +4,8 @@ extern char D_800AB026[];
 extern s16 D_800AB02E;
 extern s16 D_800AB032;
 extern u8 gCbufId[];
-extern s16 D_800D5C3C;
-extern s16 D_800D5C3E;
+extern s16 gStatusWinPosX;
+extern s16 gStatusWinPosY;
 extern char D_800D6A58[];
 
 /**
@@ -32,8 +32,8 @@ void drawWindowFrame(s32 large) {
     pQuad = (void *)0x80198C00;
     pTile = (void *)0x80198C80;
     tileCount = 6;
-    posX = D_800D5C3C;
-    posY = D_800D5C3E;
+    posX = gStatusWinPosX;
+    posY = gStatusWinPosY;
     pOt = &gCbufId[(gCbufId[0] << 5) - 0x23E0];
     if (large != 0) {
         tileCount = 0x11;

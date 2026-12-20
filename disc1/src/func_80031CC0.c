@@ -1,4 +1,4 @@
-extern u8 D_800D76A4[];
+extern u8 gCdAsyncSlots[];
 extern u8 D_800D76B0[];
 extern u8 D_800D76E8[];
 extern u8 D_800D76B4[];
@@ -20,7 +20,7 @@ void func_80031CC0(void) {
     p_off = 0xC0;
     off = 0;
     for (; i < 3; i++) {
-        *(u16 *)(D_800D76A4 + off) = 0;
+        *(u16 *)(gCdAsyncSlots + off) = 0;
         p = (u8 *)(*(u32 *)(base + 0x10) + p_off);
         p_off += 0xC0;
         *(u8 **)(D_800D76B0 + off) = p;

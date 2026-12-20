@@ -1,10 +1,10 @@
 static __inline__ int __repair_inline(s32 a, s32 b) { return a > b; }
 extern u16 D_800AB9F8;
 extern u16 D_800ABA08;
-extern s32 D_800D7658;
+extern s32 gSndEvFlag;
 extern s32 gSsSeqOpenFlag;
-extern s32 D_800EA228;
-extern s32 D_800EA2D0;
+extern s32 gSeqTempo;
+extern s32 gSeqNrpnHandler;
 void initSpuVoices(s32 arg0, s32 arg1, u16 *arg2, u16 *arg3);
 
 void func_8007A344(void) {
@@ -54,7 +54,7 @@ loop_2:
     } while (__repair_inline(0x10, var_a0_2));
     initSpuVoices(0x18, __repair_phase_var_a1, var_a2_2, var_a3);
     var_a1_2 = 0;
-    do { do { do { var_v1_3 = &D_800EA2D0; } while (0); } while (0); } while (0);
+    do { do { do { var_v1_3 = &gSeqNrpnHandler; } while (0); } while (0); } while (0);
     do {
         var_a1 = 0xF;
         do {
@@ -64,8 +64,8 @@ loop_2:
         var_a1_2 += 1;
         do { do { do { var_v1_3 += 16; } while (0); } while (0); } while (0);
     } while (__repair_inline(0x20, var_a1_2));
-    D_800EA228 = 0x3C;
-    D_800EA228 = D_800EA228;
+    gSeqTempo = 0x3C;
+    gSeqTempo = gSeqTempo;
     gSsSeqOpenFlag = 0;
-    D_800D7658 = 0;
+    gSndEvFlag = 0;
 }

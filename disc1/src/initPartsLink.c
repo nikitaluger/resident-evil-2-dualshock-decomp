@@ -13,12 +13,12 @@ typedef struct {
     MATRIX Sm; s16 Sv[4]; u8 p4[0x198 - 0x144]; PARTS_W *pParts;
 } EW;
 typedef struct { u16 d0; u16 Bone; u16 Pcnt; u16 Rec; } KAN;
-extern MATRIX GsIDMATRIX;
+extern MATRIX gIdentityMatrix;
 
 /**
  * Packet-less sibling of linkPartsWork: walks the enemy's parts and the KAN skeleton record, resets
  * each part's matrices to identity, copies its bone position and links each child part to its parent's
- * work matrix (root parts point at GsIDMATRIX). No TMD or packet setup, so it only prepares the
+ * work matrix (root parts point at gIdentityMatrix). No TMD or packet setup, so it only prepares the
  * transform hierarchy.
  */
 void initPartsLink(EW *pEm, u16 *pKan) {
@@ -42,7 +42,7 @@ void initPartsLink(EW *pEm, u16 *pKan) {
     pCur->pOya = (u8 *)&pEm->be;
     *(u32 *)&pEm->Sv[0] = 0;
     pEm->Sv[2] = 0;
-    pEm->Sm = GsIDMATRIX;
+    pEm->Sm = gIdentityMatrix;
     pEm->pSup = (u32 *)&pEm->Sm;
 
     while (n-- > 0) {
@@ -90,7 +90,7 @@ void initPartsLink(EW *pEm, u16 *pKan) {
             pLink++;
             link_cnt--;
         } else {
-            pCur->pSup = (u32 *)&GsIDMATRIX;
+            pCur->pSup = (u32 *)&gIdentityMatrix;
             pCur->pOya = NULL;
         }
         pCur++;

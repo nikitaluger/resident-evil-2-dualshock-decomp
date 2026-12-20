@@ -20,7 +20,7 @@ void func_8007D650(void); /* matched callee */
 M2C_UNK func_8007CE70(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK func_8007D298(s16, s16);                    /* extern */
 M2C_UNK func_8007D2E8(s16, s16);                    /* extern */
-M2C_UNK func_8007EB4C(M2C_UNK, s16, s16);           /* extern */
+M2C_UNK spuSetSerialVolume(M2C_UNK, s16, s16);           /* extern */
 extern s16 D_800D4C78;
 extern s16 D_800D4C7A;
 extern s16 D_800D765C;
@@ -35,5 +35,5 @@ void func_8005990C(s32 arg0) {
     func_8007D298(D_800DCB9C, D_800DCB9E);
     func_8007D2E8(D_800D765C, D_800D765E);
     func_8007CE70(0, 0, 0);
-    func_8007EB4C(0, D_800D4C78, D_800D4C7A);
+    spuSetSerialVolume(0, D_800D4C78, D_800D4C7A);
 }

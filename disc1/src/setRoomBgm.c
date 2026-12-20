@@ -22,24 +22,24 @@ s32 TaskSleep();
 s32 Snd_bgm_main_set();
 s32 Snd_bgm_sub_set();
 s32 SsSeqFadeOutWrapper();
-extern char D_800A80B0[];
+extern char Stage_bgm_ofs[];
 extern s32 gSystemFlg[];
-extern s16 D_800D481C;
-extern s16 D_800D481E;
-extern u8 D_800D75C0[];
-extern s8 D_800D75C1;
-extern s8 D_800D75C2;
-extern u16 D_800D75C4;
-extern u8 D_800D75C8;
-extern s8 D_800D75C9;
-extern s8 D_800D75CA;
-extern u8 D_800D75D0;
-extern s8 D_800D75D1;
-extern s8 D_800D75D2;
-extern u8 D_800D7856;
-extern u8 D_800D7857;
+extern s16 Save_stage_no;
+extern s16 Room_no;
+extern u8 gBgmChannel[];
+extern s8 gBgmCtrl;
+extern s8 gBgmSeqId;
+extern u16 gBgmChannelVolume;
+extern u8 Seq1_flg;
+extern s8 Seq1_ctrl;
+extern s8 Seq1_no;
+extern u8 Seq2_flg;
+extern s8 Seq2_ctrl;
+extern s8 Seq2_no;
+extern u8 Cur_bgm_no;
+extern u8 Cur_sub_bgm_no;
 extern u8 D_800DBB70;
-extern void *D_800DFD64;
+extern void *pBgm;
 extern u8 gVolumeBgm;
 
 /**
@@ -61,10 +61,10 @@ void setRoomBgm(void) {
     void *bgmEntry;
 
     if (!(gSystemFlg[0] & 0x2000)) {
-        entryPtr = (*(D_800A80B0 + D_800D481C) * 2) + (named_sum = (s32)gSystemFlg + 0x4B5C);
-        D_800DFD64 = entryPtr;
-        bgmEntry = entryPtr + (D_800D481E * 2);
-        D_800DFD64 = bgmEntry;
+        entryPtr = (*(Stage_bgm_ofs + Save_stage_no) * 2) + (named_sum = (s32)gSystemFlg + 0x4B5C);
+        pBgm = entryPtr;
+        bgmEntry = entryPtr + (Room_no * 2);
+        pBgm = bgmEntry;
         mainId = M2C_FIELD(bgmEntry, u8 *, 0);
         subId = M2C_FIELD(bgmEntry, u8 *, 1);
         if (D_800DBB70 != 0) {
@@ -72,50 +72,50 @@ void setRoomBgm(void) {
                 TaskSleep(1);
             } while (D_800DBB70 != 0);
         }
-        if ((mainId & 0x3F) != (D_800D7856 & 0x3F)) {
+        if ((mainId & 0x3F) != (Cur_bgm_no & 0x3F)) {
             mainChanged = 1;
             if ((Snd_bgm_main_set() << 0x18) != 0) {
-                (*(u8 *)&D_800D75C1) = 0xFF;
+                (*(u8 *)&gBgmCtrl) = 0xFF;
             } else {
-                (*(u8 *)&D_800D75C1) = (s8) (mainId >> 6);
+                (*(u8 *)&gBgmCtrl) = (s8) (mainId >> 6);
             }
         } else {
             mainChanged = 0;
             if ((mainId >> 6) != 0) {
-                if ((D_800D75C0[0] != 0) && (D_800D75C0[0] != 0xFF)) {
-                    SsSeqFadeOutWrapper(D_800D75C2, 0x7F, 0x5A);
-                    D_800D75C0[0] = 0xF;
+                if ((gBgmChannel[0] != 0) && (gBgmChannel[0] != 0xFF)) {
+                    SsSeqFadeOutWrapper(gBgmSeqId, 0x7F, 0x5A);
+                    gBgmChannel[0] = 0xF;
                 }
-            } else if (D_800D75C0[0] == 2) {
-                if (D_800D75C2 >= 0) {
-                    SsSeqPlay((s16) D_800D75C2, 0, 1);
-                    volume = (D_800D75C4 * gVolumeBgm) / 100;
-                    SsSeqSetVol((s16) D_800D75C2, volume, volume);
+            } else if (gBgmChannel[0] == 2) {
+                if (gBgmSeqId >= 0) {
+                    SsSeqPlay((s16) gBgmSeqId, 0, 1);
+                    volume = (gBgmChannelVolume * gVolumeBgm) / 100;
+                    SsSeqSetVol((s16) gBgmSeqId, volume, volume);
                 }
-                (*(u8 *)&D_800D75C1) = 0;
+                (*(u8 *)&gBgmCtrl) = 0;
             }
         }
-        if (((subId & 0x3F) != (D_800D7857 & 0x3F)) || (mainChanged == 1)) {
+        if (((subId & 0x3F) != (Cur_sub_bgm_no & 0x3F)) || (mainChanged == 1)) {
             if ((Snd_bgm_sub_set() << 0x18) != 0) {
-                (*(u8 *)&D_800D75C9) = 0xFF;
-                (*(u8 *)&D_800D75D1) = 0xFF;
+                (*(u8 *)&Seq1_ctrl) = 0xFF;
+                (*(u8 *)&Seq2_ctrl) = 0xFF;
             } else {
                 subIdWord = subId & 0xFFFF;
-                (*(u8 *)&D_800D75C9) = (subIdWord >> 6) & 1;
+                (*(u8 *)&Seq1_ctrl) = (subIdWord >> 6) & 1;
                 __repair_narrow_0 = (s8) (subIdWord >> 7);
-                (*(u8 *)&D_800D75D1) = __repair_narrow_0;
+                (*(u8 *)&Seq2_ctrl) = __repair_narrow_0;
             }
         } else {
             if ((subId >> 6) & 1) {
-                if (D_800D75C8 != 0) {
-                    SsSeqFadeOutWrapper(D_800D75CA, 0x7F, 0x5A);
+                if (Seq1_flg != 0) {
+                    SsSeqFadeOutWrapper(Seq1_no, 0x7F, 0x5A);
                 }
             }
             subFadeFlag = subId >> 7;
-            if ((subFadeFlag != 0) && (D_800D75D0 != 0)) {
-                SsSeqFadeOutWrapper(D_800D75D2, 0x7F, 0x5A);
+            if ((subFadeFlag != 0) && (Seq2_flg != 0)) {
+                SsSeqFadeOutWrapper(Seq2_no, 0x7F, 0x5A);
             }
         }
-        { typedef struct { s8 a; s8 b; } P2; *(P2 *)&D_800D7856 = *(P2 *)D_800DFD64; }
+        { typedef struct { s8 a; s8 b; } P2; *(P2 *)&Cur_bgm_no = *(P2 *)pBgm; }
     }
 }

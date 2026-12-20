@@ -26,14 +26,14 @@ typedef struct {
     u16 Cnt;
 } DOOR_LINE;
 
-extern ENEMY_WORK *D_800CFE14;
-extern void *D_800CE330;
+extern ENEMY_WORK *pEnemy;
+extern void *gPlayerEm;
 extern s32 D_800D48D8;
 extern DOOR_EX_WORK Dworkext;
 extern DOOR_LINE Door_line0[];
 extern u8 gSystemFlg[];
 
-void func_8002C1A0(s32, s32, s32, s32);
+void setFadeMode(s32, s32, s32, s32);
 s32 setupEntityPartsMatrices(ENEMY_WORK *, s32, u32, void *);
 void TaskSleep(s32);
 void func_80034A04(void);
@@ -53,11 +53,11 @@ void doorTransitionTask(void) {
     u8 *pSys;
 
     pEx = &Dworkext;
-    pEm = D_800CFE14;
-    D_800CE330 = pEm;
+    pEm = pEnemy;
+    gPlayerEm = pEm;
     while (pEx->cnt != 0) {
         if (pEx->cnt == 0xF) {
-            func_8002C1A0(0x200, 0x800, 7, 3);
+            setFadeMode(0x200, 0x800, 7, 3);
         }
         if (pEm->pTbefore_func != NULL) {
             pEm->pTbefore_func(pEm);

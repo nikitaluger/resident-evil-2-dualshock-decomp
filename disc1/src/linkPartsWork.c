@@ -96,10 +96,10 @@ typedef struct {
     u16 Rec_hi;
 } KAN_HEAD;
 
-extern MATRIX GsIDMATRIX;
+extern MATRIX gIdentityMatrix;
 
-u32 *func_8002CBC4(MODEL_WORK *pMw, u32 *pPacket, u32 Flg);
-u32 *func_8002CD24(MODEL_WORK *pMw, u32 *pPacket, u32 Flg);
+u32 *buildModelGt3Primitives(MODEL_WORK *pMw, u32 *pPacket, u32 Flg);
+u32 *PresetObjectGT4_neo(MODEL_WORK *pMw, u32 *pPacket, u32 Flg);
 
 /**
  * Links a skeleton (KAN) definition to enemy parts work entries.
@@ -134,7 +134,7 @@ u32 linkPartsWork(ENEMY_WORK *pEm, u32 Packet_top, u16 *pKan, u32 Flg) {
     pCur->pOya_parts = (u8 *)&pEm->Be_flg;
     *(u32 *)&pEm->Super_vector[0] = 0;
     pEm->Super_vector[2] = 0;
-    pEm->Super_matrix = GsIDMATRIX;
+    pEm->Super_matrix = gIdentityMatrix;
     pEm->pSuper = (u32 *)&pEm->Super_matrix;
 
     pTop = pCur;
@@ -174,8 +174,8 @@ u32 linkPartsWork(ENEMY_WORK *pEm, u32 Packet_top, u16 *pKan, u32 Flg) {
         pCur->pTmd = (u32 *)pTmd_cur;
         pCur->pTmd2 = (u32 *)(pTmd_cur + 1);
 
-        pG_packet = func_8002CBC4((MODEL_WORK *)&pCur->Attribute, (u32 *)Packet_top, Flg);
-        Packet_top = (u32)func_8002CD24((MODEL_WORK *)&pCur->Attribute, pG_packet, Flg);
+        pG_packet = buildModelGt3Primitives((MODEL_WORK *)&pCur->Attribute, (u32 *)Packet_top, Flg);
+        Packet_top = (u32)PresetObjectGT4_neo((MODEL_WORK *)&pCur->Attribute, pG_packet, Flg);
 
         pCur->Pos_x = (s32)pPos[0];
         pCur->Old_x = (s16)pCur->Pos_x;
@@ -196,7 +196,7 @@ u32 linkPartsWork(ENEMY_WORK *pEm, u32 Packet_top, u16 *pKan, u32 Flg) {
             pLink++;
             link_cnt--;
         } else {
-            pCur->pSuper = (u32 *)&GsIDMATRIX;
+            pCur->pSuper = (u32 *)&gIdentityMatrix;
             pCur->pOya_parts = NULL;
         }
 

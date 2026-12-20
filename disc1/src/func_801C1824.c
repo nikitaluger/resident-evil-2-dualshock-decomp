@@ -90,16 +90,16 @@ extern GMIN gGame;
 typedef struct DRAW_MIN { UCHAR pad[8]; SHORT ofs[2]; } DRAW_MIN;
 typedef struct DBUF_MIN { DRAW_MIN Draw; } DBUF_MIN;
 
-extern MWORK *D_801C431C;
+extern MWORK *gSelectMenuWork;
 extern UCHAR D_801C3E1C[];
 extern USHORT D_801C4260[];
 extern UCHAR D_801C458C[];
 extern UCHAR D_801C45A0;
 extern UCHAR D_801BFAD8[];
-extern DBUF_MIN *D_800DFC10;
+extern DBUF_MIN *gSlideWork;
 extern s32 *gOtWork;
 
-#define pMwork D_801C431C
+#define pMwork gSelectMenuWork
 #define card_mes_data D_801C3E1C
 #define card_mes_ofs D_801C4260
 #define Mc_slot_ofs D_801C458C
@@ -450,7 +450,7 @@ VOID func_801C1824(INT Rno, INT Mode, UINT Cursor, INT Err_code)
         {
             if (p->Scrl_cnt != 0)
             {
-                if (D_800DFC10->Draw.ofs[1] == SCREEN_Y)
+                if (gSlideWork->Draw.ofs[1] == SCREEN_Y)
                 {
                     AddPrim(G.pOt0 + OT_CARD_MASK, &p->Scrl_mask[0][1]);
                     AddPrim(G.pOt0 + OT_CARD_MASK, &p->Scrl_mask[1][1]);

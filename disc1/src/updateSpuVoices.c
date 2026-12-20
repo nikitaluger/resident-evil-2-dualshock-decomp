@@ -73,16 +73,16 @@ extern unsigned long D_800E8764;
 #define _svm_envx_ptr D_800E8764
 extern unsigned char D_800DFADE;
 #define _svm_auto_kof_mode D_800DFADE
-extern unsigned short D_800EAEA0;
-extern unsigned short D_800EAEA2;
-extern unsigned short D_800C440C;
-extern unsigned short D_800C440E;
+extern unsigned short gSvKeyOffMask0;
+extern unsigned short gSvKeyOffMask1;
+extern unsigned short gSvKeyOnMask0;
+extern unsigned short gSvKeyOnMask1;
 extern unsigned short D_800C4412;
 extern unsigned short D_800C4414;
-#define _svm_okof1 D_800EAEA0
-#define _svm_okof2 D_800EAEA2
-#define _svm_okon1 D_800C440C
-#define _svm_okon2 D_800C440E
+#define _svm_okof1 gSvKeyOffMask0
+#define _svm_okof2 gSvKeyOffMask1
+#define _svm_okon1 gSvKeyOnMask0
+#define _svm_okon2 gSvKeyOnMask1
 #define _svm_orev1 D_800C4412
 #define _svm_orev2 D_800C4414
 extern void (*D_800DF330)(int);

@@ -3,7 +3,7 @@ extern u8 D_800D5337[];
 extern u8 D_800D5338[];
 extern s32 func_80012DC8;
 s32 func_8008AC54(void);
-void func_8008CC78(void *arg0);
+void setDsCommandHook(void *arg0);
 
 void func_80012D30(u8 arg0, u8 *result) {
     s32 var_a2;
@@ -25,7 +25,7 @@ loop:
         D_800D5337[0]++;
         D_800D5335 = 0;
         if (func_8008AC54() == 0) {
-            func_8008CC78(&func_80012DC8);
+            setDsCommandHook(&func_80012DC8);
         }
     } else {
         D_800D5337[0] = 0;

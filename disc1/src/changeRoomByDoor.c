@@ -113,18 +113,18 @@ extern UCHAR D_800DFC1B;
 #define RGB(r, g, b) ((r) | ((g) << 8) | ((b) << 16))
 #define BgSetMode(mode, r, g, b) bgSetMode((mode), RGB((r), (g), (b)))
 VOID padVibInit(VOID);
-VOID func_80015128(VOID);
+VOID checkSpecialItemFlags(VOID);
 VOID bgSetMode(ULONG Mode, ULONG Rgb);
 VOID func_80031F6C();
 VOID TaskSleep(ULONG n);
 VOID loadDoorSoundVab(VOID);
 ULONG Check_event_flg(ULONG* p, ULONG x);
 VOID func_8004A3C0(VOID);
-VOID func_8005A714(VOID);
-VOID func_8001633C(VOID);
+VOID Snd_bgm_ck(VOID);
+VOID initKagePrims(VOID);
 VOID func_8001645C(VOID);
 VOID Room_set(VOID);
-ULONG func_8002C6B4(ULONG Flg);
+ULONG cutCheck(ULONG Flg);
 VOID func_80013BC4(VOID);
 VOID func_800335C0(VOID);
 /**
@@ -142,7 +142,7 @@ VOID changeRoomByDoor(VOID)
     pG = &G;
     if (SysFlag(SYS_EX_BATTLE))
     {
-        func_80015128();
+        checkSpecialItemFlags();
     }
     G.System_flg |= SYS_DOOR;
     if (!SysFlag(SYS_EX_BATTLE) || !Check_event_flg(pG->SaveData.Zapping_flg, ZAPPING_EVENT_63))
@@ -185,8 +185,8 @@ VOID changeRoomByDoor(VOID)
     {
         TaskSleep(1);
     }
-    func_8005A714();
-    func_8001633C();
+    Snd_bgm_ck();
+    initKagePrims();
     func_8001645C();
     Room_set();
     while (SysFlag(SYS_DOOR))
@@ -194,7 +194,7 @@ VOID changeRoomByDoor(VOID)
         TaskSleep(1);
     }
     BgSetMode(BG_MODE_ROOM, 0, 0, 0);
-    func_8002C6B4(1);
+    cutCheck(1);
     D_800DFC1B = BG_CHG_NEW_CUT;
     TaskSleep(1);
     if (StatFlag(STAT_BG_CLEAR))

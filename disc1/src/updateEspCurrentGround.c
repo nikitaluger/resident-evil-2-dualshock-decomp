@@ -18,7 +18,7 @@ typedef struct {
 extern EspWork *gEspCurrent;
 extern s32 gScaCollisionFlags;
 extern void (*gEspRoutines[])(void *);
-extern u8 GsIDMATRIX[];
+extern u8 gIdentityMatrix[];
 
 extern s32 espSpawn(s32, s32, void *, void *);
 extern s32 scaCheckFloor(s32 *, s32, s32, s32);
@@ -40,7 +40,7 @@ void updateEspCurrentGround(void) {
 
     height = scaCheckWaterHeight(gEspCurrent->posX, gEspCurrent->posZ);
     if ((height != 0) && (height < gEspCurrent->posY)) {
-        espSpawn(gEspCurrent->effectId | 0x1A010000, 0, &GsIDMATRIX, &gEspCurrent->posX);
+        espSpawn(gEspCurrent->effectId | 0x1A010000, 0, &gIdentityMatrix, &gEspCurrent->posX);
         curReset = gEspCurrent;
         curReset->state1 = 0;
         curReset->state0 = 0;

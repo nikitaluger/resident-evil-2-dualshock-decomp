@@ -30,7 +30,7 @@ void Weapon_at_ck(void *, s32, void *);
 u32 updateMotionSequence(u8 *arg0, u32 arg1, u32 arg2, u32 arg3);
 s32 stageSoundEffect(u32 arg0, void *arg1);
 void padVibFadeSet(int arg0, int arg1, int arg2, int arg3);
-s32 Tama_ck_i(u32 arg0);
+s32 checkEquippedItemUsable(u32 arg0);
 s32 func_8006A23C(void);
 void Pl_water(void *arg0);
 
@@ -105,7 +105,7 @@ void updatePlayerWeaponMotion(PlayerWork *pEm, u32 motionParam1, u32 motionParam
     case 4:
         ((u8 *)pEm)[7] += updateMotionSequence((u8 *)pEm, motionParam1, motionParam2, 0x200);
         if (inputFlags & 0x40) {
-            if (Tama_ck_i(pEm->weaponType & 0xFFF) != 0) {
+            if (checkEquippedItemUsable(pEm->weaponType & 0xFFF) != 0) {
                 pEm->routine23 = 0x102;
                 return;
             }

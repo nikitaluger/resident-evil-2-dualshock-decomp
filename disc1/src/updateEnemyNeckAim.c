@@ -94,8 +94,8 @@ typedef struct GLOBAL
 
 extern GLOBAL gGame;
 #define G gGame
-extern ULONG func_8001820C(VECTOR* pSv0, VECTOR* pSv1, SVECTOR* pRot, SHORT Front_dir_y);
-#define Neck_Dir_ZY func_8001820C
+extern ULONG calcAimAngles(VECTOR* pSv0, VECTOR* pSv1, SVECTOR* pRot, SHORT Front_dir_y);
+#define Neck_Dir_ZY calcAimAngles
 extern VOID RotMatrix(SVECTOR* p, MATRIX* m);
 #define RotMatrix RotMatrix
 

@@ -20,7 +20,7 @@ typedef struct {
 } ESP_WORK;
 
 extern ESP_WORK *gEspCurrent;
-extern unsigned char GsIDMATRIX;
+extern unsigned char gIdentityMatrix;
 
 void stageSoundEffect(int, int *);
 int espSpawn(int, int, void *, void *);
@@ -34,7 +34,7 @@ void espSpawnWaterSplash(void) {
     stageSoundEffect(0x03040001, tvec);
     gEspCurrent->Anm_cnt = 0x0D;
     gEspCurrent->Anm_time = 2;
-    espSpawn(0x030F2800, 0, (void *) &GsIDMATRIX, (void *) &gEspCurrent->Pos_x);
+    espSpawn(0x030F2800, 0, (void *) &gIdentityMatrix, (void *) &gEspCurrent->Pos_x);
     {
         ESP_WORK *pEsp;
         pEsp = gEspCurrent;

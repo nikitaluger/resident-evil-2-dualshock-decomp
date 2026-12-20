@@ -15,32 +15,35 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 scaGetFloorHeight(s32 Pos_x, s32 Pos_z, s32 R, s8 *pT_xz) {
-    s32 Pos_y;
+/** Floor height at (posX, posZ) inside one SCA rectangle: interpolates linearly
+ *  across the edge selected by Type bits 4-5, scaled by 0x708 (the maximum
+ *  height), and clamps the result to 0..0x708. */
+s32 scaGetFloorHeight(s32 posX, s32 posZ, s32 height, ScaData *pSca) {
+    s32 offset;
 
-    switch (((u16)M2C_FIELD(pT_xz, u16 *, 0xA) & 0x30) >> 4) {
+    switch ((pSca->Type & 0x30) >> 4) {
     case 0:
-        Pos_y = (Pos_x - (M2C_FIELD(pT_xz, s16 *, 0) + M2C_FIELD(pT_xz, u16 *, 4))) * 0x708;
-        R = -Pos_y / M2C_FIELD(pT_xz, u16 *, 4);
+        offset = (posX - (pSca->X + pSca->W)) * 0x708;
+        height = -offset / pSca->W;
         break;
     case 1:
-        Pos_y = (M2C_FIELD(pT_xz, s16 *, 0) - Pos_x) * 0x708;
-        R = -Pos_y / M2C_FIELD(pT_xz, u16 *, 4);
+        offset = (pSca->X - posX) * 0x708;
+        height = -offset / pSca->W;
         break;
     case 2:
-        Pos_y = (Pos_z - (M2C_FIELD(pT_xz, s16 *, 2) + M2C_FIELD(pT_xz, u16 *, 6))) * 0x708;
-        R = -Pos_y / M2C_FIELD(pT_xz, u16 *, 6);
+        offset = (posZ - (pSca->Z + pSca->D)) * 0x708;
+        height = -offset / pSca->D;
         break;
     case 3:
-        Pos_y = (M2C_FIELD(pT_xz, s16 *, 2) - Pos_z) * 0x708;
-        R = -Pos_y / M2C_FIELD(pT_xz, u16 *, 6);
+        offset = (pSca->Z - posZ) * 0x708;
+        height = -offset / pSca->D;
         break;
     }
-    if (R >= 0x709) {
-        R = 0x708;
+    if (height >= 0x709) {
+        height = 0x708;
     }
-    if (R < 0) {
-        R = 0;
+    if (height < 0) {
+        height = 0;
     }
-    return R;
+    return height;
 }

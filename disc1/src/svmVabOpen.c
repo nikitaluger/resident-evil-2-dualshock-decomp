@@ -9,8 +9,8 @@ extern u16 D_800EADE8;
 extern VabHdr *D_800D5270[16];
 extern ProgAtr *D_800D5228[16];
 extern VagAtr *D_800D52B8[16];
-extern unsigned D_800EADF0[16];
-extern s32 D_800EADA0[16];
+extern unsigned gSvVabStartAddr[16];
+extern s32 gSvVabTotalSize[16];
 extern short D_800D7664;
 extern s32 spuSetInTransfer(s32);
 extern s32 spuGetInTransfer(void);
@@ -20,8 +20,8 @@ extern s32 SpuMalloc(s32);
 #define _svm_vab_vh D_800D5270
 #define _svm_vab_pg D_800D5228
 #define _svm_vab_tn D_800D52B8
-#define _svm_vab_start D_800EADF0
-#define _svm_vab_total D_800EADA0
+#define _svm_vab_start gSvVabStartAddr
+#define _svm_vab_total gSvVabTotalSize
 #define kMaxPrograms D_800D7664
 #define _spu_setInTransfer spuSetInTransfer
 #define _spu_getInTransfer spuGetInTransfer

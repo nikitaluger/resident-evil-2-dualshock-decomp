@@ -30,7 +30,7 @@ extern u8 Inventory[];
 extern u8 gItemSlotSize[];
 
 s32 Check_event_flg(s32 arg0, u32 arg1);
-void func_8002C1A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void setFadeMode(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_8002C350(s32 arg0);
 void TaskSleep(s32 arg0);
 void drawItemListPanel(void);
@@ -39,7 +39,7 @@ void drawEquipSelectionSprites(void);
 s32 func_80069538(void);
 void statusDrawEcg(s32 arg0);
 void drawMenuStatusPrims(void);
-void func_80073ED0(void);
+void drawStatusWindow(void);
 void drawStatusGaugePrims(void);
 void func_800693D0(s32 arg0, s32 arg1, s32 arg2, u8 arg3);
 void drawItemListCursor(u8 arg0);
@@ -90,7 +90,7 @@ void itemStatusScreenMain(void) {
             pMenuType->v = 0xE;
         }
     }
-    func_8002C1A0(0x200, -0x1800, 7, 1);
+    setFadeMode(0x200, -0x1800, 7, 1);
     __repair_rows: {
         TaskSleep(1);
         drawItemListPanel();
@@ -98,7 +98,7 @@ void itemStatusScreenMain(void) {
         drawEquipSelectionSprites();
         statusDrawEcg(func_80069538());
         drawMenuStatusPrims();
-        func_80073ED0();
+        drawStatusWindow();
         drawStatusGaugePrims();
         func_800693D0(0x10, 0xAF, 2, Inventory[pStatus->fC * 4]);
         drawItemListCursor(gItemSlotSize[pStatus->fC * 4]);

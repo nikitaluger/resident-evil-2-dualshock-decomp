@@ -42,7 +42,7 @@ extern u32 D_800D4A2C;
 u32 loadEnemyModelData(u32 arg0, u32 *arg1);
 void Mapping_tim(u32 *arg0);
 void TaskSleep(s32 arg0);
-s32 func_80010778(u32 *arg0, u32 *arg1, s32 arg2);
+s32 copyMem16(u32 *arg0, u32 *arg1, s32 arg2);
 u32 Mapping_tmd(s32 arg0, u32 *arg1, u8 arg2, u8 arg3);
 s32 Check_event_flg(s32 arg0, s32 arg1);
 
@@ -103,12 +103,12 @@ u32 loadEnemyModel(u32 Id, ENEMY_WORK *pEm, u32 Mem_top) {
     tmdSize = tmdMemEnd - offsets[7];
 
     if (pEm->Model_type & 0x80) {
-        func_80010778((u32 *)(Mem_top + offsets[3]), (u32 *)(Mem_top + offsets[7]), tmdSize);
+        copyMem16((u32 *)(Mem_top + offsets[3]), (u32 *)(Mem_top + offsets[7]), tmdSize);
         pEm->pTmd = (u32 *)(Mem_top + offsets[3]);
     }
 
     if (pEm->Model_type & 0x40) {
-        func_80010778((u32 *)(Mem_top + offsets[1]), (u32 *)(Mem_top + offsets[3]), tmdMemEnd - offsets[3]);
+        copyMem16((u32 *)(Mem_top + offsets[1]), (u32 *)(Mem_top + offsets[3]), tmdMemEnd - offsets[3]);
         shiftWords = (offsets[3] - offsets[1]) >> 2;
         pEm->pTmd -= shiftWords;
         pEm->pSub0_seq_t_ptr -= shiftWords;

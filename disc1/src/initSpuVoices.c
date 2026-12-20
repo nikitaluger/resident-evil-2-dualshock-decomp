@@ -1,6 +1,6 @@
 void spuSetInTransfer(s32 arg0);
 void func_800826BC(s32 arg0, s32 *arg1);
-void func_80083690(s32 arg0);
+void svmSetVoiceKeyOff(s32 arg0);
 void updateSpuVoices(void);
 
 typedef struct S_Tmp8239C {
@@ -63,8 +63,8 @@ typedef struct S_G8239C {
 } S_G8239C;
 
 extern s32 D_800C3C38;
-extern s16 D_800C440C;
-extern s16 D_800C440E;
+extern s16 gSvKeyOnMask0;
+extern s16 gSvKeyOnMask1;
 extern s16 D_800C4412;
 extern s16 D_800C4414;
 extern S_G8239C gSpuVoices[24];
@@ -81,7 +81,7 @@ extern u8 gSvVabUsed[0x10];
 extern s16 gSregBuffer[0xC0];
 extern s8 D_800DFADE;
 extern s16 D_800EADE8;
-extern s16 D_800EAEA0;
+extern s16 gSvKeyOffMask0;
 
 /**
  * Initializes SPU voice state: clears SPU register buffers, clamps the requested voice count, sets
@@ -146,15 +146,15 @@ void initSpuVoices(u8 arg0) {
             voiceAttr.unk_00 = 1 << i;
             spuSetVoiceAttr(&voiceAttr, i);
             gSvCurVoice = i;
-            func_80083690(1);
+            svmSetVoiceKeyOff(1);
             i++;
         } while (i < gSvMaxVoice);
     }
     D_800D4C58 = 0x3FFF;
     D_800D4C5A = 0x3FFF;
-    D_800C440C = 0;
-    D_800C440E = 0;
-    D_800EAEA0 = 0;
+    gSvKeyOnMask0 = 0;
+    gSvKeyOnMask1 = 0;
+    gSvKeyOffMask0 = 0;
     D_800C4412 = 0;
     D_800C4414 = 0;
     D_800D4C50 = 0;

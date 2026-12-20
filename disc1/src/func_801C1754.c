@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002C1A0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK setFadeMode(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_8002C2B0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_8002C324(M2C_UNK);                     /* extern */
 s32 func_8002C350(M2C_UNK);                         /* extern */
@@ -29,13 +29,13 @@ void func_801C1754(s32 arg0) {
     func_8002C324(1);
     func_8002C324(2);
     func_8002C324(3);
-    func_8002C1A0(0x200, 0x1800, 7, 1);
+    setFadeMode(0x200, 0x1800, 7, 1);
 loop_1:
     if (func_8002C350(0) == 0) {
         TaskSleep(1);
         goto loop_1;
     }
-    func_8002C1A0(0x200, 0, 7, 1);
+    setFadeMode(0x200, 0, 7, 1);
     func_8002C2B0(0, 0x7FFF, 0xFFFFFF, 0);
     TaskSleep(1);
     if ((arg0 == 0) && !(gSystemFlg & 0x200000)) {

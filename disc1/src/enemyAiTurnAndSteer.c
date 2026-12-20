@@ -3,7 +3,7 @@ s32 getTurnDirection(u8 *, s32, s32, s16);
 void turnAngleToward(u8 *, s16, s16);
 s32 Rnd(void);
 void playerClimbCheck(u8 *);
-extern u8 *pNearEnemy0;
+extern u8 *gNearEnemies;
 extern u16 gNearEnemyDist;
 
 /**
@@ -23,7 +23,7 @@ void enemyAiTurnAndSteer(EnemyAiWork *pEm) {
     EnemyAiWork *pNear;
     u16 nearDist;
 
-    pNear = (EnemyAiWork *)pNearEnemy0;
+    pNear = (EnemyAiWork *)gNearEnemies;
     nearDist = gNearEnemyDist;
     if (pEm->flags110 & 1) {
         if (!(pEm->flags21C & 0x1000)) {

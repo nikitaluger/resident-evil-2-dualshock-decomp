@@ -16,14 +16,14 @@ extern f32 m2c_fbits;
 #endif
 
 extern u8 gCbufId;
-extern char D_800DFC1C[];
+extern char gFadeWork[];
 
 void func_8002C2B0(u32 arg0, u32 arg1, u32 arg2, void *arg3) {
     u32 Color;
     u8 alpha;
     s8 *pF;
 
-    pF = (s8 *)D_800DFC1C + arg0 * 0x4C;
+    pF = (s8 *)gFadeWork + arg0 * 0x4C;
     alpha = M2C_FIELD(pF, u8 *, 0x13);
     M2C_FIELD(pF, s16 *, 0) = (s16)arg1;
     Color = arg2 | alpha << 0x18;

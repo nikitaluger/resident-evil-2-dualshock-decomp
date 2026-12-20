@@ -1,43 +1,47 @@
 void func_8001BCA0(s32 *arg0, s32 *arg1, s32 *arg2, s32 arg3);
 void espLoadTextures(s32 *arg0, s32 *arg1);
 extern s32 *pEspdt[];
-extern s32 *D_800D4E18[];
+extern s32 *pEspmv[];
 extern u8 espEffectIds[];
 extern char gEspSlots[];
 extern void *pRoom;
 
+/**
+ * Resets room ESP slot state and dynamic effect tables, then loads the room's ESP effect data and
+ * textures when the room provides them.
+ */
 u8 Esp_init_R(void) {
-    u8 cnt0;
-    u8 Ret;
-    s32 *ptr8;
-    u32 cnt;
-    s32 off;
+    u8 effectId;
+    u8 hasMore;
+    s32 *roomEspData;
+    u32 idx;
+    s32 slotOffset;
 
-    cnt = 0x60;
-    off = 0x2E80;
+    idx = 0x60;
+    slotOffset = 0x2E80;
     do {
-        off -= 0x7C;
-        cnt -= 1;
-        *(u16 *)((s8 *)&gEspSlots[0x18] + off) = 0;
-    } while (cnt != 0);
+        slotOffset -= 0x7C;
+        idx -= 1;
+        *(u16 *)((s8 *)&gEspSlots[0x18] + slotOffset) = 0;
+    } while (idx != 0);
 
-    cnt = 8;
+    idx = 8;
     do {
-        cnt0 = espEffectIds[cnt];
-        if (cnt0 == 0xFF) {
-            cnt = 0x10;
+        effectId = espEffectIds[idx];
+        if (effectId == 0xFF) {
+            idx = 0x10;
         } else {
-            pEspdt[cnt0] = (s32 *)-1;
-            D_800D4E18[cnt0] = (s32 *)-1;
-            espEffectIds[cnt] = 0xFF;
-            cnt++;
+            pEspdt[effectId] = (s32 *)-1;
+            pEspmv[effectId] = (s32 *)-1;
+            espEffectIds[idx] = 0xFF;
+            idx++;
         }
-        Ret = cnt < 0x10;
-    } while (Ret);
+        hasMore = idx < 0x10;
+    } while (hasMore);
 
-    ptr8 = *(s32 **)((s8 *)pRoom + 0x50);
-    if ((ptr8 != NULL) && (*ptr8 != -1)) {
-        func_8001BCA0(ptr8, *(s32 **)((s8 *)pRoom + 0x54), ptr8, 8);
+    roomEspData = *(s32 **)((s8 *)pRoom + 0x50);
+    if ((roomEspData != NULL) && (*roomEspData != -1)) {
+        func_8001BCA0(roomEspData, *(s32 **)((s8 *)pRoom + 0x54), roomEspData, 8);
         espLoadTextures(*(s32 **)((s8 *)pRoom + 0x5C), *(s32 **)((s8 *)pRoom + 0x58));
     }
 }

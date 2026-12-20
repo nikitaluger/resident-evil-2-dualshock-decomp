@@ -175,8 +175,8 @@ typedef struct GLOBAL {
 
 extern GLOBAL gGame;
 #define G gGame
-extern SCENARIO D_800D8CBC;
-#define Sce D_800D8CBC
+extern SCENARIO gSceneEvtPtr;
+#define Sce gSceneEvtPtr
 extern SCE_EM_SET* D_800D5BE8;
 #define pSce_em D_800D5BE8
 

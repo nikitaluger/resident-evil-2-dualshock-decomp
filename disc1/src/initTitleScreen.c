@@ -1,15 +1,15 @@
 void CdRead(s32, s32, s32, void *);
 void bgSetMode(s32, s32);
-void func_8002C1A0(s32, s32, s32, s32);
+void setFadeMode(s32, s32, s32, s32);
 void func_8002C2B0(s32, s32, s32, s32);
 void func_8002C324(s32);
 void loadCoreSoundVab(s32, s32);
 void Mapping_tim(s32);
 void initTitleSprites(void);
 extern s32 gSystemFlg;
-extern s16 D_800CFBF0;
+extern s16 gTimVramXCursor;
 extern s8 gMainVloop;
-extern s8 D_800DFD57;
+extern s8 gBgLoadActive;
 extern u8 D_80190080[];
 extern u8 D_8019008C[];
 extern u8 D_80190098[];
@@ -36,10 +36,10 @@ void initTitleScreen(void) {
         loadCoreSoundVab(0x12, 0);
         CdRead(0xD1, TITLE_TIM_BUF, 0, D_8019008C);
     }
-    D_800CFBF0 = 0x1C0B;
+    gTimVramXCursor = 0x1C0B;
     Mapping_tim(TITLE_TIM_BUF);
-    D_800DFD57 = 1;
-    func_8002C1A0(0x203, 0, 7, 0);
+    gBgLoadActive = 1;
+    setFadeMode(0x203, 0, 7, 0);
     func_8002C2B0(3, 0x7C00, 0, 0);
     if (gSystemFlg & 1) {
         CdRead(0xE4, TITLE_SPRITE_TIM_BUF, 0, D_80190098);

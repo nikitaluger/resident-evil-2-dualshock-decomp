@@ -18,12 +18,12 @@ extern s16 pl_aim_motion_tbl[];
 extern u16 gKeyPressed;
 extern s32 gKeyTrigger;
 extern s32 gSystemFlg;
-extern s32 D_800D46CC;
+extern s32 gEventFlags;
 
 u32 updateMotionSequence(u8 *arg0, u32 arg1, u32 arg2, u32 arg3);
 s32 func_8006A23C(void);
 s32 stageSoundEffect(s32, void *);
-s32 Tama_ck_i(s32);
+s32 checkEquippedItemUsable(s32);
 
 /**
  * Updates the player's weapon-aim ready state: initializes the aim motion,
@@ -66,7 +66,7 @@ void updatePlayerWeaponAimReady(PlayerWork *pEm, u32 motionParam1, u32 motionPar
             return;
         }
     }
-    if (!(D_800D46CC & 1)) {
+    if (!(gEventFlags & 1)) {
         if ((gSystemFlg & 0x840) != 0x840) {
             if (gKeyPressed & 4) {
                 pEm->routine23 = 5;
@@ -74,7 +74,7 @@ void updatePlayerWeaponAimReady(PlayerWork *pEm, u32 motionParam1, u32 motionPar
         }
     }
     if ((inputFlags & 0x40) != 0) {
-        if (Tama_ck_i(pEm->weaponType & 0xFFF) != 0) {
+        if (checkEquippedItemUsable(pEm->weaponType & 0xFFF) != 0) {
             pEm->routine23 = 2;
             return;
         }

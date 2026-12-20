@@ -17,14 +17,14 @@ typedef struct {
     s16 f156;
 } SB;
 
-extern SB *pNearEnemy0;
+extern SB *gNearEnemies;
 extern u16 gNearEnemyDist;
 
 void func_80061594(SA *arg0) {
     SB *p;
     u16 time;
 
-    p = pNearEnemy0;
+    p = gNearEnemies;
     time = gNearEnemyDist;
     if ((arg0->f22A == 0) && (p != NULL) && (p->f156 >= 0)) {
         if (!(p->f10E & 0x2000) && (time < 0x9C4U)) {

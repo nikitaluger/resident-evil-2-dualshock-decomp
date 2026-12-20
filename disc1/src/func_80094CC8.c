@@ -17,16 +17,16 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80094DF0();                            /* extern */
-extern s32 *D_800B293C;
+extern s32 *pMdecOutDmaMadr;
 extern s32 *D_800B2940;
-extern s32 *D_800B2944;
+extern s32 *pMdecOutDmaChcr;
 extern s32 *D_800B2968;
 
 void func_80094CC8(s32 arg0, u32 arg1) {
     func_80094DF0();
     *D_800B2968 |= 0x88;
-    *D_800B2944 = 0;
-    *D_800B293C = arg0;
+    *pMdecOutDmaChcr = 0;
+    *pMdecOutDmaMadr = arg0;
     *D_800B2940 = ((arg1 >> 5) << 0x10) | 0x20;
-    *D_800B2944 = 0x01000200;
+    *pMdecOutDmaChcr = 0x01000200;
 }

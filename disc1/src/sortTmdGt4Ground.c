@@ -57,7 +57,7 @@ typedef struct {
 } POLY_GT4;
 
 extern u8 gCbufId[];
-extern ENEMY_WORK *D_800CE330;
+extern ENEMY_WORK *gPlayerEm;
 extern MATRIX GsWSMATRIX;
 
 /**
@@ -85,7 +85,7 @@ void sortTmdGt4Ground(TMD_MEM *pT_head, POLY_GT4 *bp, PARTS_W *pP_ptr, u32 D0) {
     s32 offsetY;
     s32 groundY;
 
-    groundY = D_800CE330->Ground;
+    groundY = gPlayerEm->Ground;
 
     trans.vx = 0;
     offsetY = pP_ptr->Free[1];

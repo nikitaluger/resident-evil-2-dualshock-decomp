@@ -9,10 +9,10 @@ extern u16 gKeyPressed;
 extern s32 gKeyTrigger;
 extern s32 gSystemFlg;
 extern s32 gStatusFlags[];
-extern s32 D_800D46CC;
+extern s32 gEventFlags;
 s32 func_8006A23C();
 
-s32 Tama_ck_i(s32);
+s32 checkEquippedItemUsable(s32);
 void stageSoundEffect(s32, void *);
 
 /* Updates a player action state: initializes per-action parameters, handles directional/trigger transitions, ammo/sound checks, aim rotation adjustments, then advances the motion sequence. */ void updatePlayerActionState(u8 *work, u32 motionArg1, u32 motionArg2, s32 flags) {
@@ -66,7 +66,7 @@ u16 *__repair_phase_var_a1;
     } else {
         gStatusFlags[0] |= 0x40000;
     }
-    if (!(D_800D46CC & 1)) {
+    if (!(gEventFlags & 1)) {
         if ((gSystemFlg & 0x840) != 0x840) {
             if (gKeyPressed & 4) {
                 *(s16 *)(((u8 *)work) + 6) = 5;
@@ -74,7 +74,7 @@ u16 *__repair_phase_var_a1;
         }
     }
     if ((flags & 0x40) != 0) {
-        if (Tama_ck_i(*(u16 *)(((u8 *)work) + 0x10E) & 0xFFF) != 0) {
+        if (checkEquippedItemUsable(*(u16 *)(((u8 *)work) + 0x10E) & 0xFFF) != 0) {
             *(s16 *)(((u8 *)work) + 6) = 2;
             return;
         }

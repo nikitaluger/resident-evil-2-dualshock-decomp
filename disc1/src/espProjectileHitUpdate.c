@@ -16,8 +16,8 @@ typedef struct {
 
 extern ESP_WORK *gEspCurrent;
 extern void (*gEspRoutines[])();
-extern u8 GsIDMATRIX[];
-extern u8 D_800CFDCB[];
+extern u8 gIdentityMatrix[];
+extern u8 gPlayerHitFlags[];
 extern s16 D_800CFE10;
 extern s8 D_800CFE12;
 extern u8 D_800D4B83[];
@@ -48,7 +48,7 @@ void espProjectileHitUpdate(void) {
     if (hitEnt != NULL) {
         if (hitEnt[8] < 0x10) {
             if ((gEspCurrent->Type & 8) != 0) {
-                D_800CFDCB[0] |= 0x80;
+                gPlayerHitFlags[0] |= 0x80;
                 D_800CFE10 = 0x1518;
                 D_800CFE12 = 0x1E;
             }
@@ -61,7 +61,7 @@ void espProjectileHitUpdate(void) {
     } else {
         floorY = scaCheckWaterHeight(gEspCurrent->Pos_x, gEspCurrent->Pos_z);
         if ((floorY != 0) && (floorY < gEspCurrent->Pos_y)) {
-            espSpawn(0x030F2800, 0, GsIDMATRIX, &gEspCurrent->Pos_x);
+            espSpawn(0x030F2800, 0, gIdentityMatrix, &gEspCurrent->Pos_x);
             gEspRoutines[gEspCurrent->Free0]();
         } else {
             pos[0] = gEspCurrent->Pos_x;
@@ -69,7 +69,7 @@ void espProjectileHitUpdate(void) {
             pos[2] = gEspCurrent->Pos_z;
             floorY = scaCheckFloor(pos, 2, 0x2000, 0);
             if (pos[1] > floorY) {
-                espSpawn(0x030F2800, 0, GsIDMATRIX, &gEspCurrent->Pos_x);
+                espSpawn(0x030F2800, 0, gIdentityMatrix, &gEspCurrent->Pos_x);
                 gEspRoutines[gEspCurrent->Free0]();
             } else {
                 if (gScaCollisionFlags != 0) {

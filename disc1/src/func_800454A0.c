@@ -20,7 +20,7 @@ M2C_UNK espCall(M2C_UNK, s16, s32, s16 *);    /* extern */
 M2C_UNK Pl_weapon_vib(void *);                      /* extern */
 M2C_UNK stageSoundEffect(M2C_UNK, s32);                /* extern */
 extern s16 Player_Cdir_y;
-extern s8 D_800DF349;
+extern s8 gPlightFlag;
 
 void func_800454A0(void *arg0) {
     s16 sp10[4];
@@ -32,7 +32,7 @@ void func_800454A0(void *arg0) {
         sp10[1] = 0x4B0;
         sp10[2] = 0;
         espCall(0x031D1200, Player_Cdir_y, (s32) (temp_parts + 0x7AC), sp10);
-        D_800DF349 = 1;
+        gPlightFlag = 1;
     }
     if (M2C_FIELD(arg0, u8 *, 0x14D) == 1) {
         stageSoundEffect(0x01000001, M2C_FIELD(arg0, s32 *, 0x198) + 0x790);

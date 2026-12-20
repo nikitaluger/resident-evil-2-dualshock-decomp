@@ -126,3 +126,213 @@ typedef ScaRect S_func_8004C858_arg2;
 #define gte_trans_move_v0_a1(v, r) ({ register void *_t asm("$2"); register void *_s asm("$5"); _s = (r); __asm__ volatile ("addu $v0, $a1, $zero" : "=r" (_t) : "r" (_s) : "memory"); (v) = _t; })
 
 #define gte_decl_u32_t0(p) register u32 p asm("$8")
+
+#define pad97494_decl_s3(p) register s32 p asm("$19")
+#define pad97494_decl_v1(p) register s32 p asm("$3")
+
+/* Pinned register/helper macros ported from Disc 1 context. */
+#define reg_use_7a(x) __asm__ volatile ("" :: "r"((x)))
+#define eval930_f54v() register u16 f54v asm("$2")
+#define eval930_f58v() register u16 f58v asm("$3")
+#define eval930_temp() register s32 temp_v0 asm("$6")
+#define eval930_upd_local() register s32 u1 asm("$2")
+#define gva_decl_ctr(p) register u16 p asm("$5")
+#define gva_decl_va1(p) register s16 p asm("$6")
+#define gva_decl_voll(p) register u16 p asm("$5")
+
+#define pin_t6(x) register s32 x asm("$14")
+
+#define pin_ptr_t6(x) register void *x asm("$14")
+
+#define delay_loop_31ffff() __asm__ volatile ("lui $14, 0x32\n\taddiu $14, $14, -1\n\t1:\n\tbnez $14, 1b\n\taddiu $14, $14, -1" ::: "$14")
+
+#define ATTR_NORETURN __attribute__((noreturn))
+#define body_8009828C() __asm__ volatile ("lui $2, 0x800a\n\taddiu $2, $2, -0x7d40\n\tlui $1, 0x800c\n\tsw $2, 0x3970($1)\n\tlui $2, 0x800a\n\taddiu $2, $2, -0x792c\n\tlui $1, 0x800c\n\tsw $2, 0x3974($1)\n\tlui $2, 0x800a\n\taddiu $2, $2, -0x7c6c\n\tlui $1, 0x800c\n\tjr $31\n\tsw $2, 0x3978($1)" ::: "$1", "$2")
+
+#define rte_rot_y_rows(p, c, s) __asm__ volatile ("lh $t2, 6(%0)\n\tlh $t5, 12(%0)\n\tmultu $t0, $t2\n\tlh $t3, 8(%0)\n\tlh $t6, 14(%0)\n\tmflo $t8\n\tlh $t4, 10(%0)\n\tlh $t7, 16(%0)\n\tmultu $t1, $t5\n\tnop\n\tnop\n\tmflo $t9\n\tsubu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tmultu $t0, $t3\n\tsh $t8, 6(%0)\n\tnop\n\tmflo $t8\n\tnop\n\tnop\n\tmultu $t1, $t6\n\tnop\n\tnop\n\tmflo $t9\n\tsubu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tmultu $t0, $t4\n\tsh $t8, 8(%0)\n\tnop\n\tmflo $t8\n\tnop\n\tnop\n\tmultu $t1, $t7\n\tnop\n\tnop\n\tmflo $t9\n\tsubu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tmultu $t1, $t2\n\tsh $t8, 10(%0)\n\tnop\n\tmflo $t8\n\tnop\n\tnop\n\tmultu $t0, $t5\n\tnop\n\tnop\n\tmflo $t9\n\taddu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tmultu $t1, $t3\n\tsh $t8, 12(%0)\n\tnop\n\tmflo $t8\n\tnop\n\tnop\n\tmultu $t0, $t6\n\tnop\n\tnop\n\tmflo $t9\n\taddu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tmultu $t1, $t4\n\tsh $t8, 14(%0)\n\tnop\n\tmflo $t8\n\tnop\n\tnop\n\tmultu $t0, $t7\n\tnop\n\tnop\n\tmflo $t9\n\taddu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tsh $t8, 16(%0)" :: "r" (p), "r" (c), "r" (s) : "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory")
+#define rte_rot_y_head4(a0, a1, cos, sin, ret) ({ register Matrix *_ret asm("$2"); register s32 _cos asm("$8"); register s32 _sin asm("$9"); __asm__ volatile ("addu $t7, %3, $zero\n\taddu $v0, %4, $zero\n\t9: bgez $t7, 1f\n\tandi $t9, $t7, 0xFFF\n\tnegu $t7, $t7\n\t8: bgez $t7, 2f\n\tandi $t7, $t7, 0xFFF\n\t2: sll $t8, $t7, 2\n\tlui $t9, %%hi(D_800ADE68)\n\taddu $t9, $t9, $t8\n\tlw $t9, %%lo(D_800ADE68)($t9)\n\tnop\n\tsll $t6, $t9, 16\n\tsra $t6, $t6, 16\n\tnegu $t1, $t6\n\t7: j 3f\n\tsra $t0, $t9, 16\n\t1: sll $t8, $t9, 2\n\tlui $t9, %%hi(D_800ADE68)\n\taddu $t9, $t9, $t8\n\tlw $t9, %%lo(D_800ADE68)($t9)\n\tnop\n\tsll $t8, $t9, 16\n\tsra $t1, $t8, 16\n\tsra $t0, $t9, 16\n\t3:" : "=r" (_ret), "=r" (_cos), "=r" (_sin) : "r" (a0), "r" (a1) : "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory"); (ret) = _ret; (cos) = _cos; (sin) = _sin; })
+
+#define rte_rot_y_rows_t(p, c, s) ({ register s32 _c asm("$8"); register s32 _s asm("$9"); _c = (c); _s = (s); __asm__ volatile ("lh $t2, 6(%0)\n\tlh $t5, 12(%0)\n\tmultu $t0, $t2\n\tlh $t3, 8(%0)\n\tlh $t6, 14(%0)\n\tmflo $t8\n\tlh $t4, 10(%0)\n\tlh $t7, 16(%0)\n\tmultu $t1, $t5\n\tnop\n\tnop\n\tmflo $t9\n\tsubu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tmultu $t0, $t3\n\tsh $t8, 6(%0)\n\tnop\n\tmflo $t8\n\tnop\n\tnop\n\tmultu $t1, $t6\n\tnop\n\tnop\n\tmflo $t9\n\tsubu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tmultu $t0, $t4\n\tsh $t8, 8(%0)\n\tnop\n\tmflo $t8\n\tnop\n\tnop\n\tmultu $t1, $t7\n\tnop\n\tnop\n\tmflo $t9\n\tsubu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tmultu $t1, $t2\n\tsh $t8, 10(%0)\n\tnop\n\tmflo $t8\n\tnop\n\tnop\n\tmultu $t0, $t5\n\tnop\n\tnop\n\tmflo $t9\n\taddu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tmultu $t1, $t3\n\tsh $t8, 12(%0)\n\tnop\n\tmflo $t8\n\tnop\n\tnop\n\tmultu $t0, $t6\n\tnop\n\tnop\n\tmflo $t9\n\taddu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tmultu $t1, $t4\n\tsh $t8, 14(%0)\n\tnop\n\tmflo $t8\n\tnop\n\tnop\n\tmultu $t0, $t7\n\tnop\n\tnop\n\tmflo $t9\n\taddu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tsh $t8, 16(%0)" :: "r" (p), "r" (_c), "r" (_s) : "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory"); })
+#define rte_rot_y_head5(a0, a1, cos, sin, ret) ({ register Matrix *_ret asm("$2"); register s32 _cos asm("$8"); register s32 _sin asm("$9"); __asm__ volatile ("addu $t7, %3, $zero\n\taddu $v0, %4, $zero\n\t9: bgez $t7, 1f\n\tandi $t9, $t7, 0xFFF\n\tnegu $t7, $t7\n\t8: bgez $t7, 2f\n\tandi $t7, $t7, 0xFFF\n\t2: sll $t8, $t7, 2\n\tlui $t9, %%hi(D_800ADE68)\n\taddu $t9, $t9, $t8\n\tlw $t9, %%lo(D_800ADE68)($t9)\n\tnop\n\tsll $t6, $t9, 16\n\tsra $t1, $t6, 16\n\t7: j 3f\n\tsra $t0, $t9, 16\n\t1: sll $t8, $t9, 2\n\tlui $t9, %%hi(D_800ADE68)\n\taddu $t9, $t9, $t8\n\tlw $t9, %%lo(D_800ADE68)($t9)\n\tnop\n\tsll $t8, $t9, 16\n\tsra $t7, $t8, 16\n\tnegu $t1, $t7\n\tsra $t0, $t9, 16\n\t3:" : "=r" (_ret), "=r" (_cos), "=r" (_sin) : "r" (a0), "r" (a1) : "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory"); (ret) = _ret; (cos) = _cos; (sin) = _sin; })
+#define rte_rot_y_head6(a0, a1, cos, sin, ret) ({ register Matrix *_ret asm("$2"); register s32 _cos asm("$8"); register s32 _sin asm("$9"); __asm__ volatile ("addu $t7, %3, $zero\n\taddu $v0, %4, $zero\n\t9: bgez $t7, 1f\n\tandi $t9, $t7, 0xFFF\n\tnegu $t7, $t7\n\t8: bgez $t7, 2f\n\tandi $t7, $t7, 0xFFF\n\t2: sll $t8, $t7, 2\n\tlui $t9, %%hi(D_800ADE68)\n\taddu $t9, $t9, $t8\n\tlw $t9, %%lo(D_800ADE68)($t9)\n\tnop\n\tsll $t6, $t9, 16\n\tsra $t6, $t6, 16\n\tnegu $t1, $t6\n\t7: j 3f\n\tsra $t0, $t9, 16\n\t1: sll $t8, $t9, 2\n\tlui $t9, %%hi(D_800ADE68)\n\taddu $t9, $t9, $t8\n\tlw $t9, %%lo(D_800ADE68)($t9)\n\tnop\n\tsll $t8, $t9, 16\n\tsra $t1, $t8, 16\n\tsra $t0, $t9, 16\n\t3:" : "=r" (_ret), "=r" (_cos), "=r" (_sin) : "r" (a0), "r" (a1) : "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory"); (ret) = _ret; (cos) = _cos; (sin) = _sin; })
+#define rte_rot_y_rows2(p, c, s) ({ register s32 _c asm("$8"); register s32 _s asm("$9"); _c = (c); _s = (s); __asm__ volatile ("lh $t2, 0(%0)\n\tlh $t5, 0xC(%0)\n\tmultu $t0, $t2\n\tlh $t3, 2(%0)\n\tlh $t6, 0xE(%0)\n\tmflo $t8\n\tlh $t4, 4(%0)\n\tlh $t7, 0x10(%0)\n\tmultu $t1, $t5\n\tnop\n\tnop\n\tmflo $t9\n\tsubu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tmultu $t0, $t3\n\tsh $t8, 0(%0)\n\tnop\n\tmflo $t8\n\tnop\n\tnop\n\tmultu $t1, $t6\n\tnop\n\tnop\n\tmflo $t9\n\tsubu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tmultu $t0, $t4\n\tsh $t8, 2(%0)\n\tnop\n\tmflo $t8\n\tnop\n\tnop\n\tmultu $t1, $t7\n\tnop\n\tnop\n\tmflo $t9\n\tsubu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tmultu $t1, $t2\n\tsh $t8, 4(%0)\n\tnop\n\tmflo $t8\n\tnop\n\tnop\n\tmultu $t0, $t5\n\tnop\n\tnop\n\tmflo $t9\n\taddu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tmultu $t1, $t3\n\tsh $t8, 0xC(%0)\n\tnop\n\tmflo $t8\n\tnop\n\tnop\n\tmultu $t0, $t6\n\tnop\n\tnop\n\tmflo $t9\n\taddu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tmultu $t1, $t4\n\tsh $t8, 0xE(%0)\n\tnop\n\tmflo $t8\n\tnop\n\tnop\n\tmultu $t0, $t7\n\tnop\n\tnop\n\tmflo $t9\n\taddu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tsh $t8, 0x10(%0)" :: "r" (p), "r" (_c), "r" (_s) : "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory"); })
+#define rte_rot_xy_rows2(p, c, s) ({ register s32 _c asm("$8"); register s32 _s asm("$9"); _c = (c); _s = (s); __asm__ volatile ("lh $t2, 0(%0)\n\tlh $t5, 6(%0)\n\tmultu $t0, $t2\n\tlh $t3, 2(%0)\n\tlh $t6, 8(%0)\n\tmflo $t8\n\tlh $t4, 4(%0)\n\tlh $t7, 0xA(%0)\n\tmultu $t1, $t5\n\tnop\n\tnop\n\tmflo $t9\n\tsubu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tmultu $t0, $t3\n\tsh $t8, 0(%0)\n\tnop\n\tmflo $t8\n\tnop\n\tnop\n\tmultu $t1, $t6\n\tnop\n\tnop\n\tmflo $t9\n\tsubu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tmultu $t0, $t4\n\tsh $t8, 2(%0)\n\tnop\n\tmflo $t8\n\tnop\n\tnop\n\tmultu $t1, $t7\n\tnop\n\tnop\n\tmflo $t9\n\tsubu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tmultu $t1, $t2\n\tsh $t8, 4(%0)\n\tnop\n\tmflo $t8\n\tnop\n\tnop\n\tmultu $t0, $t5\n\tnop\n\tnop\n\tmflo $t9\n\taddu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tmultu $t1, $t3\n\tsh $t8, 6(%0)\n\tnop\n\tmflo $t8\n\tnop\n\tnop\n\tmultu $t0, $t6\n\tnop\n\tnop\n\tmflo $t9\n\taddu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tmultu $t1, $t4\n\tsh $t8, 8(%0)\n\tnop\n\tmflo $t8\n\tnop\n\tnop\n\tmultu $t0, $t7\n\tnop\n\tnop\n\tmflo $t9\n\taddu $t9, $t8, $t9\n\tsra $t8, $t9, 12\n\tsh $t8, 0xA(%0)" :: "r" (p), "r" (_c), "r" (_s) : "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory"); })
+#define rte_rot484_body(a0, a1, ret) ({ register void *_a0 asm("$4"); register void *_a1 asm("$5"); register void *_ret asm("$2"); _a0 = (a0); _a1 = (a1); __asm__ volatile ( \
+"lh $t7, 0(%1)\n\t" \
+"addu $v0, %2, $zero\n\t" \
+"9: bgez $t7, rte484x_pos\n\t" \
+"andi $t9, $t7, 0xFFF\n\t" \
+"negu $t7, $t7\n\t" \
+"8: bgez $t7, rte484x_neg\n\t" \
+"andi $t7, $t7, 0xFFF\n\t" \
+"rte484x_neg: sll $t8, $t7, 2\n\t" \
+"lui $t9, %%hi(D_800ADE68)\n\t" \
+"addu $t9, $t9, $t8\n\t" \
+"lw $t9, %%lo(D_800ADE68)($t9)\n\t" \
+"nop\n\t" \
+"sll $t6, $t9, 16\n\t" \
+"sra $t6, $t6, 16\n\t" \
+"negu $t3, $t6\n\t" \
+"7: j 3f\n\t" \
+"sra $t0, $t9, 16\n\t" \
+"rte484x_pos: sll $t8, $t9, 2\n\t" \
+"lui $t9, %%hi(D_800ADE68)\n\t" \
+"addu $t9, $t9, $t8\n\t" \
+"lw $t9, %%lo(D_800ADE68)($t9)\n\t" \
+"nop\n\t" \
+"sll $t8, $t9, 16\n\t" \
+"sra $t3, $t8, 16\n\t" \
+"negu $t6, $t3\n\t" \
+"sra $t0, $t9, 16\n\t" \
+"3: lh $t7, 2(%1)\n\t" \
+"nop\n\t" \
+"9: bgez $t7, rte484y_pos\n\t" \
+"andi $t9, $t7, 0xFFF\n\t" \
+"negu $t7, $t7\n\t" \
+"8: bgez $t7, rte484y_neg\n\t" \
+"andi $t7, $t7, 0xFFF\n\t" \
+"rte484y_neg: sll $t8, $t7, 2\n\t" \
+"lui $t9, %%hi(D_800ADE68)\n\t" \
+"addu $t9, $t9, $t8\n\t" \
+"lw $t9, %%lo(D_800ADE68)($t9)\n\t" \
+"nop\n\t" \
+"sll $t8, $t9, 16\n\t" \
+"sra $t8, $t8, 16\n\t" \
+"negu $t4, $t8\n\t" \
+"7: j 3f\n\t" \
+"sra $t1, $t9, 16\n\t" \
+"rte484y_pos: sll $t8, $t9, 2\n\t" \
+"lui $t9, %%hi(D_800ADE68)\n\t" \
+"addu $t9, $t9, $t8\n\t" \
+"lw $t9, %%lo(D_800ADE68)($t9)\n\t" \
+"nop\n\t" \
+"sll $t8, $t9, 16\n\t" \
+"sra $t4, $t8, 16\n\t" \
+"sra $t1, $t9, 16\n\t" \
+"3: multu $t4, $t0\n\t" \
+"lh $t7, 4(%1)\n\t" \
+"sh $t6, 0xA(%2)\n\t" \
+"mflo $t8\n\t" \
+"sra $t6, $t8, 12\n\t" \
+"nop\n\t" \
+"multu $t1, $t0\n\t" \
+"sh $t6, 4(%2)\n\t" \
+"9: bgez $t7, rte484z_pos\n\t" \
+"andi $t9, $t7, 0xFFF\n\t" \
+"mflo $t8\n\t" \
+"sra $t6, $t8, 12\n\t" \
+"sh $t6, 0x10(%2)\n\t" \
+"negu $t7, $t7\n\t" \
+"8: bgez $t7, rte484z_neg\n\t" \
+"andi $t7, $t7, 0xFFF\n\t" \
+"rte484z_neg: sll $t8, $t7, 2\n\t" \
+"lui $t9, %%hi(D_800ADE68)\n\t" \
+"addu $t9, $t9, $t8\n\t" \
+"lw $t9, %%lo(D_800ADE68)($t9)\n\t" \
+"nop\n\t" \
+"sll $t8, $t9, 16\n\t" \
+"sra $t8, $t8, 16\n\t" \
+"negu $t5, $t8\n\t" \
+"7: j 3f\n\t" \
+"sra $t2, $t9, 16\n\t" \
+"rte484z_pos: mflo $t7\n\t" \
+"sra $t6, $t7, 12\n\t" \
+"sh $t6, 0x10(%2)\n\t" \
+"sll $t8, $t9, 2\n\t" \
+"lui $t9, %%hi(D_800ADE68)\n\t" \
+"addu $t9, $t9, $t8\n\t" \
+"lw $t9, %%lo(D_800ADE68)($t9)\n\t" \
+"nop\n\t" \
+"sll $t8, $t9, 16\n\t" \
+"sra $t5, $t8, 16\n\t" \
+"sra $t2, $t9, 16\n\t" \
+"3: multu $t5, $t0\n\t" \
+"nop\n\t" \
+"nop\n\t" \
+"mflo $t7\n\t" \
+"sra $t6, $t7, 12\n\t" \
+"sh $t6, 6(%2)\n\t" \
+"multu $t2, $t0\n\t" \
+"nop\n\t" \
+"nop\n\t" \
+"mflo $t7\n\t" \
+"sra $t6, $t7, 12\n\t" \
+"nop\n\t" \
+"multu $t4, $t3\n\t" \
+"sh $t6, 8(%2)\n\t" \
+"nop\n\t" \
+"mflo $t7\n\t" \
+"sra $t8, $t7, 12\n\t" \
+"nop\n\t" \
+"multu $t8, $t5\n\t" \
+"nop\n\t" \
+"nop\n\t" \
+"mflo $t7\n\t" \
+"sra $t6, $t7, 12\n\t" \
+"nop\n\t" \
+"multu $t1, $t2\n\t" \
+"nop\n\t" \
+"nop\n\t" \
+"mflo $t7\n\t" \
+"sra $t9, $t7, 12\n\t" \
+"addu $t7, $t9, $t6\n\t" \
+"multu $t1, $t5\n\t" \
+"sh $t7, 0(%2)\n\t" \
+"nop\n\t" \
+"mflo $t6\n\t" \
+"sra $t9, $t6, 12\n\t" \
+"negu $t7, $t9\n\t" \
+"multu $t8, $t2\n\t" \
+"nop\n\t" \
+"nop\n\t" \
+"mflo $t6\n\t" \
+"sra $t9, $t6, 12\n\t" \
+"addu $t6, $t7, $t9\n\t" \
+"multu $t1, $t3\n\t" \
+"sh $t6, 2(%2)\n\t" \
+"nop\n\t" \
+"mflo $t7\n\t" \
+"sra $t8, $t7, 12\n\t" \
+"nop\n\t" \
+"multu $t8, $t2\n\t" \
+"nop\n\t" \
+"nop\n\t" \
+"mflo $t7\n\t" \
+"sra $t6, $t7, 12\n\t" \
+"nop\n\t" \
+"multu $t4, $t5\n\t" \
+"nop\n\t" \
+"nop\n\t" \
+"mflo $t7\n\t" \
+"sra $t9, $t7, 12\n\t" \
+"addu $t7, $t9, $t6\n\t" \
+"multu $t4, $t2\n\t" \
+"sh $t7, 0xE(%2)\n\t" \
+"nop\n\t" \
+"mflo $t6\n\t" \
+"sra $t9, $t6, 12\n\t" \
+"negu $t7, $t9\n\t" \
+"multu $t8, $t5\n\t" \
+"nop\n\t" \
+"nop\n\t" \
+"mflo $t6\n\t" \
+"sra $t9, $t6, 12\n\t" \
+"addu $t6, $t7, $t9\n\t" \
+"sh $t6, 0xC(%2)" \
+: "=r" (_ret) : "r" (_a0), "r" (_a1) : "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory"); (ret) = _ret; })
+
+#define checkrect_tail4(p, buf) __asm__ volatile ("lh $5, 0(%1)\n\tlh $6, 2(%1)\n\tlh $7, 4(%1)\n\tlh $2, 6(%1)\n\tlui $3, %%hi(D_800B26B8)\n\tlw $3, %%lo(D_800B26B8)($3)\n\tlui $4, %%hi(D_8001259C)\n\taddiu $4, $4, %%lo(D_8001259C)\n\tjalr $3\n\tsw $2, 16($29)" : "=m" (buf) : "r" (p) : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "$31", "memory")
+
+#define dev_hi95b() ({ register s32 _r asm("$5"); __asm__ ("lui $5, %%hi(D_800C4038)" : "=r"(_r)); _r; })
+
+#define spu79498_final284(v, a) do { register u32 _a asm("$5"); register s32 _v asm("$2"); _a = (u32)(a); __asm__ volatile ("lui $2, %%hi(D_800AB240)\n\tlw $2, %%lo(D_800AB240)($2)\n\tnor $3, $0, $5\n\tand $2, $2, $3" : "=r" (_v) : "r" (_a) : "$3", "memory"); (v) = _v; } while (0)
+
+#define get_gp_v0() ({ register u32 _v asm("$2"); __asm__ volatile ("addu $2, $28, $0" : "=r" (_v)); _v; })
+
+#define force_ptr_from(base, off) ({ unsigned char* force_ptr_a = (unsigned char*)(base) + (off); __asm__("" : "=r"(force_ptr_a) : "0"(force_ptr_a)); (void*)force_ptr_a; })
+
+#define pin_ptr_a1(x) ({ register void *_p asm("$5"); _p = (void *)(x); __asm__ volatile ("" : "=r" (_p) : "0" (_p)); _p; })
+
+#define store_total_at_dep(v) do { s32 _tv = (v); register u8 *_atp asm("$1"); __asm__ volatile ("lui $1, %%hi(D_800C39A0)" : "=r"(_atp) : "r"(_tv)); *(s32 *)(_atp) = _tv; } while (0)
+#define asm_noreorder_tail() __asm__ volatile (".set\tnoreorder")
+#define tail97_clear6() __asm__ volatile ("li $2,1\n\tli $3,5\n\taddiu $4,$16,5\n.L97ffc_tail:\n\tsb $2,87($4)\n\taddiu $3,$3,-1\n\tbgez $3,.L97ffc_tail\n\taddiu $4,$4,-1\n\t.reloc 0x110, R_MIPS_LO16, D_800C39A0\n\t.reloc 0x228, R_MIPS_LO16, D_800C39A0" : : : "$2","$3","$4","memory")

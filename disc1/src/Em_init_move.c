@@ -20,9 +20,15 @@ typedef struct {
     void *pEnemy[1];
 } GLOBAL;
 
-extern GLOBAL D_800CE330;
+extern GLOBAL gPlayerEm;
 extern int gStopFlags[];
 
+/**
+ * Initialization pass over the active enemy list during room setup: for each active enemy it
+ * temporarily clears the type's high bit and calls the enemy type's init routine from the dispatch
+ * table, re-seeding the routine word and calling it again when the enemy timer requests a new routine.
+ * Restores the type bits and the global stop flag afterwards.
+ */
 void Em_init_move(void) {
     ENEMY_WORK **ppEm;
     void **tbl;
@@ -40,9 +46,9 @@ void Em_init_move(void) {
     } else {
         Stop_save = 0;
     }
-    ppEm = (ENEMY_WORK **) D_800CE330.pEnemy + 1;
-    if (D_800CE330.ppEnemy_end != (void **)ppEm) {
-        ppEm_cur = (ENEMY_WORK **) &D_800CE330.pEm;
+    ppEm = (ENEMY_WORK **) gPlayerEm.pEnemy + 1;
+    if (gPlayerEm.ppEnemy_end != (void **)ppEm) {
+        ppEm_cur = (ENEMY_WORK **) &gPlayerEm.pEm;
         tbl = (void **)ppEm + 0x11;
         do {
             pEm = *ppEm;
@@ -63,7 +69,7 @@ void Em_init_move(void) {
                 pEm->Type |= Type_hi;
             }
             ppEm++;
-        } while (ppEm != (ENEMY_WORK **) D_800CE330.ppEnemy_end);
+        } while (ppEm != (ENEMY_WORK **) gPlayerEm.ppEnemy_end);
     }
     if (Stop_save) {
         gStopFlags[0] |= 0x20000000;

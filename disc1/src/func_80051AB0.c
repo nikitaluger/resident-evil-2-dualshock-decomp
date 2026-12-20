@@ -1,10 +1,10 @@
 extern s32 gStopFlags;
-extern s8 D_800D424A[];
-extern void *D_800D449C;
+extern s8 gBackFuncRtn[];
+extern void *gBackFunc;
 extern s8 D_800D46AF;
-extern s32 D_800DF38C;
+extern s32 gStopFlagsBak;
 extern void *D_800EAD94;
-extern void func_80051B04(void);
+extern void saveEntrance(void);
 typedef struct {
     char pad0[0xC];
     u16 mC;
@@ -14,9 +14,9 @@ s32 func_80051AB0(void) {
     {
         gte_decl_ptr_v1(Rec_func_80051AB0_D_800EAD94, p);
         p = (Rec_func_80051AB0_D_800EAD94 *) D_800EAD94;
-        do { D_800D449C = &func_80051B04; } while (0);
-        D_800DF38C = gStopFlags;
-        D_800D424A[0] = 0;
+        do { gBackFunc = &saveEntrance; } while (0);
+        gStopFlagsBak = gStopFlags;
+        gBackFuncRtn[0] = 0;
         t = p->mC;
     }
     {

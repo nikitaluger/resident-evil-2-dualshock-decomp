@@ -30,7 +30,7 @@ typedef struct {
 } MOJIDISP;
 
 extern u8 gCbufId;
-extern MOJIDISP D_800E2AB0;
+extern MOJIDISP gMojiDisp;
 extern s8 D_8009DE34[];
 extern s8 D_8009DE35[];
 
@@ -55,8 +55,8 @@ u8 *buildMojiSprites(u8 *pStr, u32 penX, MOJIDISP *pMoji) {
     SPRT *pPrim;
     SPRT *pPrimLimit;
 
-    pPrim = D_800E2AB0.pSprt_keep;
-    pPrimLimit = D_800E2AB0.Prim_sprt[gCbufId] + 256;
+    pPrim = gMojiDisp.pSprt_keep;
+    pPrimLimit = gMojiDisp.Prim_sprt[gCbufId] + 256;
 
     if (pPrim == pPrimLimit) {
         return pMoji->pBuff_ptr;
@@ -109,6 +109,6 @@ u8 *buildMojiSprites(u8 *pStr, u32 penX, MOJIDISP *pMoji) {
     } while (*pStr);
 
     *pLink = (*pLink & 0xFF000000) | (keepTag & 0xFFFFFF);
-    D_800E2AB0.pSprt_keep = pPrim;
+    gMojiDisp.pSprt_keep = pPrim;
     return (u8 *)(((u32)pStr + 2) >> 1 << 1);
 }

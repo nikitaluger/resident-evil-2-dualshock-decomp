@@ -1,4 +1,4 @@
-void func_8008D070(void *arg0, void *arg1);
+void orthoNormalizeMatrixZX(void *arg0, void *arg1);
 
 /**
  * Linearly interpolates matrix/vector components between two sources using the GTE
@@ -41,7 +41,7 @@ void gteLerpMatrix(void *srcA, void *srcB, void *dst, s32 t) {
     *(u16 *)((u8 *)dst + 6) = tmp[0];
     *(u16 *)((u8 *)dst + 0xE) = tmp[1];
     *(u16 *)((u8 *)dst + 0x10) = tmp[2];
-    func_8008D070(dst, dst);
+    orthoNormalizeMatrixZX(dst, dst);
     tmp[0] = *(s32 *)((u8 *)srcA + 0x14);
     tmp[1] = *(s32 *)((u8 *)srcA + 0x18);
     tmp[2] = *(s32 *)((u8 *)srcA + 0x1C);

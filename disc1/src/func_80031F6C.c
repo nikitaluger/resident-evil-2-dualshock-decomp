@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800D76A4;
+extern M2C_UNK gCdAsyncSlots;
 extern M2C_UNK D_800D76A8;
 
 void func_80031F6C(s32 arg0, s32 arg1) {
@@ -24,7 +24,7 @@ void func_80031F6C(s32 arg0, s32 arg1) {
 
     temp_a0 = arg0 << 5;
     *(&D_800D76A8 + temp_a0) = arg1;
-    *(u16 *) (&D_800D76A4 + temp_a0) = 2;
+    *(u16 *) (&gCdAsyncSlots + temp_a0) = 2;
 }
 
 

@@ -59,15 +59,15 @@ extern SELECT_XY D_801C3AE8[6];
 #define Select_sprt_def D_801C2AF0
 #define Select_sprt_pos D_801C3AE8
 
-#define SetSprt(p) func_8008FAE4((void *)(p))
-#define SetSemiTrans(p, s) func_8008F9CC((void *)(p), (s))
+#define SetSprt(p) initSpritePrim((void *)(p))
+#define SetSemiTrans(p, s) setPrimSemiTrans((void *)(p), (s))
 #define GetTPage(a, b, c, d) getTPage((a), (b), (c), (d))
-#define SetDrawMode(p, a, b, t, r) func_800912AC((void *)(p), (a), (b), (t), (r))
+#define SetDrawMode(p, a, b, t, r) initDrawModePrim((void *)(p), (a), (b), (t), (r))
 
-void func_8008FAE4(void *p);
-void func_8008F9CC(void *p, s32 s);
+void initSpritePrim(void *p);
+void setPrimSemiTrans(void *p, s32 s);
 USHORT getTPage(s32, s32, s32, s32);
-void func_800912AC(void *p, s32, s32, s32, void *);
+void initDrawModePrim(void *p, s32, s32, s32, void *);
 
 /**
  * Initializes the select-menu sprite and draw-mode primitives for both display buffers from sprite

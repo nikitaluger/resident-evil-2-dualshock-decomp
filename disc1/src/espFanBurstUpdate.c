@@ -1,7 +1,7 @@
 typedef struct { s16 v[6]; } S16_6;
 
 extern S16_6 D_80011030;
-extern u16 D_800CFD4C;
+extern u16 gPlayerStatus;
 extern s8 D_800D8CF8[];
 extern s16 D_800D8CFC[];
 extern s16 D_800D8CFE[];
@@ -12,7 +12,7 @@ s32 espCall(s32, s16, s32, s16 *);
 void padVibSet0(s32, s32);
 void padVibSet1(s32, s32, s32);
 void stageSoundEffect(s32, void *);
-s32 Tama_ck_i(s32);
+s32 checkEquippedItemUsable(s32);
 
 /**
  * Per-frame update of an ESP effect object: in state 1 it spawns a fan of five particles using the
@@ -37,7 +37,7 @@ void espFanBurstUpdate(void *pWork) {
         posBase = *(s32 *)((u8 *)pWork + 0x198);
         spawnVec[0] = 0x78;
         spawnVec[1] = 0x4B0;
-        variant = (u16)D_800CFD4C >> 0xF;
+        variant = (u16)gPlayerStatus >> 0xF;
         spawnVec[2] = 0;
         spawnPos = posBase + 0x7AC;
         espCall(0x01002000, 0, spawnPos, spawnVec);
@@ -93,7 +93,7 @@ void espFanBurstUpdate(void *pWork) {
         }
     }
 
-    if ((((u8 *)pWork)[0x14D] == 8) && (Tama_ck_i(*(u16 *)((u8 *)pWork + 0x10E) & 0xFFF) == 0)) {
+    if ((((u8 *)pWork)[0x14D] == 8) && (checkEquippedItemUsable(*(u16 *)((u8 *)pWork + 0x10E) & 0xFFF) == 0)) {
         *(s16 *)((u8 *)pWork + 6) = 1;
         *(s32 *)((u8 *)pWork + 0x144) = 0;
         *(s16 *)((u8 *)pWork + 0x148) = 0;

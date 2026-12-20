@@ -32,13 +32,13 @@ extern u8 D_800A6ED2[];
 extern u8 Pl_weapon_tbl[];
 extern s32 gKeyTrigger;
 
-void Hand_ck(void *arg0, s32 arg1, s16 arg2);
+void checkHandAim(void *arg0, s32 arg1, s16 arg2);
 void init_Weapon_at(void *, void *);
 void Weapon_at_ck(void *, s32, void *);
 u32 updateMotionSequence(u8 *arg0, u32 arg1, u32 arg2, u32 arg3);
 s32 stageSoundEffect(u32 arg0, void *arg1);
 void padVibFadeSet(int arg0, int arg1, int arg2, int arg3);
-s32 Tama_ck_i(u32 arg0);
+s32 checkEquippedItemUsable(u32 arg0);
 s32 func_8006A23C(void);
 void Pl_water(void *arg0);
 s32 Tama_decrease_i(u32 arg0, s32 arg1);
@@ -56,7 +56,7 @@ void updatePlayerWeaponAttack(S47C6C *ent, u32 motionParam1, u32 motionParam2, s
 
     *(T10 *)&startMotions[0] = *(T10 *)&D_8001106C[0];
     *(T10 *)&endMotions[0] = *(T10 *)&D_80011078[0];
-    Hand_ck(ent, *(s32 *)((u8 *)ent->f198 + 0x9C8), ent->f10E & 0xFFF);
+    checkHandAim(ent, *(s32 *)((u8 *)ent->f198 + 0x9C8), ent->f10E & 0xFFF);
     playerKind = ((u32 *)ent)[0] >> 29;
     switch (((u8 *)ent)[7]) {
     case 0:
@@ -146,7 +146,7 @@ void updatePlayerWeaponAttack(S47C6C *ent, u32 motionParam1, u32 motionParam2, s
     case 4:
         ((u8 *)ent)[7] += updateMotionSequence((u8 *)ent, motionParam1, motionParam2, 0x200);
         if (inputFlags & 0x40) {
-            if (Tama_ck_i(ent->f10E & 0xFFF) != 0) {
+            if (checkEquippedItemUsable(ent->f10E & 0xFFF) != 0) {
                 ent->f006 = 0x102;
                 return;
             }

@@ -1,6 +1,6 @@
-extern u8 func_801C394C[];
-extern u8 func_801C3B50[];
-extern u8 *D_800CFE14;
+extern u8 readMemoryCardDirectory[];
+extern u8 checkMemoryCardFormat[];
+extern u8 *pEnemy;
 extern s8 gSelectMenuState;
 extern u8 gSelectMenuFlags;
 
@@ -13,9 +13,9 @@ void applySelectMenuSelection(void) {
 
     i = 0;
     st = &gSelectMenuState;
-    t1 = func_801C394C + 0xDC;
-    base = D_800CFE14;
-    t2 = func_801C3B50 - 0xE8;
+    t1 = readMemoryCardDirectory + 0xDC;
+    base = pEnemy;
+    t2 = checkMemoryCardFormat - 0xE8;
     base += 0x146;
     for (; i < 4; i++) {
         u8 *r = base + i * 0x248;
@@ -34,7 +34,7 @@ void applySelectMenuSelection(void) {
     {
         u8 *q = &gSelectMenuFlags;
         u8 v = *q;
-        ((u8 *)func_801C3B50)[0x42] = 0;
+        ((u8 *)checkMemoryCardFormat)[0x42] = 0;
         *q = v | 1;
     }
 }

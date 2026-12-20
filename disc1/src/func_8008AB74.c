@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8008BD1C(void); /* matched callee */
-M2C_UNK func_8008BCBC();                            /* extern */
+void cdEnableSystem(void); /* matched callee */
+M2C_UNK cdDisableSystem();                            /* extern */
 M2C_UNK func_8008C8D8(M2C_UNK *, s32);              /* extern */
 extern M2C_UNK gDsQueue;
 extern s32 gDsQueueHead;
@@ -31,7 +31,7 @@ void func_8008AB74(void) {
     s32 var_v1;
     void *var_v0;
 
-    func_8008BCBC();
+    cdDisableSystem();
     var_a1 = 0;
     var_a0 = &gDsQueue;
     gDsQueueCount = 0;
@@ -56,5 +56,5 @@ loop_2:
         var_a0 += 6;
     } while (var_a1 < 8);
     func_8008C8D8(var_a0, var_a1);
-    func_8008BD1C();
+    cdEnableSystem();
 }

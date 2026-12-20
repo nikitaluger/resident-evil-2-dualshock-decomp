@@ -107,7 +107,7 @@ void MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
 void SetLightMatrix(MATRIX *m);
 u32 Hit_ck_point4(VECTOR *v, u32 cut);
 void updateBouncingPartPhysics(PARTS_W *pP_ptr, MATRIX *wm);
-void func_80028DAC(PARTS_W *pP_ptr);
+void updateRotatingPartMotion(PARTS_W *pP_ptr);
 void func_80028EA4(PARTS_W *pP_ptr);
 void modelColorPlus(PARTS_W *pP_ptr, u32 a, u32 b);
 void sortTmdGt3(TMD_MEM *pT_head, POLY_GT3 *bp, u32 rgb, u32 Att);
@@ -275,7 +275,7 @@ void func_80027434(ENEMY_WORK *pEm, PARTS_W *pP_ptr, u32 be_flg, MATRIX *wm) {
     }
 
     if ((be_flg & 8) != 0) {
-        func_80028DAC(pP_ptr);
+        updateRotatingPartMotion(pP_ptr);
     } else if ((be_flg & 0x10) != 0) {
         func_80028EA4(pP_ptr);
     }

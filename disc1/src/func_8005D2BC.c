@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8005EB80();                            /* extern */
+M2C_UNK updatePlayerTextures();                            /* extern */
 
 void func_8005D2BC(void) {
-    func_8005EB80();
+    updatePlayerTextures();
 }

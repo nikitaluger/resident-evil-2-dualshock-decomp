@@ -2,7 +2,7 @@ extern u8 gGame[];
 extern u8 gStatus[];
 extern u8 D_800D5C06;
 extern s32 gSystemFlg;
-extern u8 D_800E873C;
+extern u8 gMessFlags;
 extern u8 Item_info[];
 extern u8 D_80011BA8[];
 
@@ -14,7 +14,7 @@ u32 getEmptyItemSlot(u32 arg0);
 void moveItemIcon(u32 base, u32 object);
 void drawItemIcon(u32 set_no);
 void setItemWork(u32 no, u32 id, u32 num, u32 size);
-void func_800694B8(u32 no, u32 num);
+void setItemWorkNum(u32 no, u32 num);
 void statusLoadItemIcon(u32 set_no, u32 *data_addr);
 void mojiSetMessage(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 u32 CdRead(u32 arg0, u32 *arg1, u32 arg2, u8 *arg3);
@@ -198,7 +198,7 @@ void func_8006B358(void) {
             mojiSetMessage(0xAF0010, 0xE400, 2, 0);
             break;
         }
-        if ((D_800E873C & 0x80) == 0) {
+        if ((gMessFlags & 0x80) == 0) {
             pSt[5] = 0;
             pSt[4] = 0;
             pSt[3] = 0;
@@ -250,11 +250,11 @@ void func_8006B358(void) {
             if (!((*(u8 *)(pI + 0x8854) == 0xF) && (*(u8 *)(pI + 0x8855) == 0xFF))) {
                 wtmp = id_m * 8;
                 if (Item_info[wtmp] >= total_num) {
-                    func_800694B8(*(volatile u8 *)(pSt + 0xC), total_num);
+                    setItemWorkNum(*(volatile u8 *)(pSt + 0xC), total_num);
                     setItemWork(pSt[0xD], 0, 0, 0);
                     drawItemIcon((pSt[0xD] >> 1) + pSt[0xD]);
                 } else {
-                    func_800694B8(*(volatile u8 *)(pSt + 0xC), Item_info[wtmp]);
+                    setItemWorkNum(*(volatile u8 *)(pSt + 0xC), Item_info[wtmp]);
                     {
                         u8 *pI2;
                         pI2 = pG + pSt[0xD] * 4;
@@ -292,11 +292,11 @@ void func_8006B358(void) {
             }
             wtmp = id_s * 8;
             if (Item_info[wtmp] >= total_num) {
-                func_800694B8(*(volatile u8 *)(pSt + 0xD), total_num);
+                setItemWorkNum(*(volatile u8 *)(pSt + 0xD), total_num);
                 setItemWork(pSt[0xC], 0, 0, 0);
                 drawItemIcon((pSt[0xC] >> 1) + pSt[0xC]);
             } else {
-                func_800694B8(*(volatile u8 *)(pSt + 0xD), Item_info[wtmp]);
+                setItemWorkNum(*(volatile u8 *)(pSt + 0xD), Item_info[wtmp]);
                 {
                     u8 *pI2;
                     pI2 = pG + pSt[0xC] * 4;
@@ -494,8 +494,8 @@ void func_8006B358(void) {
             mojiSetMessage(0xAF0010, 0xE400, 0xB, 0);
             pSt[5]++;
         } else {
-            if ((D_800E873C & 0x80) == 0) {
-                if ((D_800E873C & 1) == 0) {
+            if ((gMessFlags & 0x80) == 0) {
+                if ((gMessFlags & 1) == 0) {
                     pSt[4] = 4;
                 } else {
                     pSt[6] = 0;

@@ -81,7 +81,7 @@ typedef struct {
 extern u8 gCbufId[];
 extern u32 D_800CE338;
 extern MATRIX GsWSMATRIX;
-extern MATRIX GsIDMATRIX;
+extern MATRIX gIdentityMatrix;
 extern MATRIX gLightMatrix;
 extern MATRIX gColorMatrix;
 
@@ -112,9 +112,9 @@ void sortAidaJointParts(ENEMY_WORK *pEm) {
     parts = pEm->pSin_parts_ptr;
     Gte_light((VECTOR *)parts->Workm.t);
     SetColorMatrix(&gColorMatrix);
-    CompM(&GsWSMATRIX, &GsIDMATRIX, &workMatrix);
+    CompM(&GsWSMATRIX, &gIdentityMatrix, &workMatrix);
     pLightMatrix = &lightMatrix;
-    CompM(&gLightMatrix, &GsIDMATRIX, pLightMatrix);
+    CompM(&gLightMatrix, &gIdentityMatrix, pLightMatrix);
     hitFlag = Hit_ck_point4((VECTOR *)&pEm->Pos_x, D_800CE338);
 
     if ((hitFlag != 0) && (pEm->Be_flg & 0x80000) == 0) {

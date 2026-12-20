@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK D_80011FBC;
-extern M2C_UNK D_800ACE94;
+extern M2C_UNK gCdStatusNameTable;
 
 M2C_UNK *func_80086DB8(s32 arg0) {
     u32 temp_a0;
@@ -26,5 +26,5 @@ M2C_UNK *func_80086DB8(s32 arg0) {
     if (temp_a0 >= 7U) {
         return &D_80011FBC;
     }
-    return *(&D_800ACE94 + temp_a0);
+    return *(&gCdStatusNameTable + temp_a0);
 }

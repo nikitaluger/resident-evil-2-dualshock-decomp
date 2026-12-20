@@ -1,62 +1,52 @@
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-    u8 unk_0C[9];
-    s8 unk_15;
-    u8 unk_16[5];
-    s8 unk_1B;
-    u8 unk_1C;
-    u8 unk_1D;
-    u8 unk_1E;
-    u8 unk_1F;
-    u8 unk_20[0x70];
-    s32 unk_90;
-} S_8007B19C;
-
 extern s32 *gSeqChannels[];
-s32 func_8007C638(s32, s16);
+s32 readSeqDeltaTime(s32, s16);
+/**
+ * Handles controller events for one sequencer channel. Controller 0x14 latches a
+ * parameter and restores the read pointer from the event start, 0x1E counts down
+ * the parameter's remaining bytes (re-arming when it runs out), and any other
+ * controller just bumps the controller-event counter. Every path finishes by
+ * reading the next delta time from the sequence stream.
+ */
+void seqHandleNrpn2(s16 seqIndex, s16 channelIndex, u8 controller) {
+    SeqChannel *chan;
+    u8 remaining;
+    u32 count;
 
-void seqHandleNrpn2(s16 arg0, s16 arg1, u8 arg2) {
-    S_8007B19C *temp_s0;
-    u8 temp_v1_2;
-    u32 temp_v0;
-
-    temp_s0 = (S_8007B19C *)((u8 *)gSeqChannels[arg0] + (arg1 * 0xB0));
-    switch (arg2) {
+    chan = (SeqChannel *)((u8 *)gSeqChannels[seqIndex] + (channelIndex * 0xB0));
+    switch (controller) {
         case 0x14:
-            temp_s0->unk_1B = arg2;
-            temp_s0->unk_1C = 1;
-            temp_s0->unk_90 = func_8007C638(arg0, arg1);
-            temp_s0->unk_08 = temp_s0->unk_00;
+            chan->lastController = controller;
+            chan->paramLatch = 1;
+            chan->deltaTime = readSeqDeltaTime(seqIndex, channelIndex);
+            chan->nextPtr = chan->readPtr;
             return;
         case 0x1E:
-            temp_v1_2 = temp_s0->unk_1D;
-            temp_v0 = temp_v1_2 & 0xFF;
-            temp_s0->unk_1B = arg2;
-            if (temp_v0 == 0) {
-                temp_s0->unk_15 = 0;
-                temp_s0->unk_90 = func_8007C638(arg0, arg1);
+            remaining = chan->paramCount;
+            count = remaining & 0xFF;
+            chan->lastController = controller;
+            if (count == 0) {
+                chan->paramStored = 0;
+                chan->deltaTime = readSeqDeltaTime(seqIndex, channelIndex);
                 return;
             }
-            if (temp_v0 < 0x7FU) {
-                temp_s0->unk_1D = temp_v1_2 - 1;
-                temp_s0->unk_90 = func_8007C638(arg0, arg1);
-                if (temp_s0->unk_1D != 0) {
-                    temp_s0->unk_00 = temp_s0->unk_08;
+            if (count < 0x7FU) {
+                chan->paramCount = remaining - 1;
+                chan->deltaTime = readSeqDeltaTime(seqIndex, channelIndex);
+                if (chan->paramCount != 0) {
+                    chan->readPtr = chan->nextPtr;
                     return;
                 }
-                temp_s0->unk_15 = 0;
+                chan->paramStored = 0;
                 return;
             }
-            func_8007C638(arg0, arg1);
-            temp_s0->unk_90 = 0;
-            temp_s0->unk_00 = temp_s0->unk_08;
+            readSeqDeltaTime(seqIndex, channelIndex);
+            chan->deltaTime = 0;
+            chan->readPtr = chan->nextPtr;
             return;
         default:
-            temp_s0->unk_1B = arg2;
-            temp_s0->unk_1F = temp_s0->unk_1F + 1;
-            temp_s0->unk_90 = func_8007C638(arg0, arg1);
+            chan->lastController = controller;
+            chan->ctrlEventCount = chan->ctrlEventCount + 1;
+            chan->deltaTime = readSeqDeltaTime(seqIndex, channelIndex);
             return;
     }
 }

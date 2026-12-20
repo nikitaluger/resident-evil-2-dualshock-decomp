@@ -25,10 +25,10 @@ extern P8007274C gStatus;
 extern u8 gGame;
 extern u8 gStatus_Sub_rtn1;
 extern s32 gSystemFlg;
-extern u16 D_800CFBF0;
-extern u8 D_800E873C;
+extern u16 gTimVramXCursor;
+extern u8 gMessFlags;
 extern u8 *pAot_data;
-extern u8 D_800D481C[];
+extern u8 Save_stage_no[];
 extern u8 File_tag_bk[];
 extern T800AA144 File_data[];
 extern u8 D_800A9CDC[];
@@ -43,7 +43,7 @@ void stageSoundEffect(u32 arg0, u32 arg1);
 void func_80031F6C(u32 arg0, void *arg1);
 void Mapping_tim(void *arg0);
 void func_8001CEFC(u32 arg0, u32 arg1, void *arg2);
-void file_moji_load(void);
+void fileMojiLoad(void);
 
 /**
  * Per-frame handler for the file window: processes pad input to change the selected entry or page,
@@ -115,7 +115,7 @@ void fileScreenMain(void) {
     shared408:
         stageSoundEffect(0x4080000, 0);
         st->f15 = 1;
-        func_80031F6C(2, (void *)file_moji_load);
+        func_80031F6C(2, (void *)fileMojiLoad);
         goto end724;
     case 1:
         if (gSystemFlg < 0) {
@@ -145,7 +145,7 @@ void fileScreenMain(void) {
         if (func_80032138(2) != 0) {
             goto fail;
         }
-        D_800CFBF0 = 0xA17;
+        gTimVramXCursor = 0xA17;
         Mapping_tim((void *)0x801A0000);
         st->f5C = 0x138;
         st->f02 = 3;
@@ -176,7 +176,7 @@ void fileScreenMain(void) {
         st->f03 = 0xE;
         goto end724;
     success4:
-        D_800CFBF0 = 0xA17;
+        gTimVramXCursor = 0xA17;
         Mapping_tim((void *)0x801A0000);
         *(s16 *)&st->f5C = -0x106;
         st->f02 = 5;
@@ -198,13 +198,13 @@ void fileScreenMain(void) {
         St_disp_file2();
         return;
     case 6:
-        if ((D_800E873C & 0x80) != 0) {
+        if ((gMessFlags & 0x80) != 0) {
             return;
         }
         hdr = pAot_data;
         hdr[0] = 0;
         entry = hdr + ((hdr[1] & 0x80) != 0 ? 0x14 : 0xC);
-        base = D_800D481C;
+        base = Save_stage_no;
         *(u16 *)(g + 0x860A) = *(u16 *)entry;
         if (*(s16 *)base >= 4) {
             setFlagBit((s32)(base + 0xC0), *(u16 *)(entry + 4));

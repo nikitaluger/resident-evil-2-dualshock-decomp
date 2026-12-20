@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80052CA0();                            /* extern */
+M2C_UNK updateRandom();                            /* extern */
 
 s32 func_80054760(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) + 1);
-    func_80052CA0();
+    updateRandom();
     return 1;
 }

@@ -11,9 +11,9 @@ extern s16 D_800D531C;
 extern s32 D_800D5308;
 extern s32 D_800D5314;
 extern u8 D_800D531E;
-extern s16 D_800CFBF0;
+extern s16 gTimVramXCursor;
 extern u8 D_800A7AB8[];
-extern u8 D_800E873C;
+extern u8 gMessFlags;
 extern u8 D_800A9E1D[];
 extern u8 D_800D48EC[];
 extern s32 D_80011BE0[];
@@ -22,7 +22,7 @@ void drawStatusItemPrim(s32 arg0);
 void drawWindowFrame(s32 arg0);
 s32 CdRead(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void Mapping_tim(s32 arg0);
-void func_80074014(s32 arg0);
+void initWindowFramePrims(s32 arg0);
 void initItemIconPrims(s32 arg0);
 s32 mojiSetMessage(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void stageSoundEffect(s32 arg0, s32 arg1);
@@ -52,9 +52,9 @@ void itemUseEffect(void) {
         D_800D5314 += Inventory[pStatus[0xC]].val * 6;
         D_800D531E = D_800A7AB8[Inventory[pStatus[0xC]].val];
         CdRead(0xAA, 0x801A0000, 2, (s32)D_80011BE0);
-        D_800CFBF0 = 0x817;
+        gTimVramXCursor = 0x817;
         Mapping_tim(0x801A0000);
-        func_80074014(0);
+        initWindowFramePrims(0);
         initItemIconPrims(0);
         *(u16 *)((s8 *)pStatus + 0x4E) = 0x102;
         pStatus[5] = 0;
@@ -99,7 +99,7 @@ void itemUseEffect(void) {
         }
         break;
     case 7:
-        if ((D_800E873C & 0x80) == 0) {
+        if ((gMessFlags & 0x80) == 0) {
             stageSoundEffect(0x04050000, 0);
             setFlagBit((s32)D_800D48EC, D_800A9E1D[itemId * 8]);
             pStatus[4] = 8;

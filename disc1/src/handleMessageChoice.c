@@ -50,8 +50,8 @@ typedef struct BRANCH_TBL
     USHORT Str_no;
 } BRANCH_TBL;
 typedef LONG (*PRINT14_VA)(ULONG x, ULONG y, ULONG c, ULONG p, UCHAR* pPtr, ...);
-extern MOJIDISP D_800E2AB0;
-#define Moji D_800E2AB0
+extern MOJIDISP gMojiDisp;
+#define Moji gMojiDisp
 typedef struct
 {
     UCHAR pad0[0x2124];

@@ -17,25 +17,25 @@ extern f32 m2c_fbits;
 #endif
 
 s32 resolveActorBoxCollision();
-s32 func_80035408();
-extern s32 D_800CE334;
-extern s32 *D_800CFE14;
+s32 calcAtdWorldPos();
+extern s32 ppEnemyEnd;
+extern s32 *pEnemy;
 
 void func_80035530(void *arg0) {
     s32 **var_s0;
     s32 *temp_a0;
 
-    func_80035408(arg0, arg0 + 0x38);
+    calcAtdWorldPos(arg0, arg0 + 0x38);
     M2C_FIELD(arg0, u8 *, 0xD) = 0xFF;
-    var_s0 = &D_800CFE14;
-    if (D_800CE334 != &D_800CFE14) {
+    var_s0 = &pEnemy;
+    if (ppEnemyEnd != &pEnemy) {
         do {
             temp_a0 = *var_s0;
             if ((arg0 != temp_a0) && (*temp_a0 & 1)) {
                 resolveActorBoxCollision(temp_a0, arg0);
             }
             var_s0++;
-        } while (var_s0 != D_800CE334);
+        } while (var_s0 != ppEnemyEnd);
     }
 }
 

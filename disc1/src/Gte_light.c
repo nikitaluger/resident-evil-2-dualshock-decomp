@@ -1,5 +1,5 @@
 s32 SquareRoot0(s32);
-void Light_set(s32, s32 *, s8 *);
+void setLightMatrices(s32, s32 *, s8 *);
 s32 Set_back_color(u8, u8, u8);
 
 typedef struct {
@@ -55,12 +55,12 @@ void Gte_light(POSITION *pos) {
             } else {
                 ((s32 *) col)[0] = 0;
             }
-            Light_set(i, dir, col);
+            setLightMatrices(i, dir, col);
         } else {
             dir[0] = pLight->Pos[i][0];
             dir[1] = pLight->Pos[i][1];
             dir[2] = pLight->Pos[i][2];
-            Light_set(i, dir, (s8 *) pLight->Col[i]);
+            setLightMatrices(i, dir, (s8 *) pLight->Col[i]);
         }
         i += 1;
     } while (i < 3);

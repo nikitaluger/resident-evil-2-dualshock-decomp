@@ -32,7 +32,7 @@ extern s32 gPlayerWork;
 extern s32 Player_Pos_x[];
 typedef struct { s32 value; } __repair_global_s32;
 extern __repair_global_s32 Player_Pos_z;
-extern EnemyAimWork *D_800CFE18;
+extern EnemyAimWork *pEnemy1;
 
 /**
  * Chooses an enemy's aim/destination point. Depending on the enemy's mode it reuses the last aim
@@ -49,7 +49,7 @@ void updateEnemyAimPos(EnemyAimWork *pEm) {
     if ((pEm->type == 0x45) || (pEm->type == 0x4F)) {
         tblIdx = 1;
     }
-    if (!(gStatusFlags & 0x10000000) || (pEm != D_800CFE18)) {
+    if (!(gStatusFlags & 0x10000000) || (pEm != pEnemy1)) {
         dest[0] = pEm->fallbackX;
         dest[2] = pEm->fallbackZ;
         dest[1] = 0;

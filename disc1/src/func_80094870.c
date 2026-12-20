@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80086084(void); /* matched callee */
-M2C_UNK func_80094B38(s32);                         /* extern */
+M2C_UNK DecDCTReset(s32);                         /* extern */
 
 void func_80094870(s32 arg0) {
     if (arg0 == 0) {
         func_80086084();
     }
-    func_80094B38(arg0);
+    DecDCTReset(arg0);
 }

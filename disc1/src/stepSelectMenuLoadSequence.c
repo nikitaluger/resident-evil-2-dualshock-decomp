@@ -1,6 +1,6 @@
 void func_801C227C(void);
-void func_801C2880(s32 arg0);
-void func_801C29B0(s32 arg0);
+void updateSelectMenuMoji(s32 arg0);
+void buildSelectMenuSprites(s32 arg0);
 u32 stepSelectMenuText(u32 arg0, u8 *arg1, u32 *arg2);
 extern u8 func_801C35D8[];
 extern u8 func_801C3630[];
@@ -18,10 +18,10 @@ extern struct S801C3B50 {
     u8 pad00[0x14];
     u8 pad14[0x2C];
     struct S801C3B90 sub;
-} func_801C3B50;
+} checkMemoryCardFormat;
 
 /* Advances the select-menu loading sequence, stepping through staged data loads based on the current selection index and then updating menu graphics. */ void stepSelectMenuLoadSequence(void) {
-    struct S801C3B90 *menuState = &func_801C3B50.sub;
+    struct S801C3B90 *menuState = &checkMemoryCardFormat.sub;
 
     switch (menuState->f42) {
     case 0:
@@ -83,6 +83,6 @@ extern struct S801C3B50 {
     if (D_801C3B60 != 0) {
         D_801C3B60 = 0;
     }
-    func_801C2880(1);
-    func_801C29B0(0x8D);
+    updateSelectMenuMoji(1);
+    buildSelectMenuSprites(0x8D);
 }

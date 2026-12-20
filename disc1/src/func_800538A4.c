@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80053138(u32, u32);
+s32 startSceTask(u32, u32);
 
 s32 func_800538A4(void *pSce) {
     u8 *pData;
@@ -26,6 +26,6 @@ s32 func_800538A4(void *pSce) {
     Task_level = pData[1];
     Evt_no = pData[3];
     M2C_FIELD(pSce, u8 **, 0x1C) = pData + 4;
-    func_80053138((u32) Task_level, (u32) Evt_no);
+    startSceTask((u32) Task_level, (u32) Evt_no);
     return 1;
 }

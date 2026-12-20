@@ -20,12 +20,12 @@ M2C_UNK Mapping_tim(M2C_UNK);                     /* extern */
 M2C_UNK initDieScreenMesh();                            /* extern */
 M2C_UNK setupBloodSprites();                            /* extern */
 extern s32 gSystemFlg;
-extern s16 D_800CFBF0;
+extern s16 gTimVramXCursor;
 extern s16 D_801AD006;
 extern M2C_UNK dieDemo;
 
 void func_801915B8(void) {
-    D_800CFBF0 = 0x1F15;
+    gTimVramXCursor = 0x1F15;
     Mapping_tim(0x80198000);
     M2C_FIELD(&dieDemo, s32 *, 0x208) = 0x801AD000;
     *(s16 *)0x801AD000 = 0;

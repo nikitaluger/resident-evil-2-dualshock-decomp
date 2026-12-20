@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_800710DC();                            /* extern */
 M2C_UNK statusItemDisp();                            /* extern */
-M2C_UNK func_80073ED0();                            /* extern */
+M2C_UNK drawStatusWindow();                            /* extern */
 M2C_UNK drawItemListPanel();                            /* extern */
 M2C_UNK drawEquipSelectionSprites();                            /* extern */
 extern M2C_UNK D_800A9BB4;
@@ -32,5 +32,5 @@ void func_8006FB64(void) {
     drawItemListPanel();
     statusItemDisp();
     drawEquipSelectionSprites();
-    func_80073ED0();
+    drawStatusWindow();
 }

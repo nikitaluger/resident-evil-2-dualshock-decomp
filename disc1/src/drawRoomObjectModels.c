@@ -109,7 +109,7 @@ void updateObjectGridHitState(OBJ_MODEL_WORK *pOm, u32 toumei);
 u32 Hit_ck_point4(VECTOR *v, u32 cut);
 void sortBombPartsGt3(TMD_MEM *pT_head, u8 *pPacket, PARTS_W *pP_ptr);
 void sortBombPartsGt4(TMD_MEM *pT_head, u8 *pPacket, PARTS_W *pP_ptr);
-void func_8002D0E8(TMD_MEM *pT_head, u8 *pPacket, u32 rgb, u32 toumei);
+void sortTmdGt3Flat(TMD_MEM *pT_head, u8 *pPacket, u32 rgb, u32 toumei);
 void sortTmdGt4(TMD_MEM *pT_head, u8 *pPacket, u32 rgb, u32 toumei);
 void sortTmdGt3(TMD_MEM *pT_head, u8 *bp, u32 rgb, u32 att);
 void drawTmdMeshGt4(TMD_MEM *pT_head, u8 *bp, u32 rgb, u32 att);
@@ -170,7 +170,7 @@ void drawRoomObjectModels(void) {
                     pOm->Be_flg = 0;
                 }
             } else if ((pOm->Attribute & 0x10) != 0) {
-                func_8002D0E8((TMD_MEM *)pOm->pTmd, (u8 *)pOm->pPacket + (u32)((u8 *)gRoomObjects)[-0x1D44] * 0x28, pOm->Poly_rgb, Toumei);
+                sortTmdGt3Flat((TMD_MEM *)pOm->pTmd, (u8 *)pOm->pPacket + (u32)((u8 *)gRoomObjects)[-0x1D44] * 0x28, pOm->Poly_rgb, Toumei);
                 sortTmdGt4((TMD_MEM *)pOm->pTmd2, (u8 *)pOm->pPacket2 + (u32)((u8 *)gRoomObjects)[-0x1D44] * 0x34, pOm->Poly_rgb, Toumei);
             } else {
                 sortTmdGt3((TMD_MEM *)pOm->pTmd, (u8 *)pOm->pPacket + (u32)((u8 *)gRoomObjects)[-0x1D44] * 0x28, pOm->Poly_rgb, Toumei);

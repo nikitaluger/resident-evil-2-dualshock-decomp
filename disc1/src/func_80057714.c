@@ -181,8 +181,8 @@ typedef struct GLOBAL {
 
 extern GLOBAL gGame;
 #define G gGame
-extern SCENARIO D_800D8CBC;
-#define Sce D_800D8CBC
+extern SCENARIO gSceneEvtPtr;
+#define Sce gSceneEvtPtr
 extern SCE_EM_SET* D_800D5BE8;
 #define pSce_em D_800D5BE8
 
@@ -223,8 +223,8 @@ extern ULONG setupPartsWork(ENEMY_WORK* pEm, ULONG Mem);
 #define Mirror_model_cp setupPartsWork
 
 
-extern INT func_800534C4(INT Stage_no, INT Room_no);
-#define Stage_room_to_mapno func_800534C4
+extern INT getRoomId(INT Stage_no, INT Room_no);
+#define Stage_room_to_mapno getRoomId
 extern VOID setFlagBit(ULONG* p, ULONG x);
 #define Flg_on setFlagBit
 extern INT Rnd(VOID);

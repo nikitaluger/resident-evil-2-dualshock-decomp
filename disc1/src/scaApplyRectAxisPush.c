@@ -17,61 +17,69 @@ extern f32 m2c_fbits;
 
 s32 abs(s32 arg0);
 
-u32 scaApplyRectAxisPush(s8 *pEm, s8 *pOld, s32 X, s32 Z) {
+/**
+ * Applies a collision push of (pushX, pushZ) to the actor's X/Z position.
+ * `mode` bit 0/1 records, per axis, whether the push opposes the actor's
+ * current motion (push sign XOR position-delta sign). A single opposing axis
+ * is applied directly while its magnitude is below 0x191; otherwise the
+ * smaller push is applied, allowing up to 0x321 in the two-axis case, and a
+ * rejected push restores the previous position. Always returns 1.
+ */
+u32 scaApplyRectAxisPush(ScaCollisionWork *pEm, s16 *pOld, s32 pushX, s32 pushZ) {
     volatile s32 Rsv[2];
-    s32 Ex;
-    s32 Ez;
-    u32 Mode;
+    s32 curX;
+    s32 curZ;
+    u32 mode;
 
     (void)pOld;
     (void)Rsv;
-    Mode = (u32)(X ^ (M2C_FIELD(pEm, s32 *, 0x84) - M2C_FIELD(pEm, s16 *, 0x118))) >> 31;
-    Mode |= ((u32)(Z ^ (M2C_FIELD(pEm, s32 *, 0x8C) - M2C_FIELD(pEm, s16 *, 0x11A))) >> 30) & 2;
-    Ex = M2C_FIELD(pEm, s32 *, 0x84);
-    Ez = M2C_FIELD(pEm, s32 *, 0x8C);
+    mode = (u32)(pushX ^ (pEm->unk_84 - pEm->unk_118)) >> 31;
+    mode |= ((u32)(pushZ ^ (pEm->unk_8C - pEm->unk_11A)) >> 30) & 2;
+    curX = pEm->unk_84;
+    curZ = pEm->unk_8C;
 
-    switch (Mode) {
+    switch (mode) {
     case 1:
-        if (abs(X) < 0x191) {
-            M2C_FIELD(pEm, s32 *, 0x84) = Ex + X;
+        if (abs(pushX) < 0x191) {
+            pEm->unk_84 = curX + pushX;
             return 1;
         }
         break;
     case 2:
-        if (abs(Z) < 0x191) {
-            M2C_FIELD(pEm, s32 *, 0x8C) = Ez + Z;
+        if (abs(pushZ) < 0x191) {
+            pEm->unk_8C = curZ + pushZ;
             return 1;
         }
         break;
     case 3:
         break;
     default:
-        goto Agree;
+        goto agree;
     }
 
-    if (abs(X) < abs(Z)) {
-        if (abs(X) >= 0x321) {
-            goto Revert;
+    if (abs(pushX) < abs(pushZ)) {
+        if (abs(pushX) >= 0x321) {
+            goto revert;
         }
-        M2C_FIELD(pEm, s32 *, 0x84) += X;
+        pEm->unk_84 += pushX;
     } else {
-        if (abs(Z) >= 0x321) {
-            goto Revert;
+        if (abs(pushZ) >= 0x321) {
+            goto revert;
         }
-        M2C_FIELD(pEm, s32 *, 0x8C) += Z;
+        pEm->unk_8C += pushZ;
     }
     return 1;
 
-Agree:
-    if (abs(X) < abs(Z)) {
-        M2C_FIELD(pEm, s32 *, 0x84) += X;
+agree:
+    if (abs(pushX) < abs(pushZ)) {
+        pEm->unk_84 += pushX;
     } else {
-        M2C_FIELD(pEm, s32 *, 0x8C) += Z;
+        pEm->unk_8C += pushZ;
     }
     return 1;
 
-Revert:
-    M2C_FIELD(pEm, s32 *, 0x84) = M2C_FIELD(pEm, s16 *, 0x118);
-    M2C_FIELD(pEm, s32 *, 0x8C) = M2C_FIELD(pEm, s16 *, 0x11A);
+revert:
+    pEm->unk_84 = pEm->unk_118;
+    pEm->unk_8C = pEm->unk_11A;
     return 1;
 }

@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 func_80069538();                                /* extern */
 M2C_UNK statusItemDisp();                            /* extern */
 M2C_UNK drawMenuStatusPrims();                            /* extern */
-M2C_UNK func_80073ED0();                            /* extern */
+M2C_UNK drawStatusWindow();                            /* extern */
 M2C_UNK drawStatusGaugePrims();                            /* extern */
 M2C_UNK drawItemListPanel();                            /* extern */
 M2C_UNK drawEquipSelectionSprites();                            /* extern */
@@ -34,6 +34,6 @@ void func_8006A774(void) {
     drawEquipSelectionSprites();
     statusDrawEcg(func_80069538());
     drawMenuStatusPrims();
-    func_80073ED0();
+    drawStatusWindow();
     drawStatusGaugePrims();
 }

@@ -118,14 +118,14 @@ typedef struct STATUS { UCHAR pad0[8]; UCHAR Equip_item_no; UCHAR pad1[1]; UCHAR
 extern STATUS gStatus;
 #define St gStatus
 extern UCHAR D_800A4005;
-extern ULONG (*D_800D7840)[1];
-extern ULONG (*D_800D8CEC)[1];
-extern ULONG (*D_800D7660)[1];
-extern ULONG (*D_800D7858)[1];
-#define gpPl_tmd_ptr D_800D7840
-#define gpPl_tmd2_ptr D_800D8CEC
-#define gpPl_pac_ptr D_800D7660
-#define gpPl_pac2_ptr D_800D7858
+extern ULONG (*gAltPartsTmd)[1];
+extern ULONG (*gAltPartsTmd2)[1];
+extern ULONG (*gAltPartsPacket)[1];
+extern ULONG (*gAltPartsPacket2)[1];
+#define gpPl_tmd_ptr gAltPartsTmd
+#define gpPl_tmd2_ptr gAltPartsTmd2
+#define gpPl_pac_ptr gAltPartsPacket
+#define gpPl_pac2_ptr gAltPartsPacket2
 #define PLD_LOAD_BUF ((UCHAR*)0x801BFA14)
 #define PL_PACKET_BUF 0x801BFA14
 #define PL_MODEL_COPY_BUF ((UCHAR*)0x801CD414)
@@ -158,7 +158,7 @@ VOID func_8007774C(VOID);
 VOID sndSysArmsSet(INT arms_type_no);
 VOID Texture_Move(MODEL_WORK* pMw, LONG tex_page, LONG mvmu, LONG clut_plus);
 ULONG Check_event_flg(ULONG* p, ULONG x);
-ULONG Tama_ck_i(ULONG id);
+ULONG checkEquippedItemUsable(ULONG id);
 VOID func_8003BED8();
 VOID func_8003BF7C();
 /**
@@ -272,7 +272,7 @@ VOID Player_set(ENEMY_WORK* pEm)
     {
         Texture_Move((MODEL_WORK*)&pEm->pSin_parts_ptr->Attribute, pEm->Tpage + 2, 0, pEm->Clut + 482);
     }
-    ck_res = Tama_ck_i(PlWeapon(pEm));
+    ck_res = checkEquippedItemUsable(PlWeapon(pEm));
     if (ck_res != 0)
     {
         pEm->Status_flg |= STATUS_FLG_TAMA_CK;

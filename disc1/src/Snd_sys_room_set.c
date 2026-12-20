@@ -64,7 +64,7 @@ extern ULONG RoomVbSize;
 VOID TaskSleep(ULONG);
 VOID SpuSetTransferMode(INT);
 VOID SsVabClose(SHORT);
-VOID func_800597A4(VOID);
+VOID sndResetVoices(VOID);
 SHORT SsVabTransCompleted(SHORT);
 SHORT SsVabOpenHeadSticky(UCHAR*, SHORT, INT);
 SHORT SsVabTransBody(UCHAR*, SHORT);
@@ -74,7 +74,7 @@ VOID Snd_cd_watchdog(VOID);
 #define Task_sleep TaskSleep
 #define SpuSetTransferMode SpuSetTransferMode
 #define SsVabClose SsVabClose
-#define Snd_key_off_all func_800597A4
+#define Snd_key_off_all sndResetVoices
 #define SsVabTransCompleted SsVabTransCompleted
 #define SsVabOpenHeadSticky SsVabOpenHeadSticky
 #define SsVabTransBody SsVabTransBody

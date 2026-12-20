@@ -23,7 +23,7 @@ extern u8 D_800A2170[];
 extern u8 D_800A2182[];
 extern u8 D_800A2188[];
 extern u8 D_800988A4[];
-extern u8 D_800D8CD8[];
+extern u8 gCdSeekPos[];
 extern u8 D_800D5B80[];
 extern u8 D_800D5B81;
 extern u16 gMovieIsrgb24;
@@ -32,11 +32,11 @@ extern s32 func_8003324C;
 void func_80033370(void);
 void func_80086B8C(u32 *arg0, s32 arg1);
 void func_80088C04(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-u8 *func_8008BF3C(u32 arg0, u8 *arg1);
+u8 *framesToTimecode(u32 arg0, u8 *arg1);
 void dsCQEnqueue(s32 arg0, u8 *arg1, s32 arg2, s32 arg3);
 void func_8008C74C(u8 *arg0, s32 arg1);
 s32 func_80088D80(s32 *arg0, void **arg1);
-s32 func_80085EA0(s32 arg0);
+s32 vsyncService(s32 arg0);
 void func_80094870(s32 arg0);
 void func_80094B14(u32 arg0);
 void func_80095004(u32 *arg0, u32 arg1);
@@ -126,8 +126,8 @@ u32 startMovieStream(u32 movieId) {
         startSector += sectorOffset * 5;
     }
     (((Rec_func_80032CE8_pWork *) vmWork)->m1C) = (s32)startSector;
-    cdLoc = D_800D8CD8;
-    func_8008BF3C(startSector, cdLoc);
+    cdLoc = gCdSeekPos;
+    framesToTimecode(startSector, cdLoc);
 
     cdChannel = D_800D5B80;
     D_800D5B81 = 1;
@@ -139,7 +139,7 @@ u32 startMovieStream(u32 movieId) {
     func_8008C74C(cdLoc, 0x1C8);
 
     for (timeout = 0; func_80088D80((s32 *)&bsBuff, (void **)&readHeader) != 0;) {
-        func_80085EA0(0);
+        vsyncService(0);
         if (++timeout >= 0xB5) {
             return 1;
         }

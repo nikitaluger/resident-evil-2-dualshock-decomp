@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 func_80086E44(s32); /* matched callee */
 void func_80087264(s32); /* matched callee */
 void func_8008CCA0(s32); /* matched callee */
-M2C_UNK func_8008CC8C(M2C_UNK);                     /* extern */
+M2C_UNK setDsEventHook(M2C_UNK);                     /* extern */
 M2C_UNK func_800957A4();                            /* extern */
 M2C_UNK func_800957B4();                            /* extern */
 extern s8 *D_800ACD54;
@@ -30,7 +30,7 @@ void func_80086C1C(void) {
     func_800957A4();
     if (D_800ACE10 == 1) {
         func_8008CCA0(0);
-        func_8008CC8C(0);
+        setDsEventHook(0);
     } else {
         func_80087264(0);
         func_80086E44(0);

@@ -18,7 +18,7 @@ void dsReadReadyCallback(s32 result, s32 userArg) {
     s32 status;
     s32 now;
     status = result;
-    gDsReadLastTick = func_80085EA0(-1);
+    gDsReadLastTick = vsyncService(-1);
     if (gDsReadMode & 1) {
         if (gDsReadBlockCount > 0) {
             func_8008BEFC(gDsReadPtr, gDsReadBlockSize);
@@ -38,11 +38,11 @@ void dsReadReadyCallback(s32 result, s32 userArg) {
             gDsReadPtr += gDsReadBlockSize * 4;
             gDsReadBlockCount -= 1;
         }
-        now = func_80085EA0(-1);
+        now = vsyncService(-1);
         if ((gDsReadStartTick + 0x4B0) < now) {
             gDsReadBlockCount = -1;
         }
-        if ((gDsReadBlockCount == 0) || ((now = func_80085EA0(-1)), (gDsReadStartTick + 0x4B0) < now)) {
+        if ((gDsReadBlockCount == 0) || ((now = vsyncService(-1)), (gDsReadStartTick + 0x4B0) < now)) {
             dsReadFinish();
             if (gDsReadCallback != NULL) {
                 status = 2;

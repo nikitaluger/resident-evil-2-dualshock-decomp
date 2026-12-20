@@ -4,7 +4,7 @@ extern u8 D_800CFBFD[];
 extern s32 Player_Pos_x;
 extern s32 Player_Pos_z;
 extern u8 D_800D4B83;
-extern u8 *pNearEnemy0;
+extern u8 *gNearEnemies;
 
 s32 getTurnDirection(u8 *pEm, s32 Vec_x, s32 Vec_z, s16 Add_dir);
 s32 func_80015930(void *arg0, void *arg1);
@@ -32,7 +32,7 @@ void enemyAiDecideChaseAction(u8 *enemy) {
             *(s8 *)(enemy + 0x151) = 2;
         }
     }
-    nearEnemy = pNearEnemy0;
+    nearEnemy = gNearEnemies;
     if ((nearEnemy != NULL) && (Room_player_flg[0] & 1)) {
         D_800A8944[D_800A8904[nearEnemy[8]]](enemy, *(u16 *)(enemy + 0x10E));
     }

@@ -38,7 +38,7 @@ typedef struct {
 extern MATRIX GsWSMATRIX;
 
 void updateBouncingPartPhysics(PARTS_W *pP_ptr, MATRIX *wm);
-void func_80028DAC(PARTS_W *pP_ptr);
+void updateRotatingPartMotion(PARTS_W *pP_ptr);
 void func_80028EA4(PARTS_W *pP_ptr);
 
 /**
@@ -114,7 +114,7 @@ void transformEnemyPartMatrix(void *pEm, PARTS_W *pP_ptr, u32 be_flg, MATRIX *wm
     gte_stlvnl((s32 *)v1);
 
     if (be_flg & 8) {
-        func_80028DAC(pP_ptr);
+        updateRotatingPartMotion(pP_ptr);
     } else if (be_flg & 0x10) {
         func_80028EA4(pP_ptr);
     }

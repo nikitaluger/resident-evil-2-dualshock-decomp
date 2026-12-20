@@ -1,4 +1,4 @@
-extern u8 D_800CFBF3;
+extern u8 gEnemyNum;
 extern char gGame[];
 extern char *gRodemBufPtr;
 
@@ -9,7 +9,7 @@ void func_8001AA38(void) {
     u32 Em_size = 0x248;
     s32 i;
 
-    Em_num = D_800CFBF3;
+    Em_num = gEnemyNum;
     i = -1;
     Mem_top = (u32)gRodemBufPtr;
     gRodemBufPtr = (char *)(Mem_top + Em_num * Em_size);

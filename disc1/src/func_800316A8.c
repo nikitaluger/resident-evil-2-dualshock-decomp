@@ -1,4 +1,4 @@
-s16 *func_80031734(s16 *arg0, s32 arg1, s32 *arg2);
+s16 *buildMojiSpritesFixed(s16 *arg0, s32 arg1, s32 *arg2);
 s16 *buildMojiSprites(s16 *arg0, s32 arg1, s32 *arg2);
 
 void func_800316A8(s32 *arg0) {
@@ -19,7 +19,7 @@ void func_800316A8(s32 *arg0) {
             if ((*(u16 *)var_a0 & 0x200) != 0) {
                 var_a0 = buildMojiSprites(var_a0, temp_a1, arg0);
             } else {
-                var_a0 = func_80031734(var_a0, temp_a1, arg0);
+                var_a0 = buildMojiSpritesFixed(var_a0, temp_a1, arg0);
             }
         } while ((u32)var_a0 < var_s1);
     }

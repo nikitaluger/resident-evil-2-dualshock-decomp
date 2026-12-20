@@ -6,7 +6,7 @@ typedef s32 M2C_UNK;
 
 s32 getTPage(s32, s32, s32, s32);
 s32 getClut(s32, s32);
-void func_8008F9CC(void *, s32);
+void setPrimSemiTrans(void *, s32);
 s32 Rnd();
 void ApplyMatrixSV(u16 *, u16 *, u16 *);
 void RotMatrix(u8 *, u16 *);
@@ -54,10 +54,10 @@ void Move_poly_eff2(void) {
     var_s0 = (u16 *) ((s8 *) var_s3 + 0x104);
     __repair_rows: {
         M2C_FIELD(var_s0, s8 *, 2) = 1;
-        func_8008F9CC((s8 *) var_s3 + 0x30, 1);
-        func_8008F9CC((s8 *) var_s3 + 0x64, 1);
-        func_8008F9CC((s8 *) var_s3 + 0x98, 1);
-        func_8008F9CC((s8 *) var_s3 + 0xCC, 1);
+        setPrimSemiTrans((s8 *) var_s3 + 0x30, 1);
+        setPrimSemiTrans((s8 *) var_s3 + 0x64, 1);
+        setPrimSemiTrans((s8 *) var_s3 + 0x98, 1);
+        setPrimSemiTrans((s8 *) var_s3 + 0xCC, 1);
         M2C_FIELD(var_s0, s16 *, -0xBA) = getTPage(2, 0, 0x40, 0xF0);
         M2C_FIELD(var_s0, s16 *, -0xC6) = getClut(0, 0x1E2);
         M2C_FIELD(var_s0, s16 *, -0x86) = getTPage(2, 0, 0x40, 0);

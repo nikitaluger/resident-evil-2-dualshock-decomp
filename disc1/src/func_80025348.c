@@ -10,7 +10,7 @@ typedef struct {
 } ESP_WORK;
 
 extern ESP_WORK *gEspCurrent;
-extern unsigned char GsIDMATRIX;
+extern unsigned char gIdentityMatrix;
 
 int espSpawn(int, int, void *, void *);
 
@@ -21,5 +21,5 @@ void func_80025348(void) {
     self->Routine1 = 0;
     self->Routine0 = 0;
     self->Be_flg = 0;
-    espSpawn(0x14000000 | gEspCurrent->Mag, 0, (void *) &GsIDMATRIX, (void *) &gEspCurrent->Pos_x);
+    espSpawn(0x14000000 | gEspCurrent->Mag, 0, (void *) &gIdentityMatrix, (void *) &gEspCurrent->Pos_x);
 }

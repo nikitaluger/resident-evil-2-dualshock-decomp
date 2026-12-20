@@ -8,7 +8,7 @@ typedef struct {
     u8 Ccol;
 } COM_WORK;
 
-extern COM_WORK *D_801C431C;
+extern COM_WORK *gSelectMenuWork;
 
 void func_801C283C(void) {
     COM_WORK *pCom;
@@ -16,7 +16,7 @@ void func_801C283C(void) {
     u8 *pCol;
     u32 i;
 
-    pCom = D_801C431C;
+    pCom = gSelectMenuWork;
     pCon = pCom->Con_buf;
     pCol = pCom->Con_col_buf;
     for (i = 0; i < 140; i++) {

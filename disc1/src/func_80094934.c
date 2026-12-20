@@ -1,8 +1,8 @@
-void func_80094C34(s32 *, u32);
-extern s32 D_800B2820;
+void mdecLoadQuantTable(s32 *, u32);
+extern s32 mdecLumaQuantTable;
 extern s32 D_800B2824;
 extern s32 D_800B2864;
-extern s32 D_800B28A4;
+extern s32 mdecChromaQuantTable;
 
 s32 *func_80094934(s32 *arg0) {
     s32 *p = arg0;
@@ -27,7 +27,7 @@ s32 *func_80094934(s32 *arg0) {
         *d = t;
         d += 1;
     } while (i != -1);
-    func_80094C34(&D_800B2820, 0x20U);
-    func_80094C34(&D_800B28A4, 0x20U);
+    mdecLoadQuantTable(&mdecLumaQuantTable, 0x20U);
+    mdecLoadQuantTable(&mdecChromaQuantTable, 0x20U);
     return arg0;
 }

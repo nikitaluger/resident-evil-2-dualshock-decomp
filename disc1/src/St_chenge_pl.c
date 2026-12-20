@@ -7,7 +7,7 @@ extern u8 D_800CE5E3;
 extern u8 D_800D46AC;
 extern u8 Common_flg;
 extern u8 gStatus;
-extern u8 D_800D5BF8;
+extern u8 gEquipNo;
 extern u8 D_800D5BFA;
 void setFlagBit(void *arg0, s32 arg1);
 void FlgOff(void *arg0, s32 arg1);
@@ -30,17 +30,17 @@ u8 *__repair_phase_ptr;
     status = &gStatus;
     idx = 0;
     if ((u32) (changeType - 0xE) < 2U) {
-        D_800CE5E2 = D_800D5BF8;
+        D_800CE5E2 = gEquipNo;
         D_800CE5E3 = D_800D46AC;
         setFlagBit(&Common_flg, 0x7FU);
         tableBase = 0xB;
         if (changeType == 0xE) {
             D_800D5BFA = 3;
-            D_800D5BF8 = 0;
+            gEquipNo = 0;
             tableBase = 0;
         } else {
             D_800D5BFA = 0;
-            D_800D5BF8 = 0x80;
+            gEquipNo = 0x80;
         }
         game[0x84C4] = 8;
         for (; idx < 11; idx++) {

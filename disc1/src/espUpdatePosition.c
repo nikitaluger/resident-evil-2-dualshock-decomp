@@ -18,7 +18,7 @@ typedef struct {
 } EspWork894;
 
 extern EspWork894 *gEspCurrent;
-extern s32 GsIDMATRIX[];
+extern s32 gIdentityMatrix[];
 void RotMatrixY(s32 arg0, void *arg1);
 
 /**
@@ -31,7 +31,7 @@ void espUpdatePosition(void) {
     if ((gEspCurrent->Be_flg & 0x800) != 0) {
         gEspCurrent->Rot = *gEspCurrent->pRotSrc;
     }
-    *(EspMat894 *)0x1F800000 = *(EspMat894 *)GsIDMATRIX;
+    *(EspMat894 *)0x1F800000 = *(EspMat894 *)gIdentityMatrix;
     *(s32 *)&gEspCurrent->PrevPos = *(s32 *)&gEspCurrent->Pos;
     gEspCurrent->PrevPos.z = gEspCurrent->Pos.z;
     if ((gEspCurrent->Be_flg & 0x400) != 0) {

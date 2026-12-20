@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80085EA0(M2C_UNK);                         /* extern */
+s32 vsyncService(M2C_UNK);                         /* extern */
 extern s32 gGpuTimeoutDeadline;
 extern s32 gGpuTimeoutCount;
 
 void gpuResetTimeout(void) {
-    gGpuTimeoutDeadline = func_80085EA0(-1) + 0xF0;
+    gGpuTimeoutDeadline = vsyncService(-1) + 0xF0;
     gGpuTimeoutCount = 0;
 }

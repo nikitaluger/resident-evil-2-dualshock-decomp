@@ -10,7 +10,7 @@ extern M2C_UNK gGame;
 extern s32 gStatusFlags[];
 extern s32 gPlayerWork;
 extern u16 D_800CFD06;
-extern s32 D_800CFE1C;
+extern s32 pEnemy2;
 extern s32 D_800D5B50;
 extern s8 D_800D7532;
 extern u8 D_800D7533;
@@ -70,7 +70,7 @@ void initRoomRuntime(void) {
     D_800D5B50 = 0x78;
     *statusFlags &= ~0x800;
     *statusFlags &= ~0x400;
-    D_800D8CC0 = D_800CFE1C;
+    D_800D8CC0 = pEnemy2;
     do {
         *flagWord = -1;
         i -= 1;

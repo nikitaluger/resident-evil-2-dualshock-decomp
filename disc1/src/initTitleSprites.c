@@ -4,9 +4,9 @@
 #endif
 
 s32 getTPage();
-void func_8008F9CC();
-void func_8008FAE4();
-s32 func_800912AC();
+void setPrimSemiTrans();
+void initSpritePrim();
+s32 initDrawModePrim();
 extern s32 gSystemFlg;
 extern char D_80196ADC[];
 extern char D_80196ADE[];
@@ -18,7 +18,7 @@ extern char D_80196AE6[];
 extern char D_80196AE7[];
 extern char D_80196AE8[];
 extern char D_80196AE9[];
-extern void *D_80197038;
+extern void *gTitlePrim;
 
 /** Builds the title/game-over sprite primitives. For each of two halves it walks
  *  the 62-entry layout table (x, y, u, v, colour byte, CLUT, texture page, abr,
@@ -45,7 +45,7 @@ void initTitleSprites(void) {
         dmOffset = dmOffsetBase;
         tableOfs = 0;
 loop_2:
-        cell = D_80197038 + (cellIndex << 6);
+        cell = gTitlePrim + (cellIndex << 6);
         sprt = cell + halfOffset;
         M2C_FIELD(sprt, s32 *, 4) = 0x808080;
         M2C_FIELD(sprt, u16 *, 8) = (u16) *(u16 *)(D_80196ADC + tableOfs);
@@ -56,12 +56,12 @@ loop_2:
         M2C_FIELD(sprt, u8 *, 0xC) = (u8) *(D_80196AE4 + tableOfs);
         M2C_FIELD(sprt, u8 *, 0xD) = (u8) *(D_80196AE5 + tableOfs);
         M2C_FIELD(sprt, s16 *, 0xE) = (s16) ((*(D_80196AE7 + tableOfs) + 0x1E0) << 6);
-        func_8008FAE4(sprt);
+        initSpritePrim(sprt);
         cell = cell + dmOffset;
-        func_8008F9CC(sprt, (s32) *(D_80196AE8 + tableOfs));
+        setPrimSemiTrans(sprt, (s32) *(D_80196AE8 + tableOfs));
         tpage = getTPage(1, (s32) *(D_80196AE9 + tableOfs), (*(D_80196AE6 + tableOfs)) << 6, 0);
         tableOfs += 0xE;
-        func_800912AC(cell, 0, 0, tpage & 0xFFFF, 0);
+        initDrawModePrim(cell, 0, 0, tpage & 0xFFFF, 0);
         if (cellIndex < 0x3EU) {
             goto loop_2;
         }
@@ -70,9 +70,9 @@ loop_2:
         halfOffsetBase += 0x14;
     } while (group < 2U);
     if (gSystemFlg & 1) {
-        M2C_FIELD(D_80197038, u16 *, 0x888) += 0x10;
-        M2C_FIELD(D_80197038, u16 *, 0x88A) -= 4;
-        M2C_FIELD(D_80197038, u16 *, 0x89C) += 0x10;
-        M2C_FIELD(D_80197038, u16 *, 0x89E) -= 4;
+        M2C_FIELD(gTitlePrim, u16 *, 0x888) += 0x10;
+        M2C_FIELD(gTitlePrim, u16 *, 0x88A) -= 4;
+        M2C_FIELD(gTitlePrim, u16 *, 0x89C) += 0x10;
+        M2C_FIELD(gTitlePrim, u16 *, 0x89E) -= 4;
     }
 }

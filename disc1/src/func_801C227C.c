@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_801C212C(void *, void *);              /* extern */
 M2C_UNK func_801C283C();                            /* extern */
-extern void *D_801C431C;
-extern M2C_UNK func_801C2B98;
+extern void *gSelectMenuWork;
+extern M2C_UNK loadSaveSlots;
 
 void func_801C227C(void) {
     s32 var_s0;
@@ -27,10 +27,10 @@ void func_801C227C(void) {
     void *temp_s3;
     void *var_s1;
 
-    temp_s3 = D_801C431C;
+    temp_s3 = gSelectMenuWork;
     func_801C283C();
     var_s2 = 0;
-    var_s1 = (M2C_UNK *)((s8 *)&func_801C2B98 + 0x38);
+    var_s1 = (M2C_UNK *)((s8 *)&loadSaveSlots + 0x38);
     var_s0 = 0x128;
     do {
         func_801C212C(temp_s3 + var_s0, var_s1);

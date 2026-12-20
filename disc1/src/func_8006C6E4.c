@@ -163,8 +163,8 @@ extern GLOBAL gGame;
 #define G gGame
 extern STATUS gStatus;
 #define St gStatus
-extern MATRIX GsIDMATRIX;
-#define GsIDMATRIX GsIDMATRIX
+extern MATRIX gIdentityMatrix;
+#define gIdentityMatrix gIdentityMatrix
 extern FILE_DATA File_data[];
 #define File_data File_data
 
@@ -244,16 +244,16 @@ INT func_80032138(ULONG Level);
 VOID func_80031F6C(ULONG Level, CODE_PTR pFuncall);
 VOID Texture_Move(MODEL_WORK* pMw, INT tex_page, ULONG mvmu, INT clut_plus);
 VOID bgSetMode(ULONG Mode, ULONG Rgb);
-ULONG func_8002CBC4(MODEL_WORK* pMw, ULONG* G_packet, ULONG Flg);
-ULONG func_8002CD24(MODEL_WORK* pMw, ULONG* G_packet, ULONG Flg);
+ULONG buildModelGt3Primitives(MODEL_WORK* pMw, ULONG* G_packet, ULONG Flg);
+ULONG PresetObjectGT4_neo(MODEL_WORK* pMw, ULONG* G_packet, ULONG Flg);
 VOID stageSoundEffect(ULONG bits, VECTOR* pVec);
 VOID func_800693D0(LONG x, LONG y, ULONG at, ULONG id);
-VOID file_moji_load(VOID);
-VOID func_8006D550(ULONG type);
-VOID func_80074014(ULONG type);
+VOID fileMojiLoad(VOID);
+VOID moveFileSelectCursor(ULONG type);
+VOID initWindowFramePrims(ULONG type);
 VOID drawWindowFrame(ULONG type);
 VOID func_80075DC4(VOID);
-VOID func_80075E98(VOID);
+VOID drawFilePageArrows(VOID);
 VOID initFilePagePrims(VOID);
 VOID drawFilePageNavigation(VOID);
 VOID drawFileBook(VOID);
@@ -314,12 +314,12 @@ VOID func_8006C6E4(VOID)
             pOm->Cdir_x = 0;
             pOm->Cdir_y = ANGLE_270;
             pOm->Cdir_z = 0;
-            pOm->pSuper = (ULONG*)&GsIDMATRIX;
-            *(MATRIX*)pOm->M = GsIDMATRIX;
+            pOm->pSuper = (ULONG*)&gIdentityMatrix;
+            *(MATRIX*)pOm->M = gIdentityMatrix;
 
-            pw = (ULONG*)func_8002CBC4(pOm, pw, 0);
+            pw = (ULONG*)buildModelGt3Primitives(pOm, pw, 0);
 
-            pw = (ULONG*)func_8002CD24(pOm, pw, 0);
+            pw = (ULONG*)PresetObjectGT4_neo(pOm, pw, 0);
 
             Texture_Move(pOm, 23, 0, i + 489);
 
@@ -338,15 +338,15 @@ VOID func_8006C6E4(VOID)
                 pOm->Cdir_z = pOm->Old_z = pOm->Pos_z = 0;
 
                 pOm->pSuper = (ULONG*)St.Fmodel[i * 10].M;
-                *(MATRIX*)pOm->M = GsIDMATRIX;
+                *(MATRIX*)pOm->M = gIdentityMatrix;
 
-                pw = (ULONG*)func_8002CBC4(pOm, pw, 0);
+                pw = (ULONG*)buildModelGt3Primitives(pOm, pw, 0);
 
-                pw = (ULONG*)func_8002CD24(pOm, pw, 0);
+                pw = (ULONG*)PresetObjectGT4_neo(pOm, pw, 0);
             }
         }
 
-        func_80074014(1);
+        initWindowFramePrims(1);
         func_80075DC4();
 
         pSt->Frame_pos_y = 286;
@@ -362,7 +362,7 @@ VOID func_8006C6E4(VOID)
         }
         else
         {
-            func_8006D550(0);
+            moveFileSelectCursor(0);
         }
 
         pSt->Sub_rtn1 = FILE_STEP_OPEN;
@@ -377,7 +377,7 @@ VOID func_8006C6E4(VOID)
         pSt->Message_pos_y += (pSt->Sub_rtn2 + 1) * 2;
         pSt->Frame_pos_y -= (pSt->Sub_rtn2 + 2) * 2;
         pSt->Sub_pos_x -= 6;
-        func_80075E98();
+        drawFilePageArrows();
         drawFileBook();
         break;
     case FILE_STEP_CLOSE:
@@ -390,7 +390,7 @@ VOID func_8006C6E4(VOID)
         pSt->Message_pos_y -= 14;
         pSt->Frame_pos_y += 13;
         pSt->Sub_pos_x += 6;
-        func_80075E98();
+        drawFilePageArrows();
         drawFileBook();
         break;
     case FILE_STEP_BOOK_SELECT:
@@ -418,7 +418,7 @@ VOID func_8006C6E4(VOID)
             pSt->Sub_rtn1 = FILE_STEP_CLOSE;
             SoundEffect(SE_BANK_CORE, SOUND_CORE_CANCEL, SE_2D, NULL);
         }
-        func_80075E98();
+        drawFilePageArrows();
         drawFileBook();
         break;
     case FILE_STEP_BOOK_PREV:
@@ -447,7 +447,7 @@ VOID func_8006C6E4(VOID)
             }
             else
             {
-                func_8006D550(0);
+                moveFileSelectCursor(0);
             }
             pSt->F_move_x = ANGLE_90;
             pSt->F_move_y = 0;
@@ -476,7 +476,7 @@ VOID func_8006C6E4(VOID)
                 pSt->F_move_x += pSt->Sub_rtn2 * 16;
             }
         }
-        func_80075E98();
+        drawFilePageArrows();
         drawFileBook();
         break;
     case FILE_STEP_ZOOM_IN:
@@ -525,11 +525,11 @@ VOID func_8006C6E4(VOID)
         {
             if (pKeyPressPad1(PAD_UP))
             {
-                func_8006D550(1);
+                moveFileSelectCursor(1);
             }
             if (pKeyPressPad1(PAD_DOWN))
             {
-                func_8006D550(0);
+                moveFileSelectCursor(0);
             }
             if (old_file != pSt->F_sel_file)
             {
@@ -542,7 +542,7 @@ VOID func_8006C6E4(VOID)
             pSt->Sub_rtn1 = FILE_STEP_READ_IN;
             initFilePagePrims();
             pSt->Fread_char = 0;
-            func_80031F6C(TASK_AUX, file_moji_load);
+            func_80031F6C(TASK_AUX, fileMojiLoad);
             SoundEffect(SE_BANK_CORE, SOUND_CORE_CONFIRM, SE_2D, NULL);
         }
         else if (pKeyPress(KEY_CANCEL))
@@ -659,7 +659,7 @@ RTN_8:
 file_page_load:
                         switch (0) default: SoundEffect(SE_BANK_CORE, SOUND_CORE_PAGE, SE_2D, NULL);
                         pSt->Fread_char = 1;
-                        func_80031F6C(TASK_AUX, file_moji_load);
+                        func_80031F6C(TASK_AUX, fileMojiLoad);
                     }
                 } while (0);
             }

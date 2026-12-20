@@ -1,10 +1,15 @@
+/**
+ * Converts a linear SPU pitch value into a note/fine-tune pair relative to a centre note: it scans the
+ * SPU pitch table (48 blocks of 32 entries, each block 1/48 octave higher) for the entry bracketing
+ * pitch, then packs the resulting MIDI note number and fine tune as (note << 8) | fine.
+ */
 s32 spuPitchToNote(u16 center_note, u16 center_fine, u16 pitch) {
     s32 lsb;
     s32 i;
     u16 inv;
     s32 octave;
     u32 mask;
-    u32 t0;
+    u32 freqAcc;
     u32 val1, val2;
     u32 step;
     s32 j;
@@ -25,12 +30,12 @@ s32 spuPitchToNote(u16 center_note, u16 center_fine, u16 pitch) {
 
     octave = lsb - 12;
     mask = 1 << lsb;
-    t0 = 0x1000;
+    freqAcc = 0x1000;
     for (i = 0; i < 48; i++) {
-        val1 = mask * t0;
-        t0 *= 0x103B;
-        t0 >>= 12;
-        val2 = mask * t0;
+        val1 = mask * freqAcc;
+        freqAcc *= 0x103B;
+        freqAcc >>= 12;
+        val2 = mask * freqAcc;
         j = 0;
         base = i << 5;
         acc = 0;

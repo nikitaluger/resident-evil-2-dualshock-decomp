@@ -1,5 +1,5 @@
 s32 getClut();
-s32 func_8006DB44();
+s32 buildMapScreenSprites();
 extern char D_800A9B8C[];
 extern char D_800A9B8D[];
 extern char D_800A9B8E[];
@@ -144,5 +144,5 @@ loop_12:
             goto loop_12;
         }
     } while (entryCount != 0);
-    func_8006DB44();
+    buildMapScreenSprites();
 }

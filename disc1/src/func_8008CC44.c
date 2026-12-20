@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8008CC8C(M2C_UNK *);                   /* extern */
+M2C_UNK setDsEventHook(M2C_UNK *);                   /* extern */
 extern M2C_UNK CdReadyCallback;
 
 void func_8008CC44(s32 arg0) {
     if ((arg0 & 0xFF) == 2) {
-        func_8008CC8C(&CdReadyCallback);
+        setDsEventHook(&CdReadyCallback);
     }
 }

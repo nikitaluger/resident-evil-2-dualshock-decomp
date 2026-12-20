@@ -55,8 +55,8 @@ typedef struct MOJIDISP
 
 extern GLOBAL gGame;
 #define G gGame
-extern MOJIDISP D_800E2AB0;
-#define Moji D_800E2AB0
+extern MOJIDISP gMojiDisp;
+#define Moji gMojiDisp
 
 extern UCHAR D_8009ECC4[];
 extern USHORT D_8009EF9C[];
@@ -99,7 +99,7 @@ extern USHORT D_800A1E7C[];
 /**
  * Opens a message in the Moji text display: given a screen position, attributes, message number and
  * stop data, it resolves the text pointer from the main/sub/room message tables or a raw pointer and
- * stores the text pointer plus display settings in D_800E2AB0. Returns -1 when a message is already
+ * stores the text pointer plus display settings in gMojiDisp. Returns -1 when a message is already
  * showing, otherwise 0.
  */
 LONG mojiSetMessage(ULONG Pos_xy, USHORT Attr, ULONG Mess_no, ULONG Stop_data)

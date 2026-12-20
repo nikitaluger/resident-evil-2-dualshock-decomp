@@ -16,21 +16,26 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002C1A0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK setFadeMode(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_8002C2B0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK addPrimToList(s32, void *);                 /* extern */
 extern s32 gOtWork;
 extern s16 D_800DCCA0[];
 extern volatile u16 D_800DCCA2;
 
+/**
+ * Draws the full-screen FT4 fade quad for the door transition: it advances the fade counter, derives
+ * the alpha, updates the quad's vertex coordinates for the fading state (or sets the final colour once
+ * the fade is over) and appends the primitive to the ordering table.
+ */
 void DoorExFt4Trans(void *arg0) {
-    s16 temp_v0;
+    s16 fade;
 
     if (D_800DCCA0[0] >= 0) {
-        temp_v0 = D_800DCCA0[0] - 2;
-        D_800DCCA0[0] = temp_v0;
-        D_800DCCA2 = (u16) ((s32) (temp_v0 << 0x10) >> 0x12);
-        func_8002C1A0(0x200, 0, 6, 1);
+        fade = D_800DCCA0[0] - 2;
+        D_800DCCA0[0] = fade;
+        D_800DCCA2 = (u16) ((s32) (fade << 0x10) >> 0x12);
+        setFadeMode(0x200, 0, 6, 1);
         func_8002C2B0(0, 0x400, 0xFFFFFF, 0);
         M2C_FIELD(arg0, s16 *, 8) = (s16) (0x36 - (u16) D_800DCCA0[0]);
         M2C_FIELD(arg0, s16 *, 0xA) = (s16) (0x30 - D_800DCCA2);
@@ -41,7 +46,7 @@ void DoorExFt4Trans(void *arg0) {
         M2C_FIELD(arg0, s16 *, 0x20) = (s16) ((u16) D_800DCCA0[0] + 0x109);
         M2C_FIELD(arg0, s16 *, 0x22) = (s16) (D_800DCCA2 + 0x57);
     } else {
-        func_8002C1A0(0x200, 0, 7, 1);
+        setFadeMode(0x200, 0, 7, 1);
         func_8002C2B0(0, 0x400, 0xFFFFFF, 0);
         M2C_FIELD(arg0, s32 *, 4) = 0x2C808080;
     }

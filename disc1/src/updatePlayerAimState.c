@@ -24,8 +24,8 @@ s32 updateMotionSequence(void *arg0, u32 arg1, u32 arg2, s32 arg3);
 extern u8 D_800A6D78[][3];
 extern s32 gKeyTrigger;
 extern s32 gSystemFlg;
-extern s32 D_800D46CC;
-extern s32 D_800D481C;
+extern s32 gEventFlags;
+extern s32 Save_stage_no;
 
 /**
  * Updates the player's aiming/weapon-hold motion state.
@@ -46,7 +46,7 @@ void updatePlayerAimState(register void *pEm, u32 arg1, u32 arg2, u32 inputFlags
         M2C_FIELD(pEm, s32 *, 0x14C) = 0x70009;
         M2C_FIELD(pEm, u16 *, 0x154) = (u16)((M2C_FIELD(pEm, u16 *, 0x154) & 0x1FFF) | 0x4000);
         if ((M2C_FIELD(pEm, u16 *, 0x10E) & 0xFFF) == 1) {
-            if ((D_800D481C == 0xA0003) || (D_800D481C == 0x40006)) {
+            if ((Save_stage_no == 0xA0003) || (Save_stage_no == 0x40006)) {
                 searchAimTarget(pEm, 0x7530);
             } else {
                 searchAimTarget(pEm, 0x1388);
@@ -76,7 +76,7 @@ void updatePlayerAimState(register void *pEm, u32 arg1, u32 arg2, u32 inputFlags
                 espCall((s32)(((u32)rnd * 4 + 0x60C) | 0x1A000000), M2C_FIELD(pEm, s16 *, 0x76), pPart + 0x9B0, espVec);
             }
         }
-        if (((D_800D46CC & 1) == 0) && ((gSystemFlg & 0x840) != 0x840) && (pTarget = M2C_FIELD(pEm, s8 **, 0x1B4), pTarget != pEm)) {
+        if (((gEventFlags & 1) == 0) && ((gSystemFlg & 0x840) != 0x840) && (pTarget = M2C_FIELD(pEm, s8 **, 0x1B4), pTarget != pEm)) {
             if ((M2C_FIELD(pEm, u16 *, 0x10E) & 0xFFF) != 0xD) {
                 turnTowardPoint(pEm, M2C_FIELD(pTarget, s32 *, 0x84), M2C_FIELD(pTarget, s32 *, 0x8C), 216);
             } else {

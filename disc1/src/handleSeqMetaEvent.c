@@ -2,7 +2,7 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #endif
 
-s32 func_8007E818();
+s32 restartSeqChannel();
 s32 selectVoiceByKey();
 extern char gSeqChannels[];
 
@@ -77,7 +77,7 @@ void handleSeqMetaEvent(s16 arg0, s16 arg1) {
     }
     if (M2C_FIELD(pTrack, u8 *, 0x22) != 0xFF) {
         M2C_FIELD(pTrack, s8 *, 0x14) = 0;
-        func_8007E818(M2C_FIELD(pTrack, u8 *, 0x22), M2C_FIELD(pTrack, u8 *, 0x23), trackOfs, pChannel);
+        restartSeqChannel(M2C_FIELD(pTrack, u8 *, 0x22), M2C_FIELD(pTrack, u8 *, 0x23), trackOfs, pChannel);
         selectVoiceByKey((s16) (arg0 | (arg1 << 8)));
     }
     selectVoiceByKey((s16) (arg0 | (arg1 << 8)));

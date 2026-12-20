@@ -8,9 +8,9 @@ typedef struct {
     ENEMY *pEnemy[1];
 } GLOBAL;
 
-extern GLOBAL D_800CE334;
+extern GLOBAL ppEnemyEnd;
 
-int func_800352D8(void *, ENEMY *, ENEMY *);
+int checkEntityOverlap(void *, ENEMY *, ENEMY *);
 
 unsigned int func_800389E8(void *pPos, ENEMY *pEm) {
     ENEMY *pEm2;
@@ -19,9 +19,9 @@ unsigned int func_800389E8(void *pPos, ENEMY *pEm) {
     if ((pEm->Be_flg & 2) != 0) {
         return 0;
     }
-    for (ppEm = D_800CE334.pEnemy; ppEm != D_800CE334.ppEnemy_end; ppEm++) {
+    for (ppEm = ppEnemyEnd.pEnemy; ppEm != ppEnemyEnd.ppEnemy_end; ppEm++) {
         pEm2 = *ppEm;
-        if ((pEm != pEm2) && ((pEm2->Be_flg & 1) != 0) && (func_800352D8(pPos, pEm, pEm2) != 0)) {
+        if ((pEm != pEm2) && ((pEm2->Be_flg & 1) != 0) && (checkEntityOverlap(pPos, pEm, pEm2) != 0)) {
             return 1;
         }
     }

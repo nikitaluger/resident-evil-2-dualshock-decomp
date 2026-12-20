@@ -3,7 +3,7 @@ void setLookAtViewMatrix(void *arg0, void *arg1);
 void setGeomOffset(s32 arg0, s32 arg1);
 void setGeomScreen(s32 arg0);
 void func_80027434(void *arg0, void *arg1, s32 arg2, void *arg3);
-extern u8 func_801C3B50[];
+extern u8 checkMemoryCardFormat[];
 
 void func_801C1A58(u8 *arg0, u8 *arg1) {
     u8 *var_s0;
@@ -15,7 +15,7 @@ void func_801C1A58(u8 *arg0, u8 *arg1) {
     (void)_pad;
     var_s0 = arg1;
     RotMatrix(arg0 + 0x74, arg0 + 0x24);
-    temp_a1 = func_801C3B50 + 0x18;
+    temp_a1 = checkMemoryCardFormat + 0x18;
     setLookAtViewMatrix(temp_a1 + 4, temp_a1 + 0x14);
     setGeomOffset(0xA0, 0x78);
     setGeomScreen(0x12C);

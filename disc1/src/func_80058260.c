@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002AC94(u8, s16, s16, s16);           /* extern */
-extern void *D_800DFC10;
+M2C_UNK buildSlideLine(u8, s16, s16, s16);           /* extern */
+extern void *gSlideWork;
 
 typedef struct {
     char pad0[0x1C];
@@ -38,7 +38,7 @@ s32 func_80058260(void *arg0) {
     void *temp_v0;
 
     temp_v0 = (((Rec_func_80058260_arg0 *) arg0)->m1C);
-    func_8002AC94((((Rec_func_80058260_temp_v0 *) temp_v0)->m1), (((Rec_func_80058260_temp_v0 *) temp_v0)->m2), (((Rec_func_80058260_temp_v0 *) temp_v0)->m4), (((Rec_func_80058260_D_800DFC10 *) D_800DFC10)->mA));
+    buildSlideLine((((Rec_func_80058260_temp_v0 *) temp_v0)->m1), (((Rec_func_80058260_temp_v0 *) temp_v0)->m2), (((Rec_func_80058260_temp_v0 *) temp_v0)->m4), (((Rec_func_80058260_D_800DFC10 *) gSlideWork)->mA));
     (((Rec_func_80058260_arg0 *) arg0)->m1C) = (void *) ((((Rec_func_80058260_arg0 *) arg0)->m1C) + 6);
     return 1;
 }

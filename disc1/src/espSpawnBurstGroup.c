@@ -29,7 +29,7 @@ typedef struct {
 } S23554Obj;
 
 extern S23554Obj gEspSlots[];
-extern u8 GsIDMATRIX;
+extern u8 gIdentityMatrix;
 extern S23554Obj *gEspCurrent;
 
 /**
@@ -56,7 +56,7 @@ void espSpawnBurstGroup(void) {
     do {
         count += 1;
         if (!(count & 3)) {
-            slot = espSpawn(savedEsp->unk_3A | 0x1C020000, savedEsp->unk_22, &GsIDMATRIX, (u8 *)savedEsp + 0x2C) & 0xFF;
+            slot = espSpawn(savedEsp->unk_3A | 0x1C020000, savedEsp->unk_22, &gIdentityMatrix, (u8 *)savedEsp + 0x2C) & 0xFF;
             if (slot < 0xFF) {
                 gEspCurrent = &gEspSlots[slot];
                 i = count;

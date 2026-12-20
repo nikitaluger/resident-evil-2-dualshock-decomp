@@ -8,8 +8,8 @@ extern s32 gStopFlags;
 extern s8 D_800CFBFD;
 extern s8 D_800CFBFE;
 extern s8 St_type;
-extern s8 D_800DF348;
-extern s32 D_800DF38C;
+extern s8 gDoorDemoFlg;
+extern s32 gStopFlagsBak;
 
 u32 func_80051884(u8 *pItem) {
     gItemGet = gMessItemId = *pItem;
@@ -23,8 +23,8 @@ u32 func_80051884(u8 *pItem) {
         return 1;
     }
     St_type = 2;
-    D_800DF348 = 1;
-    D_800DF38C = gStopFlags;
+    gDoorDemoFlg = 1;
+    gStopFlagsBak = gStopFlags;
     gStatusFlags |= 0x8000;
     return 0;
 }

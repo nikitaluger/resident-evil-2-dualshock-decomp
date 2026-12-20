@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u16 D_800CFD4E;
+extern u16 gPlayerLife;
 extern u16 D_800CFD5A;
 extern s16 D_800CFE10;
 extern s8 D_800CFE12;
@@ -25,6 +25,6 @@ s32 func_8005918C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) + 1);
     D_800CFE10 = 0;
     D_800CFE12 = 0;
-    D_800CFD4E = D_800CFD5A;
+    gPlayerLife = D_800CFD5A;
     return 1;
 }

@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 
 void func_80031FE4(void); /* matched callee */
 M2C_UNK TaskSleep(M2C_UNK);                     /* extern */
-extern u8 D_800DFD59;
+extern u8 gBgLoadState;
 
 void func_80026B2C(void) {
-    if (D_800DFD59 == 0) {
+    if (gBgLoadState == 0) {
         do {
             TaskSleep(1);
-        } while (D_800DFD59 == 0);
+        } while (gBgLoadState == 0);
     }
-    D_800DFD59 = 0;
+    gBgLoadState = 0;
     func_80031FE4();
 }

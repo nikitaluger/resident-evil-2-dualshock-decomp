@@ -35,18 +35,18 @@ typedef struct SEENTRY
 } SEENTRY;
 typedef struct { ULONG dummy[0x10]; } SpuVoiceAttr;
 
-extern REQUEST D_800D4F18[24];
+extern REQUEST gSpuVoiceTable[24];
 extern SEENTRY D_800D4CA0[24];
 extern SndVolume gSePanVol;
 extern UCHAR D_800E8768;
-#define Entory D_800D4F18
+#define Entory gSpuVoiceTable
 #define Se_pri D_800D4CA0
 #define Pan_vol gSePanVol
 #define Volume_Se D_800E8768
 
 void updateBgmFadeState(VOID);
 void Snd_se_3D(VECTOR*, INT);
-INT func_80079694(INT);
+INT spuGetVoiceState(INT);
 void svmKeyOn(SHORT, SHORT, SHORT, SHORT, SHORT, SHORT, SHORT);
 void svmKeyOnVoice(UCHAR, SHORT, SHORT, SHORT, SHORT, SHORT, SHORT, SHORT);
 void func_80081530(UCHAR, SHORT*, SHORT*);
@@ -134,7 +134,7 @@ VOID updateSeRequests(VOID)
         }
         else
         {
-            voiceStatus = func_80079694(1 << cnt);
+            voiceStatus = spuGetVoiceState(1 << cnt);
             if (voiceStatus == 3 || voiceStatus == 0)
             {
                 Se_pri[cnt].Pri = 0;

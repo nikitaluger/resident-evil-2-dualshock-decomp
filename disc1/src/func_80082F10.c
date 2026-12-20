@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80082CD8(M2C_UNK, s16, s16, s32);      /* extern */
+M2C_UNK svmKeyOffMatchingVoices(M2C_UNK, s16, s16, s32);      /* extern */
 
 void func_80082F10(s16 arg0, s16 arg1, s32 arg2) {
-    func_80082CD8(0x21, arg0, arg1, arg2 & 0xFFFF);
+    svmKeyOffMatchingVoices(0x21, arg0, arg1, arg2 & 0xFFFF);
 }

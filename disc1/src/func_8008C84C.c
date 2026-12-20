@@ -5,7 +5,7 @@ extern s32 D_800AD338;
 extern s32 D_800AD33C;
 extern s32 D_800AD340;
 extern s32 D_800AD344;
-s32 func_8008CC8C(void *arg0);
+s32 setDsEventHook(void *arg0);
 void CdReadyCallback(void);
 
 s32 func_8008C84C(s32 arg0, s32 arg1) {
@@ -19,7 +19,7 @@ s32 func_8008C84C(s32 arg0, s32 arg1) {
         D_800AD330 = 0;
         D_800AD338 = 0;
         D_800AD33C = arg1;
-        temp_v0 = func_8008CC8C((void *)CdReadyCallback);
+        temp_v0 = setDsEventHook((void *)CdReadyCallback);
         D_800AD340 = temp_v0;
         *flag = 1;
         return temp_v0;

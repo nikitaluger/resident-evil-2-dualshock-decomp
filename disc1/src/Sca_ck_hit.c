@@ -57,7 +57,7 @@ typedef struct {
 
 extern u8 gGame[];
 extern void *pRoom;
-extern u8 D_800CE330[];
+extern u8 gPlayerEm[];
 extern s32 D_800A737C[];
 extern s16 D_800C3B68;
 extern SData **D_800C3B6C;
@@ -74,7 +74,7 @@ u32 func_8004D484(Vec16 *pPos, s32 R, SData *pT_xz);
 u32 func_8004D940(Vec16 *pPos, s32 R, SData *pT_xz);
 u32 func_8004DDE8(Vec16 *pPos, s32 R, SData *pT_xz);
 u32 scaCheckOctagon(Vec16 *pPos, s32 R, SData *pT_xz);
-u32 func_8004ED84(Vec16 *pPos, s32 R, SData *pT_xz);
+u32 scaCheckCircle(Vec16 *pPos, s32 R, SData *pT_xz);
 
 /**
  * Checks SCA collision entries against a world position and radius, dispatching per-shape handlers and
@@ -230,7 +230,7 @@ loop2:
                 cur_flags = (u16)D_800C3B68;
                 goto ck_update;
             case 6:
-                new_flags = func_8004ED84((Vec16 *)pEm->Atd, R, pT_xz);
+                new_flags = scaCheckCircle((Vec16 *)pEm->Atd, R, pT_xz);
                 cur_flags = (u16)D_800C3B68;
                 goto ck_update;
             case 9:

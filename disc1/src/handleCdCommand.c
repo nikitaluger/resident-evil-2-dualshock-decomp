@@ -4,7 +4,7 @@ extern u8 cdStatusDetail;
 extern u8 D_800AD266;
 extern s32 cdMode;
 extern s32 cdPhase;
-extern u8 D_800AD265;
+extern u8 cdPrevStatusDetail;
 extern u8 D_800AD26A;
 extern u8 D_800AD26B;
 extern s32 cdWaitTimer;
@@ -31,7 +31,7 @@ s32 handleCdCommand(s32 arg0, u8 *arg1) {
         status = cdStatus;
         statusCode = status & 0xFF;
         if (statusCode == 0xE) {
-            if ((D_800AD265 ^ cdStatusDetail) & 0x80) {
+            if ((cdPrevStatusDetail ^ cdStatusDetail) & 0x80) {
                 cdPhase = 0xF;
                 cdMode = 2;
                 cdWaitTimer = 3;
@@ -39,7 +39,7 @@ s32 handleCdCommand(s32 arg0, u8 *arg1) {
                 cdMode = 1;
                 cdPhase = 0xB;
             }
-            D_800AD265 = cdStatusDetail;
+            cdPrevStatusDetail = cdStatusDetail;
         } else if (statusCode == 3) {
             cdMode = 2;
             cdPhase = 0x10;

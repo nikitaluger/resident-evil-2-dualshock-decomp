@@ -10,7 +10,7 @@ typedef struct {
     s32 z;
 } VEC3;
 
-extern MATRIX GsIDMATRIX;
+extern MATRIX gIdentityMatrix;
 extern MATRIX GsWSMATRIX;
 
 s32 SquareRoot0(s32 arg0);
@@ -32,7 +32,7 @@ void setLookAtViewMatrix(VEC3 *eye, VEC3 *target) {
     s32 sinPitch;
     s32 cosPitch;
 
-    GsWSMATRIX = GsIDMATRIX;
+    GsWSMATRIX = gIdentityMatrix;
     deltaX = target->x - eye->x;
     deltaY = target->y - eye->y;
     deltaZ = target->z - eye->z;
@@ -41,7 +41,7 @@ void setLookAtViewMatrix(VEC3 *eye, VEC3 *target) {
     horizontalDist = SquareRoot0(deltaX * deltaX + deltaZ * deltaZ);
     cosPitch = (horizontalDist << 12) / distance;
 
-    rot = GsIDMATRIX;
+    rot = gIdentityMatrix;
     rot.m[1][1] = (s16)cosPitch;
     rot.m[2][2] = (s16)cosPitch;
     rot.m[1][2] = (s16)-sinPitch;
@@ -53,7 +53,7 @@ void setLookAtViewMatrix(VEC3 *eye, VEC3 *target) {
         s32 cosYaw;
         cosYaw = (deltaZ << 12) / horizontalDist;
         sinYaw = (deltaX << 12) / horizontalDist;
-        rot = GsIDMATRIX;
+        rot = gIdentityMatrix;
         rot.m[0][0] = (s16)cosYaw;
         rot.m[2][2] = (s16)cosYaw;
         rot.m[0][2] = (s16)-sinYaw;

@@ -126,7 +126,7 @@ typedef struct VagAtr
     short reserved[4];
 } VagAtr;
 
-extern long D_800D7658;
+extern long gSndEvFlag;
 extern struct ProgAtr *gSvProgAtr;
 extern VabHdr *gSvVabHdr;
 extern struct VagAtr *gSvVagAtr;
@@ -135,7 +135,7 @@ extern struct struct_svm gSvCurrent;
 extern struct SpuVoice gSpuVoices[];
 extern struct SeqStruct *gSeqChannels[];
 
-#define _snd_ev_flag D_800D7658
+#define _snd_ev_flag gSndEvFlag
 #define _svm_pg gSvProgAtr
 #define _svm_vh gSvVabHdr
 #define _svm_tn gSvVagAtr
@@ -146,7 +146,7 @@ extern struct SeqStruct *gSeqChannels[];
 
 s32 svmVSetUp(s32 arg0, s16 arg1);
 unsigned char func_80084778(unsigned char *, unsigned char *);
-int func_80082CD8(short, short, short, unsigned short);
+int svmKeyOffMatchingVoices(short, short, short, unsigned short);
 char svmAllocateVoice(int);
 void svmDoAllocate(void);
 void func_8008310C(char);
@@ -192,7 +192,7 @@ int seqNoteOn(short seq_sep_no, short vabId, short prog, unsigned short note,
         return -1;
     if (noteVol == 0)
     {
-        voiceMask = func_80082CD8(seq_sep_no, vabId, prog, note);
+        voiceMask = svmKeyOffMatchingVoices(seq_sep_no, vabId, prog, note);
     }
     else
     {

@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 s32 func_8008AC04();
 s32 func_8008AC64();
 s32 TaskSleep();
-s32 func_80085EA0();
+s32 vsyncService();
 s32 dsCQEnqueue();
 s32 func_8008AB74();
-s32 func_8008BF3C();
-s32 func_8008CC78();
-s32 func_8008CC8C();
+s32 framesToTimecode();
+s32 setDsCommandHook();
+s32 setDsEventHook();
 extern char D_800988A4[];
-extern char D_800988A8[];
-extern char D_800988AA[];
+extern char gCdPosLo[];
+extern char gCdPosHi[];
 extern char D_800988AB[];
 extern s32 D_8009A40C;
 extern s32 D_8009A410;
@@ -55,7 +55,7 @@ retry:
     if (mode < 2) {
         ((PtrRec_pCd *) cdWork)->f1E = (u8)*(D_800988AB + (fileId << 3));
         ((PtrRec_pCd *) cdWork)->f8 = M2C_FIELD(D_800988A4 + (fileId << 3), u32 *, 0);
-        ((PtrRec_pCd *) cdWork)->f14 = (M2C_FIELD(D_800988AA + (fileId << 3), u8 *, 0) << 16) + M2C_FIELD(D_800988A8 + (fileId << 3), u16 *, 0);
+        ((PtrRec_pCd *) cdWork)->f14 = (M2C_FIELD(gCdPosHi + (fileId << 3), u8 *, 0) << 16) + M2C_FIELD(gCdPosLo + (fileId << 3), u16 *, 0);
     } else {
         mode -= 2;
     }
@@ -77,14 +77,14 @@ retry:
     ((PtrRec_pCd *) cdWork)->fC = ((PtrRec_pCd *) cdWork)->f8;
 
     func_8008AB74();
-    func_8008BF3C(((PtrRec_pCd *) cdWork)->f28, (s32)D_800D5304);
-    func_8008CC78(&CdSyncCallback);
+    framesToTimecode(((PtrRec_pCd *) cdWork)->f28, (s32)D_800D5304);
+    setDsCommandHook(&CdSyncCallback);
 
     do { status = dsCQEnqueue(9, 0, 0, -1); } while (status == 0);
     do { status = dsCQEnqueue(0xE, (s32)(D_8009A428 + 1), 0, -1); } while (status == 0);
     do { status = dsCQEnqueue(0x15, (s32)D_800D5304, 0, -1); } while (status == 0);
 
-    func_8008CC8C(&cdReadCallback);
+    setDsEventHook(&cdReadCallback);
 
     do { status = dsCQEnqueue(6, (s32)D_800D5304, 0, -1); } while (status == 0);
 
@@ -114,7 +114,7 @@ retry:
         if (mode != 0) {
             TaskSleep(1);
         } else {
-            func_80085EA0(0);
+            vsyncService(0);
         }
 
         if (((PtrRec_pCd *) cdWork)->f0 > 1) {

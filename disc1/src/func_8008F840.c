@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800123BC;
+extern M2C_UNK gFmtDrawEnvTpage;
 extern M2C_UNK (*gGpuPrintf)(M2C_UNK *, s32, s32, s32, s32);
 
 void func_8008F840(s32 arg0) {
     u32 temp_a3;
 
     temp_a3 = arg0 & 0xFFFF;
-    gGpuPrintf(&D_800123BC, (temp_a3 >> 7) & 3, (temp_a3 >> 5) & 3, (temp_a3 << 6) & 0x7C0, ((temp_a3 * 0x10) & 0x100) + ((temp_a3 >> 2) & 0x200));
+    gGpuPrintf(&gFmtDrawEnvTpage, (temp_a3 >> 7) & 3, (temp_a3 >> 5) & 3, (temp_a3 << 6) & 0x7C0, ((temp_a3 * 0x10) & 0x100) + ((temp_a3 >> 2) & 0x200));
 }

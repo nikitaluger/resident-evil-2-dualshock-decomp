@@ -21,7 +21,7 @@ void * func_8008B144(void); /* matched callee */
 u8 func_8008B164(void); /* matched callee */
 s32 CdPosToInt(void *); /* matched callee */
 M2C_UNK DsQueueCommandForPos(s32, void *, s32, M2C_UNK *, s32); /* extern */
-M2C_UNK func_8008CC8C(M2C_UNK);                     /* extern */
+M2C_UNK setDsEventHook(M2C_UNK);                     /* extern */
 extern s32 D_800AD32C;
 extern M2C_UNK func_8008CC44;
 
@@ -29,7 +29,7 @@ void func_8008CBC4(void) {
     s32 temp_s0;
     void *temp_s1;
 
-    func_8008CC8C(0);
+    setDsEventHook(0);
     D_800AD32C = CdPosToInt(func_8008B144());
     temp_s0 = func_8008B134() & 0xFF;
     temp_s1 = func_8008B144();

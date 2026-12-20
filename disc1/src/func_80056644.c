@@ -10,7 +10,7 @@ typedef struct {
     short pad;
 } SVECTOR;
 
-void *func_80056A38(signed char, signed char);
+void *sceGetWorkMatrix(signed char, signed char);
 void espSpawnEffectWithId2(unsigned int, int, void *, SVECTOR *);
 
 int func_80056644(SCE_TASK *pSce) {
@@ -24,7 +24,7 @@ int func_80056644(SCE_TASK *pSce) {
     pData = pSce->Data;
     D0 = *(unsigned short *) (pData + 2);
     D1 = *(unsigned short *) (pData + 4);
-    pMat = func_80056A38(D1 & 0xFF, D1 >> 8);
+    pMat = sceGetWorkMatrix(D1 & 0xFF, D1 >> 8);
     D1 = *(unsigned short *) (pData + 6);
     Arg = (D0 << 24) | ((D0 >> 8) << 16) | D1;
     Svec.vx = *(unsigned short *) (pData + 8);

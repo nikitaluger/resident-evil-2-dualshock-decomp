@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80079E34(s16);                         /* extern */
+M2C_UNK resetSeqChannels(s16);                         /* extern */
 
 void SsSeqClose(s16 arg0) {
-    func_80079E34(arg0);
+    resetSeqChannels(arg0);
 }

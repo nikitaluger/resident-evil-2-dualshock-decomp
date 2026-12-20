@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002C1A0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK setFadeMode(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_8002C2B0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 extern s32 gStatusFlags;
 
 void func_80053470(void) {
     if (gStatusFlags & 0x80000) {
-        func_8002C1A0(0x102, -0x8000, 2, 7);
+        setFadeMode(0x102, -0x8000, 2, 7);
         func_8002C2B0(2, 0x800, 0, 0);
     }
 }

@@ -20,14 +20,19 @@ extern void *gEspCurrent;
 struct MS { s16 w[12]; };
 
 typedef struct { unsigned char pad_0[2]; unsigned char field_2; unsigned char pad_3[8]; unsigned char field_B; unsigned char pad_C[6]; unsigned short field_12; unsigned short field_14; unsigned char pad_16[2]; unsigned short field_18; unsigned char pad_1A[5]; unsigned char field_1F; unsigned char field_20; unsigned char field_21; unsigned char pad_22[8]; unsigned short field_2A; unsigned char pad_2C[68]; void * field_70; unsigned char pad_74[4]; void * field_78; } __repair_record_D_800DCBD0;
+/**
+ * Updates the current ESP animation state by copying base frame and flag values, selecting the
+ * animation-table entry for the current counter, refreshing the frame duration, advancing the frame
+ * timer, and copying the indexed transform matrix into the current ESP work.
+ */
 void updateEspCurrentAnim(void) {
-    s8 *pAnm;
+    s8 *animEntry;
 
     ((__repair_record_D_800DCBD0*)gEspCurrent)->field_18 = ((__repair_record_D_800DCBD0*)gEspCurrent)->field_12;
     ((__repair_record_D_800DCBD0*)gEspCurrent)->field_2A |= ((__repair_record_D_800DCBD0*)gEspCurrent)->field_14;
     ((__repair_record_D_800DCBD0*)gEspCurrent)->field_21 = (u8)((__repair_record_D_800DCBD0*)gEspCurrent)->field_2;
-    pAnm = ((__repair_record_D_800DCBD0*)gEspCurrent)->field_70 + ((__repair_record_D_800DCBD0*)gEspCurrent)->field_21 * 8;
-    ((__repair_record_D_800DCBD0*)gEspCurrent)->field_20 = M2C_FIELD(pAnm, u8 *, 2);
+    animEntry = ((__repair_record_D_800DCBD0*)gEspCurrent)->field_70 + ((__repair_record_D_800DCBD0*)gEspCurrent)->field_21 * 8;
+    ((__repair_record_D_800DCBD0*)gEspCurrent)->field_20 = M2C_FIELD(animEntry, u8 *, 2);
     ((__repair_record_D_800DCBD0*)gEspCurrent)->field_1F = (u8)(((__repair_record_D_800DCBD0*)gEspCurrent)->field_1F + ((__repair_record_D_800DCBD0*)gEspCurrent)->field_B);
     *(struct MS *)gEspCurrent = ((struct MS *)((__repair_record_D_800DCBD0*)gEspCurrent)->field_78)[((__repair_record_D_800DCBD0*)gEspCurrent)->field_1F];
 }

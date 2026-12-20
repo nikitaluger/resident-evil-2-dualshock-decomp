@@ -17,14 +17,14 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK CdRead(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
-M2C_UNK func_801C0520(M2C_UNK);                     /* extern */
-extern s16 D_800CFBF0;
+M2C_UNK uploadTim(M2C_UNK);                     /* extern */
+extern s16 gTimVramXCursor;
 extern M2C_UNK D_801BFA24;
 
 extern char D_801BFA30[];
 void func_801C0674(void) {
     CdRead(0xCF, 0x80198000, 0, &D_801BFA24);
     CdRead(0xD0, 0x80100000, 0, D_801BFA30 /* not null-terminated */);
-    D_800CFBF0 = 0xF1A;
-    func_801C0520(0x80100000);
+    gTimVramXCursor = 0xF1A;
+    uploadTim(0x80100000);
 }

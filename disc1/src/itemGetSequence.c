@@ -146,8 +146,8 @@ extern GLOBAL gGame;
 #define G gGame
 extern STATUS gStatus;
 #define St gStatus
-extern UCHAR D_800E873C;
-#define MessageFlag(mask) (D_800E873C & (mask))
+extern UCHAR gMessFlags;
+#define MessageFlag(mask) (gMessFlags & (mask))
 extern SHORT Item_icon_x;
 extern SHORT Item_icon_y;
 extern LONG D_800C4408;

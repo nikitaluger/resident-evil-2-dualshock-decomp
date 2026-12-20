@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK updateAimLimbChain();                            /* extern */
-M2C_UNK func_801C12D4();                            /* extern */
+M2C_UNK drawAimLimbParts();                            /* extern */
 
 void func_801C13F8(void *arg0) {
     u8 temp_v1;
@@ -28,6 +28,6 @@ void func_801C13F8(void *arg0) {
         return;
     }
     if (temp_v1 == 0xE) {
-        func_801C12D4();
+        drawAimLimbParts();
     }
 }

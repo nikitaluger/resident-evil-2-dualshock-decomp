@@ -60,8 +60,8 @@ extern GLOBAL gGame;
 #define G gGame
 extern UCHAR D_800A4100[20];
 extern PL_VIEW_OFS D_800A4114[3];
-extern MATRIX GsIDMATRIX;
-#define GsIDMATRIX GsIDMATRIX
+extern MATRIX gIdentityMatrix;
+#define gIdentityMatrix gIdentityMatrix
 #define PlWeapon(pPl) ((pPl)->Type & 0xFFF)
 #define ANGLE_90 1024
 #define EspCall(id, move, clut, mag, dir_y, pmat, svec) espCall((((id) << 24) | (((((clut) << 3) + (move))) << 16) | (mag)), (dir_y), (pmat), (svec))
@@ -152,7 +152,7 @@ VOID spawnGunFlashEffect(ENEMY_WORK* enemy, PARTS_W* part)
         Svec.vx = ((SHORT)(Dir_vec.vx >> 3) + (SHORT)cameraCut->View_p[0]) - ((ULONG)Rnd() - 128);
         Svec.vy = ((SHORT)(Dir_vec.vy >> 3) + (SHORT)cameraCut->View_p[1]) - ((ULONG)Rnd() - 128);
         Svec.vz = ((SHORT)(Dir_vec.vz >> 3) + (SHORT)cameraCut->View_p[2]) - ((ULONG)Rnd() - 128);
-        EspCall(0x07, 0, 0, 0x2C8, 0, (MATRIX*)&GsIDMATRIX, &Svec);
+        EspCall(0x07, 0, 0, 0x2C8, 0, (MATRIX*)&gIdentityMatrix, &Svec);
 
         if (viewIndex != 0)
         {
@@ -162,23 +162,23 @@ VOID spawnGunFlashEffect(ENEMY_WORK* enemy, PARTS_W* part)
             Svec.vx = Dist.vx - ((ULONG)Rnd() * 2 - 256);
             Svec.vy = Dist.vy - ((ULONG)Rnd() * 2 - 256);
             Svec.vz = Dist.vz - ((ULONG)Rnd() * 2 - 256);
-            EspCall(0x07, 0, 0, 0x2C8, 0, (MATRIX*)&GsIDMATRIX, &Svec);
+            EspCall(0x07, 0, 0, 0x2C8, 0, (MATRIX*)&gIdentityMatrix, &Svec);
             Svec.vx = Dist.vx - ((ULONG)Rnd() * 2 - 256);
             Svec.vy = Dist.vy - ((ULONG)Rnd() * 2 - 256);
             Svec.vz = Dist.vz - ((ULONG)Rnd() * 2 - 256);
-            EspCall(0x07, 0, 0, 0x2C8, 0, (MATRIX*)&GsIDMATRIX, &Svec);
+            EspCall(0x07, 0, 0, 0x2C8, 0, (MATRIX*)&gIdentityMatrix, &Svec);
             Svec.vx = Dist.vx - ((ULONG)Rnd() * 2 - 256);
             Svec.vy = Dist.vy - ((ULONG)Rnd() * 2 - 256);
             Svec.vz = Dist.vz - ((ULONG)Rnd() * 2 - 256);
-            EspCall(0x07, 0, 0, 0x2C8, 0, (MATRIX*)&GsIDMATRIX, &Svec);
+            EspCall(0x07, 0, 0, 0x2C8, 0, (MATRIX*)&gIdentityMatrix, &Svec);
             Svec.vx = Dist.vx - ((ULONG)Rnd() * 2 - 256);
             Svec.vy = Dist.vy - ((ULONG)Rnd() * 2 - 256);
             Svec.vz = Dist.vz - ((ULONG)Rnd() * 2 - 256);
-            EspCall(0x07, 0, 0, 0x2C8, 0, (MATRIX*)&GsIDMATRIX, &Svec);
+            EspCall(0x07, 0, 0, 0x2C8, 0, (MATRIX*)&gIdentityMatrix, &Svec);
             Svec.vx = Dist.vx - ((ULONG)Rnd() * 2 - 256);
             Svec.vy = Dist.vy - ((ULONG)Rnd() * 2 - 256);
             Svec.vz = Dist.vz - ((ULONG)Rnd() * 2 - 256);
-            EspCall(0x07, 0, 0, 0x2C8, 0, (MATRIX*)&GsIDMATRIX, &Svec);
+            EspCall(0x07, 0, 0, 0x2C8, 0, (MATRIX*)&gIdentityMatrix, &Svec);
         }
     }
 }

@@ -11,14 +11,14 @@ typedef struct {
 } RoomWorkView;
 
 extern MATRIX GsWSMATRIX;
-extern MATRIX GsIDMATRIX;
+extern MATRIX gIdentityMatrix;
 extern MATRIX gMirrorWsMatrix;
 extern u8 *pRoom;
 extern u8 gMirrorFlag;
 extern s16 gMirrorPlanePos;
 extern s16 gCutNo;
 
-void func_8002E93C(void *arg0, void *arg1, s32 arg2, s16 arg3);
+void reflectMatrixAxis(void *arg0, void *arg1, s32 arg2, s16 arg3);
 void setLookAtViewMatrix(void *arg0, void *arg1);
 void CompM(void *arg0, void *arg1, void *arg2);
 
@@ -34,11 +34,11 @@ void calcMirrorMatrix(void)
     MATRIX savedWsMatrix;
     MATRIX cutView;
 
-    func_8002E93C((void *)(((RoomWorkView *)pRoom)->pRcut + (gCutNo << 5)),
+    reflectMatrixAxis((void *)(((RoomWorkView *)pRoom)->pRcut + (gCutNo << 5)),
                   &cutView, gMirrorFlag, gMirrorPlanePos);
     savedWsMatrix = GsWSMATRIX;
     setLookAtViewMatrix(&cutView.m[0][2], &cutView.m[2][2]);
-    reflect = GsIDMATRIX;
+    reflect = gIdentityMatrix;
     {
         s32 elem;
         if (gMirrorFlag != 2) {

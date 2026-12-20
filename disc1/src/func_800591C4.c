@@ -20,13 +20,13 @@ extern s32 gStatusFlags;
 extern s32 gStopFlags;
 extern s8 St_type;
 extern u8 D_800D69F2;
-extern s8 D_800DF348;
-extern s32 D_800DF38C;
+extern s8 gDoorDemoFlg;
+extern s32 gStopFlagsBak;
 
 s32 func_800591C4(void *arg0) {
     St_type = 4;
-    D_800DF348 = 1;
-    D_800DF38C = gStopFlags;
+    gDoorDemoFlg = 1;
+    gStopFlagsBak = gStopFlags;
     gStatusFlags |= 0x8000;
     D_800D69F2 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x1C), u8 *, 1);
     M2C_FIELD(arg0, M2C_UNK **, 0x1C) = (void *) ((s8 *) M2C_FIELD(arg0, M2C_UNK **, 0x1C) + 2);

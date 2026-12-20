@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *(*D_800C39B0)();
+extern void *(*pPadGetPort)();
 
 u8 func_80095FBC(s32 arg0, s32 arg1, s32 arg2) {
     void *temp_v1;
     void *temp_v1_2;
 
-    temp_v1_2 = D_800C39B0();
+    temp_v1_2 = pPadGetPort();
     if (arg1 < 0) {
         return M2C_FIELD(temp_v1_2, u8 *, 0xEA);
     }

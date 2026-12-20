@@ -41,7 +41,7 @@ struct tagENEMY_WORK {
     u8 Neck_no;
 };
 
-void func_8001820C(VECTOR *arg0, VECTOR *arg1, SVECTOR *arg2, s32 arg3);
+void calcAimAngles(VECTOR *arg0, VECTOR *arg1, SVECTOR *arg2, s32 arg3);
 
 /**
  * Aims an enemy's neck at another creature's neck. It computes the target rotation from both parts'
@@ -77,7 +77,7 @@ void updateEnemyNeckAimTurn(ENEMY_WORK *pSelf, s16 Cdir_y, s16 *pOutDir) {
         pTargetPart = &pTargetParts[targetNeckNo];
         neckTgt = *(VECTOR *)pTargetPart->Workm.t;
         dirSum = Cdir_y + bodyDirY;
-        func_8001820C((VECTOR *)pOwnPart->Workm.t, &neckTgt, &neckRot, dirSum);
+        calcAimAngles((VECTOR *)pOwnPart->Workm.t, &neckTgt, &neckRot, dirSum);
         if ((pSelf->Neck_flg & 2) != 0) {
             neckRot.vy = Cdir_y + pOwnPart->Cdir_y + bodyDirY;
         }

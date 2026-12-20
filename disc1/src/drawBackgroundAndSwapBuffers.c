@@ -124,9 +124,9 @@ extern RECT_TAIL D_8009DC16;
 VOID DrawSync(LONG arg);
 
 VOID updateSeRequests(VOID);
-VOID func_80090A14(DRAWENV* env);
+VOID sendDrawEnvPacket(DRAWENV* env);
 VOID PutDispEnv(DISPENV* env);
-VOID func_80032340(VOID);
+VOID updateMoviePlayback(VOID);
 VOID loadRoomBackgroundCut(VOID);
 VOID* func_8008F6F8(DRAWENV* env, SHORT x, SHORT y, SHORT w, SHORT h);
 VOID* func_8008F7B0(DISPENV* env, SHORT x, SHORT y, SHORT w, SHORT h);
@@ -144,9 +144,9 @@ VOID drawBackgroundAndSwapBuffers(VOID)
     register GLOBAL* pG = &G;              // alias of G
 
     DrawSync(0);
-    func_80085EA0(Main.Vloop);
+    vsyncService(Main.Vloop);
     updateSeRequests();
-    func_80090A14((DRAWENV*)&Main.pDb->Draw);
+    sendDrawEnvPacket((DRAWENV*)&Main.pDb->Draw);
     PutDispEnv((DISPENV*)&Main.pDb->Disp);
     if (!StatFlag(STAT_BG_HOLD) && G.SaveData.gCutNo != G.Next_cut_no)
     {
@@ -154,7 +154,7 @@ VOID drawBackgroundAndSwapBuffers(VOID)
     }
     if (SysFlag(SYS_MOVIE))
     {
-        func_80032340();
+        updateMoviePlayback();
     }
     if (pMain->Bg_mode == BG_MODE_ROOM)
     {

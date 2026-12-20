@@ -1,7 +1,7 @@
-extern u8 *D_800DFC10;
-s32 func_8002AE10(u32 arg0, u32 arg1);
-s32 func_8002AC94(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_8002ADDC(void);
+extern u8 *gSlideWork;
+s32 beginLineScreenOt(u32 arg0, u32 arg1);
+s32 buildSlideLine(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void endLineScreenOt(void);
 
 u32 func_80058164(u8 *pSce) {
     register s32 i;
@@ -13,14 +13,14 @@ u32 func_80058164(u8 *pSce) {
     pData = *(u8 **)(pSce + 0x1C);
     D0 = *(s8 *)(pData + 1);
     D1 = *(s8 *)(pData + 2);
-    Ofs = *(s16 *)(D_800DFC10 + 0xA);
-    func_8002AE10(0, 7);
+    Ofs = *(s16 *)(gSlideWork + 0xA);
+    beginLineScreenOt(0, 7);
     i = 0;
     while (i != 240) {
-        func_8002AC94(i, -D0, D1, Ofs);
+        buildSlideLine(i, -D0, D1, Ofs);
         i++;
     }
-    func_8002ADDC();
+    endLineScreenOt();
     *(u8 **)(pSce + 0x1C) = *(u8 **)(pSce + 0x1C) + 3;
     return 1;
 }

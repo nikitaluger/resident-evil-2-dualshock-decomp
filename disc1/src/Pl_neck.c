@@ -19,10 +19,10 @@ extern f32 m2c_fbits;
 s32 getTurnDirection(void *, s32, s32, s16);           /* extern */
 s32 Sca_ck_line(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
 extern u8 D_800A4004;
-extern s32 D_800CE334;
+extern s32 ppEnemyEnd;
 extern s32 gStatusFlags;
-extern u8 D_800CFBF3;
-extern void *D_800CFE18;
+extern u8 gEnemyNum;
+extern void *pEnemy1;
 
 /**
  * Searches the actor pointer list for the nearest eligible actor the player's neck should turn toward:
@@ -47,8 +47,8 @@ void Pl_neck(void *pPlayer, u32 startDist, s16 turnLimit) {
     if (!(M2C_FIELD(pPlayer, u8 *, 0x1C0) & 1) && (oldTimer = D_800A4004, D_800A4004 = oldTimer + 0xFF, (oldTimer == 0))) {
         D_800A4004 = 0x2D;
         bestDist = startDist;
-        if ((D_800CFBF3 != 0) || (gStatusFlags & 0x10000000)) {
-            pSlot = &D_800CFE18;
+        if ((gEnemyNum != 0) || (gStatusFlags & 0x10000000)) {
+            pSlot = &pEnemy1;
             do {
                 pActor = *pSlot;
                 if ((M2C_FIELD(pActor, s32 *, 0) & 1) && !(M2C_FIELD(pActor, u16 *, 0x10E) & 0xC000)) {
@@ -66,7 +66,7 @@ void Pl_neck(void *pPlayer, u32 startDist, s16 turnLimit) {
                     }
                 }
                 { void **old, **sum; s32 add; do { do { do { do { old = pSlot; } while (0); } while (0); } while (0); } while (0);add = 1;sum = old + add;do { do { pSlot = sum; } while (0); } while (0); }
-            } while (pSlot != D_800CE334);
+            } while (pSlot != ppEnemyEnd);
             if (pBestActor != NULL) {
                 M2C_FIELD(pPlayer, M2C_UNK **, 0x1B8) = pBestActor;
                 return;

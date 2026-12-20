@@ -1,5 +1,5 @@
 extern u8 gCbufId;
-extern unsigned short D_800D7688;
+extern unsigned short gVmFrame;
 extern signed short D_800DFAEA;
 extern signed int D_800CE2FC;
 extern signed int gSystemFlg;
@@ -34,14 +34,14 @@ typedef struct {
 } SPkt;
 
 void DrawSync(signed int arg0);
-signed int func_80085EA0(signed int arg0);
-void *func_80090A14(void *arg0);
+signed int vsyncService(signed int arg0);
+void *sendDrawEnvPacket(void *arg0);
 signed int PutDispEnv(void *arg0);
 void func_80090534(void *arg0, signed int arg1, signed int arg2, signed int arg3);
 void func_8003331C(void);
-signed int func_80032FCC(void);
+signed int updateVmFrame(void);
 void func_80038BBC(signed int arg0);
-void func_80032984(void);
+void stopMoviePlayback(void);
 
 /**
  * Updates the display each frame: submits draw/disp envs, handles fade packets, advances the frame
@@ -59,15 +59,15 @@ void displayFrameUpdate(void) {
     signed int mask;
 
     DrawSync(0);
-    func_80085EA0(2);
+    vsyncService(2);
     p1 = &gCbufId;
     p = D_800DFAE0;
-    func_80090A14((void *)(((*p1) * 0x98) + p));
+    sendDrawEnvPacket((void *)(((*p1) * 0x98) + p));
     p += 0x5C;
     PutDispEnv((void *)(((*p1) * 0x98) + p));
     p = gVmWork;
     q = (SQ *)gVmDisp;
-    if (D_800D7688 < 2U) {
+    if (gVmFrame < 2U) {
         mask = 0xF00000;
         if (D_800DFAEA == 0) {
             var_v0 = (*p1) != 0;
@@ -89,7 +89,7 @@ void displayFrameUpdate(void) {
         }
     }
     ((SP *)p)->f18++;
-    temp_a0 = func_80032FCC();
+    temp_a0 = updateVmFrame();
     if ((((unsigned char *)p)[0x15] == 0) && (((unsigned char *)p)[0x14] == 0)) {
         var_v0_3 = 0;
         do {
@@ -121,6 +121,6 @@ void displayFrameUpdate(void) {
     if ((((SP *)p)->f16 != 0) && (((SP *)p)->f18 & 1)) {
         ((SP *)p)->f18 = 0;
         ((SP *)p)->f10++;
-        func_80032984();
+        stopMoviePlayback();
     }
 }
