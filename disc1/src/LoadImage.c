@@ -17,10 +17,15 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK checkRect(M2C_UNK *, s32);              /* extern */
-extern M2C_UNK D_800125C0;
+extern M2C_UNK gLoadImageName;
 extern void *pGpuJumpTable;
 
-void LoadImage(s32 arg0, M2C_UNK arg1) {
-    checkRect(&D_800125C0, arg0);
-    M2C_FIELD(pGpuJumpTable, M2C_UNK (**)(s32, s32, M2C_UNK, M2C_UNK), 8)(M2C_FIELD(pGpuJumpTable, s32 *, 0x20), arg0, 8, arg1);
+/**
+ * Loads a rectangular image into VRAM through the GPU driver: validates the destination rectangle,
+ * then dispatches the driver's load-image routine with the rectangle, a 16-bit pixel mode and the
+ * image data pointer.
+ */
+void LoadImage(s32 rect, M2C_UNK data) {
+    checkRect(&gLoadImageName, rect);
+    M2C_FIELD(pGpuJumpTable, M2C_UNK (**)(s32, s32, M2C_UNK, M2C_UNK), 8)(M2C_FIELD(pGpuJumpTable, s32 *, 0x20), rect, 8, data);
 }

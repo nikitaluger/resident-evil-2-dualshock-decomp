@@ -1,9 +1,9 @@
-extern void *pRoom;
+extern void *gCurrentRoom;
 extern void *ppEnemyEnd;
-extern s32 gStatusFlags;
+extern s32 gGameStatusFlags;
 extern s16 D_800CFD04;
 extern s16 gPlayerLife[];
-extern struct { void * value; } pEnemy1;
+extern struct { void * value; } gEnemy1Ptr;
 extern u8 gRoomObjects[];
 
 void checkSceAot(void *, s32, s32);
@@ -26,7 +26,7 @@ void checkSceAotAll(void) {
     pSce = gPlayerLife;
     if (*pSce >= 0) {
         D_800CFD04 = 0;
-        if (gStatusFlags & 0x200000) {
+        if (gGameStatusFlags & 0x200000) {
             checkSceAot(pSce - 0xAB, 1, 0x10);
         }
         checkSceAot(pSce - 0xAB, 1, 0);
@@ -40,7 +40,7 @@ void checkSceAotAll(void) {
             ppSce++;
         }
         pObj = gRoomObjects;
-        pObjEnd = ((u8 *)pRoom)[2] * 0x1F8 + pObj;
+        pObjEnd = ((u8 *)gCurrentRoom)[2] * 0x1F8 + pObj;
         if (pObj < pObjEnd) {
             do {
                 if (*(s32 *)pObj & 1) {
@@ -50,9 +50,9 @@ void checkSceAotAll(void) {
                 pObj += 0x1F8;
             } while (pObj < pObjEnd);
         }
-        if (*(s32 *)pEnemy1.value & 1) {
-            *(s16 *)((u8 *)pEnemy1.value + 0x10C) = 0;
-            checkSceAot(pEnemy1.value, 8, 0);
+        if (*(s32 *)gEnemy1Ptr.value & 1) {
+            *(s16 *)((u8 *)gEnemy1Ptr.value + 0x10C) = 0;
+            checkSceAot(gEnemy1Ptr.value, 8, 0);
         }
     }
 }

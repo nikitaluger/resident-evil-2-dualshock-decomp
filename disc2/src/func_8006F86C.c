@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006F17C();                            /* extern */
-M2C_UNK func_80075224();                            /* extern */
+M2C_UNK drawMapRoomHighlight();                            /* extern */
+M2C_UNK drawMapScreenGrid();                            /* extern */
 extern M2C_UNK D_800A9B64;
-extern u8 D_800D5BA9;
+extern u8 gItemGetSequenceStep;
 
 void func_8006F86C(void) {
-    ((void (*)()) *(&D_800A9B64 + D_800D5BA9))();
-    func_8006F17C();
-    func_80075224();
+    ((void (*)()) *(&D_800A9B64 + gItemGetSequenceStep))();
+    drawMapRoomHighlight();
+    drawMapScreenGrid();
 }

@@ -15,9 +15,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80031FE4(void);
+void releaseCdAsyncSlot(void);
 void TaskSleep(s32 arg0);
-void func_8003210C(s32 arg0);
+void clearCdAsyncSlotFlag(s32 arg0);
 s32 rodemWindowAnimate(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
 void stageSoundEffect(u32 arg0, s32 arg1);
 extern s32 gRodemBufPtr;
@@ -26,14 +26,19 @@ extern u8 D_800D4234;
 extern u8 gRodemTerminalState;
 extern u8 gRodemWindowClosing;
 extern u8 gMainVloop;
-extern u8 D_800DFC1B;
+extern u8 gBgChangeFlag;
 extern void *gRodemWorkBuf;
 
-void closeRodemTerminal(u32 Close_flg) {
-    s8 *pCom;
+/**
+ * Closes the RODEM terminal: when asked, plays the close sound and animates the window shut while
+ * sleeping until it finishes, then releases the terminal's RODEM buffer space, restores the next cut
+ * number and resets the terminal state before returning to the main loop.
+ */
+void closeRodemTerminal(u32 closeFlag) {
+    s8 *pWork;
 
-    pCom = (s8 *)gRodemWorkBuf;
-    if (Close_flg != 0) {
+    pWork = (s8 *)gRodemWorkBuf;
+    if (closeFlag != 0) {
         stageSoundEffect(0x02070000, 0);
         gRodemWindowClosing = 1;
         while (rodemWindowAnimate(0xC, 10, 0xFC, 0x8B) != 0) {
@@ -43,9 +48,9 @@ void closeRodemTerminal(u32 Close_flg) {
     D_800D4234 = 0;
     gRodemTerminalState = 0;
     gRodemBufPtr -= 0x53E0;
-    gNextCutNo = M2C_FIELD(pCom, u8 *, 0x2DD);
-    D_800DFC1B = 1;
+    gNextCutNo = M2C_FIELD(pWork, u8 *, 0x2DD);
+    gBgChangeFlag = 1;
     gMainVloop = 2;
-    func_8003210C(0);
-    func_80031FE4();
+    clearCdAsyncSlotFlag(0);
+    releaseCdAsyncSlot();
 }

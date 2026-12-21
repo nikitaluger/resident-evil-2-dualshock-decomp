@@ -17,7 +17,7 @@ typedef struct {
 } Sio0Regs;
 
 extern Sio0Regs *gSio0Regs;
-extern volatile s32 *gIStat;
+extern volatile s32 *gIrqRegs;
 extern s32 gSioTimerStart;
 extern s32 gSioTimeout;
 s32 sioTimeoutElapsed(void);
@@ -57,7 +57,7 @@ s32 sioTransferByte(SioWork *work, s32 data) {
         }
         received = gSio0Regs->data;
         gSio0Regs->baud = baud;
-        while ((*gIStat & 0x80) == 0) {
+        while ((*gIrqRegs & 0x80) == 0) {
             if (sioTimeoutElapsed() != 0) {
                 return -20;
             }

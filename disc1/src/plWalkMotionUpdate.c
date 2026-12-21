@@ -2,7 +2,7 @@ s32 Rnd(void);
 u32 updateMotionSequence(u8 *, u32, u32, u32);
 s32 espCall(s32, s16, void *, s16 *);
 s32 playFootstepSE(s32, s32, void *);
-extern s32 gStatusFlags[];
+extern s32 gGameStatusFlags[];
 extern u8 walk_mot;
 
 /* Copy of the walk speed table: 3 s16 entries {0, 3, 6}. */
@@ -61,8 +61,8 @@ void plWalkMotionUpdate(PlWalkWork *pEm) {
         pEm->Routine_2 = 1;
         pEm->Spd_x = 0;
         pEm->Spd_z = 0;
-        gStatusFlags[0] &= ~0x80;
-        gStatusFlags[0] &= ~0x40;
+        gGameStatusFlags[0] &= ~0x80;
+        gGameStatusFlags[0] &= ~0x40;
         /* fallthrough */
     case 1:
         updateMotionSequence((u8 *)pEm, pEm->pSub0_kan_t_ptr, pEm->pSub0_seq_t_ptr, 0x200);

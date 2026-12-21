@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800882D4();                            /* extern */
+M2C_UNK sendCdCommand();                            /* extern */
 
 s32 func_800871BC(void) {
-    func_800882D4();
+    sendCdCommand();
     return 1;
 }

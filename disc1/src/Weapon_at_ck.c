@@ -223,11 +223,11 @@ typedef struct GLOBAL_WEP {
 
 extern GLOBAL_WEP gGame;
 #define G gGame
-extern ATTACK_WEAPON_EM* D_800A6A88[48];
+extern ATTACK_WEAPON_EM* gWeaponDamageTable[48];
 #define PLD_COUNT 0x10
-#define pEnemy_damage_tbl ((ATTACK_WEAPON_EM**)D_800A6A88 + PLD_COUNT)
-extern UCHAR D_800A6DB4[3][9];
-#define W_at_ck D_800A6DB4
+#define pEnemy_damage_tbl ((ATTACK_WEAPON_EM**)gWeaponDamageTable + PLD_COUNT)
+extern UCHAR gWeaponHitPartTable[3][9];
+#define W_at_ck gWeaponHitPartTable
 
 #define WEP_AT(wep_no, jtg) ((((wep_no) - 1) << 16) | (jtg))
 #define WEP_AT_NO_DAMAGE 0x8000
@@ -263,8 +263,8 @@ extern UCHAR D_800A6DB4[3][9];
 #define SCA_WEP 0x80
 #define SCA_LINE_3D 1
 
-extern ULONG Sca_ck_line(VECTOR* p0, VECTOR* p1, ULONG a2, ULONG a3);
-#define Sca_ck_line Sca_ck_line
+extern ULONG scaCheckLine(VECTOR* p0, VECTOR* p1, ULONG a2, ULONG a3);
+#define scaCheckLine scaCheckLine
 extern LONG getAttackWeaponRange(ATTACK_WEAPON_EM* pAwe, UCHAR Ck_flg, LONG* pMax, LONG* pMin);
 #define Set_MinMax getAttackWeaponRange
 extern ULONG checkWeaponAttackHit(MODEL_WORK* p0, MODEL_WORK* p1, ATTACK_WORK* p2);
@@ -276,332 +276,337 @@ extern LONG getDirectionAngle(LONG x0, LONG z0, LONG x1, LONG z1);
 extern INT Rnd(VOID);
 #define Rnd Rnd
 
-ULONG Weapon_at_ck(ENEMY_WORK *pEm, ULONG W_no, ATTACK_WEAPON_TBL *At_tbl_top)
+/**
+ * Checks a player weapon attack against active enemies, picking the nearest hit by attack box and body
+ * part, then applies damage, reaction state, and hit-direction flags. Returns the hit body-part index
+ * plus one, or a special no-hit/no-damage sentinel.
+ */
+ULONG Weapon_at_ck(ENEMY_WORK *pAttacker, ULONG weaponId, ATTACK_WEAPON_TBL *pAttackTable)
 {
     register UINT Enemy_num;                 // G.Enemy_num; 0 skips the check
     register UINT seq_tbl;                   // At_seq_top[].Tbl_no, reused as the Damage_cnt temp after the scan
-    register UINT hit_flg;                   // hit code of the target: (part << 3) + box bit (1, 2 or 4); 0 = no hit
-    UINT best_flg = 0;                       // hit_flg of the nearest target hit
-    register ATTACK_WORK3* pAt_work;         // At_work_top[seq_tbl]
-    ENEMY_WORK** ppTgt;                      // cursor over G.pEnemy, from slot 2 to G.ppEnemy_end
-    register LONG ang_dif;                   // direction to the best target minus its facing
-    register LONG dist_x;                    // planar x distance to the target
-    register LONG dist_z;                    // planar z distance to the target
+    register UINT hitFlag;                   // hit code of the target: (part << 3) + box bit (1, 2 or 4); 0 = no hit
+    UINT bestHitFlag = 0;                       // hit_flg of the nearest target hit
+    register ATTACK_WORK3* pAttackWork;         // At_work_top[seq_tbl]
+    ENEMY_WORK** ppEnemy;                      // cursor over G.pEnemy, from slot 2 to G.ppEnemy_end
+    register LONG angleDiff;                   // direction to the best target minus its facing
+    register LONG deltaX;                    // planar x distance to the target
+    register LONG deltaZ;                    // planar z distance to the target
     ATTACK_WEAPON_EM* pAwe;                  // damage-table row of the target
     ATTACK_WEAPON_EM* pBest_awe;             // damage-table row of the nearest target hit
-    UINT best_dist = 0x7FFFFFFF;             // distance to the nearest target hit
+    UINT bestDist = 0x7FFFFFFF;             // distance to the nearest target hit
     register UINT dist;                      // distance to the target
-    register UINT tbl_no;                    // damage-table column, the box that hit (0, 1 or 2)
-    register ENEMY_WORK* pBest_em = NULL;    // nearest target hit
-    register ENEMY_WORK* pTgt;               // target being tested
-    register UINT Hit_parts;                 // part code of the latest part match; the return value is this + 1
-    UINT best_part;                          // Hit_parts of the nearest target hit
-    register UINT mm_rng;                    // height band size, ck_min - ck_max
-    LONG ck_min;                             // Set_MinMax *pMin, bottom (larger y) of the band
-    LONG ck_max;                             // Set_MinMax *pMax, top (smaller y) of the band
-    register LONG step;                      // Set_MinMax return, a third of the band (negative)
-    register UINT ck_idx;                    // W_at_ck row, 1 when the box's Ck bit 3 is set
-    register UINT ck_off;                    // W_at_ck column base for the height third
-    register UINT part_mask;                 // hit-part bits of the target
-    register INT diff_y;                     // target y minus attacker y
-    UINT at_w;                               // target's Atd[0].At_w; a quarter of it widens the boxes' Half_R_z
-    VECTOR* pNeck_pos;                       // attacker's neck position
-    VECTOR tgt_pt;                           // target point for the line-of-sight test
-    VECTOR save_pos;                         // target's x/z, restored after the Atd swap
-    SHORT rz_delta;                          // at_w / 4
-    INT dl_tmp;                              // temp of the D_life update
+    register UINT damageColumn;                    // damage-table column, the box that hit (0, 1 or 2)
+    register ENEMY_WORK* pBestTarget = NULL;    // nearest target hit
+    register ENEMY_WORK* pTarget;               // target being tested
+    register UINT hitPart;                 // part code of the latest part match; the return value is this + 1
+    UINT bestPart;                          // Hit_parts of the nearest target hit
+    register UINT heightRange;                    // height band size, ck_min - ck_max
+    LONG yMin;                             // Set_MinMax *pMin, bottom (larger y) of the band
+    LONG yMax;                             // Set_MinMax *pMax, top (smaller y) of the band
+    register LONG yStep;                      // Set_MinMax return, a third of the band (negative)
+    register UINT heightRow;                    // W_at_ck row, 1 when the box's Ck bit 3 is set
+    register UINT heightCol;                    // W_at_ck column base for the height third
+    register UINT partMask;                 // hit-part bits of the target
+    register INT deltaY;                     // target y minus attacker y
+    UINT targetWidth;                               // target's Atd[0].At_w; a quarter of it widens the boxes' Half_R_z
+    VECTOR* pNeckPos;                       // attacker's neck position
+    VECTOR targetPoint;                           // target point for the line-of-sight test
+    VECTOR savedPos;                         // target's x/z, restored after the Atd swap
+    SHORT radiusDelta;                          // at_w / 4
+    INT partLife;                              // temp of the D_life update
 
     Enemy_num = G.Enemy_num;
     if (Enemy_num == 0)
     {
         return 0;
     }
-    if (pEm->Attw_timer == 0)
+    if (pAttacker->Attw_timer == 0)
     {
-        pEm->Attw_seq_no++;
-        pEm->Attw_timer = At_tbl_top->At_seq_top[pEm->Attw_seq_no].Timer;
+        pAttacker->Attw_seq_no++;
+        pAttacker->Attw_timer = pAttackTable->At_seq_top[pAttacker->Attw_seq_no].Timer;
     }
-    seq_tbl = At_tbl_top->At_seq_top[pEm->Attw_seq_no].Tbl_no;
+    seq_tbl = pAttackTable->At_seq_top[pAttacker->Attw_seq_no].Tbl_no;
     if (seq_tbl == 0xFF)
     {
-        pEm->Attw_timer -= 1;
+        pAttacker->Attw_timer -= 1;
         return 0;
     }
     if (seq_tbl == 0xFE)
     {
-        pEm->Attw_seq_no = 0;
-        pEm->Attw_timer = At_tbl_top->At_seq_top->Timer;
-        seq_tbl = At_tbl_top->At_seq_top[pEm->Attw_seq_no].Tbl_no;
+        pAttacker->Attw_seq_no = 0;
+        pAttacker->Attw_timer = pAttackTable->At_seq_top->Timer;
+        seq_tbl = pAttackTable->At_seq_top[pAttacker->Attw_seq_no].Tbl_no;
         if (seq_tbl == 0xFF)
         {
             return 0;
         }
     }
-    if (pEm->Attw_timer == 0xFF)
+    if (pAttacker->Attw_timer == 0xFF)
     {
         return 0;
     }
-    ppTgt = &G.pEnemy[2];
-    pAt_work = &At_tbl_top->At_work_top[seq_tbl];
-    pNeck_pos = (VECTOR*)pEm->pSin_parts_ptr[pEm->Neck_no].Workm.t;
+    ppEnemy = &G.pEnemy[2];
+    pAttackWork = &pAttackTable->At_work_top[seq_tbl];
+    pNeckPos = (VECTOR*)pAttacker->pSin_parts_ptr[pAttacker->Neck_no].Workm.t;
     do
     {
-        pTgt = *ppTgt;
-        if (!(pTgt->Be_flg & EM_BE_ENABLED))
+        pTarget = *ppEnemy;
+        if (!(pTarget->Be_flg & EM_BE_ENABLED))
         {
-            ppTgt++;
+            ppEnemy++;
             continue;
         }
-        if (pTgt->Damage_cnt)
+        if (pTarget->Damage_cnt)
         {
-            ppTgt++;
+            ppEnemy++;
             continue;
         }
-        if (pTgt->Life < 0)
+        if (pTarget->Life < 0)
         {
-            ppTgt++;
+            ppEnemy++;
             continue;
         }
-        if (pTgt->Type & (EM_TYPE_STOP_FLG | EM_TYPE_SCE_FLG))
+        if (pTarget->Type & (EM_TYPE_STOP_FLG | EM_TYPE_SCE_FLG))
         {
-            ppTgt++;
+            ppEnemy++;
             continue;
         }
-        tgt_pt.vx = pTgt->Atd[0].X;
-        tgt_pt.vy = pTgt->pSin_parts_ptr[pTgt->Neck_no].Workm.t[1];
-        tgt_pt.vz = pTgt->Atd[0].Z;
-        if (Sca_ck_line(pNeck_pos, &tgt_pt, SCA_WEP, SCA_LINE_3D))
+        targetPoint.vx = pTarget->Atd[0].X;
+        targetPoint.vy = pTarget->pSin_parts_ptr[pTarget->Neck_no].Workm.t[1];
+        targetPoint.vz = pTarget->Atd[0].Z;
+        if (scaCheckLine(pNeckPos, &targetPoint, SCA_WEP, SCA_LINE_3D))
         {
-            ppTgt++;
+            ppEnemy++;
             continue;
         }
-        hit_flg = 0;
-        at_w = pTgt->Atd[0].At_w;
-        rz_delta = (SHORT)((INT)at_w >> 2);
-        pAt_work->Half0_R_z += rz_delta;
-        pAt_work->Half1_R_z += rz_delta;
-        pAt_work->Half2_R_z += rz_delta;
-        pAt_work->R0_x += pTgt->Eff_at_r >> 2;
-        save_pos.vx = pTgt->Pos_x;
-        save_pos.vz = pTgt->Pos_z;
-        pTgt->Pos_x = pTgt->Atd[0].X;
-        pTgt->Pos_z = pTgt->Atd[0].Z;
-        pTgt->Damage_flg &= DAMAGE_FLG_FIXED_CLEAR_MASK;
-        diff_y = pTgt->Pos_y - pEm->Pos_y;
-        pAwe = pEnemy_damage_tbl[pTgt->Id - PLD_COUNT];
-        pAwe += W_no >> 0x10;
-        part_mask = pTgt->Be_flg >> EM_BE_HIT_PART_SHIFT & (EM_BE_HIT_PART_MASK >> EM_BE_HIT_PART_SHIFT);
-        if (part_mask)
+        hitFlag = 0;
+        targetWidth = pTarget->Atd[0].At_w;
+        radiusDelta = (SHORT)((INT)targetWidth >> 2);
+        pAttackWork->Half0_R_z += radiusDelta;
+        pAttackWork->Half1_R_z += radiusDelta;
+        pAttackWork->Half2_R_z += radiusDelta;
+        pAttackWork->R0_x += pTarget->Eff_at_r >> 2;
+        savedPos.vx = pTarget->Pos_x;
+        savedPos.vz = pTarget->Pos_z;
+        pTarget->Pos_x = pTarget->Atd[0].X;
+        pTarget->Pos_z = pTarget->Atd[0].Z;
+        pTarget->Damage_flg &= DAMAGE_FLG_FIXED_CLEAR_MASK;
+        deltaY = pTarget->Pos_y - pAttacker->Pos_y;
+        pAwe = pEnemy_damage_tbl[pTarget->Id - PLD_COUNT];
+        pAwe += weaponId >> 0x10;
+        partMask = pTarget->Be_flg >> EM_BE_HIT_PART_SHIFT & (EM_BE_HIT_PART_MASK >> EM_BE_HIT_PART_SHIFT);
+        if (partMask)
         {
-            if (pAt_work->Ck_kin)
+            if (pAttackWork->Ck_kin)
             {
-                step = Set_MinMax(pAwe, pAt_work->Ck_kin, &ck_max, &ck_min);
-                mm_rng = ck_min - ck_max;
-                if (diff_y - ck_max <= mm_rng)
+                yStep = Set_MinMax(pAwe, pAttackWork->Ck_kin, &yMax, &yMin);
+                heightRange = yMin - yMax;
+                if (deltaY - yMax <= heightRange)
                 {
-                    SetWepCkRow(ck_idx, pAt_work->Ck_kin);
-                    ck_off = 6;
-                    if (diff_y >= ck_min + step * 2)
+                    SetWepCkRow(heightRow, pAttackWork->Ck_kin);
+                    heightCol = 6;
+                    if (deltaY >= yMin + yStep * 2)
                     {
-                        ck_off = 3;
+                        heightCol = 3;
                     }
-                    if (diff_y >= ck_min + step)
+                    if (deltaY >= yMin + yStep)
                     {
-                        ck_off = 0;
+                        heightCol = 0;
                     }
-                    if (Attack_r_ck0((MODEL_WORK*)&pEm->Attribute, (MODEL_WORK*)&pTgt->Attribute, (ATTACK_WORK*)&pAt_work->Off0_x))
+                    if (Attack_r_ck0((MODEL_WORK*)&pAttacker->Attribute, (MODEL_WORK*)&pTarget->Attribute, (ATTACK_WORK*)&pAttackWork->Off0_x))
                     {
-                        if (W_at_ck[ck_idx][ck_off + 2] & part_mask)
+                        if (W_at_ck[heightRow][heightCol + 2] & partMask)
                         {
-                            Hit_parts = W_at_ck[ck_idx][ck_off + 2] >> 1;
-                            hit_flg = (Hit_parts << 3) + 1;
+                            hitPart = W_at_ck[heightRow][heightCol + 2] >> 1;
+                            hitFlag = (hitPart << 3) + 1;
                         }
-                        if (W_at_ck[ck_idx][ck_off + 1] & part_mask)
+                        if (W_at_ck[heightRow][heightCol + 1] & partMask)
                         {
-                            Hit_parts = W_at_ck[ck_idx][ck_off + 1] >> 1;
-                            hit_flg = (Hit_parts << 3) + 1;
+                            hitPart = W_at_ck[heightRow][heightCol + 1] >> 1;
+                            hitFlag = (hitPart << 3) + 1;
                         }
-                        if (W_at_ck[ck_idx][ck_off + 0] & part_mask)
+                        if (W_at_ck[heightRow][heightCol + 0] & partMask)
                         {
-                            Hit_parts = W_at_ck[ck_idx][ck_off + 0] >> 1;
-                            hit_flg = (Hit_parts << 3) + 1;
+                            hitPart = W_at_ck[heightRow][heightCol + 0] >> 1;
+                            hitFlag = (hitPart << 3) + 1;
                         }
                     }
                 }
             }
-            if (pAt_work->Ck_tyu)
+            if (pAttackWork->Ck_tyu)
             {
-                step = Set_MinMax(pAwe, pAt_work->Ck_tyu, &ck_max, &ck_min);
-                mm_rng = ck_min - ck_max;
-                if (diff_y - ck_max <= mm_rng)
+                yStep = Set_MinMax(pAwe, pAttackWork->Ck_tyu, &yMax, &yMin);
+                heightRange = yMin - yMax;
+                if (deltaY - yMax <= heightRange)
                 {
-                    SetWepCkRow(ck_idx, pAt_work->Ck_tyu);
-                    ck_off = 6;
-                    if (diff_y >= ck_min + step * 2)
+                    SetWepCkRow(heightRow, pAttackWork->Ck_tyu);
+                    heightCol = 6;
+                    if (deltaY >= yMin + yStep * 2)
                     {
-                        ck_off = 3;
+                        heightCol = 3;
                     }
-                    if (diff_y >= ck_min + step)
+                    if (deltaY >= yMin + yStep)
                     {
-                        ck_off = 0;
+                        heightCol = 0;
                     }
-                    if (Attack_r_ck0((MODEL_WORK*)&pEm->Attribute, (MODEL_WORK*)&pTgt->Attribute, (ATTACK_WORK*)&pAt_work->Off1_x))
+                    if (Attack_r_ck0((MODEL_WORK*)&pAttacker->Attribute, (MODEL_WORK*)&pTarget->Attribute, (ATTACK_WORK*)&pAttackWork->Off1_x))
                     {
-                        hit_flg = 0;
-                        if (W_at_ck[ck_idx][ck_off + 2] & part_mask)
+                        hitFlag = 0;
+                        if (W_at_ck[heightRow][heightCol + 2] & partMask)
                         {
-                            Hit_parts = W_at_ck[ck_idx][ck_off + 2] >> 1;
-                            hit_flg = (Hit_parts << 3) + 2;
+                            hitPart = W_at_ck[heightRow][heightCol + 2] >> 1;
+                            hitFlag = (hitPart << 3) + 2;
                         }
-                        if (W_at_ck[ck_idx][ck_off + 1] & part_mask)
+                        if (W_at_ck[heightRow][heightCol + 1] & partMask)
                         {
-                            Hit_parts = W_at_ck[ck_idx][ck_off + 1] >> 1;
-                            hit_flg = (Hit_parts << 3) + 2;
+                            hitPart = W_at_ck[heightRow][heightCol + 1] >> 1;
+                            hitFlag = (hitPart << 3) + 2;
                         }
-                        if (W_at_ck[ck_idx][ck_off + 0] & part_mask)
+                        if (W_at_ck[heightRow][heightCol + 0] & partMask)
                         {
-                            Hit_parts = W_at_ck[ck_idx][ck_off + 0] >> 1;
-                            hit_flg = (Hit_parts << 3) + 2;
+                            hitPart = W_at_ck[heightRow][heightCol + 0] >> 1;
+                            hitFlag = (hitPart << 3) + 2;
                         }
                     }
                 }
             }
-            if (pAt_work->Ck_en)
+            if (pAttackWork->Ck_en)
             {
-                step = Set_MinMax(pAwe, pAt_work->Ck_en, &ck_max, &ck_min);
-                mm_rng = ck_min - ck_max;
-                if (diff_y - ck_max <= mm_rng)
+                yStep = Set_MinMax(pAwe, pAttackWork->Ck_en, &yMax, &yMin);
+                heightRange = yMin - yMax;
+                if (deltaY - yMax <= heightRange)
                 {
-                    SetWepCkRow(ck_idx, pAt_work->Ck_en);
-                    ck_off = 6;
-                    if (diff_y >= ck_min + step * 2)
+                    SetWepCkRow(heightRow, pAttackWork->Ck_en);
+                    heightCol = 6;
+                    if (deltaY >= yMin + yStep * 2)
                     {
-                        ck_off = 3;
+                        heightCol = 3;
                     }
-                    if (diff_y >= ck_min + step)
+                    if (deltaY >= yMin + yStep)
                     {
-                        ck_off = 0;
+                        heightCol = 0;
                     }
-                    if (Attack_r_ck0((MODEL_WORK*)&pEm->Attribute, (MODEL_WORK*)&pTgt->Attribute, (ATTACK_WORK*)&pAt_work->Off2_x))
+                    if (Attack_r_ck0((MODEL_WORK*)&pAttacker->Attribute, (MODEL_WORK*)&pTarget->Attribute, (ATTACK_WORK*)&pAttackWork->Off2_x))
                     {
-                        hit_flg = 0;
-                        if (W_at_ck[ck_idx][ck_off + 2] & part_mask)
+                        hitFlag = 0;
+                        if (W_at_ck[heightRow][heightCol + 2] & partMask)
                         {
-                            Hit_parts = W_at_ck[ck_idx][ck_off + 2] >> 1;
-                            hit_flg = (Hit_parts << 3) + 4;
+                            hitPart = W_at_ck[heightRow][heightCol + 2] >> 1;
+                            hitFlag = (hitPart << 3) + 4;
                         }
-                        if (W_at_ck[ck_idx][ck_off + 1] & part_mask)
+                        if (W_at_ck[heightRow][heightCol + 1] & partMask)
                         {
-                            Hit_parts = W_at_ck[ck_idx][ck_off + 1] >> 1;
-                            hit_flg = (Hit_parts << 3) + 4;
+                            hitPart = W_at_ck[heightRow][heightCol + 1] >> 1;
+                            hitFlag = (hitPart << 3) + 4;
                         }
-                        if (W_at_ck[ck_idx][ck_off + 0] & part_mask)
+                        if (W_at_ck[heightRow][heightCol + 0] & partMask)
                         {
-                            Hit_parts = W_at_ck[ck_idx][ck_off + 0] >> 1;
-                            hit_flg = (Hit_parts << 3) + 4;
+                            hitPart = W_at_ck[heightRow][heightCol + 0] >> 1;
+                            hitFlag = (hitPart << 3) + 4;
                         }
                     }
                 }
             }
-            pTgt->Damage_flg |= hit_flg;
-            if (hit_flg)
+            pTarget->Damage_flg |= hitFlag;
+            if (hitFlag)
             {
-                dist_x = pEm->Pos_x - pTgt->Pos_x;
-                dist_z = pEm->Pos_z - pTgt->Pos_z;
-                dist = SquareRoot0(dist_x * dist_x + dist_z * dist_z);
-                if (dist < best_dist)
+                deltaX = pAttacker->Pos_x - pTarget->Pos_x;
+                deltaZ = pAttacker->Pos_z - pTarget->Pos_z;
+                dist = SquareRoot0(deltaX * deltaX + deltaZ * deltaZ);
+                if (dist < bestDist)
                 {
-                    best_dist = dist;
-                    pBest_em = pTgt;
-                    best_flg = hit_flg;
+                    bestDist = dist;
+                    pBestTarget = pTarget;
+                    bestHitFlag = hitFlag;
                     pBest_awe = pAwe;
-                    best_part = Hit_parts;
+                    bestPart = hitPart;
                 }
             }
         }
-        rz_delta = (SHORT)((INT)at_w >> 2);
-        pAt_work->Half0_R_z -= rz_delta;
-        pAt_work->Half1_R_z -= rz_delta;
-        pAt_work->Half2_R_z -= rz_delta;
-        pAt_work->R0_x -= pTgt->Eff_at_r >> 2;
-        pTgt->Pos_x = save_pos.vx;
-        pTgt->Pos_z = save_pos.vz;
-        ppTgt++;
-    } while (ppTgt != G.ppEnemy_end);
-    pEm->Attw_timer -= 1;
-    if (W_no & WEP_AT_NO_DAMAGE)
+        radiusDelta = (SHORT)((INT)targetWidth >> 2);
+        pAttackWork->Half0_R_z -= radiusDelta;
+        pAttackWork->Half1_R_z -= radiusDelta;
+        pAttackWork->Half2_R_z -= radiusDelta;
+        pAttackWork->R0_x -= pTarget->Eff_at_r >> 2;
+        pTarget->Pos_x = savedPos.vx;
+        pTarget->Pos_z = savedPos.vz;
+        ppEnemy++;
+    } while (ppEnemy != G.ppEnemy_end);
+    pAttacker->Attw_timer -= 1;
+    if (weaponId & WEP_AT_NO_DAMAGE)
     {
-        return (ULONG)pBest_em;
+        return (ULONG)pBestTarget;
     }
-    if (!pBest_em)
+    if (!pBestTarget)
     {
         return 0xFF;
     }
-    if (best_flg & 2)
+    if (bestHitFlag & 2)
     {
-        tbl_no = 1;
+        damageColumn = 1;
     }
     else
     {
-        tbl_no = 0;
+        damageColumn = 0;
     }
-    if (best_flg & 4)
+    if (bestHitFlag & 4)
     {
-        tbl_no = 2;
+        damageColumn = 2;
     }
-    if ((W_no >> 0x10) == ITEM_19 - 1)
+    if ((weaponId >> 0x10) == ITEM_19 - 1)
     {
         if (!((Rnd() >> (Rnd() & 3)) & 0xF))
         {
             pBest_awe -= ITEM_19 - ITEM_05;
-            W_no = WEP_AT(ITEM_06, 0);
+            weaponId = WEP_AT(ITEM_06, 0);
         }
         else
         {
             pBest_awe -= ITEM_19 - ITEM_02;
-            W_no = WEP_AT(ITEM_03, 0);
+            weaponId = WEP_AT(ITEM_03, 0);
         }
     }
-    pBest_em->Life -= (pBest_awe->Damage >> (tbl_no * 10)) & 0x3FF;
-    pBest_em->Tmp_routine = *(ULONG*)&pBest_em->Routine_0;
-    *(ULONG*)&pBest_em->Routine_0 = EM_R0_DAMAGE;
-    if (pBest_em->Life < 0)
+    pBestTarget->Life -= (pBest_awe->Damage >> (damageColumn * 10)) & 0x3FF;
+    pBestTarget->Tmp_routine = *(ULONG*)&pBestTarget->Routine_0;
+    *(ULONG*)&pBestTarget->Routine_0 = EM_R0_DAMAGE;
+    if (pBestTarget->Life < 0)
     {
-        *(ULONG*)&pBest_em->Routine_0 = EM_R0_DIE;
+        *(ULONG*)&pBestTarget->Routine_0 = EM_R0_DIE;
     }
     // D_life of the hit part minus its SubDamage, held at -1 once negative; the casts and the sign test
     // through dl_tmp * 0x1000000 are shaped for code generation
-    if ((best_part == 0) && (dl_tmp = (UINT)(UCHAR)pBest_em->D_life_d - (pBest_awe->SubDamage >> tbl_no * 3 & 7), pBest_em->D_life_d = (CHAR)dl_tmp, dl_tmp * 0x1000000 < 0))
+    if ((bestPart == 0) && (partLife = (UINT)(UCHAR)pBestTarget->D_life_d - (pBest_awe->SubDamage >> damageColumn * 3 & 7), pBestTarget->D_life_d = (CHAR)partLife, partLife * 0x1000000 < 0))
     {
-        pBest_em->D_life_d = -1;
+        pBestTarget->D_life_d = -1;
     }
-    if ((best_part == 1) && (dl_tmp = (UINT)(UCHAR)pBest_em->D_life_c - (pBest_awe->SubDamage >> tbl_no * 3 & 7), pBest_em->D_life_c = (CHAR)dl_tmp, dl_tmp * 0x1000000 < 0))
+    if ((bestPart == 1) && (partLife = (UINT)(UCHAR)pBestTarget->D_life_c - (pBest_awe->SubDamage >> damageColumn * 3 & 7), pBestTarget->D_life_c = (CHAR)partLife, partLife * 0x1000000 < 0))
     {
-        pBest_em->D_life_c = -1;
+        pBestTarget->D_life_c = -1;
     }
-    if ((best_part == 2) && (dl_tmp = (UINT)(UCHAR)pBest_em->D_life_u - (pBest_awe->SubDamage >> tbl_no * 3 & 7), pBest_em->D_life_u = (CHAR)dl_tmp, dl_tmp * 0x1000000 < 0))
+    if ((bestPart == 2) && (partLife = (UINT)(UCHAR)pBestTarget->D_life_u - (pBest_awe->SubDamage >> damageColumn * 3 & 7), pBestTarget->D_life_u = (CHAR)partLife, partLife * 0x1000000 < 0))
     {
-        pBest_em->D_life_u = -1;
+        pBestTarget->D_life_u = -1;
     }
-    ang_dif = Direction_ck(pEm->Pos_x, pEm->Pos_z, pBest_em->Pos_x, pBest_em->Pos_z);
-    ang_dif -= pBest_em->Cdir_y;
-    if (((ang_dif + ANGLE_90) & ANGLE_MASK) < ANGLE_180)
+    angleDiff = Direction_ck(pAttacker->Pos_x, pAttacker->Pos_z, pBestTarget->Pos_x, pBestTarget->Pos_z);
+    angleDiff -= pBestTarget->Cdir_y;
+    if (((angleDiff + ANGLE_90) & ANGLE_MASK) < ANGLE_180)
     {
-        pBest_em->Damage_flg |= DAMAGE_FLG_HIT_FRONT;
+        pBestTarget->Damage_flg |= DAMAGE_FLG_HIT_FRONT;
     }
-    if (((ang_dif + (ANGLE_90 + ANGLE_45)) & ANGLE_MASK) < ANGLE_90)
+    if (((angleDiff + (ANGLE_90 + ANGLE_45)) & ANGLE_MASK) < ANGLE_90)
     {
-        pBest_em->Damage_flg |= DAMAGE_FLG_HIT_LEFT;
+        pBestTarget->Damage_flg |= DAMAGE_FLG_HIT_LEFT;
     }
-    if (((ang_dif - ANGLE_45) & ANGLE_MASK) < ANGLE_90)
+    if (((angleDiff - ANGLE_45) & ANGLE_MASK) < ANGLE_90)
     {
-        pBest_em->Damage_flg |= DAMAGE_FLG_HIT_RIGHT;
+        pBestTarget->Damage_flg |= DAMAGE_FLG_HIT_RIGHT;
     }
-    pBest_em->Damage_no = tbl_no * 3 + best_part;
-    pBest_em->Routine_1 = (W_no >> 0x10) + 1;
-    pBest_em->Damage_cnt &= DAMAGE_CNT_HOLD;
-    seq_tbl = pBest_em->Damage_cnt | ((pBest_awe->SubDamage >> (tbl_no * 7 + 9)) & DAMAGE_CNT_MASK); // seq_tbl is reused as the temp
-    pBest_em->Damage_cnt = seq_tbl;
-    return Hit_parts + 1;
+    pBestTarget->Damage_no = damageColumn * 3 + bestPart;
+    pBestTarget->Routine_1 = (weaponId >> 0x10) + 1;
+    pBestTarget->Damage_cnt &= DAMAGE_CNT_HOLD;
+    seq_tbl = pBestTarget->Damage_cnt | ((pBest_awe->SubDamage >> (damageColumn * 7 + 9)) & DAMAGE_CNT_MASK); // seq_tbl is reused as the temp
+    pBestTarget->Damage_cnt = seq_tbl;
+    return hitPart + 1;
 }
 

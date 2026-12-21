@@ -5,7 +5,7 @@ typedef struct { u_char prior; u_char mode; u_char vol; u_char pan; u_char cente
 #define NUM_VAB 16
 #define LEN(x) ((s32)(sizeof(x) / sizeof(*(x))))
 extern u8 gSvVabUsed[16];
-extern u16 D_800EADE8;
+extern u16 gSvVabCount;
 extern VabHdr *D_800D5270[16];
 extern ProgAtr *D_800D5228[16];
 extern VagAtr *D_800D52B8[16];
@@ -16,7 +16,7 @@ extern s32 spuSetInTransfer(s32);
 extern s32 spuGetInTransfer(void);
 extern s32 SpuMalloc(s32);
 #define _svm_vab_used gSvVabUsed
-#define _svm_vab_count D_800EADE8
+#define _svm_vab_count gSvVabCount
 #define _svm_vab_vh D_800D5270
 #define _svm_vab_pg D_800D5228
 #define _svm_vab_tn D_800D52B8

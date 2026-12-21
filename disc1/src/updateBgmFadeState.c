@@ -17,15 +17,15 @@ extern f32 m2c_fbits;
 
 s32 spuClearReverbWorkArea();
 s32 svmResetAllVoices();
-s32 func_8007D298();
+s32 setMasterVolume();
 s16 SsIsEos(s16 arg0, s32 arg1);
 void SsSeqStop(s16 arg0);
 extern s32 gSystemFlg;
 extern u8 gBgmChannel[];
-extern u8 D_800DBB70;
-extern u16 D_800DCB9C[];
-extern u8 D_800DF340;
-extern u8 D_800DFADF;
+extern u8 gBgmFadeActive;
+extern u16 gMasterVolumeL[];
+extern u8 gBgmFadeMode;
+extern u8 gBgmFadeFrames;
 extern u8 gBgmSeqId[];
 
 /**
@@ -39,7 +39,7 @@ void updateBgmFadeState(void) {
     s8 *base;
 
     if ((gSystemFlg & 0x2000) == 0) {
-        switch (D_800DBB70) {
+        switch (gBgmFadeActive) {
         case 0:
             if (gBgmChannel[0] >= 6) {
                 if (--gBgmChannel[0] == 5) {
@@ -67,13 +67,13 @@ void updateBgmFadeState(void) {
             }
             break;
         case 1:
-            D_800DFADF--;
-            if (D_800DF340 == 0x18) {
-                D_800DCB9C[0] = (u16)(D_800DCB9C[0] * 98 / 100);
-                D_800DCB9C[1] = (u16)(D_800DCB9C[1] * 98 / 100);
-                func_8007D298((s16)D_800DCB9C[0], (s16)D_800DCB9C[1]);
+            gBgmFadeFrames--;
+            if (gBgmFadeMode == 0x18) {
+                gMasterVolumeL[0] = (u16)(gMasterVolumeL[0] * 98 / 100);
+                gMasterVolumeL[1] = (u16)(gMasterVolumeL[1] * 98 / 100);
+                setMasterVolume((s16)gMasterVolumeL[0], (s16)gMasterVolumeL[1]);
             }
-            if (D_800DFADF == 1) {
+            if (gBgmFadeFrames == 1) {
                 cnt = 3;
                 base = gBgmSeqId;
                 var_s1 = base + 0x18;
@@ -89,19 +89,19 @@ void updateBgmFadeState(void) {
                         }
                     }
                 } while (cnt != 0);
-                if (D_800DF340 == 0x18) {
-                    *(u32 *)D_800DCB9C = 0x7F007F;
-                    func_8007D298((s16)D_800DCB9C[0], (s16)D_800DCB9C[1]);
+                if (gBgmFadeMode == 0x18) {
+                    *(u32 *)gMasterVolumeL = 0x7F007F;
+                    setMasterVolume((s16)gMasterVolumeL[0], (s16)gMasterVolumeL[1]);
                 }
-                D_800DBB70 = 2;
+                gBgmFadeActive = 2;
             }
             break;
         case 2:
             svmResetAllVoices(0);
             while (spuClearReverbWorkArea(3) == -1) {
             }
-            D_800DFADF = 0;
-            D_800DBB70 = 0;
+            gBgmFadeFrames = 0;
+            gBgmFadeActive = 0;
             break;
         }
     }

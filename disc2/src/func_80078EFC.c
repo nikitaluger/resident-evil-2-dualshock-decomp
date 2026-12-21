@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80078BE4();           /* extern */
-extern u16 D_800AB1F0;
-extern s32 D_800AB200;
+M2C_UNK spuTransfer();           /* extern */
+extern u16 g_spuMemAddr;
+extern s32 g_spuAddrShift;
 
 s32 func_80078EFC(s32 arg0, s32 arg1) {
-    func_80078BE4(2, D_800AB1F0 << D_800AB200);
-    func_80078BE4(0);
-    func_80078BE4(3, arg0, arg1);
+    spuTransfer(2, g_spuMemAddr << g_spuAddrShift);
+    spuTransfer(0);
+    spuTransfer(3, arg0, arg1);
     return arg1;
 }

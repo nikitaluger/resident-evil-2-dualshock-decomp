@@ -12,8 +12,8 @@ typedef struct {
     short Num;
 } MEMBER_CALC;
 
-void func_8005460C(int, short *, int);
-short *func_8005623C(void *, unsigned int);
+void execArithOp(int, short *, int);
+short *getObjFieldPtr(void *, unsigned int);
 
 int func_80056160(SCE_TASK *pSce) {
     int Imm;
@@ -22,8 +22,8 @@ int func_80056160(SCE_TASK *pSce) {
 
     Cmd_word = ((MEMBER_CALC *) pSce->Data)->Operator_Member;
     Imm = ((MEMBER_CALC *) pSce->Data)->Num;
-    Ans = func_8005623C(pSce->pWork, (unsigned int) (Cmd_word >> 8));
-    func_8005460C(Cmd_word & 0xFF, Ans, (int) Imm);
+    Ans = getObjFieldPtr(pSce->pWork, (unsigned int) (Cmd_word >> 8));
+    execArithOp(Cmd_word & 0xFF, Ans, (int) Imm);
     pSce->Data += 6;
     return 1;
 }

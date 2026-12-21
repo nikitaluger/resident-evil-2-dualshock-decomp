@@ -56,7 +56,7 @@ typedef struct {
 } TITLE_WORK;
 
 extern UCHAR gCbufId[];
-extern TITLE_WORK gTitleWork;
+extern TITLE_WORK gTitleMainRoutine;
 extern ULONG gPadTrigger;
 extern USHORT gPadHeld;
 extern USHORT gKeyPressed;
@@ -68,11 +68,11 @@ extern LONG D_80196F08;
 
 #define GCbuf gCbufId[0]
 #define GpOt1 (*(ULONG **)(gCbufId - 0x3B4))
-#define Ti gTitleWork
+#define Ti gTitleMainRoutine
 
 typedef struct { SHORT y; UCHAR pad[12]; } MOJI_Y_TBL;
-extern MOJI_Y_TBL D_80196ADE[];
-#define Moji_work_tbl_y(i) (D_80196ADE[(i)].y)
+extern MOJI_Y_TBL gTitleMojiYTable[];
+#define Moji_work_tbl_y(i) (gTitleMojiYTable[(i)].y)
 
 
 #define GCbuf gCbufId[0]

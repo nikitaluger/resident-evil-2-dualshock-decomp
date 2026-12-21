@@ -14,17 +14,17 @@ typedef struct {
     unsigned char *pAnmseq;
 } ESP_WORK;
 
-extern ESP_WORK *D_800DCB88;
+extern ESP_WORK *gEspWork;
 
 void func_80020950(void) {
     unsigned char *pAnm;
 
-    D_800DCB88->r0 = 0;
-    D_800DCB88->r1 = 0;
-    D_800DCB88->pos_y36 = (short) D_800DCB88->pos14;
-    D_800DCB88->anm_cnt21 = 0x1E;
-    pAnm = D_800DCB88->pAnmseq;
-    pAnm += D_800DCB88->anm_cnt21 * 8;
-    D_800DCB88->anm20 = pAnm[2];
-    D_800DCB88->be18 &= 0xFFFD;
+    gEspWork->r0 = 0;
+    gEspWork->r1 = 0;
+    gEspWork->pos_y36 = (short) gEspWork->pos14;
+    gEspWork->anm_cnt21 = 0x1E;
+    pAnm = gEspWork->pAnmseq;
+    pAnm += gEspWork->anm_cnt21 * 8;
+    gEspWork->anm20 = pAnm[2];
+    gEspWork->be18 &= 0xFFFD;
 }

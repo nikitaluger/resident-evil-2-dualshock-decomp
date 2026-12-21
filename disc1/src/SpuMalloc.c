@@ -3,17 +3,17 @@ extern s32 gSpuAddrShift;
 extern s32 D_800AB24C;
 extern s32 D_800AB290;
 extern s32 revWorkAreaStart;
-extern s32 D_800AB6EC;
-extern s32 D_800AB6F0;
-extern SPU_MALLOC *D_800AB6F4;
+extern s32 gSpuMemCount;
+extern s32 gSpuAllocLastNum;
+extern SPU_MALLOC *gSpuMemList;
 s32 spuGcMemoryList();
 #define _spu_rev_reserve_wa D_800AB290
 #define _spu_rev_offsetaddr revWorkAreaStart
 #define _spu_mem_mode_plus gSpuAddrShift
 #define _spu_mem_mode_unitM D_800AB24C
-#define _spu_memList D_800AB6F4
-#define _spu_AllocBlockNum D_800AB6EC
-#define _spu_AllocLastNum D_800AB6F0
+#define _spu_memList gSpuMemList
+#define _spu_AllocBlockNum gSpuMemCount
+#define _spu_AllocLastNum gSpuAllocLastNum
 #define _spu_gcSPU spuGcMemoryList
 /**
  * Allocates a block from the SPU memory list, accounting for reserved reverb work area and splitting

@@ -16,15 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_801915B8(void); /* matched callee */
+void initDieDemoScreen(void); /* matched callee */
 M2C_UNK TaskSleep(M2C_UNK);                     /* extern */
 M2C_UNK updateDieDemoCamera();                            /* extern */
-M2C_UNK func_8019162C();                            /* extern */
-M2C_UNK func_80193424(M2C_UNK);                     /* extern */
-extern void *pRoom;
+M2C_UNK renderDieDemoFrame();                            /* extern */
+M2C_UNK openDieDemoVab(M2C_UNK);                     /* extern */
+extern void *gCurrentRoom;
 extern s32 gSystemFlg;
 extern s16 gCutNo;
-extern u8 D_800D5300;
+extern u8 gCdWork;
 
 typedef struct {
     char pad0[0x2C];
@@ -66,7 +66,7 @@ void updateDieDemoSequence(void) {
     u16 frame;
     void *cutEntry;
 
-    cutEntry = (((Rec_func_80190FB0_D_800CE324 *) pRoom)->m2C) + (gCutNo * 0x28);
+    cutEntry = (((Rec_func_80190FB0_D_800CE324 *) gCurrentRoom)->m2C) + (gCutNo * 0x28);
     if (gSystemFlg & 0x100) {
         if ((u32) (dieDemo.m1B8 - 6) < 4U) {
             (((Rec_func_80190FB0_temp_s0 *) cutEntry)->mA) = 0xFFU;
@@ -81,18 +81,18 @@ void updateDieDemoSequence(void) {
         }
     }
     if ((s16) dieDemo.m1B8 == 0) {
-        if (D_800D5300 != 0) {
+        if (gCdWork != 0) {
             do {
                 TaskSleep(1);
-            } while (D_800D5300 != 0);
+            } while (gCdWork != 0);
         }
         if ((gSystemFlg & 0x100) && (dieDemo.m1E9 == 0)) {
-            func_80193424(0xC68);
+            openDieDemoVab(0xC68);
             dieDemo.m1E9 = 1U;
         }
-        func_801915B8();
+        initDieDemoScreen();
     }
-    func_8019162C();
+    renderDieDemoFrame();
     updateDieDemoCamera();
     frame = dieDemo.m1B8 + 1;
     dieDemo.m1B8 = frame;

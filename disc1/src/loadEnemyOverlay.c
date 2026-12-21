@@ -43,8 +43,8 @@ typedef struct CD
 } CD;
 extern GLOBAL gGame;
 #define G gGame
-extern CD D_800D5300;
-#define Cd D_800D5300
+extern CD gCdWork;
+#define Cd gCdWork
 extern fpos D_800988A4[];
 #define floc D_800988A4
 extern DATA_POS D_8009ADF4[];

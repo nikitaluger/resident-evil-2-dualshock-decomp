@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8005B6C8(s32);                         /* extern */
+M2C_UNK bgmControl(s32);                         /* extern */
 
 s32 func_80057DF8(void *arg0) {
     void *temp_s0;
 
     temp_s0 = M2C_FIELD(arg0, M2C_UNK **, 0x1C);
-    func_8005B6C8((M2C_FIELD(temp_s0, u8 *, 1) << 0x1C) | (M2C_FIELD(temp_s0, u8 *, 2) << 0x18) | (M2C_FIELD(temp_s0, u8 *, 3) << 0x10) | (M2C_FIELD(temp_s0, u8 *, 4) << 8) | M2C_FIELD(temp_s0, u8 *, 5));
+    bgmControl((M2C_FIELD(temp_s0, u8 *, 1) << 0x1C) | (M2C_FIELD(temp_s0, u8 *, 2) << 0x18) | (M2C_FIELD(temp_s0, u8 *, 3) << 0x10) | (M2C_FIELD(temp_s0, u8 *, 4) << 8) | M2C_FIELD(temp_s0, u8 *, 5));
     M2C_FIELD(arg0, M2C_UNK **, 0x1C) = (void *) (temp_s0 + 6);
     return 1;
 }

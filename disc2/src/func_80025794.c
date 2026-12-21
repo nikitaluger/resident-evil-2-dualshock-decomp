@@ -217,18 +217,18 @@ typedef struct GLOBAL
     SAVE_DATA SaveData;
 } GLOBAL;
 
-extern GLOBAL D_800CC1A0;
-#define G D_800CC1A0
-extern MAIN D_800DFA98;
-#define Main D_800DFA98
-extern GAME D_800DF300;
-#define Game D_800DF300
+extern GLOBAL gGpuWork;
+#define G gGpuWork
+extern MAIN dispEnvTable;
+#define Main dispEnvTable
+extern GAME gDoorDemoFlag;
+#define Game gDoorDemoFlag
 extern PDEMO D_800DF37C;
 #define Demo D_800DF37C
-extern MOJI D_800E2A68;
-#define Moji D_800E2A68
-extern STATUS D_800D5BA8;
-#define St D_800D5BA8
+extern MOJI gCharDisp;
+#define Moji gCharDisp
+extern STATUS g_statusScreenWork;
+#define St g_statusScreenWork
 extern UCHAR D_800DFA8E;
 #define Key_idx_last_2 D_800DFA8E
 extern SCHAR D_8009D9A4[9];
@@ -258,116 +258,116 @@ extern UCHAR D_800109B4[];
 #define KeyTrgPad1(mask) (G.Padd1_trg & (mask))
 #define KeyPress(mask) (G.Key_trg & (mask))
 #define BombFlag(Item_flg) (*(UCHAR*)&(Item_flg)[7])
-#define Flg_ck(p, x) func_80077318((ULONG*)(p), (x))
-#define Flg_on(p, x) func_800772C4((ULONG*)(p), (x))
+#define Flg_ck(p, x) checkBitFlag((ULONG*)(p), (x))
+#define Flg_on(p, x) setBitFlag((ULONG*)(p), (x))
 #define SE_BANK_SFT 24
 #define SE_NO_SFT 16
 #define SE_BANK(bank) ((bank) << SE_BANK_SFT)
 #define SE_NO(no) ((no) << SE_NO_SFT)
 #define SE_STAD(bank, no, mode) (SE_BANK(bank) | SE_NO(no) | (mode))
-#define SoundEffect(bank, no, mode, pVec) func_8005BA00(SE_STAD(bank, no, mode), (VECTOR*)(pVec))
+#define SoundEffect(bank, no, mode, pVec) soundEffect(SE_STAD(bank, no, mode), (VECTOR*)(pVec))
 #define RGB(r, g, b) ((r) | ((g) << 8) | ((b) << 16))
 #define FADE_ATTR(slot, blend) ((slot) | ((blend) << 8))
-#define FadeSet(slot, blend, add, mask, pri) func_8002C1A0(FADE_ATTR(slot, blend), (add), (mask), (pri))
-#define FadeAdjust(slot, level, r, g, b, rect) func_8002C2B0((slot), (level), RGB(r, g, b), (rect))
-#define BgSetMode(mode, r, g, b) func_8002BDA8((mode), RGB(r, g, b))
+#define FadeSet(slot, blend, add, mask, pri) fadeSet(FADE_ATTR(slot, blend), (add), (mask), (pri))
+#define FadeAdjust(slot, level, r, g, b, rect) fadeAdjust((slot), (level), RGB(r, g, b), (rect))
+#define BgSetMode(mode, r, g, b) bgSetMode((mode), RGB(r, g, b))
 #define PRINT14_VA LONG (*)(ULONG, ULONG, ULONG, ULONG, UCHAR*, ...)
 #define Print14 func_8002FA44
 #define Title_game_init func_80195A50
-#define Set_door func_80026B7C
+#define Set_door runDoorTransition
 #define Game_pad_wait_task func_80026B2C
-#define Windows func_80039834
-#define Status func_800689D8
-#define Pl_set_packet func_80029C94
-#define SetSpadStack func_80077654
-#define ResetSpadStack func_80077690
-#define Set_front_pos func_800775B8
-#define Rot_vector func_8007733C
-#define Task_sleep func_80031FB0
+#define Windows messageTaskLoop
+#define Status runStatusScreen
+#define Pl_set_packet buildPlayerModelPackets
+#define SetSpadStack setStackToSpad
+#define ResetSpadStack resetStackFromSpad
+#define Set_front_pos computeEnemyOffsetPosition
+#define Rot_vector rotateVectorByDir
+#define Task_sleep taskSleep
 #define Task_execute func_80031F88
 #define Task_lexecute func_80031E9C
 #define Task_lchain func_80031F1C
-#define Task_status func_80032154
-#define Gun_light_set func_80026ED8
+#define Task_status getTaskStatus
+#define Gun_light_set setGunLight
 #define Gun_light_reset func_800270EC
-#define Joint_trans2 func_80027160
-#define MulKage func_800168B4
-#define Kage_work_sort func_8001699C
-#define Kage_work9_sort func_80016C14
-#define Esp_move func_8001D300
-#define Mirror_trans func_8002EB14
-#define Mirror_matrix_set func_8002ED4C
-#define Cut_check func_8002C6D0
-#define Init_global func_8002C610
-#define Fade_status func_8002C350
-#define Fade_adjust func_8002C2B0
-#define Fade_set func_8002C1A0
-#define Bg_set_mode func_8002BDA8
-#define Oba_ck_em2 func_800355E0
-#define Sca_ck_em func_80035698
-#define Om_move func_80035F84
-#define Om_trans func_8003640C
+#define Joint_trans2 transformEntityParts
+#define MulKage mulKage
+#define Kage_work_sort drawShadowPrims
+#define Kage_work9_sort sortKageWork9
+#define Esp_move updateEspWorkSystem
+#define Mirror_trans renderEntityInMirror
+#define Mirror_matrix_set buildMirrorCameraMatrix
+#define Cut_check vcutTriggerCheck
+#define Init_global initGlobal
+#define Fade_status fadeGetStatus
+#define Fade_adjust fadeAdjust
+#define Fade_set fadeSet
+#define Bg_set_mode bgSetMode
+#define Oba_ck_em2 collectEnemyBoxCollisions
+#define Sca_ck_em checkActorFloorCollision
+#define Om_move updateObjectModelInteractions
+#define Om_trans drawRoomObjectModels
 #define Pad_vib_init func_800396B0
-#define Player_move func_8003BFC8
-#define Psp_trans func_80049C80
-#define Sca_ck_hit func_8004C194
-#define Sca_get_ground func_8004FB78
-#define Sce_at func_80052624
+#define Player_move updatePlayerMain
+#define Psp_trans buildCutSceneSprites
+#define Sca_ck_hit checkScaCollision
+#define Sca_get_ground scaCheckCollision
+#define Sce_at refreshSceAotTriggers
 #define Sce_scheduler func_8005361C
 #define Scr_effect func_8002AA28
-#define Snd_key_off_all func_8005977C
-#define Snd_se_stad func_8005BA00
-#define Prim_trans func_8007782C
-#define SquareRoot0 func_8008D2AC
+#define Snd_key_off_all sndKeyOffAll
+#define Snd_se_stad soundEffect
+#define Prim_trans trackMaxPrimOffset
+#define SquareRoot0 isqrt
 
 extern VOID func_80195A50(VOID);
-extern VOID func_80026B7C(VOID);
+extern VOID runDoorTransition(VOID);
 extern VOID func_80026B2C(VOID);
-extern VOID func_80039834(VOID);
-extern VOID func_800689D8(VOID);
-extern VOID func_80029C94(VOID);
-extern VOID func_80077654(VOID);
-extern VOID func_80077690(VOID);
-extern VOID func_800775B8(ENEMY_WORK*);
-extern VOID func_8007733C(SHORT, SVECTOR*, SVECTOR*);
-extern VOID func_800772C4(ULONG*, ULONG);
-extern ULONG func_80077318(ULONG*, ULONG);
-extern VOID func_80031FB0(ULONG);
+extern VOID messageTaskLoop(VOID);
+extern VOID runStatusScreen(VOID);
+extern VOID buildPlayerModelPackets(VOID);
+extern VOID setStackToSpad(VOID);
+extern VOID resetStackFromSpad(VOID);
+extern VOID computeEnemyOffsetPosition(ENEMY_WORK*);
+extern VOID rotateVectorByDir(SHORT, SVECTOR*, SVECTOR*);
+extern VOID setBitFlag(ULONG*, ULONG);
+extern ULONG checkBitFlag(ULONG*, ULONG);
+extern VOID taskSleep(ULONG);
 extern VOID func_80031F88(ULONG, CODE_PTR);
 extern VOID func_80031E9C(ULONG, ULONG);
 extern VOID func_80031F1C(ULONG);
-extern ULONG func_80032154(ULONG);
-extern VOID func_80026ED8(VOID);
+extern ULONG getTaskStatus(ULONG);
+extern VOID setGunLight(VOID);
 extern VOID func_800270EC(VOID);
-extern VOID func_80027160(ENEMY_WORK*, void*, ULONG, VECTOR*);
-extern VOID func_800168B4(KAGE_WORK*, SHORT, SHORT, ULONG);
-extern VOID func_8001699C(VOID);
-extern VOID func_80016C14(VOID);
-extern VOID func_8001D300(VOID);
-extern VOID func_8002EB14(ENEMY_WORK*);
-extern VOID func_8002ED4C(VOID);
-extern ULONG func_8002C6D0(ULONG);
-extern VOID func_8002C610(VOID);
-extern ULONG func_8002C350(ULONG);
-extern VOID func_8002C2B0(ULONG, ULONG, ULONG, RECT*);
-extern VOID func_8002C1A0(USHORT, SHORT, ULONG, ULONG);
-extern VOID func_8002BDA8(ULONG, ULONG);
-extern VOID func_800355E0(ENEMY_WORK*);
-extern VOID func_80035698(ENEMY_WORK*, ULONG);
-extern VOID func_80035F84(VOID);
-extern VOID func_8003640C(VOID);
+extern VOID transformEntityParts(ENEMY_WORK*, void*, ULONG, VECTOR*);
+extern VOID mulKage(KAGE_WORK*, SHORT, SHORT, ULONG);
+extern VOID drawShadowPrims(VOID);
+extern VOID sortKageWork9(VOID);
+extern VOID updateEspWorkSystem(VOID);
+extern VOID renderEntityInMirror(ENEMY_WORK*);
+extern VOID buildMirrorCameraMatrix(VOID);
+extern ULONG vcutTriggerCheck(ULONG);
+extern VOID initGlobal(VOID);
+extern ULONG fadeGetStatus(ULONG);
+extern VOID fadeAdjust(ULONG, ULONG, ULONG, RECT*);
+extern VOID fadeSet(USHORT, SHORT, ULONG, ULONG);
+extern VOID bgSetMode(ULONG, ULONG);
+extern VOID collectEnemyBoxCollisions(ENEMY_WORK*);
+extern VOID checkActorFloorCollision(ENEMY_WORK*, ULONG);
+extern VOID updateObjectModelInteractions(VOID);
+extern VOID drawRoomObjectModels(VOID);
 extern VOID func_800396B0(VOID);
-extern VOID func_8003BFC8(ENEMY_WORK*);
-extern VOID func_80049C80(VOID);
-extern ULONG func_8004C194(VECTOR*, LONG, ULONG, ULONG);
-extern LONG func_8004FB78(VECTOR*, LONG, ULONG, ULONG);
-extern VOID func_80052624(VOID);
+extern VOID updatePlayerMain(ENEMY_WORK*);
+extern VOID buildCutSceneSprites(VOID);
+extern ULONG checkScaCollision(VECTOR*, LONG, ULONG, ULONG);
+extern LONG scaCheckCollision(VECTOR*, LONG, ULONG, ULONG);
+extern VOID refreshSceAotTriggers(VOID);
 extern VOID func_8005361C(VOID);
 extern VOID func_8002AA28(VOID);
-extern VOID func_8005977C(VOID);
-extern VOID func_8005BA00(ULONG, VECTOR*);
-extern VOID func_8007782C(VOID);
-extern ULONG func_8008D2AC(ULONG);
+extern VOID sndKeyOffAll(VOID);
+extern VOID soundEffect(ULONG, VECTOR*);
+extern VOID trackMaxPrimOffset(VOID);
+extern ULONG isqrt(ULONG);
 extern LONG func_8002FA44(ULONG, ULONG, ULONG, ULONG, UCHAR*);
 #define EM_BE_ENABLED (1UL << 0)
 #define EM_TYPE_STOP_FLG (1 << 15)

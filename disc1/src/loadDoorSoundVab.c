@@ -19,7 +19,7 @@ typedef struct {
 
 void Snd_cd_watchdog(void);
 s16 SsVabOpenHeadSticky(s32 arg0, s16 arg1, s32 arg2);
-s16 SsVabTransCompleted(s16 arg0);
+s16 vabWaitTransferComplete(s16 arg0);
 u32 CdRead(u32 arg0, u32 *arg1, u32 arg2, u8 *arg3);
 void bgSetMode(u32 arg0, u32 arg1);
 void SpuSetTransferMode(s32 arg0);
@@ -27,17 +27,17 @@ void SsVabClose(s16 arg0);
 s16 SsVabTransBody(s32 arg0, s16 arg1);
 s32 TaskSleep();
 
-extern s32 *D_800CE550[];
-extern u16 D_8009A4B0[];
-extern u8 D_8009A520[];
+extern s32 *pSce_aot_on[];
+extern u16 Door_file_no[];
+extern u8 Door_info[];
 extern u16 gCdPosLo[];
 extern u8 gCdPosHi[];
 extern u8 D_8001084C[];
 extern s32 D_800C3A84;
 extern s32 gSystemFlg;
-extern s32 gStatusFlags[];
+extern s32 gGameStatusFlags[];
 extern s8 Vab_id[];
-extern u8 D_800D5300[];
+extern u8 gCdWork[];
 extern s32 pVh_tbl;
 extern s32 pEdt_adr;
 extern s32 Cd_watchdog_cnt;
@@ -60,16 +60,16 @@ void loadDoorSoundVab(void) {
     s8 *vabId;
 
     bgClearDone = 0;
-    cdWork = D_800D5300;
-    doorNo = ((u8 *)D_800CE550[0])[0xC];
+    cdWork = gCdWork;
+    doorNo = ((u8 *)pSce_aot_on[0])[0xC];
 retry:
     SpuSetTransferMode(0);
-    doorInfo = D_8009A520 + ((u8 *)D_800CE550[0])[0xC] * 12;
-    gStatusFlags[0] |= 0x20000;
+    doorInfo = Door_info + ((u8 *)pSce_aot_on[0])[0xC] * 12;
+    gGameStatusFlags[0] |= 0x20000;
     while (D_800C3A84 != 0) {
         TaskSleep(1);
     }
-    fileNo = D_8009A4B0[doorNo];
+    fileNo = Door_file_no[doorNo];
     soundSize = *(u16 *)doorInfo;
     soundSum = doorInfo[8];
     *(u32 *)(cdWork + 0x14) = gCdPosLo[fileNo * 4] + ((u32)gCdPosHi[fileNo * 8] << 16);
@@ -86,7 +86,7 @@ retry:
         *vabId = -1;
     }
     waitCtr = 0;
-    while ((vabRet = SsVabTransCompleted(0)) == 0) {
+    while ((vabRet = vabWaitTransferComplete(0)) == 0) {
         TaskSleep(1);
     }
     do {
@@ -119,7 +119,7 @@ retry:
             bgClearDone = 1;
         }
         TaskSleep(1);
-        vabRet = SsVabTransCompleted(0);
+        vabRet = vabWaitTransferComplete(0);
     } while (vabRet == 0);
-    gStatusFlags[0] &= ~0x20000;
+    gGameStatusFlags[0] &= ~0x20000;
 }

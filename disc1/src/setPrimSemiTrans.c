@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setPrimSemiTrans(void *arg0, s32 arg1) {
+/* Sets or clears the semi-transparency flag (bit 1) in the primitive's code byte at offset 7. */ void setPrimSemiTrans(void *prim, s32 enable) {
     u8 var_v0;
 
-    if (arg1 != 0) {
-        var_v0 = M2C_FIELD(arg0, u8 *, 7) | 2;
+    if (enable != 0) {
+        var_v0 = M2C_FIELD(prim, u8 *, 7) | 2;
     } else {
-        var_v0 = M2C_FIELD(arg0, u8 *, 7) & 0xFD;
+        var_v0 = M2C_FIELD(prim, u8 *, 7) & 0xFD;
     }
-    M2C_FIELD(arg0, u8 *, 7) = var_v0;
+    M2C_FIELD(prim, u8 *, 7) = var_v0;
 }

@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800EA208;
+extern M2C_UNK gSeqTrackWork;
 
 void func_8007A434(s32 arg0, s16 arg1, s8 arg2) {
     void *temp_v1;
 
-    temp_v1 = *((M2C_UNK *)((s8 *)&D_800EA208 + ((s32) (arg0 << 0x10) >> 0xE))) + (arg1 * 0xB0);
+    temp_v1 = *((M2C_UNK *)((s8 *)&gSeqTrackWork + ((s32) (arg0 << 0x10) >> 0xE))) + (arg1 * 0xB0);
     M2C_FIELD(temp_v1, s8 *, 0x20) = arg2;
     M2C_FIELD(temp_v1, s8 *, 0x21) = 0;
 }

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s16 D_800D47A4;
+extern s16 gSceWorkVar;
 
 s32 func_800544F4(void *pSce) {
     u8 Var_no;
@@ -27,6 +27,6 @@ s32 func_800544F4(void *pSce) {
     Var_no = pData[1];
     Set_val = M2C_FIELD(pData, s16 *, 2);
     M2C_FIELD(pSce, u8 **, 0x1C) = pData + 4;
-    M2C_FIELD((s8 *) &D_800D47A4, s16 *, Var_no * 2) = (s16) Set_val;
+    M2C_FIELD((s8 *) &gSceWorkVar, s16 *, Var_no * 2) = (s16) Set_val;
     return 1;
 }

@@ -1,7 +1,7 @@
 s32 biosB0Printf(char *);
 s32 biosA0Printf(char *, ...);
 s32 vsyncService(s32);
-s32 func_800861D8(void);
+s32 getCdDataStatus(void);
 void cdReset(void);
 s32 CdInterrupt(void);
 
@@ -28,7 +28,7 @@ extern char D_80012188[];
 extern void (*gCdCallbackSync)(u8, u8 *);
 extern void (*gCdCallbackReady)(u8, u8 *);
 extern u8 gCdCommand;
-extern s32 gCdComstr[];
+extern s32 gCdCommandNames[];
 extern s32 gCdStatusNameTable[];
 extern volatile u8 *gCdReg0;
 extern volatile Intr_t gCdIntrSyncStatus[];
@@ -59,7 +59,7 @@ static __inline__ s32 get_alarm(void) {
         ((Alarm_t *)&gCdAlarm)->unk4++ > 0x3C0000) {
         biosB0Printf(D_80012100);
         biosA0Printf(D_80012110, ((Alarm_t *)&gCdAlarm)->unk8,
-                      gCdComstr[gCdCommand], gCdStatusNameTable[gCdIntrSyncStatus[0].sync],
+                      gCdCommandNames[gCdCommand], gCdStatusNameTable[gCdIntrSyncStatus[0].sync],
                       gCdStatusNameTable[gCdIntrSyncStatus[0].ready]);
         cdReset();
         return -1;
@@ -98,7 +98,7 @@ s32 CdSync(s32 mode, char *result) {
             return -1;
         }
 
-        if (func_800861D8() != 0) {
+        if (getCdDataStatus() != 0) {
             callback();
         }
 

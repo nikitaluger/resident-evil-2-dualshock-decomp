@@ -22,53 +22,57 @@ typedef struct {
     s16 f22;
     u8 pad24[2];
     s16 f26;
-} Unk80190D7C; /* size 0x28 */
+} DieDemoCameraCut; /* size 0x28 */
 
 typedef struct {
     u8 pad0[0x2C];
-    Unk80190D7C *unk2C;
-} UnkD800CE324;
+    DieDemoCameraCut *cuts;
+} RoomCutTable;
 
 typedef struct {
     u8 pad0[0x5C];
-    s32 f5C;
-    s32 f60;
-    s32 f64;
-} UnkD800CFD90;
+    s32 posX;
+    s32 posY;
+    s32 posZ;
+} PlayerPosWork;
 
-extern UnkD800CE324 *pRoom;
-extern UnkD800CFD90 *D_800CFD90;
+extern RoomCutTable *gCurrentRoom;
+extern PlayerPosWork *pPartsWork;
 extern s16 gCutNo;
 extern s32 dieDemo[];
 extern s32 D_8019388C;
 
+/**
+ * Sets up the death-demo camera cut for the current cut number from the
+ * player's position and die-demo state, initializing the cut's camera fields.
+ */
 void setupDieDemoCameraView(void) {
-    Unk80190D7C *p;
-    UnkD800CFD90 *q;
-    s32 tmp;
-    s32 tmp2;
+    DieDemoCameraCut *cut;
+    PlayerPosWork *player;
+    s32 posZ;
+    s32 targetZ;
 
-    p = &pRoom->unk2C[gCutNo];
-    q = D_800CFD90;
+    cut = &gCurrentRoom->cuts[gCutNo];
+    player = pPartsWork;
 
-    p->f1C = dieDemo[0x73] + 0x1F4;
-    do { p->f1E = *(s32 *)0x8019388C + 0xBB8;
-    tmp2 = dieDemo[0x75];
-    p->fA = 0x84;
-    p->fB = 0x84;
-    p->fC = 0x84;
-    p->f26 = 0x1F40;
-    p->f20 = tmp2 + 0x1F4;
-    p->f10 = q->f5C;
-    p->f12 = q->f60 - 0x12C;
-    tmp = q->f64; } while (0);
-    p->f4 = 0x78;
-    p->f5 = 0x78;
-    p->f6 = 0x78;
-    p->f22 = 0xFA0;
-    p->f1 = 0;
-    p->f7 = 0;
-    p->f8 = 0;
-    p->f9 = 0;
-    p->f14 = tmp;
+    cut->f1C = dieDemo[0x73] + 0x1F4;
+    do { cut->f1E = *(s32 *)0x8019388C + 0xBB8;
+    targetZ = dieDemo[0x75];
+    cut->fA = 0x84;
+    cut->fB = 0x84;
+    cut->fC = 0x84;
+    cut->f26 = 0x1F40;
+    cut->f20 = targetZ + 0x1F4;
+    cut->f10 = player->posX;
+    cut->f12 = player->posY - 0x12C;
+    posZ = player->posZ; } while (0);
+    cut->f4 = 0x78;
+    cut->f5 = 0x78;
+    cut->f6 = 0x78;
+    cut->f22 = 0xFA0;
+    cut->f1 = 0;
+    cut->f7 = 0;
+    cut->f8 = 0;
+    cut->f9 = 0;
+    cut->f14 = posZ;
 }

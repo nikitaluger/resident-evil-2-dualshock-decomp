@@ -16,17 +16,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 scaGetFloorLowY(void *arg0) {
-    s32 var_a0;
-    s32 var_v1;
+/**
+ * Returns the low Y offset for a collision area's floor level by scanning the Floor bitmask for its
+ * lowest set bit (each step down is 0x708 units).
+ */
+s32 scaGetFloorLowY(void *scaData) {
+    s32 y;
+    s32 floor;
 
-    var_v1 = M2C_FIELD(arg0, s32 *, 0xC);
-    var_a0 = 0;
-    if (!(var_v1 & 1)) {
+    floor = M2C_FIELD(scaData, s32 *, 0xC);
+    y = 0;
+    if (!(floor & 1)) {
         do {
-            var_v1 = var_v1 >> 1;
-            var_a0 -= 0x708;
-        } while (!(var_v1 & 1));
+            floor = floor >> 1;
+            y -= 0x708;
+        } while (!(floor & 1));
     }
-    return var_a0;
+    return y;
 }

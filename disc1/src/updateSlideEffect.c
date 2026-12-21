@@ -1,10 +1,10 @@
-void endLineScreenOt(void);
+void mergeSlideOtValue(void);
 void drawSlideWave(s32 arg0, s32 arg1);
 void buildSlideLine(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void beginLineScreenOt(s32 arg0, s32 arg1);
 extern u8 gSlideWaveSmall[];
 extern u8 gSlideWaveLarge[];
-extern s32 gStatusFlags;
+extern s32 gGameStatusFlags;
 extern struct { char pad[0xA]; s16 drawY; } *gSlideWork;
 extern u8 gSlidePhase[];
 
@@ -35,7 +35,7 @@ void updateSlideEffect(u32 waveMode) {
         copyOfs = gSlideWaveLarge[tableIdx + 1];
     }
 
-    if (gStatusFlags & 2) {
+    if (gGameStatusFlags & 2) {
         drawSlideWave(slideOfs, copyOfs);
         return;
     }
@@ -49,5 +49,5 @@ void updateSlideEffect(u32 waveMode) {
         buildSlideLine(line, -slideOfs, copyOfs, drawY);
         line++;
     } while (line != 0xF0);
-    endLineScreenOt();
+    mergeSlideOtValue();
 }

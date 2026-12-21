@@ -17,18 +17,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800CFB90;
-extern s32 D_800CFB94;
-extern s8 D_800D5BB8;
+extern s32 gStatusFlag;
+extern s32 gSystemFlags;
+extern s8 gDoorDemoType;
 extern u8 D_800D69AA;
-extern s8 D_800DF300;
-extern s32 D_800DF344;
+extern s8 gDoorDemoFlag;
+extern s32 gSavedSystemFlags;
 
 s32 func_8005919C(void *arg0) {
-    D_800D5BB8 = 4;
-    D_800DF300 = 1;
-    D_800DF344 = D_800CFB94;
-    D_800CFB90 |= 0x8000;
+    gDoorDemoType = 4;
+    gDoorDemoFlag = 1;
+    gSavedSystemFlags = gSystemFlags;
+    gStatusFlag |= 0x8000;
     D_800D69AA = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x1C), u8 *, 1);
     M2C_FIELD(arg0, M2C_UNK **, 0x1C) = (void *) ((s8 *) M2C_FIELD(arg0, M2C_UNK **, 0x1C) + 2);
     return 1;

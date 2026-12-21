@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800D5B08;
+extern s32 gInitValue0x78;
 
 typedef struct {
     char pad0[0x1C];
@@ -29,7 +29,7 @@ s32 func_80058068(void *arg0) {
 
     temp_v1 = M2C_FIELD((((Rec_func_80058090_arg0 *) arg0)->m1C), u8 *, 1);
     if (temp_v1 < 0x80U) {
-        D_800D5B08 = (s32) temp_v1;
+        gInitValue0x78 = (s32) temp_v1;
     }
     (((Rec_func_80058090_arg0 *) arg0)->m1C) = (void *) ((((Rec_func_80058090_arg0 *) arg0)->m1C) + 2);
     return 1;

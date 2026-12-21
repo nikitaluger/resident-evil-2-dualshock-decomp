@@ -17,15 +17,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80012FB8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
-M2C_UNK func_801C0520(M2C_UNK);                     /* extern */
-extern s16 D_800CFBA8;
+M2C_UNK cdReadSectors(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
+M2C_UNK setupSpriteTexturePage(M2C_UNK);                     /* extern */
+extern s16 gSpriteTexPage;
 extern M2C_UNK D_801BFA24;
 
 extern char D_801BFA30[];
 void func_801C0674(void) {
-    func_80012FB8(0xCF, 0x80198000, 0, &D_801BFA24);
-    func_80012FB8(0xD0, 0x80100000, 0, D_801BFA30 /* not null-terminated */);
-    D_800CFBA8 = 0xF1A;
-    func_801C0520(0x80100000);
+    cdReadSectors(0xCF, 0x80198000, 0, &D_801BFA24);
+    cdReadSectors(0xD0, 0x80100000, 0, D_801BFA30 /* not null-terminated */);
+    gSpriteTexPage = 0xF1A;
+    setupSpriteTexturePage(0x80100000);
 }

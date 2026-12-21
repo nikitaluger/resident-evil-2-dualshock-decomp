@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 Rnd();                             /* extern */
-s32 espSpawn(M2C_UNK, s16, void *, u16 *);     /* extern */
+s32 spawnEspEffect(M2C_UNK, s16, void *, u16 *);     /* extern */
 extern M2C_UNK gEspSlots;
 extern void *gEspCurrent;
 extern s8 gPlightFlag;
@@ -44,7 +44,7 @@ void espSpawnColumnBurst(void) {
     do
     {
         spawnCount -= 1;
-        slot = espSpawn(0x06042000, M2C_FIELD(gEspCurrent, s16 *, 0x22), gEspCurrent + 0x4C, spawnPos) & 0xFF;
+        slot = spawnEspEffect(0x06042000, M2C_FIELD(gEspCurrent, s16 *, 0x22), gEspCurrent + 0x4C, spawnPos) & 0xFF;
         if (slot < 0xFFU)
         {
             pEsp = (void *)((u8 *)&gEspSlots + (slot * 0x7C));

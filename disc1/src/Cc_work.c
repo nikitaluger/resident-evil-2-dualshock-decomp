@@ -25,12 +25,12 @@ typedef struct {
     unsigned char Cbuf_id;
 } GLOBAL;
 
-extern CC_WORK D_800D6C48;
+extern CC_WORK gCcWork;
 extern GLOBAL D_800CE230;
 
 void updateCcPartsFrame(void *, void *, unsigned int);
 void updateCcTextureFrame(void *, void *, unsigned int);
-void buildSpritePrim(void *, void *, unsigned int, unsigned int);
+void buildMoveImagePrim(void *, void *, unsigned int, unsigned int);
 void addPrimToList(void *, void *);
 
 /**
@@ -51,12 +51,12 @@ void Cc_work(void) {
     unsigned int screenY;
     unsigned char ctrl;
 
-    partCount = D_800D6C48.Ccol_no;
+    partCount = gCcWork.Ccol_no;
     if (partCount == 0) {
         return;
     }
     bufId = D_800CE230.Cbuf_id;
-    pPart = D_800D6C48.Cc_parts;
+    pPart = gCcWork.Cc_parts;
     pOt = D_800CE230.Ot2 + bufId;
     partIndex = 0;
     do {
@@ -67,12 +67,12 @@ void Cc_work(void) {
             updateCcPartsFrame(pPart, pRect, ctrl & 0x7F);
             screenX = 0x130;
             screenY = partIndex + 0x1E0;
-            buildSpritePrim(pMove, pRect, screenX, screenY);
+            buildMoveImagePrim(pMove, pRect, screenX, screenY);
         } else if ((ctrl & 0x40) != 0) {
             updateCcTextureFrame(pPart, pRect, ctrl & 0xBF);
             screenX = pPart->Cc_pos_x;
             screenY = pPart->Cc_pos_y;
-            buildSpritePrim(pMove, pRect, screenX, screenY);
+            buildMoveImagePrim(pMove, pRect, screenX, screenY);
         }
         addPrimToList(pOt, pMove);
         pPart++;

@@ -60,8 +60,8 @@ typedef struct GAME_PART
 } GAME_PART;
 extern GLOBAL gGame;
 #define G gGame
-extern MOJI_PART gMessFlags;
-#define Moji gMessFlags
+extern MOJI_PART gMessageFlags;
+#define Moji gMessageFlags
 extern STATUS_PART gStatus;
 #define St gStatus
 extern GAME_PART gDoorDemoFlg;

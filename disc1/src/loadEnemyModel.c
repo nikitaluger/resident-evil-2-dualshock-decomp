@@ -44,7 +44,7 @@ void Mapping_tim(u32 *arg0);
 void TaskSleep(s32 arg0);
 s32 copyMem16(u32 *arg0, u32 *arg1, s32 arg2);
 u32 Mapping_tmd(s32 arg0, u32 *arg1, u8 arg2, u8 arg3);
-s32 Check_event_flg(s32 arg0, s32 arg1);
+s32 isEventFlagSet(s32 arg0, s32 arg1);
 
 /**
  * Loads an enemy's TIM/TMD and animation/motion table data into work memory, resolves zapping
@@ -65,16 +65,16 @@ u32 loadEnemyModel(u32 Id, ENEMY_WORK *pEm, u32 Mem_top) {
 
     if (resolvedId >= 0x50 && resolvedId <= 0x5A) {
         if ((resolvedId & 1) != 0) {
-            if (Check_event_flg((s32)&D_800D4A2C, 6)) {
+            if (isEventFlagSet((s32)&D_800D4A2C, 6)) {
                 resolvedId = 0x59;
             }
         } else {
             s32 *pZap;
             pZap = (s32 *)&D_800D4A2C;
-            if (Check_event_flg((s32)pZap, 5)) {
+            if (isEventFlagSet((s32)pZap, 5)) {
                 resolvedId = 0x58;
             }
-            if (Check_event_flg((s32)pZap, 0xF)) {
+            if (isEventFlagSet((s32)pZap, 0xF)) {
                 resolvedId = 0x5A;
             }
         }

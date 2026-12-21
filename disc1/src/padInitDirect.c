@@ -15,26 +15,26 @@ typedef struct padPort {
 extern s32 D_800C39D4;
 extern s32 D_800C39E8;
 extern void *D_800C399C;
-extern void *D_800C39A0;
-extern void *D_800C39A4;
+extern void *pPadResetSlot;
+extern void *pPadGetActuatorData;
 extern void *D_800C39A8;
 extern void *D_800C39AC;
-extern void *pPadGetPort;
+extern void *getPadPort;
 extern void *D_800C39C0;
-extern void *D_800C39D0;
+extern void *pPadPorts;
 extern u8 D_800C40D8[];
 extern u8 D_800C4120[];
 extern padPort padPorts[2];
 extern void func_800982D4(void);
 extern void func_80098864(void *, s32);
-extern void func_8009624C(void);
+extern void initPadCallbackTable(void);
 extern void initPadPorts(void);
-extern void func_80097DD4(void);
-extern void func_80097F40(void);
+extern void padResetSlot(void);
+extern void padGetActuatorData(void);
 extern void updatePadActuators(void);
-extern void func_80098278(void);
-extern void func_800982B0(void);
-extern void func_80097F30(void);
+extern void padGetPortId(void);
+extern void padGetPort(void);
+extern void padConsumeField36(void);
 
 /**
  * Initialises both direct-connected pad ports: clears the pad state, installs
@@ -51,14 +51,14 @@ void padInitDirect(u8 *pad1, u8 *pad2)
     D_800C39D4 = 0;
     D_800C39E8 = 0;
     func_800982D4();
-    D_800C39D0 = (void *)padPorts;
+    pPadPorts = (void *)padPorts;
     D_800C399C = (void *)initPadPorts;
-    D_800C39A0 = (void *)func_80097DD4;
-    D_800C39A4 = (void *)func_80097F40;
+    pPadResetSlot = (void *)padResetSlot;
+    pPadGetActuatorData = (void *)padGetActuatorData;
     D_800C39A8 = (void *)updatePadActuators;
-    D_800C39AC = (void *)func_80098278;
-    pPadGetPort = (void *)func_800982B0;
-    D_800C39C0 = (void *)func_80097F30;
+    D_800C39AC = (void *)padGetPortId;
+    getPadPort = (void *)padGetPort;
+    D_800C39C0 = (void *)padConsumeField36;
     func_80098864((void *)padPorts, 0x1E0);
     padPorts[0].padBuf = pad1;
     padPorts[1].padBuf = pad2;
@@ -76,7 +76,7 @@ void padInitDirect(u8 *pad1, u8 *pad2)
             *slot++ = 0xFF;
         }
     }
-    func_8009624C();
+    initPadCallbackTable();
     D_800C39D4 = 1;
     empty_barrier();
 }

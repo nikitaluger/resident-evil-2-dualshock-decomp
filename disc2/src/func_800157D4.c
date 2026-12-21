@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u32 func_8008D2AC(s32);                        /* extern */
+u32 isqrt(s32);                        /* extern */
 
 s32 func_800157D4(void *arg0, void *arg1, u32 arg2) {
     s32 temp_lo;
@@ -27,5 +27,5 @@ s32 func_800157D4(void *arg0, void *arg1, u32 arg2) {
     temp_v0_2 = M2C_FIELD(arg0, s32 *, 0) - M2C_FIELD(arg1, s32 *, 0);
     temp_lo = temp_v0_2 * temp_v0_2;
     temp_v0 = M2C_FIELD(arg0, s32 *, 8) - M2C_FIELD(arg1, s32 *, 8);
-    return func_8008D2AC(temp_lo + (temp_v0 * temp_v0)) < arg2;
+    return isqrt(temp_lo + (temp_v0 * temp_v0)) < arg2;
 }

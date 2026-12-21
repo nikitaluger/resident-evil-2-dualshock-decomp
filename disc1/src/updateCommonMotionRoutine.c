@@ -2,7 +2,7 @@ typedef struct {
     u16 v[3];
 } MotionIdSet;
 
-extern MotionIdSet D_8001195C;
+extern MotionIdSet gMotionIdSet;
 
 /* ENEMY_WORK fields used by the common motion routine (offsets shared with the
    other matched enemy/player functions). */
@@ -53,7 +53,7 @@ void updateCommonMotionRoutine(EmWork *pEm, s32 pKan, s32 pSeq) {
     MotionIdSet mot;
     s16 turnDir;
 
-    mot = D_8001195C;
+    mot = gMotionIdSet;
     switch (pEm->routine2) {
     case 0:
         pEm->u14C.move = mot.v[pEm->level] + 0x70000;

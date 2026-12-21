@@ -17,18 +17,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u8 D_800CFB35;
-extern u16 D_800CFB36;
-extern u16 D_800CFB38;
-extern u16 D_800CFB3A;
-extern s32 D_800CFB90[];
+extern u8 gMirrorMode;
+extern u16 gMirrorAngle;
+extern u16 gMirrorBoundMax;
+extern u16 gMirrorBoundMin;
+extern s32 gStatusFlag[];
 
 s32 func_80058ED0(void *arg0) {
-    D_800CFB90[0] |= 0x10000;
-    D_800CFB35 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x1C), u8 *, 1);
-    D_800CFB36 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x1C), u16 *, 2);
-    D_800CFB3A = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x1C), u16 *, 4);
-    D_800CFB38 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x1C), u16 *, 6);
+    gStatusFlag[0] |= 0x10000;
+    gMirrorMode = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x1C), u8 *, 1);
+    gMirrorAngle = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x1C), u16 *, 2);
+    gMirrorBoundMin = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x1C), u16 *, 4);
+    gMirrorBoundMax = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x1C), u16 *, 6);
     M2C_FIELD(arg0, M2C_UNK **, 0x1C) = (void *) (M2C_FIELD(arg0, s8 **, 0x1C) + 8);
     return 1;
 }

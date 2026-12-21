@@ -1,6 +1,6 @@
 s32 espCall(s32, s16, s32, s16 *);
 s32 stageSoundEffect(s32, void *);
-extern u16 Player_Cdir_y;
+extern u16 gPlayerFacingY;
 
 /**
  * Spawns the ESP effects attached to a work object's action state (0x14D):
@@ -38,7 +38,7 @@ void spawnEffectsByState2(void *pWork) {
         pos[1] = 0x22E;
         pos[2] = -0x50;
         espCall(0x03080D00, 0, __repair_branch_temp_s0_1, pos);
-        espCall(0x02020900, (s16)(Player_Cdir_y + 0x514), __repair_branch_temp_s0_1, pos);
+        espCall(0x02020900, (s16)(gPlayerFacingY + 0x514), __repair_branch_temp_s0_1, pos);
     }
     if (((u8 *)pWork)[0x14D] == 0x1B) {
         s32 __repair_branch_temp_s0_2;

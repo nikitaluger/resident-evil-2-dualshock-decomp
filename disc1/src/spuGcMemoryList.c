@@ -1,8 +1,8 @@
 typedef struct { u32 addr; u32 size; } SPU_MALLOC;
-extern SPU_MALLOC *D_800AB6F4;
-extern s32 D_800AB6F0;
-#define _spu_memList D_800AB6F4
-#define _spu_AllocLastNum D_800AB6F0
+extern SPU_MALLOC *gSpuMemList;
+extern s32 gSpuAllocLastNum;
+#define _spu_memList gSpuMemList
+#define _spu_AllocLastNum gSpuAllocLastNum
 /**
  * Garbage-collects the SPU malloc block list by merging adjacent free blocks, removing empty entries,
  * sorting by address, and compacting the allocation tail.

@@ -102,11 +102,11 @@ extern GLOBAL gGame;
 #define G gGame
 extern STATUS gStatus;
 #define St gStatus
-extern MAP_STAGE_INFO D_800AAA38[];
-#define Map(no) D_800AAA38[(no)]
+extern MAP_STAGE_INFO gMapStageInfo[];
+#define Map(no) gMapStageInfo[(no)]
 
-extern ULONG Check_event_flg(ULONG* p, ULONG n);
-#define Flg_ck Check_event_flg
+extern ULONG isEventFlagSet(ULONG* p, ULONG n);
+#define Flg_ck isEventFlagSet
 extern ULONG mapRoomToIndex(ULONG map_no, ULONG room);
 #define Check_room_no mapRoomToIndex
 extern ULONG getClut(ULONG x, ULONG y);

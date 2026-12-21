@@ -74,7 +74,7 @@ extern struct struct_svm gSvCurrent;
 #define _svm_cur gSvCurrent
 #define _SsVmMaxVoice gSvMaxVoice
 
-void func_80081A00(s32, s32);
+void spuUpdateNoiseVoiceBits(s32, s32);
 
 /**
  * Allocates a free SPU voice, or steals the lowest-priority/quietest/oldest active voice, then resets
@@ -151,7 +151,7 @@ char svmAllocateVoice(int unused)
         _svm_voice[channel].unk18 = _svm_cur.tone_prior;
         if (_svm_voice[channel].unk1b == 2)
         {
-            func_80081A00(0, 0xFFFFFF);
+            spuUpdateNoiseVoiceBits(0, 0xFFFFFF);
         }
     }
     _svm_voice[channel].auto_pan = 0;

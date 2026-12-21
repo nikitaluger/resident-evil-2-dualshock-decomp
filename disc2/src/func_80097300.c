@@ -17,17 +17,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 (*D_800C3974)();
+extern s32 (*gPadCheckEngine)();
 extern M2C_UNK func_80097368;
-extern M2C_UNK func_80097384;
+extern M2C_UNK buildPadSlotAssignment;
 
 s32 func_80097300(void *arg0, s32 arg1) {
 
-    if (D_800C3974(arg0) == 0) {
+    if (gPadCheckEngine(arg0) == 0) {
         M2C_FIELD(arg0, s8 *, 0x46) = 1;
         M2C_FIELD(arg0, M2C_UNK **, 0x14) = &func_80097368;
         M2C_FIELD(arg0, s32 *, 0x20) = arg1;
-        M2C_FIELD(arg0, M2C_UNK **, 0x18) = &func_80097384;
+        M2C_FIELD(arg0, M2C_UNK **, 0x18) = &buildPadSlotAssignment;
         return 1;
     }
     return 0;

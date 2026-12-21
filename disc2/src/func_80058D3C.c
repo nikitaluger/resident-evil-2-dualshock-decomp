@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003216C(u8);                          /* extern */
+M2C_UNK initMovieWork(u8);                          /* extern */
 
 typedef struct {
     char pad0[0x1C];
@@ -26,7 +26,7 @@ typedef struct {
 } Rec_func_800568E8_arg0;
 
 s32 func_80058D3C(void *arg0) {
-    func_8003216C(M2C_FIELD((((Rec_func_800568E8_arg0 *) arg0)->m1C), u8 *, 1));
+    initMovieWork(M2C_FIELD((((Rec_func_800568E8_arg0 *) arg0)->m1C), u8 *, 1));
     (((Rec_func_800568E8_arg0 *) arg0)->m1C) = (void *) ((((Rec_func_800568E8_arg0 *) arg0)->m1C) + 2);
     return 1;
 }

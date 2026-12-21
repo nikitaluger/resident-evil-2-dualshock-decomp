@@ -55,7 +55,7 @@ typedef struct {
     UCHAR Ex_cur;
 } TITLE_WORK;
 
-extern TITLE_WORK gTitleWork;
+extern TITLE_WORK gTitleMainRoutine;
 extern UCHAR gCbufId[];
 extern ULONG *gOtWork;
 extern SHORT gFadeWork;
@@ -68,7 +68,7 @@ typedef struct {
 } GLOBAL_MIN;
 extern GLOBAL_MIN gGame;
 #define G gGame
-#define Ti gTitleWork
+#define Ti gTitleMainRoutine
 #define GCbuf G.Cbuf_id
 #define CELL_BG 35
 #define CELL_BG_FADE 38

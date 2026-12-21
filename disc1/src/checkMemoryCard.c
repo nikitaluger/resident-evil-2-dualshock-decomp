@@ -1,32 +1,37 @@
-void func_801C35D8(void);
-s32 func_801C3C1C(void);
-s32 func_801C3D34(s32);
-s32 func_801C3DA4(s32);
+void testSpuEvents(void);
+s32 waitSpuTransferComplete(void);
+s32 retryMemoryCardTransfer(s32);
+s32 cardInfo(s32);
 
-s32 checkMemoryCard(s32 arg0) {
-    s32 count;
-    s32 prev;
-    s32 status;
+/**
+ * Polls the memory card in the given port (resetting its status first) until the card status is
+ * stable, giving up after 8 tries. Returns 3 for an unusable card, 0 after re-initialising a card that
+ * reported status 2, or the last status.
+ */
+s32 checkMemoryCard(s32 port) {
+    s32 retries;
+    s32 prevStatus;
+    s32 cardStatus;
 
-    count = 8;
-    prev = 0xFF;
-    func_801C35D8();
+    retries = 8;
+    prevStatus = 0xFF;
+    testSpuEvents();
     do {
-        if (func_801C3DA4(arg0 * 0x10) != 0) {
-            status = func_801C3C1C();
-            if (status == 3) {
+        if (cardInfo(port * 0x10) != 0) {
+            cardStatus = waitSpuTransferComplete();
+            if (cardStatus == 3) {
                 return 3;
             }
-            if (((status & 1) != 0) || (status != prev)) {
-                prev = status;
+            if (((cardStatus & 1) != 0) || (cardStatus != prevStatus)) {
+                prevStatus = cardStatus;
             } else {
                 break;
             }
         }
-    } while (--count != 0);
-    if (status == 2) {
-        func_801C3D34(arg0);
-        status = 0;
+    } while (--retries != 0);
+    if (cardStatus == 2) {
+        retryMemoryCardTransfer(port);
+        cardStatus = 0;
     }
-    return status;
+    return cardStatus;
 }

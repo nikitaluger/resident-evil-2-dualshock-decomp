@@ -23,26 +23,26 @@ typedef struct {
     SSEQUENCE *pAnmseq;
 } ESP_WORK;
 
-extern ESP_WORK *D_800DCB88;
+extern ESP_WORK *gEspWork;
 
 void func_80020660(void) {
     SSEQUENCE *pAnm;
 
-    *(unsigned int *) &D_800DCB88->Routine0 = 0;
+    *(unsigned int *) &gEspWork->Routine0 = 0;
     {
         ESP_WORK *pEsp;
-        pEsp = D_800DCB88;
+        pEsp = gEspWork;
         pEsp->Add_y = 0;
         pEsp->Add_x = 0;
     }
     {
         ESP_WORK *pEsp;
-        pEsp = D_800DCB88;
+        pEsp = gEspWork;
         pEsp->Anm_cnt = 6;
         pEsp->Speed_y = 0;
         pEsp->Speed_x = 0;
     }
-    pAnm = D_800DCB88->pAnmseq + D_800DCB88->Anm_cnt;
-    D_800DCB88->Anm_time = pAnm->Time;
-    D_800DCB88->Be_flg &= 0xA001;
+    pAnm = gEspWork->pAnmseq + gEspWork->Anm_cnt;
+    gEspWork->Anm_time = pAnm->Time;
+    gEspWork->Be_flg &= 0xA001;
 }

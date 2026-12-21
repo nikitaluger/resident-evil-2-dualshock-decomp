@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80031FE4(void); /* matched callee */
+void releaseCdAsyncSlot(void); /* matched callee */
 M2C_UNK CdRead(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
 M2C_UNK bgSetMode(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK setFadeMode(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-s32 func_8002C350(M2C_UNK);                         /* extern */
+s32 isFadeDone(M2C_UNK);                         /* extern */
 M2C_UNK TaskSleep(M2C_UNK);                     /* extern */
 extern M2C_UNK D_80010A14;
 extern s8 gBgLoadActive;
@@ -37,7 +37,7 @@ void loadBackgroundWithFade(void) {
     CdRead(0xA7, 0x80198000, 0, &D_80010A14);
     setFadeMode(0x200, -0x400, 7, 0);
 loop_1:
-    if (func_8002C350(0) == 0) {
+    if (isFadeDone(0) == 0) {
         TaskSleep(1);
         goto loop_1;
     }
@@ -47,12 +47,12 @@ loop_1:
     } while (gBgLoadState != 2);
     setFadeMode(0x200, 0x400, 7, 0);
 loop_6:
-    if (func_8002C350(0) == 0) {
+    if (isFadeDone(0) == 0) {
         TaskSleep(1);
         goto loop_6;
     }
     gBgLoadActive = 0;
     bgSetMode(2, 0);
     gBgLoadState = 0;
-    func_80031FE4();
+    releaseCdAsyncSlot();
 }

@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800CE5C4;
+extern M2C_UNK gKage9;
 
 void func_8001645C(void) {
     M2C_UNK *var_v1;
     s32 var_v0;
 
-    var_v1 = &D_800CE5C4;
+    var_v1 = &gKage9;
     var_v0 = 5;
     do {
         M2C_FIELD(var_v1, s8 *, 0xE) = 0;

@@ -19,7 +19,7 @@ void cullMirrorParts(void *); /* matched callee */
 M2C_UNK setupEntityPartsMatrices(void *, s32, s32, void *);    /* extern */
 M2C_UNK copyAidaMirrorParts(void *);                      /* extern */
 s32 checkMirrorCutPlane(s32, u8, s32);                    /* extern */
-extern void *pRoom;
+extern void *gCurrentRoom;
 extern u8 gMirrorFlag;
 extern s16 gCutNo;
 
@@ -39,7 +39,7 @@ void drawMirrorEntityParts(void *work) {
     s32 savedJointArray;
     volatile s32 M_cut[8];
 
-    if ((gMirrorFlag == 2) || (checkMirrorCutPlane(M2C_FIELD(pRoom, s32 *, 0x24) + (gCutNo << 5), gMirrorFlag, work + 0x38) & 0xFF)) {
+    if ((gMirrorFlag == 2) || (checkMirrorCutPlane(M2C_FIELD(gCurrentRoom, s32 *, 0x24) + (gCutNo << 5), gMirrorFlag, work + 0x38) & 0xFF)) {
         copyAidaMirrorParts(work);
         savedJointArray = M2C_FIELD(work, s32 *, 0x198);
         M2C_FIELD(work, s32 *, 0x198) = (s32) M2C_FIELD(work, s32 *, 0x1A4);

@@ -1,28 +1,34 @@
 extern u8 *gPlayerEm;
 
-void getBonePosition(u8 *pSv, u32 R_flg, u8 *Kan, u8 *Seq) {
-    u8 *pEm;
-    u32 *pSeq_ptr;
+/**
+ * Resolves one bone of the player's current animation frame and copies its
+ * position out. The frame is picked from the sequence table, scanning forward
+ * to the first non-terminator entry, and the bone record is indexed by the
+ * frame's bone number. Writes x, y and z at pOut.
+ */
+void getBonePosition(u8 *pOut, u32 reverseFlag, u8 *pKan, u8 *pSeq) {
+    u8 *pPlayer;
+    u32 *pFrame;
     u32 no;
-    u32 f_num;
-    u32 Rec_hi;
-    u8 *Bone_adr;
+    u32 frameNum;
+    u32 boneRecHi;
+    u8 *pBone;
 
-    pEm = gPlayerEm;
-    pSeq_ptr = (u32 *)Seq + pEm[0x14C];
-    f_num = *pSeq_ptr & 0xFFFF;
-    if (R_flg != 0) {
-        pSeq_ptr = (u32 *)(Seq + (*pSeq_ptr >> 0x10)) + (s32)(f_num - pEm[0x14D] - 1);
+    pPlayer = gPlayerEm;
+    pFrame = (u32 *)pSeq + pPlayer[0x14C];
+    frameNum = *pFrame & 0xFFFF;
+    if (reverseFlag != 0) {
+        pFrame = (u32 *)(pSeq + (*pFrame >> 0x10)) + (s32)(frameNum - pPlayer[0x14D] - 1);
     } else {
-        pSeq_ptr = (u32 *)(Seq + (*pSeq_ptr >> 0x10)) + pEm[0x14D];
+        pFrame = (u32 *)(pSeq + (*pFrame >> 0x10)) + pPlayer[0x14D];
     }
-    Bone_adr = Kan + *(u16 *)(Kan + 2);
-    Rec_hi = *(u16 *)(Kan + 6);
-    while ((*pSeq_ptr & 0x8000) != 0) {
-        pSeq_ptr++;
+    pBone = pKan + *(u16 *)(pKan + 2);
+    boneRecHi = *(u16 *)(pKan + 6);
+    while ((*pFrame & 0x8000) != 0) {
+        pFrame++;
     }
-    Bone_adr += (Rec_hi >> 2) * (*pSeq_ptr & 0xFFF) * 4;
-    *(u16 *)(pSv + 0) = *(u16 *)(Bone_adr + 6);
-    *(s16 *)(pSv + 2) = (s16)*(s32 *)(Bone_adr + 8);
-    *(u16 *)(pSv + 4) = *(u16 *)(Bone_adr + 10);
+    pBone += (boneRecHi >> 2) * (*pFrame & 0xFFF) * 4;
+    *(u16 *)(pOut + 0) = *(u16 *)(pBone + 6);
+    *(s16 *)(pOut + 2) = (s16)*(s32 *)(pBone + 8);
+    *(u16 *)(pOut + 4) = *(u16 *)(pBone + 10);
 }

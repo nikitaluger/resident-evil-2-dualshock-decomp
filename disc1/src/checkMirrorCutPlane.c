@@ -1,23 +1,29 @@
 extern s16 gMirrorPlanePos;
-extern s16 D_800CFB80;
-extern s16 D_800CFB82;
+extern s16 gMirrorClipMax;
+extern s16 gMirrorClipMin;
 
-u32 checkMirrorCutPlane(s8 *pV0, u8 flg, s8 *pos) {
-    u32 ck;
-    u32 ret;
-    s32 D5;
-    s32 Dp;
-    s32 Dv;
+/**
+ * Tests whether the segment between the entity point and pPos crosses the mirror plane within the
+ * mirror's extent: computes both endpoints' distances to the plane, rejects pairs on the same side,
+ * interpolates the crossing coordinate, and returns whether it falls inside [gMirrorClipMin,
+ * gMirrorClipMax). cutIndex selects the 8-byte entry being tested.
+ */
+u32 checkMirrorCutPlane(s8 *pEntity, u8 cutIndex, s8 *pPos) {
+    u32 cutOfs;
+    u32 inRange;
+    s32 crossPos;
+    s32 distB;
+    s32 distA;
 
-    ck = (flg << 3) & 0x3F8;
-    Dp = *(s32 *)(pos - ck + 8) - gMirrorPlanePos;
-    Dv = *(s32 *)(pV0 - ck + 12) - gMirrorPlanePos;
-    if ((Dp ^ Dv) < 0) {
-        ret = 0;
+    cutOfs = (cutIndex << 3) & 0x3F8;
+    distB = *(s32 *)(pPos - cutOfs + 8) - gMirrorPlanePos;
+    distA = *(s32 *)(pEntity - cutOfs + 12) - gMirrorPlanePos;
+    if ((distB ^ distA) < 0) {
+        inRange = 0;
     } else {
-        D5 = (*(s32 *)((s8 *)ck + (s32)pos) - *(s32 *)((s8 *)ck + (s32)pV0 + 4)) * Dv / (Dp + Dv);
-        D5 += *(s32 *)((s8 *)ck + (s32)pV0 + 4);
-        ret = (u32)(D5 - D_800CFB82) < (u32)(D_800CFB80 - D_800CFB82);
+        crossPos = (*(s32 *)((s8 *)cutOfs + (s32)pPos) - *(s32 *)((s8 *)cutOfs + (s32)pEntity + 4)) * distA / (distB + distA);
+        crossPos += *(s32 *)((s8 *)cutOfs + (s32)pEntity + 4);
+        inRange = (u32)(crossPos - gMirrorClipMin) < (u32)(gMirrorClipMax - gMirrorClipMin);
     }
-    return ret;
+    return inRange;
 }

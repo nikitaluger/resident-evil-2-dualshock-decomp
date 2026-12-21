@@ -1,16 +1,21 @@
 s32 readSeqDeltaTime(s32, s16);
 void resetSvDamper(void);
-void func_80081F0C(void);
-extern s32 gSeqChannels[];
+void setSvDamper(void);
+extern s32 gSeqChannelTable[];
 
-void seqHandleDamper(s16 arg0, s16 arg1, s32 arg2) {
-    s32 temp_s0;
+/**
+ * MIDI damper (sustain) controller handler for one sequence channel. A
+ * controller value below 0x40 releases the damper, 0x40 or above holds it, and
+ * the channel's next delta time is latched afterwards.
+ */
+void seqHandleDamper(s16 seqNo, s16 channelNo, s32 value) {
+    SeqChannel *pChannel;
 
-    temp_s0 = gSeqChannels[arg0] + arg1 * 0xB0;
-    if (((u32)arg2 & 0xFF) < 0x40) {
+    pChannel = (SeqChannel *)gSeqChannelTable[seqNo] + channelNo;
+    if (((u32)value & 0xFF) < 0x40) {
         resetSvDamper();
     } else {
-        func_80081F0C();
+        setSvDamper();
     }
-    *(s32 *)(temp_s0 + 0x90) = readSeqDeltaTime(arg0, arg1);
+    pChannel->deltaTime = readSeqDeltaTime(seqNo, channelNo);
 }

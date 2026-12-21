@@ -17,14 +17,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800CE2DC;
+extern void *gRoomWork;
 
 s32 func_80056534(void *arg0) {
     void *temp_a1;
     void *temp_a2;
 
     temp_a2 = M2C_FIELD(arg0, M2C_UNK **, 0x1C);
-    temp_a1 = M2C_FIELD(D_800CE2DC, s32 *, 0x20) + ((M2C_FIELD(temp_a2, u8 *, 1) + 1) * 0x10);
+    temp_a1 = M2C_FIELD(gRoomWork, s32 *, 0x20) + ((M2C_FIELD(temp_a2, u8 *, 1) + 1) * 0x10);
     M2C_FIELD(temp_a1, u16 *, 8) = (u16) ((M2C_FIELD(temp_a1, u16 *, 8) & 0x7F) | (M2C_FIELD(temp_a2, u16 *, 2) & 0xFF80));
     M2C_FIELD(arg0, M2C_UNK **, 0x1C) = (void *) (temp_a2 + 4);
     return 1;

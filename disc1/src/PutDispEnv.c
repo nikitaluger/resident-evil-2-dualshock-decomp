@@ -12,12 +12,12 @@ extern GpuVtable *pGpuJumpTable;
 #define gpu pGpuJumpTable
 extern s32 (*gGpuPrintf)();
 extern char D_8001265C[];
-extern s32 func_80086B7C(void);
-extern u_long func_80091A64(DISPENV*);
-extern void func_80098874(void*, void*, int);
+extern s32 getVideoMode(void);
+extern u_long gpuGetDispX(DISPENV*);
+extern void biosA0Memcpy(void*, void*, int);
 #define GPU_printf gGpuPrintf
-#define GetVideoMode func_80086B7C
-#define get_dx func_80091A64
+#define GetVideoMode getVideoMode
+#define get_dx gpuGetDispX
 #define MODE_PAL 1
 #define CLAMP(value, low, high) value < low ? low : (value > high ? high : value)
 #define RECT_EQ(r1, r2) (((volatile RECT*)r1)->x == r2.x && ((volatile RECT*)r1)->y == r2.y && ((volatile RECT*)r1)->w == r2.w && ((volatile RECT*)r1)->h == r2.h)
@@ -85,6 +85,6 @@ DISPENV* PutDispEnv(DISPENV* env) {
         }
         gpu->ctl(mode);
     }
-    func_80098874((void*)&info.disp, (void*)env, sizeof(DISPENV));
+    biosA0Memcpy((void*)&info.disp, (void*)env, sizeof(DISPENV));
     return env;
 }

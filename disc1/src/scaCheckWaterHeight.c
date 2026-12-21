@@ -1,11 +1,11 @@
 extern s32 Hit_ck_point4(s32 *, void *);
-extern s32 Hit_ck_box(s32 *, void *);
+extern s32 isPointInBoxXZ(s32 *, void *);
 extern u8 nSceAot[];
 
 /**
  * Returns the water height at a point, or 0 when there is none. It walks the SCA entries, keeps only
  * water entries, and tests the point against either the four-corner quad (Hit_ck_point4) or the
- * bounding box (Hit_ck_box); a hit returns the entry's height.
+ * bounding box (isPointInBoxXZ); a hit returns the entry's height.
  */
 s16 scaCheckWaterHeight(s32 arg0, s32 arg1) {
     s32 point[4];
@@ -45,7 +45,7 @@ s16 scaCheckWaterHeight(s32 arg0, s32 arg1) {
                     return *(s16 *) (aot + 0x14);
                 }
             } else {
-                if (Hit_ck_box(point, aot + 4) != 0) {
+                if (isPointInBoxXZ(point, aot + 4) != 0) {
                     return *(s16 *) (aot + 0xC);
                 }
             }

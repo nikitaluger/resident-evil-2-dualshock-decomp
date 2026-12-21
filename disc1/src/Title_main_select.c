@@ -1,15 +1,15 @@
 void CdRead(s32 arg0, void *arg1, s32 arg2, void *arg3);
 void setFadeMode(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_8002C2B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 func_8002C350(s32 arg0);
+void setFadeEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 isFadeDone(s32 arg0);
 void TaskSleep(s32 arg0);
 void stageSoundEffect(s32 arg0, s32 arg1);
-void func_80192410(void);
+void drawTitleMenu(void);
 void updateTitleMainMenu(void);
 void updateTitleSelect(void);
 void updateTitleGameModeSelect(void);
 void updateTitleSoundMenu(void);
-void func_801952D8(void);
+void submitTitlePrims(void);
 void updateTitleBackground(void);
 extern u16 gKeyPressed;
 extern s32 gSystemFlg[];
@@ -39,8 +39,8 @@ void Title_main_select(void) {
     pFadeLevel = gTitleKido;
     *pFadeLevel += gTitleAdd;
     setFadeMode(0x200, 0, 7, 1);
-    func_8002C2B0(0, *(s16 *)pFadeLevel, 0, 0);
-    if (func_8002C350(0) != 0) {
+    setFadeEntry(0, *(s16 *)pFadeLevel, 0, 0);
+    if (isFadeDone(0) != 0) {
         gTitleAdd = 0;
         fadeValue = -1;
         *pFadeLevel = fadeValue;
@@ -52,9 +52,9 @@ void Title_main_select(void) {
             gTitleAdd = fadeValue;
             *pFadeLevel = 0;
         } else {
-            if (func_8002C350(0) != 0) {
+            if (isFadeDone(0) != 0) {
                 setFadeMode(0x200, 0, 7, 1);
-                func_8002C2B0(0, 0x7FFF, 0, 0);
+                setFadeEntry(0, 0x7FFF, 0, 0);
                 pSystemFlg = gSystemFlg;
                 *pSystemFlg |= 0x2000;
                 CdRead(D_800CFB87 + 0x1D7, D_800DF390, 0, jtbl_8019005C);
@@ -97,36 +97,36 @@ void Title_main_select(void) {
             if (gTitleSubRoutine0 != 5) {
                 stageSoundEffect(0x4000000, 0);
                 setFadeMode(0x100, -0x800, 7, 1);
-                while (func_8002C350(0) == 0) {
-                    func_80192410();
+                while (isFadeDone(0) == 0) {
+                    drawTitleMenu();
                     updateTitleBackground();
                     TaskSleep(1);
                 }
                 setFadeMode(0x200, 0x80, 7, 1);
-                func_8002C2B0(0, 0x200, 0x101010, 0);
-                while (func_8002C350(0) == 0) {
-                    func_80192410();
+                setFadeEntry(0, 0x200, 0x101010, 0);
+                while (isFadeDone(0) == 0) {
+                    drawTitleMenu();
                     updateTitleBackground();
                     TaskSleep(1);
                 }
             } else {
                 stageSoundEffect(0x4060000, 0);
                 setFadeMode(0x200, 0x1800, 7, 1);
-                func_8002C2B0(0, 0x200, 0x101010, 0);
+                setFadeEntry(0, 0x200, 0x101010, 0);
                 while (1) {
-                    if (func_8002C350(0) != 0) {
+                    if (isFadeDone(0) != 0) {
                         break;
                     }
                     updateTitleBackground();
-                    func_80192410();
+                    drawTitleMenu();
                     TaskSleep(1);
                 }
             }
             setFadeMode(0x200, 0, 7, 1);
-            func_8002C2B0(0, 0x7FFF, 0xFFFFFF, 0);
+            setFadeEntry(0, 0x7FFF, 0xFFFFFF, 0);
             TaskSleep(1);
             break;
         }
     }
-    func_801952D8();
+    submitTitlePrims();
 }

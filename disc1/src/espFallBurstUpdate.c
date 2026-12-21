@@ -30,7 +30,7 @@ extern ESP_WORK *gEspCurrent;
 extern u32 gIdentityMatrix[];
 
 s32 Rnd(void);
-void espSpawn(u32 code, s16 dir, u32 *pMtx, void *pPos);
+void spawnEspEffect(u32 code, s16 dir, u32 *pMtx, void *pPos);
 s32 checkEnemyAttackHit(void *pPos, s32 a, s32 h);
 void padVibFadeSet(s32 a, s32 b, s32 c, s32 d);
 s32 scaCheckFloor(VECTOR *v, s32 a, s32 b, s32 c);
@@ -85,13 +85,13 @@ void espFallBurstUpdate(void) {
         code_a = 0x1A000000 | (u32)(gEspCurrent->Mag + (rnd_a % 8) * 0x80);
         rnd_b = Rnd();
         dir_a = (rnd_b % 10) * 12 - 624;
-        espSpawn(code_a, (s16)(gEspCurrent->DirY - dir_a), gIdentityMatrix, &gEspCurrent->Pos_x);
+        spawnEspEffect(code_a, (s16)(gEspCurrent->DirY - dir_a), gIdentityMatrix, &gEspCurrent->Pos_x);
 
         rnd_c = Rnd();
         code_b = 0x1A000000 | (u32)(gEspCurrent->Mag + (rnd_c % 8) * 0x80);
         rnd_d = Rnd();
         dir_b = (rnd_d % 10) * 12 + 0xD90;
-        espSpawn(code_b, (s16)(gEspCurrent->DirY + dir_b), gIdentityMatrix, &gEspCurrent->Pos_x);
+        spawnEspEffect(code_b, (s16)(gEspCurrent->DirY + dir_b), gIdentityMatrix, &gEspCurrent->Pos_x);
     } else {
         gEspCurrent->Transy = (u16)(gEspCurrent->Transy + 0x78);
         ground = scaCheckWaterHeight(gEspCurrent->Pos_x, gEspCurrent->Pos_z);

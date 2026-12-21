@@ -1,12 +1,12 @@
 extern s32 gColorMatrix[];
-extern s32 D_800CE338;
+extern s32 gDoorWorkBase;
 void *RotMatrix(void *arg0, void *arg1);
 void CompM(void *arg0, void *arg1, void *arg2);
 void *ScaleMatrix(void *arg0, void *arg1);
 void Gte_light(void *arg0);
 void SetColorMatrix(void *arg0);
 u32 Hit_ck_point4(void *arg0, void *arg1);
-void func_80027434(void *arg0, void *arg1, s32 arg2, void *arg3);
+void updatePartsTransform(void *arg0, void *arg1, s32 arg2, void *arg3);
 void transformEnemyPartMatrix(void *arg0, void *arg1, s32 arg2, void *arg3);
 
 typedef struct {
@@ -56,10 +56,10 @@ void setupEntityPartsMatrices(void *arg0, void *arg1, u32 arg2, void *arg3) {
     Gte_light((u8 *) arg1 + 0x5C);
     SetColorMatrix(gColorMatrix);
     partCount = *(u8 *) ((u8 *) arg0 + 0x107);
-    if (Hit_ck_point4(arg3, *(void **) &D_800CE338) != 0 && (arg2 & 0x80000) == 0) {
+    if (Hit_ck_point4(arg3, *(void **) &gDoorWorkBase) != 0 && (arg2 & 0x80000) == 0) {
         do {
             if (*(s32 *) arg1 & 1) {
-                func_80027434(arg0, arg1, *(s32 *) arg1, (u8 *) arg1 + 0x48);
+                updatePartsTransform(arg0, arg1, *(s32 *) arg1, (u8 *) arg1 + 0x48);
             }
             arg1 += 0xAC;
         } while (--partCount != 0);
@@ -68,7 +68,7 @@ void setupEntityPartsMatrices(void *arg0, void *arg1, u32 arg2, void *arg3) {
         do {
             if (*(s32 *) arg1 & 0x9000) {
                 if (*(s32 *) arg1 & 1) {
-                    func_80027434(arg0, arg1, *(s32 *) arg1, partData);
+                    updatePartsTransform(arg0, arg1, *(s32 *) arg1, partData);
                 }
             } else if (*(s32 *) arg1 & 1) {
                 transformEnemyPartMatrix(arg0, arg1, *(s32 *) arg1, partData);

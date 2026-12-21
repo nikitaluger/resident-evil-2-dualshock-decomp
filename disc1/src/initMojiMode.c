@@ -1,32 +1,36 @@
 void addPrimToList(void *arg0, void *arg1);
 extern u8 gCbufId[];
-extern char gMojiDisp[];
-extern void *D_800E8430[];
-extern void *D_800E8434;
+extern char gMojiDispPtr[];
+extern void *gMojiSprt[];
+extern void *gMojiSprt8;
 
+/**
+ * Links the moji text-display DR_MODE primitives into the current ordering table for the active draw
+ * buffer, then updates the active SPRT buffer pointers for 16-pixel and 8-pixel glyph primitives.
+ */
 void initMojiMode(void) {
     u32 i;
-    s8 *pDr_mode;
-    s8 *pOt;
-    void **pp;
-    u8 *b0;
-    u8 id;
-    int temp;
+    s8 *drMode;
+    s8 *ot;
+    void **sprtPtr;
+    u8 *sprtBase;
+    u8 cbufId;
+    int offset;
 
     i = 8;
-    pDr_mode = (s8 *)gMojiDisp + gCbufId[0] * 0xC0;
-    pOt = (s8 *)(gCbufId - 0x23F8) + gCbufId[0] * 0x20;
+    drMode = (s8 *)gMojiDispPtr + gCbufId[0] * 0xC0;
+    ot = (s8 *)(gCbufId - 0x23F8) + gCbufId[0] * 0x20;
     do {
-        addPrimToList(pOt, pDr_mode);
-        addPrimToList(pOt, pDr_mode + 0xC);
-        pDr_mode += 0x18;
+        addPrimToList(ot, drMode);
+        addPrimToList(ot, drMode + 0xC);
+        drMode += 0x18;
         i--;
-        pOt += 4;
+        ot += 4;
     } while (i != 0);
-    pp = D_800E8430;
-    id = gCbufId[0];
-    temp = id * 0x1400;
-    b0 = (u8 *)pp - 0x5800;
-    pp[0] = (void *)(b0 + temp);
-    D_800E8434 = (void *)((u8 *)D_800E8430 - 0x3000 + id * 0x1800);
+    sprtPtr = gMojiSprt;
+    cbufId = gCbufId[0];
+    offset = cbufId * 0x1400;
+    sprtBase = (u8 *)sprtPtr - 0x5800;
+    sprtPtr[0] = (void *)(sprtBase + offset);
+    gMojiSprt8 = (void *)((u8 *)gMojiSprt - 0x3000 + cbufId * 0x1800);
 }

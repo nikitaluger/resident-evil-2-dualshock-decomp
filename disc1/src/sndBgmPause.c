@@ -1,6 +1,6 @@
 s32 SsIsEos(s16 seq, s16 ch);
-void SsSeqPauseWrapper(s16 seq);
-void SsSeqReplayWrapper(s16 seq);
+void seqPauseChannel(s16 seq);
+void seqReplayChannel(s16 seq);
 void SsSeqSetVol(s16 seq, s16 volL, s16 volR);
 extern u8 gBgmChannel[];
 extern u8 gBgmChannelVolume[];
@@ -36,12 +36,12 @@ void sndBgmPause(s32 resume) {
             if (*(u8 *)pState == pausedState) {
                 volume = (s16)((*(u16 *)(gBgmChannelVolume + volOffset) * gVolumeBgm) / 100);
                 SsSeqSetVol((s16) *(s8 *)pChannel, volume, volume);
-                SsSeqReplayWrapper((s16) *(s8 *)pChannel);
+                seqReplayChannel((s16) *(s8 *)pChannel);
                 *(u8 *)pState = (u8)playingState;
             }
         } else if ((*(u8 *)pState == playingState) && ((SsIsEos((s16) *(s8 *)pChannel, 0) << 0x10) != 0)) {
             SsSeqSetVol((s16) *(s8 *)pChannel, 0, 0);
-            SsSeqPauseWrapper((s16) *(s8 *)pChannel);
+            seqPauseChannel((s16) *(s8 *)pChannel);
             *(u8 *)pState = (u8)pausedState;
         }
     } while (pState != (char *)gBgmChannel);

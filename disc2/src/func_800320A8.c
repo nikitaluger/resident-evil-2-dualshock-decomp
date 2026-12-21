@@ -19,18 +19,18 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_8009570C(s32);                         /* extern */
 M2C_UNK func_8009571C(M2C_UNK);                     /* extern */
-M2C_UNK func_8009575C();                            /* extern */
-M2C_UNK func_8009576C();                            /* extern */
-extern void *D_800D77DC;
+M2C_UNK EnterCriticalSection();                            /* extern */
+M2C_UNK ExitCriticalSection();                            /* extern */
+extern void *gCurrentTask;
 
 void func_800320A8(s32 arg0) {
     void *temp_s0;
 
-    temp_s0 = D_800D77DC;
+    temp_s0 = gCurrentTask;
     M2C_FIELD(temp_s0, s16 *, 0) = 2;
     M2C_FIELD(temp_s0, s32 *, 4) = arg0;
-    func_8009575C();
+    EnterCriticalSection();
     func_8009570C(M2C_FIELD(temp_s0, s32 *, 8));
-    func_8009576C();
+    ExitCriticalSection();
     func_8009571C(0xFF000000);
 }

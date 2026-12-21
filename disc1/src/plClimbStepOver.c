@@ -48,7 +48,7 @@ void Pl_water(void *arg0);
 s32 playFootstepSE(s32 arg0, s32 arg1, void *arg2);
 
 extern PLAYER_WORK gPlayerWork;
-extern s32 gStatusFlags[];
+extern s32 gGameStatusFlags[];
 
 /**
  * Player ledge-vault movement state machine: aligns facing, advances the climb-over animation, moves
@@ -69,7 +69,7 @@ void plClimbStepOver(PLAYER_WORK *pEm) {
         pEm->motion.bytes[1] = 0;
         pEm->motion.word = 0x70000;
         pEm->spd_x = 0x32;
-        gStatusFlags[0] |= 0x40;
+        gGameStatusFlags[0] |= 0x40;
         pEm->Be_flg |= 4;
     case 1:
         updateMotionSequence((unsigned char *)pEm, pEm->motionTbl0, pEm->motionTbl1, 0x200);
@@ -151,7 +151,7 @@ void plClimbStepOver(PLAYER_WORK *pEm) {
         pEm->routine1 = 0;
         pEm->type = 0;
         pEm->routine3 = 0;
-        gStatusFlags[0] &= ~0x40;
+        gGameStatusFlags[0] &= ~0x40;
         return;
     default:
         break;

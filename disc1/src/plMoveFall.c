@@ -21,7 +21,7 @@ s32 Rnd();
 s32 espCall();
 s32 updateMotionSequence();
 s32 playFootstepSE();
-extern s32 gStatusFlags[];
+extern s32 gGameStatusFlags[];
 typedef struct { s8 a; s8 b; s8 c; } Rot3;
 typedef struct { u8 pad[0x1E]; u16 f; } SCf;
 
@@ -51,11 +51,11 @@ void plMoveFall(void *player) {
     } else {
         M2C_FIELD(player, s32 *, 0x14C) = (s32) ((u8) ((s8 *)&fallTimers)[M2C_FIELD(player, s8 *, 0x151)] + 0x70000);
         M2C_FIELD(player, u8 *, 6) = 1U;
-        statusFlags = gStatusFlags[0];
+        statusFlags = gGameStatusFlags[0];
         statusFlags &= ~0x80;
-        playerFlg = ((SCf *)gStatusFlags)->f;
+        playerFlg = ((SCf *)gGameStatusFlags)->f;
         statusFlags &= ~0x40;
-        gStatusFlags[0] = statusFlags;
+        gGameStatusFlags[0] = statusFlags;
         Room_player_flg[0] = playerFlg | 4;
 block_4:
         updateMotionVelocity(player, M2C_FIELD(player, s32 *, 0x180), M2C_FIELD(player, s32 *, 0x184), 0);

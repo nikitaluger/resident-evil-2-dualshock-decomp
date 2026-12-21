@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK D_80011FBC;
-extern M2C_UNK D_800ACDD0;
+extern M2C_UNK gCdCommandNames;
 
 M2C_UNK *func_80086D3C(s32 arg0) {
     u32 temp_a0;
@@ -27,5 +27,5 @@ M2C_UNK *func_80086D3C(s32 arg0) {
     if (temp_a0 >= 0x1CU) {
         return &D_80011FBC;
     }
-    return *(&D_800ACDD0 + temp_a0);
+    return *(&gCdCommandNames + temp_a0);
 }

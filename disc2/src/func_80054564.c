@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005460C(u32, s16 *, s32);
-extern s16 D_800D47A4[];
+s32 execArithOp(u32, s16 *, s32);
+extern s16 gSceWorkVar[];
 
 s32 func_80054564(void *pSce) {
     s32 Imm;
@@ -28,6 +28,6 @@ s32 func_80054564(void *pSce) {
     Cmd_word = M2C_FIELD(pData, u16 *, 2);
     Imm = M2C_FIELD(pData, s16 *, 4);
     M2C_FIELD(pSce, u8 **, 0x1C) = pData + 6;
-    func_8005460C(Cmd_word & 0xFF, &D_800D47A4[Cmd_word >> 8], Imm);
+    execArithOp(Cmd_word & 0xFF, &gSceWorkVar[Cmd_word >> 8], Imm);
     return 1;
 }

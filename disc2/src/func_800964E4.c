@@ -17,15 +17,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8009575C();                            /* extern */
-M2C_UNK func_8009576C();                            /* extern */
-M2C_UNK func_8009580C(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK EnterCriticalSection();                            /* extern */
+M2C_UNK ExitCriticalSection();                            /* extern */
+M2C_UNK syscallC0(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_80096CDC(M2C_UNK, M2C_UNK *);          /* extern */
 extern M2C_UNK D_800C4060;
 
 void func_800964E4(void) {
-    func_8009575C();
-    func_8009580C(3, 1);
+    EnterCriticalSection();
+    syscallC0(3, 1);
     func_80096CDC(2, &D_800C4060);
-    func_8009576C();
+    ExitCriticalSection();
 }

@@ -4,7 +4,7 @@ typedef struct {
     unsigned char *Data;
 } SCE_TASK;
 
-extern unsigned short D_800D47A4[];
+extern unsigned short gSceWorkVar[];
 
 int func_8005428C(SCE_TASK *pSce) {
     unsigned int Dst_ofs;
@@ -19,9 +19,9 @@ int func_8005428C(SCE_TASK *pSce) {
     pData += 4;
     pSce->Data = pData;
     if (D2 != 0) {
-        *(short *) (pData + Dst_ofs) = D_800D47A4[D0];
+        *(short *) (pData + Dst_ofs) = gSceWorkVar[D0];
     } else {
-        pData[Dst_ofs] = (unsigned char) D_800D47A4[D0];
+        pData[Dst_ofs] = (unsigned char) gSceWorkVar[D0];
     }
     return 1;
 }

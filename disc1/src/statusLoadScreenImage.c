@@ -18,19 +18,19 @@ extern f32 m2c_fbits;
 
 M2C_UNK DrawSync(M2C_UNK);                     /* extern */
 M2C_UNK LoadImage(s16 *, M2C_UNK);              /* extern */
-M2C_UNK func_800906C8(s16 *, M2C_UNK);              /* extern */
+M2C_UNK storeImageRect(s16 *, M2C_UNK);              /* extern */
 
-void statusLoadScreenImage(s32 arg0) {
-    s16 sp10[4];
+/* Copies a fixed rect {0x1C0,0x100,0x40,0x100}, then loads or clears the status screen image at 0x801B5000 depending on isLoad, and waits for the GPU to finish. */ void statusLoadScreenImage(s32 isLoad) {
+    s16 rect[4];
 
-    sp10[0] = 0x1C0;
-    sp10[1] = 0x100;
-    sp10[2] = 0x40;
-    sp10[3] = 0x100;
-    if (arg0 != 0) {
-        LoadImage(sp10, 0x801B5000);
+    rect[0] = 0x1C0;
+    rect[1] = 0x100;
+    rect[2] = 0x40;
+    rect[3] = 0x100;
+    if (isLoad != 0) {
+        LoadImage(rect, 0x801B5000);
     } else {
-        func_800906C8(sp10, 0x801B5000);
+        storeImageRect(rect, 0x801B5000);
     }
     DrawSync(0);
 }

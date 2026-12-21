@@ -18,17 +18,17 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK D_8001254C;
-extern M2C_UNK (*D_800B26B8)(M2C_UNK *, s32);
-extern u8 D_800B26BE;
-extern s32 D_800B26C8;
+extern M2C_UNK (*g_printf)(M2C_UNK *, s32);
+extern u8 gDebugLevel;
+extern s32 pendingCallback;
 
 s32 func_80090260(s32 arg0) {
     s32 temp_v0;
 
-    if ((u8) D_800B26BE >= 2U) {
-        D_800B26B8(&D_8001254C, arg0);
+    if ((u8) gDebugLevel >= 2U) {
+        g_printf(&D_8001254C, arg0);
     }
-    temp_v0 = D_800B26C8;
-    D_800B26C8 = arg0;
+    temp_v0 = pendingCallback;
+    pendingCallback = arg0;
     return temp_v0;
 }

@@ -117,14 +117,14 @@ typedef struct VagAtr
     short reserved[4];
 } VagAtr;
 
-extern long gSndEvFlag;
+extern long gSoundEventFlag;
 extern struct ProgAtr *gSvProgAtr;
 extern struct VagAtr *gSvVagAtr;
 extern unsigned char gSvMaxVoice;
 extern struct struct_svm gSvCurrent;
 extern struct SpuVoice gSpuVoices[];
 
-#define _snd_ev_flag gSndEvFlag
+#define _snd_ev_flag gSoundEventFlag
 #define _svm_pg gSvProgAtr
 #define _svm_tn gSvVagAtr
 #define _svm_cur gSvCurrent

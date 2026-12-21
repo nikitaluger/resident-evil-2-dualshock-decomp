@@ -1,4 +1,4 @@
-extern s32 *gSeqChannels[];
+extern s32 *gSeqChannelTable[];
 extern s32 gSeqTempo;
 s32 readSeqDeltaTime(s32 arg0, s16 arg1);
 
@@ -25,7 +25,7 @@ void seqHandleTempo(s16 chanId, s16 track) {
     u8 tempoLo;
 
     chanOfs = chanId << 0x10;
-    chanTable = gSeqChannels;
+    chanTable = gSeqChannelTable;
     chan = (void *)((u32)*(s32 *)((chanOfs >> 0xE) + (s32)chanTable) + track * 0xB0);
     stream = *(u8 **)chan;
     *(u8 **)chan = stream + 1;

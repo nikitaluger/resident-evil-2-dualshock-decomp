@@ -1,5 +1,5 @@
 void spuSetInTransfer(s32 arg0);
-void func_800826BC(s32 arg0, s32 *arg1);
+void SpuInitMalloc(s32 arg0, s32 *arg1);
 void svmSetVoiceKeyOff(s32 arg0);
 void updateSpuVoices(void);
 
@@ -68,19 +68,19 @@ extern s16 gSvKeyOnMask1;
 extern s16 D_800C4412;
 extern s16 D_800C4414;
 extern S_G8239C gSpuVoices[24];
-extern s32 D_800D4C50;
-extern s32 D_800D4C54;
-extern s16 D_800D4C58;
-extern s16 D_800D4C5A;
+extern s32 gReverbAttrMask;
+extern s32 gSpuReverbMode;
+extern s16 gReverbDepthLeft;
+extern s16 gReverbDepthRight;
 extern u8 gSvSregDirty[0x18];
-extern s16 gSvDamper;
-extern s16 gSvStereoMono;
+extern s16 svDamper;
+extern s16 svStereoMono;
 extern s16 D_800D7664;
-extern s16 gSvCurVoice;
+extern s16 gCurrentSvmVoice;
 extern u8 gSvVabUsed[0x10];
 extern s16 gSregBuffer[0xC0];
 extern s8 D_800DFADE;
-extern s16 D_800EADE8;
+extern s16 gSvVabCount;
 extern s16 gSvKeyOffMask0;
 
 /**
@@ -93,15 +93,15 @@ void initSpuVoices(u8 arg0) {
     u32 numVoices;
 
     spuSetInTransfer(0);
-    gSvDamper = 0;
-    func_800826BC(0x20, &D_800C3C38);
+    svDamper = 0;
+    SpuInitMalloc(0x20, &D_800C3C38);
     for (i = 0; i < 0xC0; i++) {
         gSregBuffer[i] = 0;
     }
     for (i = 0; i < 0x18; i++) {
         gSvSregDirty[i] = 0;
     }
-    D_800EADE8 = 0;
+    gSvVabCount = 0;
     for (i = 0; i < 0x10; i++) {
         gSvVabUsed[i] = 0;
     }
@@ -145,22 +145,22 @@ void initSpuVoices(u8 arg0) {
             gSpuVoices[i].unk_26 = 0;
             voiceAttr.unk_00 = 1 << i;
             spuSetVoiceAttr(&voiceAttr, i);
-            gSvCurVoice = i;
+            gCurrentSvmVoice = i;
             svmSetVoiceKeyOff(1);
             i++;
         } while (i < gSvMaxVoice);
     }
-    D_800D4C58 = 0x3FFF;
-    D_800D4C5A = 0x3FFF;
+    gReverbDepthLeft = 0x3FFF;
+    gReverbDepthRight = 0x3FFF;
     gSvKeyOnMask0 = 0;
     gSvKeyOnMask1 = 0;
     gSvKeyOffMask0 = 0;
     D_800C4412 = 0;
     D_800C4414 = 0;
-    D_800D4C50 = 0;
-    D_800D4C54 = 0;
+    gReverbAttrMask = 0;
+    gSpuReverbMode = 0;
     D_800DFADE = 0;
-    gSvStereoMono = 0;
+    svStereoMono = 0;
     D_800D7664 = 0x80;
     updateSpuVoices();
 }

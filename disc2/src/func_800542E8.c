@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004A3EC();                            /* extern */
+M2C_UNK compactRoomHeap();                            /* extern */
 extern s8 D_800D8C87;
 
 s32 func_800542E8(void *arg0) {
-    func_8004A3EC();
+    compactRoomHeap();
     D_800D8C87 = 1;
     M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) + 1);
     return 1;

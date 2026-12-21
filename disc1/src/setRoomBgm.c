@@ -21,7 +21,7 @@ void SsSeqSetVol();
 s32 TaskSleep();
 s32 Snd_bgm_main_set();
 s32 Snd_bgm_sub_set();
-s32 SsSeqFadeOutWrapper();
+s32 fadeOutSeqChannelVol();
 extern char Stage_bgm_ofs[];
 extern s32 gSystemFlg[];
 extern s16 Save_stage_no;
@@ -38,7 +38,7 @@ extern s8 Seq2_ctrl;
 extern s8 Seq2_no;
 extern u8 Cur_bgm_no;
 extern u8 Cur_sub_bgm_no;
-extern u8 D_800DBB70;
+extern u8 gBgmFadeActive;
 extern void *pBgm;
 extern u8 gVolumeBgm;
 
@@ -67,10 +67,10 @@ void setRoomBgm(void) {
         pBgm = bgmEntry;
         mainId = M2C_FIELD(bgmEntry, u8 *, 0);
         subId = M2C_FIELD(bgmEntry, u8 *, 1);
-        if (D_800DBB70 != 0) {
+        if (gBgmFadeActive != 0) {
             do {
                 TaskSleep(1);
-            } while (D_800DBB70 != 0);
+            } while (gBgmFadeActive != 0);
         }
         if ((mainId & 0x3F) != (Cur_bgm_no & 0x3F)) {
             mainChanged = 1;
@@ -83,7 +83,7 @@ void setRoomBgm(void) {
             mainChanged = 0;
             if ((mainId >> 6) != 0) {
                 if ((gBgmChannel[0] != 0) && (gBgmChannel[0] != 0xFF)) {
-                    SsSeqFadeOutWrapper(gBgmSeqId, 0x7F, 0x5A);
+                    fadeOutSeqChannelVol(gBgmSeqId, 0x7F, 0x5A);
                     gBgmChannel[0] = 0xF;
                 }
             } else if (gBgmChannel[0] == 2) {
@@ -108,12 +108,12 @@ void setRoomBgm(void) {
         } else {
             if ((subId >> 6) & 1) {
                 if (Seq1_flg != 0) {
-                    SsSeqFadeOutWrapper(Seq1_no, 0x7F, 0x5A);
+                    fadeOutSeqChannelVol(Seq1_no, 0x7F, 0x5A);
                 }
             }
             subFadeFlag = subId >> 7;
             if ((subFadeFlag != 0) && (Seq2_flg != 0)) {
-                SsSeqFadeOutWrapper(Seq2_no, 0x7F, 0x5A);
+                fadeOutSeqChannelVol(Seq2_no, 0x7F, 0x5A);
             }
         }
         { typedef struct { s8 a; s8 b; } P2; *(P2 *)&Cur_bgm_no = *(P2 *)pBgm; }

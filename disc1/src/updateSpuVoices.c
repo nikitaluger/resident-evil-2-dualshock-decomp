@@ -92,11 +92,11 @@ extern void (*D_800DCBD8)(int);
 extern u8 gSvMaxVoice;
 #define _SsVmMaxVoice gSvMaxVoice
 
-void func_80082380(int, unsigned short*);
-void func_80081A00(int, int);
+void spuReadVoiceReg(int, unsigned short*);
+void spuUpdateNoiseVoiceBits(int, int);
 void spuSetVoiceAttr(SpuVoiceAttr*);
 void spuSetKey(int, unsigned long);
-void func_8008235C(int, unsigned long);
+void spuUpdateReverbVoiceBits(int, unsigned long);
 
 /**
  * Updates the SPU voices once per frame: records keyed-off voices in the envelope-history ring,
@@ -114,7 +114,7 @@ void updateSpuVoices(void)
     _svm_envx_hist[_svm_envx_ptr] = 0;
     for (i = 0; i < _SsVmMaxVoice; i++)
     {
-        func_80082380(i, &_svm_voice[i].unk6);
+        spuReadVoiceReg(i, &_svm_voice[i].unk6);
         if (_svm_voice[i].unk6 == 0)
         {
             _svm_envx_hist[_svm_envx_ptr] |= 1 << i;
@@ -133,7 +133,7 @@ void updateSpuVoices(void)
             {
                 if (_svm_voice[i].unk1b == 2)
                 {
-                    func_80081A00(0, 0xFFFFFF);
+                    spuUpdateNoiseVoiceBits(0, 0xFFFFFF);
                 }
                 _svm_voice[i].unk1b = 0;
             }
@@ -186,7 +186,7 @@ void updateSpuVoices(void)
     }
     spuSetKey(0, ((_svm_okof2 & 0xFF) << 16) | _svm_okof1);
     spuSetKey(1, ((_svm_okon2 & 0xFF) << 16) | _svm_okon1);
-    func_8008235C(8, ((_svm_orev2 & 0xFF) << 16) | _svm_orev1);
+    spuUpdateReverbVoiceBits(8, ((_svm_orev2 & 0xFF) << 16) | _svm_orev1);
     _svm_okof1 = 0;
     _svm_okof2 = 0;
     _svm_okon1 = 0;

@@ -17,15 +17,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_801936BC;
+extern M2C_UNK gDiedemoCamera;
 
 void func_801929C0(void) {
     u16 temp_v0;
 
-    temp_v0 = M2C_FIELD(M2C_FIELD(&D_801936BC, M2C_UNK **, 0x208), u16 *, 2) + 1;
-    M2C_FIELD(M2C_FIELD(&D_801936BC, M2C_UNK **, 0x208), u16 *, 2) = temp_v0;
+    temp_v0 = M2C_FIELD(M2C_FIELD(&gDiedemoCamera, M2C_UNK **, 0x208), u16 *, 2) + 1;
+    M2C_FIELD(M2C_FIELD(&gDiedemoCamera, M2C_UNK **, 0x208), u16 *, 2) = temp_v0;
     if ((s16) temp_v0 >= 0xB5) {
-        M2C_FIELD(M2C_FIELD(&D_801936BC, M2C_UNK **, 0x208), u16 *, 2) = 0U;
-        M2C_FIELD(M2C_FIELD(&D_801936BC, M2C_UNK **, 0x208), s16 *, 0) = 0;
+        M2C_FIELD(M2C_FIELD(&gDiedemoCamera, M2C_UNK **, 0x208), u16 *, 2) = 0U;
+        M2C_FIELD(M2C_FIELD(&gDiedemoCamera, M2C_UNK **, 0x208), s16 *, 0) = 0;
     }
 }

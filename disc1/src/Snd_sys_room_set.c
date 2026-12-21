@@ -42,7 +42,7 @@ extern SCHAR Vab_id[16];
 extern ULONG* pVh_tbl[8];
 extern INT Cd_watchdog_cnt;
 extern ULONG Snd_cd_on;
-extern ROOM_WORK* pRoom;
+extern ROOM_WORK* gCurrentRoom;
 extern UCHAR Reverb_flg;
 extern ULONG RoomVbSize;
 
@@ -51,7 +51,7 @@ extern ULONG RoomVbSize;
 #define pVh_tbl pVh_tbl
 #define Cd_watchdog_cnt Cd_watchdog_cnt
 #define Snd_cd_on Snd_cd_on
-#define G_pRoom pRoom
+#define G_pRoom gCurrentRoom
 #define Reverb_flg Reverb_flg
 #define RoomVbSize RoomVbSize
 
@@ -65,7 +65,7 @@ VOID TaskSleep(ULONG);
 VOID SpuSetTransferMode(INT);
 VOID SsVabClose(SHORT);
 VOID sndResetVoices(VOID);
-SHORT SsVabTransCompleted(SHORT);
+SHORT vabWaitTransferComplete(SHORT);
 SHORT SsVabOpenHeadSticky(UCHAR*, SHORT, INT);
 SHORT SsVabTransBody(UCHAR*, SHORT);
 VOID Snd_vab_close(INT, INT);
@@ -75,7 +75,7 @@ VOID Snd_cd_watchdog(VOID);
 #define SpuSetTransferMode SpuSetTransferMode
 #define SsVabClose SsVabClose
 #define Snd_key_off_all sndResetVoices
-#define SsVabTransCompleted SsVabTransCompleted
+#define vabWaitTransferComplete vabWaitTransferComplete
 #define SsVabOpenHeadSticky SsVabOpenHeadSticky
 #define SsVabTransBody SsVabTransBody
 #define Snd_vab_close Snd_vab_close
@@ -123,7 +123,7 @@ retry:
     do
     {
         Task_sleep(1);
-        status = SsVabTransCompleted(SS_IMEDIATE);
+        status = vabWaitTransferComplete(SS_IMEDIATE);
     } while (status == 0);
     status = SsVabOpenHeadSticky((UCHAR*)pVh_tbl[SE_BANK_ROOM], SE_BANK_ROOM, 0x14440);
     Vab_id[SE_BANK_ROOM] = (CHAR)status;
@@ -146,7 +146,7 @@ room_load_done:
         return;
     }
     Cd_watchdog_cnt = 0;
-    while (status = SsVabTransCompleted(SS_IMEDIATE), status == 0)
+    while (status = vabWaitTransferComplete(SS_IMEDIATE), status == 0)
     {
         Snd_cd_watchdog();
         Task_sleep(1);

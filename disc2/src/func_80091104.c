@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800B26B4;
+extern void *gGpuJumpTable;
 
 u32 func_80091104(void) {
-    return M2C_FIELD(D_800B26B4, u32 (**)(), 0x38)() >> 0x1F;
+    return M2C_FIELD(gGpuJumpTable, u32 (**)(), 0x38)() >> 0x1F;
 }

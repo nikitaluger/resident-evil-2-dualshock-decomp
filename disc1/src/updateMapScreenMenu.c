@@ -1,4 +1,4 @@
-s32 Check_event_flg(s32 arg0, u32 arg1);
+s32 isEventFlagSet(s32 arg0, u32 arg1);
 void stageSoundEffect(s32 arg0, s32 arg1);
 u32 CdRead(u32 arg0, u32 *arg1, u32 arg2, u8 *arg3);
 void LoadImage(s16 *arg0, s32 arg1);
@@ -12,8 +12,8 @@ extern u8 D_800D5C19;
 extern u8 gGame[];
 extern s32 gSystemFlg;
 extern s32 gKeyTrigger;
-extern u8 D_800A9AEC[];
-extern u8 gMapSprtTbl[];
+extern u8 gMapUpFloorTable[];
+extern u8 gMapDownFloorTable[];
 extern u8 D_800AAA3E[];
 extern u8 D_800A9414[];
 extern u8 D_800A9418[];
@@ -22,10 +22,10 @@ extern u8 D_800A941B[];
 extern u8 D_800D4908;
 extern u16 D_80098E00;
 extern u8 D_80098E02;
-extern s32 D_800D5308;
-extern s32 D_800D5314;
+extern s32 Cd_Fsize;
+extern s32 Cd_Fsector;
 extern s16 D_800D531C;
-extern u8 D_800D531E;
+extern u8 Cd_Fsum;
 extern u8 cdMsgMapFile[];
 
 /**
@@ -66,15 +66,15 @@ void updateMapScreenMenu(void) {
         pCF = &gSystemFlg;
         if ((*pCF < 0) && (*(pBF0 + 0x1A) >= 2)) {
             if (*(u16 *)(pCC + 0x211C) & 0x1000) {
-                temp_a1 = *(D_800A9AEC + *(pBF0 + 0x1A));
-                if ((temp_a1 >= 2) && (Check_event_flg((s32)((u8 *)pCF + 0x4D94), (u32)temp_a1) != 0)) {
-                    *(pBF0 + 0x1A) = *(D_800A9AEC + *(pBF0 + 0x1A));
+                temp_a1 = *(gMapUpFloorTable + *(pBF0 + 0x1A));
+                if ((temp_a1 >= 2) && (isEventFlagSet((s32)((u8 *)pCF + 0x4D94), (u32)temp_a1) != 0)) {
+                    *(pBF0 + 0x1A) = *(gMapUpFloorTable + *(pBF0 + 0x1A));
                 }
             }
             if (*(u16 *)(pCC + 0x211C) & 0x4000) {
-                temp_a1 = *(gMapSprtTbl + *(pBF0 + 0x1A));
-                if ((temp_a1 >= 2) && (Check_event_flg((s32)&D_800D4908, (u32)temp_a1) != 0)) {
-                    *(pBF0 + 0x1A) = *(gMapSprtTbl + *(pBF0 + 0x1A));
+                temp_a1 = *(gMapDownFloorTable + *(pBF0 + 0x1A));
+                if ((temp_a1 >= 2) && (isEventFlagSet((s32)&D_800D4908, (u32)temp_a1) != 0)) {
+                    *(pBF0 + 0x1A) = *(gMapDownFloorTable + *(pBF0 + 0x1A));
                 }
             }
             if (temp_s2 != *(pBF0 + 0x1A)) {
@@ -92,10 +92,10 @@ void updateMapScreenMenu(void) {
         temp_a2 = *(u16 *)(D_800AAA3E + (D_800D5C0A << 3)) * 8;
         temp_v1 = (D_80098E02 << 0x10) + D_80098E00;
         D_800D531C = 0xAB;
-        D_800D5314 = temp_v1;
-        D_800D5308 = *(s32 *)(D_800A9414 + temp_a2);
-        D_800D531E = *(D_800A941B + temp_a2);
-        D_800D5314 = temp_v1 + ((*(D_800A941A + temp_a2) << 0x10) + *(u16 *)(D_800A9418 + temp_a2));
+        Cd_Fsector = temp_v1;
+        Cd_Fsize = *(s32 *)(D_800A9414 + temp_a2);
+        Cd_Fsum = *(D_800A941B + temp_a2);
+        Cd_Fsector = temp_v1 + ((*(D_800A941A + temp_a2) << 0x10) + *(u16 *)(D_800A9418 + temp_a2));
         CdRead(0xAB, (u32 *)0x801A0000, 2, cdMsgMapFile);
         sp.f0 = 0x1C0;
         sp.f2 = 0x100;

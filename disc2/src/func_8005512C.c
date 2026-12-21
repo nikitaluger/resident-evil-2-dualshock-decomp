@@ -12,7 +12,7 @@ typedef struct {
     short W;
 } SCE_AOT;
 
-extern SCE_AOT *D_800CE510[];
+extern SCE_AOT *gSceAotTable[];
 
 int func_8005512C(SCE_TASK *pSce) {
     unsigned int D0;
@@ -23,7 +23,7 @@ int func_8005512C(SCE_TASK *pSce) {
     unsigned char *pData;
 
     pData = pSce->Data;
-    pAot = D_800CE510[(signed char) pData[1]];
+    pAot = gSceAotTable[(signed char) pData[1]];
     D0 = pAot->Type;
     pAot->Id = pData[2];
     pAot->Type = pData[3] | (D0 & 0x80);

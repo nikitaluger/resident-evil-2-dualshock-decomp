@@ -1,23 +1,28 @@
 /* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
-extern char D_800D4CA0[];
+extern char gSePriorityTable[];
 
-s32 sndSePriorityCheck(s32 arg0, s32 arg1) {
-    s32 var_v0;
-    u32 temp_v1;
-    u8 temp_a0;
+/**
+ * Decides whether a sound-effect request may play: looks up the current priority of that SE in
+ * gSePriorityTable and returns 1 when the requested priority ranks higher (lower number), or ties it
+ * with the extra bit set. Returns 0 otherwise.
+ */
+s32 sndSePriorityCheck(s32 seId, s32 priority) {
+    s32 result;
+    u32 newPriority;
+    u8 curPriority;
 
-    temp_a0 = *(D_800D4CA0 + ((arg0 & 0xFF) * 2));
-    temp_v1 = arg1 & 7;
-    if (temp_v1 < temp_a0) {
+    curPriority = *(gSePriorityTable + ((seId & 0xFF) * 2));
+    newPriority = priority & 7;
+    if (newPriority < curPriority) {
         return 1;
     }
-    var_v0 = 0;
-    if (temp_a0 == temp_v1) {
-        if (arg1 & 8) {
-            var_v0 = 1;
+    result = 0;
+    if (curPriority == newPriority) {
+        if (priority & 8) {
+            result = 1;
         }
     }
-    return var_v0;
+    return result;
 }
 
 

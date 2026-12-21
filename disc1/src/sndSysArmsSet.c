@@ -1,6 +1,6 @@
 void Snd_vab_close(s32, s32);
 s16 SsVabOpenHeadSticky(s32, s16, s32);
-s16 SsVabTransCompleted(s16);
+s16 vabWaitTransferComplete(s16);
 s32 CdRead(u16, s32, s32, void *);
 s32 Cd_read_s(u16, s32, s32, s8, void *);
 void Pl_set_packet(void);
@@ -62,7 +62,7 @@ retry:
     }
     do {
         TaskSleep(1);
-        vabId = SsVabTransCompleted(0);
+        vabId = vabWaitTransferComplete(0);
     } while (vabId == 0);
     vabId = SsVabOpenHeadSticky((s32) pVab_data, 1, 0xB7A0);
     D_800D4C49[0] = (s8) vabId;

@@ -269,10 +269,10 @@ extern VOID (*pl_mv05_t2_spr[])(ENEMY_WORK*);
 #define EspCall(id, move, clut, mag, dir_y, pmat, svec) Esp_call(ESP_BIT(id, ESP_TYPE(move, clut), mag), dir_y, pmat, svec)
 VOID SetMove_dummy(void);
 VOID checkHandAim(ENEMY_WORK* pEm, LONG Ck_pos_y, SHORT Type);
-VOID init_Weapon_at(ENEMY_WORK* pEm, ATTACK_WEAPON_TBL* At_tbl_top);
+VOID initWeaponAttr(ENEMY_WORK* pEm, ATTACK_WEAPON_TBL* At_tbl_top);
 ULONG Weapon_at_ck(ENEMY_WORK* pEm, ULONG W_no, ATTACK_WEAPON_TBL* At_tbl_top);
 VOID spawnGunFlashEffect(ENEMY_WORK* pEm, PARTS_W* pParts);
-VOID Pl_weapon_vib(ENEMY_WORK* pEm);
+VOID setPlayerWeaponVibration(ENEMY_WORK* pEm);
 ULONG updateMotionSequence(ENEMY_WORK* pEm, ULONG Kan, ULONG Seq, ULONG Late_flg);
 VOID updateMotionVelocity(ENEMY_WORK* pEm, ULONG Kan, ULONG Seq, ULONG R_flg);
 VOID Pl_water(ENEMY_WORK* pEm);
@@ -317,11 +317,11 @@ VOID updatePlayerAimFire(ENEMY_WORK *pEm, ULONG Kan, ULONG Seq, ULONG Key)
         {
             checkHandAim(pEm, pEm->pSin_parts_ptr[0xE].Workm.t[1], PlWeapon(pEm));
         }
-        init_Weapon_at(pEm, &Pl_weapon_tbl[PlWeapon(pEm)][gunJtgIndex[pEm->Be_flg >> EM_BE_AIM_SHIFT]]);
+        initWeaponAttr(pEm, &Pl_weapon_tbl[PlWeapon(pEm)][gunJtgIndex[pEm->Be_flg >> EM_BE_AIM_SHIFT]]);
         *(UINT*)&pEm->Spd_x = 0; // Spd_x and Spd_y
         pEm->Spd_z = 0;
         spawnGunFlashEffect(pEm, pEm->pSin_parts_ptr + 0xB);
-        Pl_weapon_vib(pEm);
+        setPlayerWeaponVibration(pEm);
     }
     if (PlWeapon(pEm) < ITEM_09 || PlWeapon(pEm) > ITEM_12)
     {

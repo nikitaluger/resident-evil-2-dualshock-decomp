@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80094C80();                            /* extern */
+M2C_UNK mdecOutSetup();                            /* extern */
 
 void func_80094A10(void) {
-    func_80094C80();
+    mdecOutSetup();
 }

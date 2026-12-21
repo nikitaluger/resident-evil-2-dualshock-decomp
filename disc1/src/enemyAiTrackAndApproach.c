@@ -3,10 +3,10 @@ s32 getTurnDirection(u8 *, s32, s32, s16);
 void turnAngleToward(u8 *, s16, s16);
 s32 Rnd(void);
 void playerClimbCheck(u8 *);
-s32 func_80015930(void *, void *);
+s32 isTargetInFrontCone(void *, void *);
 extern u8 *gNearEnemies;
 extern u16 gNearEnemyDist;
-extern u8 D_800A8904[];
+extern u8 enemyRoutineIndex[];
 extern void (*D_800A895C[])(u8 *, u16);
 extern u8 gPlayerWork[];
 
@@ -99,10 +99,10 @@ block_8:
 block_11:
         if (nearEnemy != NULL) {
             if (((A *)arg0)->m151 != 0) {
-                D_800A895C[D_800A8904[nearEnemy->f8]](arg0, ((A *)arg0)->m10E);
+                D_800A895C[enemyRoutineIndex[nearEnemy->f8]](arg0, ((A *)arg0)->m10E);
             }
             if ((distToPlayer < 0x7D0U) && (distToPlayer < ((A *)arg0)->m1F0)) {
-                D_800A895C[D_800A8904[nearEnemy->f8]](arg0, ((A *)arg0)->m10E);
+                D_800A895C[enemyRoutineIndex[nearEnemy->f8]](arg0, ((A *)arg0)->m10E);
             }
         }
         if ((u16)((A *)arg0)->m21E < 0x12CU) {
@@ -115,7 +115,7 @@ block_11:
         }
         if ((u16)((A *)arg0)->m21E < 0x7D0U) {
             if (gPlayerWork[5] == 2) {
-                if (func_80015930(arg0, gPlayerWork) == 0) {
+                if (isTargetInFrontCone(arg0, gPlayerWork) == 0) {
                     ((A *)arg0)->m4 = 0x301;
                     return;
                 }

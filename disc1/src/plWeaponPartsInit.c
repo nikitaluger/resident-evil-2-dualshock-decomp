@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #endif
 
 u32 updateMotionSequence(u8 *, u32, u32, u32); /* matched callee */
-s32 Check_event_flg(s32, u32); /* matched callee */
+s32 isEventFlagSet(s32, u32); /* matched callee */
 s32 initKageWork9(u8 *, s32, s32, s32, void *); /* extern */
-void func_800460AC(u8 *);                        /* extern */
+void plResetWeaponSinParts(u8 *);                        /* extern */
 extern u8 D_800CE61A;
 extern s32 D_800D4834;
 extern s32 Common_flg;
@@ -144,7 +144,7 @@ void plWeaponPartsInit(u8 *arg0) {
         ((EmWork *) arg0)->unk90 = 0x15E;
         ((EmWork *) arg0)->unk92 = 0x15E;
         pPartsE[15].Be_flg = 0;
-        if (Check_event_flg((s32) &D_800D4834, 0x50) != 0) {
+        if (isEventFlagSet((s32) &D_800D4834, 0x50) != 0) {
             pPartsE[15].Be_flg = 1;
         }
         half_x = 0x1A4;
@@ -180,7 +180,7 @@ void plWeaponPartsInit(u8 *arg0) {
         pPartsF[15].Free.h[0] = 0;
         pPartsF[15].Free.h[1] = 0;
         pPartsF[15].Be_flg |= 0x40;
-        if (Check_event_flg((s32) &Common_flg, 0xFF) != 0) {
+        if (isEventFlagSet((s32) &Common_flg, 0xFF) != 0) {
             pPartsF[15].Be_flg |= 1;
         }
         half_x = 0x172;
@@ -221,6 +221,6 @@ void plWeaponPartsInit(u8 *arg0) {
         initKageWork9((u8 *) &((EmWork *) arg0)->pKage_work, 0, half_x | (half_z << 0x10), 0, (void *) ((u8 *) ((EmWork *) arg0)->pSin_parts_ptr + 0x5C));
     }
     if ((((EmWork *) arg0)->Type & 0xFFF) == 0xC) {
-        func_800460AC(arg0);
+        plResetWeaponSinParts(arg0);
     }
 }

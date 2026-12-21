@@ -1,1 +1,6 @@
-void SetTransMatrix(s32 *arg0) { gte_SetTransMatrix_lib(arg0); }
+/**
+ * Loads the translation vector from a matrix into the GTE translation registers.
+ */
+void SetTransMatrix(s32 *m) {
+    gte_SetTransMatrix_lib(m);
+}

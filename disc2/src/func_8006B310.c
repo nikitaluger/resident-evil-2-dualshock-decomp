@@ -1,25 +1,25 @@
 /* identical to func_8006B358 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
-extern u8 D_800CC1A0[];
-extern u8 D_800D5BA8[];
+extern u8 gGpuWork[];
+extern u8 g_statusScreenWork[];
 extern u8 D_800D5BBE;
-extern s32 D_800CFB2C;
-extern u8 D_800E86F4;
+extern s32 gSysFlag;
+extern u8 gItemUseFlags;
 extern u8 D_800A9DD8[];
 extern u8 D_80011BA8[];
 
-void func_8005BA00(s32 arg0, s32 *arg1);
-u32 func_800695B0(void);
-void func_8007362C(u32 type);
-void func_800693D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-u32 func_80069668(u32 arg0);
-void func_80069D88(u32 base, u32 object);
-void func_80069E54(u32 set_no);
-void func_8006947C(u32 no, u32 id, u32 num, u32 size);
-void func_800694B8(u32 no, u32 num);
-void func_80069BB4(u32 set_no, u32 *data_addr);
-void func_8002FE54(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-u32 func_80012FB8(u32 arg0, u32 *arg1, u32 arg2, u8 *arg3);
-void func_8006A38C(u32 arg0);
+void soundEffect(s32 arg0, s32 *arg1);
+u32 checkItemMix(void);
+void drawItemListCursor(u32 type);
+void drawItemName(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+u32 findInventorySlot(u32 arg0);
+void moveItemIcon(u32 base, u32 object);
+void clearItemIcon(u32 set_no);
+void setInventoryItem(u32 no, u32 id, u32 num, u32 size);
+void setItemSlotCount(u32 no, u32 num);
+void loadStatusItemIcon(u32 set_no, u32 *data_addr);
+void startMessage(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+u32 cdReadSectors(u32 arg0, u32 *arg1, u32 arg2, u8 *arg3);
+void setItemMoveVector(u32 arg0);
 
 void func_8006B310(void) {
     u8 *pG;
@@ -29,8 +29,8 @@ void func_8006B310(void) {
     u32 total_num;
     s32 wtmp;
 
-    pG = D_800CC1A0;
-    pSt = D_800D5BA8;
+    pG = gGpuWork;
+    pSt = g_statusScreenWork;
     {
         u8 *bc = pG + pSt[0xC] * 4;
         u8 *bs = pG + pSt[0xD] * 4;
@@ -47,7 +47,7 @@ void func_8006B310(void) {
         u32 cur;
         cur0 = pSt[0xD];
         orig = (u8) cur0;
-        if (D_800CFB2C < 0) {
+        if (gSysFlag < 0) {
             if ((*(u16 *)(pG + 0x211C) & 0x2000) != 0) {
                 if ((s32) orig < *(u8 *)(pG + 0x84C4) - 1) {
                     pItem = pG + orig * 4;
@@ -92,28 +92,28 @@ void func_8006B310(void) {
                 }
             }
             if (orig != pSt[0xD]) {
-                func_8005BA00(0x04040000, (s32 *) 0);
+                soundEffect(0x04040000, (s32 *) 0);
             }
         }
         if ((*(s32 *)(pG + 0x2128) & 0x1000) != 0) {
             u32 res;
-            res = func_800695B0();
+            res = checkItemMix();
             pSt[4] = res;
             if ((res & 0xFF) != 0) {
-                func_8005BA00(0x04060000, (s32 *) 0);
+                soundEffect(0x04060000, (s32 *) 0);
             } else {
-                func_8005BA00(0x04070000, (s32 *) 0);
+                soundEffect(0x04070000, (s32 *) 0);
             }
         } else if ((*(s32 *)(pG + 0x2128) & 0x2000) != 0) {
-            func_8005BA00(0x04050000, (s32 *) 0);
+            soundEffect(0x04050000, (s32 *) 0);
             pSt[2] = 1;
             pSt[3] = 0;
             pSt[4] = 0;
         }
         pItem = pG + pSt[0xD] * 4;
-        func_8007362C(*(u8 *)(pItem + 0x8856));
+        drawItemListCursor(*(u8 *)(pItem + 0x8856));
         pItem = pG + pSt[0xD] * 4;
-        func_800693D0(0x10, 0xAF, 2, *(u8 *)(pItem + 0x8854));
+        drawItemName(0x10, 0xAF, 2, *(u8 *)(pItem + 0x8854));
         break;
     }
     case 1: {
@@ -127,7 +127,7 @@ void func_8006B310(void) {
             pSt[0x22] += pSt[0x20];
             pSt[0x23] += pSt[0x21];
             pItem = pG + pSt[0xD] * 4;
-            func_8007362C(*(u8 *)(pItem + 0x8856));
+            drawItemListCursor(*(u8 *)(pItem + 0x8856));
             break;
         }
         if (pSt[6] != 0) {
@@ -159,14 +159,14 @@ void func_8006B310(void) {
                 break;
             }
         } else {
-            no = func_80069668(0);
+            no = findInventorySlot(0);
             if ((u32) no < 9) {
-                if (no < *(u8 *)(pG + 0x84C4) - (s32) func_80069668(1)) {
+                if (no < *(u8 *)(pG + 0x84C4) - (s32) findInventorySlot(1)) {
                     next = no + 1;
                     half = next / 2;
                     half += 1;
                     calc = half + no;
-                    func_80069D88(calc, (no / 2) + no);
+                    moveItemIcon(calc, (no / 2) + no);
                     pItem = pG + no * 4;
                     pItem2 = pG + next * 4;
                     *(u8 *)(pItem + 0x8854) = *(u8 *)(pItem2 + 0x8854);
@@ -176,8 +176,8 @@ void func_8006B310(void) {
                     if ((pSt[8] & 0xFF) == next) {
                         pSt[8]--;
                     }
-                    func_80069E54(calc);
-                    func_8006947C(next, 0, 0, 0);
+                    clearItemIcon(calc);
+                    setInventoryItem(next, 0, 0, 0);
                     if (pSt[6] == 0) {
                         break;
                     }
@@ -196,10 +196,10 @@ void func_8006B310(void) {
         t = pSt[5];
         pSt[5] = t + 1;
         if (t == 0) {
-            func_8002FE54(0xAF0010, 0xE400, 2, 0);
+            startMessage(0xAF0010, 0xE400, 2, 0);
             break;
         }
-        if ((D_800E86F4 & 0x80) == 0) {
+        if ((gItemUseFlags & 0x80) == 0) {
             pSt[5] = 0;
             pSt[4] = 0;
             pSt[3] = 0;
@@ -208,8 +208,8 @@ void func_8006B310(void) {
         break;
     }
     case 4: {
-        func_80012FB8(0xAC, (u32 *) 0x801A0000, 0, D_80011BA8);
-        func_80069BB4((pSt[0xC] >> 1) + pSt[0xC], (u32 *) (0x801A0000 + pSt[0x27] * 1200));
+        cdReadSectors(0xAC, (u32 *) 0x801A0000, 0, D_80011BA8);
+        loadStatusItemIcon((pSt[0xC] >> 1) + pSt[0xC], (u32 *) (0x801A0000 + pSt[0x27] * 1200));
         {
             u8 *pI;
             pI = pG + pSt[0xC] * 4;
@@ -227,12 +227,12 @@ void func_8006B310(void) {
             pSt[8] = pSt[0xC];
             pSt[0xA] = pSt[0x26];
         }
-        func_8006947C(pSt[0xD], 0, 0, 0);
-        func_80069E54((pSt[0xD] >> 1) + pSt[0xD]);
+        setInventoryItem(pSt[0xD], 0, 0, 0);
+        clearItemIcon((pSt[0xD] >> 1) + pSt[0xD]);
         pSt[4] = 1;
         pSt[6] = 0;
         pSt[5] = 0;
-        func_8006A38C(0);
+        setItemMoveVector(0);
         break;
     }
     case 5: {
@@ -251,11 +251,11 @@ void func_8006B310(void) {
             if (!((*(u8 *)(pI + 0x8854) == 0xF) && (*(u8 *)(pI + 0x8855) == 0xFF))) {
                 wtmp = id_m * 8;
                 if (D_800A9DD8[wtmp] >= total_num) {
-                    func_800694B8(*(volatile u8 *)(pSt + 0xC), total_num);
-                    func_8006947C(pSt[0xD], 0, 0, 0);
-                    func_80069E54((pSt[0xD] >> 1) + pSt[0xD]);
+                    setItemSlotCount(*(volatile u8 *)(pSt + 0xC), total_num);
+                    setInventoryItem(pSt[0xD], 0, 0, 0);
+                    clearItemIcon((pSt[0xD] >> 1) + pSt[0xD]);
                 } else {
-                    func_800694B8(*(volatile u8 *)(pSt + 0xC), D_800A9DD8[wtmp]);
+                    setItemSlotCount(*(volatile u8 *)(pSt + 0xC), D_800A9DD8[wtmp]);
                     {
                         u8 *pI2;
                         pI2 = pG + pSt[0xD] * 4;
@@ -265,7 +265,7 @@ void func_8006B310(void) {
                 pSt[4] = 1;
                 pSt[6] = 0;
                 pSt[5] = 0;
-                func_8006A38C(0);
+                setItemMoveVector(0);
             } else {
                 pSt[4] = 3;
                 pSt[5] = 0;
@@ -293,11 +293,11 @@ void func_8006B310(void) {
             }
             wtmp = id_s * 8;
             if (D_800A9DD8[wtmp] >= total_num) {
-                func_800694B8(*(volatile u8 *)(pSt + 0xD), total_num);
-                func_8006947C(pSt[0xC], 0, 0, 0);
-                func_80069E54((pSt[0xC] >> 1) + pSt[0xC]);
+                setItemSlotCount(*(volatile u8 *)(pSt + 0xD), total_num);
+                setInventoryItem(pSt[0xC], 0, 0, 0);
+                clearItemIcon((pSt[0xC] >> 1) + pSt[0xC]);
             } else {
-                func_800694B8(*(volatile u8 *)(pSt + 0xD), D_800A9DD8[wtmp]);
+                setItemSlotCount(*(volatile u8 *)(pSt + 0xD), D_800A9DD8[wtmp]);
                 {
                     u8 *pI2;
                     pI2 = pG + pSt[0xC] * 4;
@@ -307,13 +307,13 @@ void func_8006B310(void) {
             pSt[4] = 1;
             pSt[5] = 0;
             pSt[6] = 1;
-            func_8006A38C(1);
+            setItemMoveVector(1);
         }
         break;
     }
     case 7: {
         u32 t7;
-        func_80012FB8(0xAC, (u32 *) 0x801A0000, 0, D_80011BA8);
+        cdReadSectors(0xAC, (u32 *) 0x801A0000, 0, D_80011BA8);
         {
             u8 *pI;
             u8 *pI2;
@@ -349,21 +349,21 @@ void func_8006B310(void) {
             u8 *pI;
             pI = pG + pSt[0xD] * 4;
             if (*(u8 *)(pI + 0x8855) != 0) {
-                func_80069BB4((pSt[0xD] >> 1) + pSt[0xD], (u32 *) (0x801A0000 + pSt[0x27] * 1200));
+                loadStatusItemIcon((pSt[0xD] >> 1) + pSt[0xD], (u32 *) (0x801A0000 + pSt[0x27] * 1200));
             } else {
-                func_8006947C(pSt[0xD], 0, 0, 0);
-                func_80069E54((pSt[0xD] >> 1) + pSt[0xD]);
+                setInventoryItem(pSt[0xD], 0, 0, 0);
+                clearItemIcon((pSt[0xD] >> 1) + pSt[0xD]);
             }
         }
         pSt[4] = 1;
         pSt[6] = 0;
         pSt[5] = 0;
-        func_8006A38C(0);
+        setItemMoveVector(0);
         break;
     }
     case 8: {
-        func_80012FB8(0xAC, (u32 *) 0x801A0000, 0, D_80011BA8);
-        func_80069BB4((pSt[0xC] >> 1) + pSt[0xC], (u32 *) (0x801A0000 + pSt[0x27] * 1200));
+        cdReadSectors(0xAC, (u32 *) 0x801A0000, 0, D_80011BA8);
+        loadStatusItemIcon((pSt[0xC] >> 1) + pSt[0xC], (u32 *) (0x801A0000 + pSt[0x27] * 1200));
         {
             u8 *pI;
             u8 *pI2;
@@ -399,20 +399,20 @@ void func_8006B310(void) {
             u8 *pI;
             pI = pG + pSt[0xC] * 4;
             if (*(u8 *)(pI + 0x8855) != 0) {
-                func_80069BB4((pSt[0xC] >> 1) + pSt[0xC], (u32 *) (0x801A0000 + pSt[0x27] * 1200));
+                loadStatusItemIcon((pSt[0xC] >> 1) + pSt[0xC], (u32 *) (0x801A0000 + pSt[0x27] * 1200));
             } else {
-                func_8006947C(pSt[0xC], 0, 0, 0);
-                func_80069E54((pSt[0xC] >> 1) + pSt[0xC]);
+                setInventoryItem(pSt[0xC], 0, 0, 0);
+                clearItemIcon((pSt[0xC] >> 1) + pSt[0xC]);
             }
         }
         pSt[4] = 1;
         pSt[6] = 0;
         pSt[5] = 0;
-        func_8006A38C(1);
+        setItemMoveVector(1);
         break;
     }
     case 9: {
-        func_80012FB8(0xAC, (u32 *) 0x801A0000, 0, D_80011BA8);
+        cdReadSectors(0xAC, (u32 *) 0x801A0000, 0, D_80011BA8);
         {
             u8 *pI;
             u8 *pI2;
@@ -426,9 +426,9 @@ void func_8006B310(void) {
             pI = pG + pSt[0xC] * 4;
             if (*(u8 *)(pI + 0x8855) < 7) {
                 *(u8 *)(pI + 0x8854) = wtmp;
-                func_80069BB4((pSt[0xC] >> 1) + pSt[0xC], (u32 *) (0x801A0000 + pSt[0x27] * 1200));
-                func_8006947C(pSt[0xD], 0, 0, 0);
-                func_80069E54((pSt[0xD] >> 1) + pSt[0xD]);
+                loadStatusItemIcon((pSt[0xC] >> 1) + pSt[0xC], (u32 *) (0x801A0000 + pSt[0x27] * 1200));
+                setInventoryItem(pSt[0xD], 0, 0, 0);
+                clearItemIcon((pSt[0xD] >> 1) + pSt[0xD]);
             } else {
                 *(u8 *)(pI + 0x8855) = *(u8 *)(pI + 0x8855) - 6;
                 {
@@ -441,17 +441,17 @@ void func_8006B310(void) {
                     pI3 = pG + pSt[0xD] * 4;
                     *(u8 *)(pI3 + 0x8855) = 6;
                 }
-                func_80069BB4((pSt[0xD] >> 1) + pSt[0xD], (u32 *) (0x801A0000 + pSt[0x27] * 1200));
+                loadStatusItemIcon((pSt[0xD] >> 1) + pSt[0xD], (u32 *) (0x801A0000 + pSt[0x27] * 1200));
             }
         }
-        func_8006A38C(0);
+        setItemMoveVector(0);
         pSt[4] = 1;
         pSt[6] = 0;
         pSt[5] = 0;
         break;
     }
     case 10: {
-        func_80012FB8(0xAC, (u32 *) 0x801A0000, 0, D_80011BA8);
+        cdReadSectors(0xAC, (u32 *) 0x801A0000, 0, D_80011BA8);
         {
             u8 *pI;
             u8 *pI2;
@@ -465,9 +465,9 @@ void func_8006B310(void) {
             pI = pG + pSt[0xD] * 4;
             if (*(u8 *)(pI + 0x8855) < 7) {
                 *(u8 *)(pI + 0x8854) = wtmp;
-                func_80069BB4((pSt[0xD] >> 1) + pSt[0xD], (u32 *) (0x801A0000 + pSt[0x27] * 1200));
-                func_8006947C(pSt[0xC], 0, 0, 0);
-                func_80069E54((pSt[0xC] >> 1) + pSt[0xC]);
+                loadStatusItemIcon((pSt[0xD] >> 1) + pSt[0xD], (u32 *) (0x801A0000 + pSt[0x27] * 1200));
+                setInventoryItem(pSt[0xC], 0, 0, 0);
+                clearItemIcon((pSt[0xC] >> 1) + pSt[0xC]);
             } else {
                 *(u8 *)(pI + 0x8855) = *(u8 *)(pI + 0x8855) - 6;
                 {
@@ -480,10 +480,10 @@ void func_8006B310(void) {
                     pI3 = pG + pSt[0xC] * 4;
                     *(u8 *)(pI3 + 0x8855) = 6;
                 }
-                func_80069BB4((pSt[0xC] >> 1) + pSt[0xC], (u32 *) (0x801A0000 + pSt[0x27] * 1200));
+                loadStatusItemIcon((pSt[0xC] >> 1) + pSt[0xC], (u32 *) (0x801A0000 + pSt[0x27] * 1200));
             }
         }
-        func_8006A38C(0);
+        setItemMoveVector(0);
         pSt[4] = 1;
         pSt[6] = 0;
         pSt[5] = 0;
@@ -492,11 +492,11 @@ void func_8006B310(void) {
     case 11: {
         u8 *pItem;
         if (pSt[5] == 0) {
-            func_8002FE54(0xAF0010, 0xE400, 0xB, 0);
+            startMessage(0xAF0010, 0xE400, 0xB, 0);
             pSt[5]++;
         } else {
-            if ((D_800E86F4 & 0x80) == 0) {
-                if ((D_800E86F4 & 1) == 0) {
+            if ((gItemUseFlags & 0x80) == 0) {
+                if ((gItemUseFlags & 1) == 0) {
                     pSt[4] = 4;
                 } else {
                     pSt[6] = 0;
@@ -506,7 +506,7 @@ void func_8006B310(void) {
             }
         }
         pItem = pG + pSt[0xD] * 4;
-        func_8007362C(*(u8 *)(pItem + 0x8856));
+        drawItemListCursor(*(u8 *)(pItem + 0x8856));
         break;
     }
     }

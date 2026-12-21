@@ -15,7 +15,7 @@ extern s8 D_800C434A;
 extern s32 Player_Pos_x;
 extern s32 Player_Pos_y;
 extern s32 Player_Pos_z;
-extern u16 Player_Cdir_y;
+extern u16 gPlayerFacingY;
 extern u16 D_800DCE30[];
 
 /**
@@ -118,7 +118,7 @@ block_6:
     __repair_rows_: {
         var_s4 -= 1;
         temp_v0 = (Rnd() & 0x7F) - 0x40;
-        M2C_FIELD(var_s0_2, s16 *, 0xE6) = (s16) (Player_Cdir_y + temp_v0);
+        M2C_FIELD(var_s0_2, s16 *, 0xE6) = (s16) (gPlayerFacingY + temp_v0);
         RotMatrix((u8 *) var_s3 + 0x100, pMat);
         vecIn[0] = c226;
         vecIn[1] = 0;

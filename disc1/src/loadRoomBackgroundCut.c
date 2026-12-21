@@ -94,7 +94,7 @@ typedef struct ROOM_WORK
 typedef struct GLOBAL
 {
     UCHAR pad0[0x213C];
-    ROOM_WORK* pRoom;
+    ROOM_WORK* gCurrentRoom;
     UCHAR pad1[0x2150 - 0x2140];
     VCUT* Cccut;
     UCHAR pad2[0x2358 - 0x2154];
@@ -137,18 +137,18 @@ typedef struct CD
     UCHAR Sum;
 } CD;
 
-extern MAIN D_800DFAE0;
-#define Main D_800DFAE0
+extern MAIN gBgWork;
+#define Main gBgWork
 extern GLOBAL gGame;
 #define G gGame
-extern CD D_800D5300;
-#define Cd D_800D5300
+extern CD gCdWork;
+#define Cd gCdWork
 extern fpos D_800988A4[];
 #define floc D_800988A4
 extern ULONG* Rdt_tbl[7];
 #define Rdt_tbl Rdt_tbl
-extern UCHAR D_800CBC20[];
-#define Act_mtr_lv D_800CBC20
+extern UCHAR gPadActuatorLevel[];
+#define Act_mtr_lv gPadActuatorLevel
 
 #define SCREEN_X 320
 #define SCREEN_Y 240
@@ -184,14 +184,14 @@ ULONG CdRead(ULONG File_no, ULONG* Address, ULONG Mode, UCHAR* Mess);
 VOID Mapping_tim(ULONG* pTim_Adr);
 VOID setLookAtViewMatrix(LONG* pVp, LONG* pVr);
 VOID setGeomScreen(LONG z);
-VOID func_80094870(LONG mode);
-VOID func_80094B14(CODE_PTR cb);
+VOID mdecInit(LONG mode);
+VOID dsSetIntrFlag1(CODE_PTR cb);
 VOID func_80095004(ULONG* src, ULONG* dst);
-VOID func_800949DC(ULONG* src, LONG mode);
-VOID func_80094A58(ULONG* dest, LONG size);
-LONG func_80094AB4(LONG mode);
+VOID setupMdecQuantTable(ULONG* src, LONG mode);
+VOID mdecStartOutDmaWrapper(ULONG* dest, LONG size);
+LONG mdecOutSync(LONG mode);
 LONG LoadImage(RECT* rect, ULONG* p);
-LONG func_800906C8(RECT* rect, ULONG* p);
+LONG storeImageRect(RECT* rect, ULONG* p);
 
 /**
  * Loads the background for the current room camera cut: reads BS data from CD when needed, decodes any
@@ -267,22 +267,22 @@ redraw:
     Rect.x = 0;
     Rect.y = Main.Rect.y = Main.pDb->Draw.ofs[1];
 
-    func_80094870(0);
-    func_80094B14(0);
+    mdecInit(0);
+    dsSetIntrFlag1(0);
     func_80095004((ULONG*)BG_BS_BUF, (ULONG*)BG_DCT_IN_BUF);
-    func_800949DC((ULONG*)BG_DCT_IN_BUF, 0);
+    setupMdecQuantTable((ULONG*)BG_DCT_IN_BUF, 0);
 
     for (i = 0; i < SCREEN_X; i += 16)
     {
-        func_80094A58((ULONG*)BG_IMG_BUF, 16 * SCREEN_Y / 2);
-        func_80094AB4(0);
+        mdecStartOutDmaWrapper((ULONG*)BG_IMG_BUF, 16 * SCREEN_Y / 2);
+        mdecOutSync(0);
         LoadImage(&Rect, (ULONG*)BG_IMG_BUF);
         Rect.x += 16;
     }
 
-    func_800906C8((RECT*)&Main.Rect, (ULONG*)BG_IMG_BUF);
-    setGeomScreen(FOCAL_PIXELS(pG->pRoom->pRcut[pG->SaveData.gCutNo].ViewR));
-    setLookAtViewMatrix(pG->pRoom->pRcut[pG->SaveData.gCutNo].View_p, pG->pRoom->pRcut[pG->SaveData.gCutNo].View_r);
+    storeImageRect((RECT*)&Main.Rect, (ULONG*)BG_IMG_BUF);
+    setGeomScreen(FOCAL_PIXELS(pG->gCurrentRoom->pRcut[pG->SaveData.gCutNo].ViewR));
+    setLookAtViewMatrix(pG->gCurrentRoom->pRcut[pG->SaveData.gCutNo].View_p, pG->gCurrentRoom->pRcut[pG->SaveData.gCutNo].View_r);
     Act_mtr_lv[0] = Act[0];
     Act_mtr_lv[1] = Act[1];
 }

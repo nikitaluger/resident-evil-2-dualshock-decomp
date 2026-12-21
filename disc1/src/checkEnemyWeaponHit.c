@@ -224,11 +224,11 @@ typedef struct GLOBAL {
 
 extern GLOBAL gGame;
 #define G gGame
-extern ATTACK_WEAPON_EM* D_800A6A88[48];
+extern ATTACK_WEAPON_EM* gWeaponDamageTable[48];
 #define PLD_COUNT 0x10
-#define pEnemy_damage_tbl ((ATTACK_WEAPON_EM**)D_800A6A88 + PLD_COUNT)
-extern UCHAR D_800A6DB4[3][9];
-#define W_at_ck D_800A6DB4
+#define pEnemy_damage_tbl ((ATTACK_WEAPON_EM**)gWeaponDamageTable + PLD_COUNT)
+extern UCHAR gWeaponHitPartTable[3][9];
+#define W_at_ck gWeaponHitPartTable
 
 #define WEP_AT(wep_no, jtg) ((((wep_no) - 1) << 16) | (jtg))
 #define WEP_AT_NO_DAMAGE 0x8000
@@ -264,8 +264,8 @@ extern UCHAR D_800A6DB4[3][9];
 #define SCA_WEP 0x80
 #define SCA_LINE_3D 1
 
-extern ULONG Sca_ck_line(VECTOR* p0, VECTOR* p1, ULONG a2, ULONG a3);
-#define Sca_ck_line Sca_ck_line
+extern ULONG scaCheckLine(VECTOR* p0, VECTOR* p1, ULONG a2, ULONG a3);
+#define scaCheckLine scaCheckLine
 extern LONG getAttackWeaponRange(ATTACK_WEAPON_EM* pAwe, UCHAR Ck_flg, LONG* pMax, LONG* pMin);
 #define Set_MinMax getAttackWeaponRange
 extern ULONG checkWeaponAttackHit(MODEL_WORK* p0, MODEL_WORK* p1, ATTACK_WORK* p2);

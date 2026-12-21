@@ -3,32 +3,32 @@
 #endif
 
 extern u8 gEquipNo;
-extern u8 D_800D5BFA;
+extern u8 gEquipItemId;
 extern char gStatus[];
 extern s16 D_800D47F0;
 extern char gPlayerWork[];
-extern u16 D_800CFD06[];
-extern s32 gStatusFlags;
+extern u16 gEquipWeapon[];
+extern s32 gGameStatusFlags;
 extern char Inventory[];
 extern char gItemWork[];
 extern u16 gPlayerStatus[];
 extern s8 gMainVloop;
-extern s8 D_800DFC1B;
+extern s8 gBgChangeFlag;
 extern s16 gCutNo[];
 extern u8 D_800D4E00;
 extern u8 gNextCutNo;
-extern void *pRoom;
+extern void *gCurrentRoom;
 extern s32 D_800DCBCC;
 
-void func_80031FE4(void);
-void func_80041060(void *arg0);
+void releaseCdAsyncSlot(void);
+void removeWeaponPartsCount(void *arg0);
 void statusLoadScreenImage(s32 arg0);
 s32 bgSetMode(s32 arg0, s32 arg1);
 s32 setupEnemyPartsModel(void *arg0);
-s32 func_8003210C(s32 arg0, void *arg1);
+s32 clearCdAsyncSlotFlag(s32 arg0, void *arg1);
 s32 Pl_weapon_chg(void *arg0);
 void sndSysArmsSet(u16 arg0);
-s32 func_80069210(void *arg0);
+s32 loadPlayerPldModel(void *arg0);
 void setGeomOffset(s32 arg0, s32 arg1);
 void setGeomScreen(s32 arg0);
 
@@ -55,18 +55,18 @@ void statusScreenClose(void) {
         oldWeapon2 = *(u8 *)(pStatus + 0xA);
         *(u8 *)(pStatus + 0xE03) = 1;
         gEquipNo = 0x80;
-        D_800D5BFA = 0;
+        gEquipItemId = 0;
         *(u8 *)(pStatus + 0xE04) = oldWeapon;
         *(u8 *)(pStatus + 0xE05) = oldWeapon2;
     }
     if (*(u8 *)(pStatus + 0x10) == 1) {
         pPlayer = gPlayerWork;
-        func_80069210(pPlayer);
-        func_80041060(pPlayer);
+        loadPlayerPldModel(pPlayer);
+        removeWeaponPartsCount(pPlayer);
         Pl_weapon_chg(pPlayer);
     }
     if (*(u8 *)(pStatus + 0xB) != *(u8 *)(pStatus + 0xA)) {
-        pWeapon = &D_800CFD06[0];
+        pWeapon = &gEquipWeapon[0];
         wepFlags = *pWeapon & 0xF000;
         *pWeapon = wepFlags;
         if (*(u8 *)(pStatus + 0xA) != 0) {
@@ -74,15 +74,15 @@ void statusScreenClose(void) {
         }
 join_0:
         pPlayer = gPlayerWork;
-        func_80041060(pPlayer);
+        removeWeaponPartsCount(pPlayer);
         Pl_weapon_chg(pPlayer);
-        if (gStatusFlags & 0x10000) {
+        if (gGameStatusFlags & 0x10000) {
             setupEnemyPartsModel(pPlayer);
         }
-        sndSysArmsSet(D_800CFD06[0]);
+        sndSysArmsSet(gEquipWeapon[0]);
     do { loopOnce = 0; } while (0); if (loopOnce) goto join_0;
     }
-    if (*(u8 *)(pStatus + 0x10) == 2) { D_800DFC1B = (s8) (1); } else { D_800DFC1B = (s8) (2); }
+    if (*(u8 *)(pStatus + 0x10) == 2) { gBgChangeFlag = (s8) (1); } else { gBgChangeFlag = (s8) (2); }
     *(u8 *)(pStatus + 0x10) = 0;
     if (*(u8 *)(gItemWork + (*(u8 *)(pStatus + 8) * 4)) != 0) {
         gPlayerStatus[0] |= 1;
@@ -91,10 +91,10 @@ join_0:
     bgSetMode(0, 0);
     setGeomOffset(0xA0, 0x78);
     pCutNo = &gCutNo[0];
-    setGeomScreen(M2C_FIELD((s8 *)(*pCutNo << 5) + M2C_FIELD(pRoom, s32, 0x24), u16, 2) >> 7);
+    setGeomScreen(M2C_FIELD((s8 *)(*pCutNo << 5) + M2C_FIELD(gCurrentRoom, s32, 0x24), u16, 2) >> 7);
     *pCutNo = (s16)D_800D4E00;
     gNextCutNo = D_800D4E00;
-    M2C_FIELD(pRoom, s32, 0x2C) = D_800DCBCC;
-    func_8003210C(0, pRoom);
-    func_80031FE4();
+    M2C_FIELD(gCurrentRoom, s32, 0x2C) = D_800DCBCC;
+    clearCdAsyncSlotFlag(0, gCurrentRoom);
+    releaseCdAsyncSlot();
 }

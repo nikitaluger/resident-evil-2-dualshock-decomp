@@ -1,10 +1,10 @@
-s32 Check_event_flg();
+s32 isEventFlagSet();
 s32 addPrimToList();
 extern u8 D_800A9B1C[];
 extern u8 D_800A9B1D[];
 extern u8 D_800A9B1E[];
 extern u8 gCbufId[];
-extern s32 gStatusFlags;
+extern s32 gGameStatusFlags;
 extern char D_800D4924[];
 extern u8 D_800D5C0A[];
 extern u8 D_800D5C19;
@@ -41,15 +41,15 @@ void drawMapFloor(void) {
             *(u8 *) ((s8 *) sprite + 5) = 0x50;
             *(u8 *) ((s8 *) sprite + 6) = 0x50;
         }
-        if (Check_event_flg((s32) &D_800D4924, (u32) D_800D5C0A[0]) != 0) {
+        if (isEventFlagSet((s32) &D_800D4924, (u32) D_800D5C0A[0]) != 0) {
             tableIdx = roomIdx * 8;
-            if ((D_800A9B1D[tableIdx] == D_800D5C0A[0]) && (Check_event_flg((s32) (D_800D4924 + 0x110), (u32) D_800A9B1C[tableIdx]) == 0)) {
-                if ((gStatusFlags & 0x40000000) == 0) {
+            if ((D_800A9B1D[tableIdx] == D_800D5C0A[0]) && (isEventFlagSet((s32) (D_800D4924 + 0x110), (u32) D_800A9B1C[tableIdx]) == 0)) {
+                if ((gGameStatusFlags & 0x40000000) == 0) {
                     if ((D_800A9B1E[tableIdx] & 0x40) == 0) {
                         addPrimToList(ot, sprite);
                     }
                 } else {
-                    if (((s32) gStatusFlags < 0) && ((D_800A9B1E[tableIdx] & 0x40) != 0)) {
+                    if (((s32) gGameStatusFlags < 0) && ((D_800A9B1E[tableIdx] & 0x40) != 0)) {
                         goto next_row;
                     }
                     if ((D_800A9B1E[tableIdx] & 0x80) == 0) {

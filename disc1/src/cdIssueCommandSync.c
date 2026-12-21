@@ -1,7 +1,7 @@
 s32 biosB0Printf(char *);
 s32 biosA0Printf(char *, ...);
 s32 vsyncService(s32);
-s32 func_800861D8(void);
+s32 getCdDataStatus(void);
 void cdReset(void);
 s32 CdInterrupt(void);
 s32 CdSync(s32, char *);
@@ -34,7 +34,7 @@ extern s32 gCdDebugLevel;
 extern u8 gCdMode;
 extern u8 gCdCommand;
 extern s32 D_800ACE08[];
-extern s32 gCdComstr[];
+extern s32 gCdCommandNames[];
 extern s32 gCdStatusNameTable[];
 extern s32 D_800ACF34[];
 extern volatile u8 *gCdReg0;
@@ -68,7 +68,7 @@ static __inline__ s32 get_alarm(void) {
         ((Alarm_t *)&gCdAlarm)->unk4++ > 0x3C0000) {
         biosB0Printf(D_80012100);
         biosA0Printf(D_80012110, ((Alarm_t *)&gCdAlarm)->unk8,
-                      gCdComstr[gCdCommand], gCdStatusNameTable[gCdIntrSyncStatus[0].sync],
+                      gCdCommandNames[gCdCommand], gCdStatusNameTable[gCdIntrSyncStatus[0].sync],
                       gCdStatusNameTable[gCdIntrSyncStatus[0].ready]);
         cdReset();
         return -1;
@@ -102,12 +102,12 @@ s32 cdIssueCommandSync(u8 cmd, u8 *param, u8 *result, s32 async) {
     s32 i;
 
     if (!(gCdDebugLevel < 2)) {
-        biosA0Printf(D_8001219C, gCdComstr[cmd]);
+        biosA0Printf(D_8001219C, gCdCommandNames[cmd]);
     }
 
     if ((D_800ACF34[0x40 + cmd] != 0) && (param == 0)) {
         if (gCdDebugLevel > 0) {
-            biosA0Printf(D_800121A4, gCdComstr[cmd]);
+            biosA0Printf(D_800121A4, gCdCommandNames[cmd]);
         }
         return -2;
     }
@@ -147,7 +147,7 @@ s32 cdIssueCommandSync(u8 cmd, u8 *param, u8 *result, s32 async) {
             return -1;
         }
 
-        if (func_800861D8() != 0) {
+        if (getCdDataStatus() != 0) {
             callback();
         }
     }

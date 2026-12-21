@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8005ECD4();                            /* extern */
+M2C_UNK setupMouthNeckTextures();                            /* extern */
 
 void func_8005D0E4(void) {
-    func_8005ECD4();
+    setupMouthNeckTextures();
 }

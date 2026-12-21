@@ -1,7 +1,7 @@
 void drawAttenuatedMarker(s32 arg0, void *arg1);
 void SetColorMatrix(void *arg0);
 
-extern u8 D_801C4320[];
+extern u8 gAttenuatedMarkerTable[];
 extern s32 gLightMatrix[];
 extern s32 gColorMatrix[];
 extern u8 readMemoryCardFile;
@@ -40,7 +40,7 @@ void drawSelectMenuEntry(S_selectWork *arg0) {
     S_selectEntry *entry;
     u8 *pColorTbl;
 
-    entry = (S_selectEntry *)(D_801C4320 + arg0->Entry_no * 0x10);
+    entry = (S_selectEntry *)(gAttenuatedMarkerTable + arg0->Entry_no * 0x10);
     checkMemoryCardFormat[entry->Func_no](arg0, entry);
     entry->Pos_x = arg0->Pos_x + 0x4B0;
     entry->Pos_y = arg0->Pos_y - 0x3E8;

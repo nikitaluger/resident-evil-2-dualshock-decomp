@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8001F530();                            /* extern */
-extern void *D_800DCB88;
+extern void *gEspWork;
 
 void func_8001E390(void) {
-    M2C_FIELD(D_800DCB88, u16 *, 4) = (u16) (M2C_FIELD(D_800DCB88, u16 *, 4) + 0x100);
+    M2C_FIELD(gEspWork, u16 *, 4) = (u16) (M2C_FIELD(gEspWork, u16 *, 4) + 0x100);
     func_8001F530();
 }

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 getTurnDirection();
-extern u8 D_800D4B83;
+extern u8 gEnemy1Flag;
 extern s32 gNearEnemies;
 extern u16 gNearEnemyDist;
 
@@ -41,7 +41,7 @@ void enemyAiDecideChaseMotion(void *pEm) {
     if (M2C_FIELD(pEm, u8 *, 6) == 0) {
         M2C_FIELD(pEm, s8 *, 0x151) = 0;
         distRatio = (s32) (M2C_FIELD(pEm, s16 *, 0x156) << 0xC) / (s16) M2C_FIELD(pEm, s16 *, 0x162);
-        if (D_800D4B83 & 1) {
+        if (gEnemy1Flag & 1) {
             M2C_FIELD(pEm, s8 *, 0x151) = 1;
         }
         if (distRatio < 0x7D0) {

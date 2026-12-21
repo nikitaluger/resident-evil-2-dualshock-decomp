@@ -84,10 +84,10 @@ typedef struct ESP_WORK
     ULONG* pMoveseq;
 } ESP_WORK;
 
-extern ESP_WORK* D_800DCB88;
-extern ESP_WORK D_800D8CA8[96];
-#define pESP D_800DCB88
-#define Esp D_800D8CA8
+extern ESP_WORK* gEspWork;
+extern ESP_WORK gEspWorkArray[96];
+#define pESP gEspWork
+#define Esp gEspWorkArray
 
 #define ESP_BE_HIT 0x0080
 #define ESP_BE_ACTIVE 0x8000
@@ -110,15 +110,15 @@ extern ESP_WORK D_800D8CA8[96];
 #define ESP_BIT(id, type, mag) (((id) << ESP_ID_SHIFT) | ((type) << ESP_TYPE_SHIFT) | (mag))
 #define ESP_TYPE_CLUT_SHIFT 3
 #define ESP_TYPE(move, clut) (((clut) << ESP_TYPE_CLUT_SHIFT) + (move))
-#define EspCall3(id, move, clut, mag, dir_y, pmat, svec) func_8001CBE8(ESP_BIT(id, ESP_TYPE(move, clut), mag), (LONG)(dir_y), (pmat), (svec))
+#define EspCall3(id, move, clut, mag, dir_y, pmat, svec) spawnEsp(ESP_BIT(id, ESP_TYPE(move, clut), mag), (LONG)(dir_y), (pmat), (svec))
 
-extern INT func_80015FE8(void);
-#define Rnd() func_80015FE8()
-extern VOID func_8005BA00(ULONG code, VECTOR* p);
-#define SoundEffect(bank, no, mode, pVec) func_8005BA00(SE_STAD(bank, no, mode), (VECTOR*)(pVec))
-extern ULONG func_80047098(VECTOR* pP, SHORT dir_y, ATTACK_WORK* pAtw, ULONG w_no);
-#define Pos_em_at_ck func_80047098
-extern UCHAR func_8001CBE8(ULONG bit, LONG dir_y, MATRIX* pmat, SVECTOR* svec);
+extern INT randByte(void);
+#define Rnd() randByte()
+extern VOID soundEffect(ULONG code, VECTOR* p);
+#define SoundEffect(bank, no, mode, pVec) soundEffect(SE_STAD(bank, no, mode), (VECTOR*)(pVec))
+extern ULONG CheckEnemyWeaponHit(VECTOR* pP, SHORT dir_y, ATTACK_WORK* pAtw, ULONG w_no);
+#define Pos_em_at_ck CheckEnemyWeaponHit
+extern UCHAR spawnEsp(ULONG bit, LONG dir_y, MATRIX* pmat, SVECTOR* svec);
 
 const ATTACK_WORK Esp_aw_30[2] =
 {

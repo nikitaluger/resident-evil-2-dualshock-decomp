@@ -177,14 +177,14 @@ extern GLOBAL gGame;
 #define OMA_CK_HIT_ONLY 2
 #define EM_BE_ENABLED 1
 VOID Cc_work(VOID);
-VOID func_80038B84(ENEMY_WORK* pEm);
+VOID Om_Jump_ck(ENEMY_WORK* pEm);
 VOID updateObjectModelFall(OBJ_MODEL_WORK* pOm);
 VOID Oma_set_at(OBJ_MODEL_WORK* pOm);
 ULONG Oma_ck_hit(ENEMY_WORK* pEm, OBJ_MODEL_WORK* pOm, ULONG Flg);
 ULONG checkPlayerObjectOverlap(ENEMY_WORK* pEm, OBJ_MODEL_WORK* pOm);
-VOID Oma_Spl_up(ENEMY_WORK* pEm, OBJ_MODEL_WORK* pOm);
+VOID objEnemySlideCorrection(ENEMY_WORK* pEm, OBJ_MODEL_WORK* pOm);
 ULONG Sca_ck_hit_om(OBJ_MODEL_WORK* pOm, ULONG Att, ULONG Exclude);
-VOID Om_fall_dir_ck(OBJ_MODEL_WORK* pOm);
+VOID checkObjectFallDir(OBJ_MODEL_WORK* pOm);
 ULONG Oma_on_om(OBJ_MODEL_WORK* pOm, OBJ_MODEL_WORK* pOm2);
 /**
  * Updates all active room object models each frame: advances box falls, refreshes collision boxes,
@@ -211,7 +211,7 @@ VOID Om_move(VOID)
     G.Status_flg &= ~STAT_OM_MOVE;
     pHit_om = NULL;
     Cc_work();
-    func_80038B84((ENEMY_WORK*)&pG->Player);
+    Om_Jump_ck((ENEMY_WORK*)&pG->Player);
 
     for (pOm = pG->Ob_model; pOm != pG->pObj_work_end; pOm++)
     {
@@ -253,13 +253,13 @@ VOID Om_move(VOID)
             }
             else
             {
-                Oma_Spl_up((ENEMY_WORK*)&pG->Player, pOm);
+                objEnemySlideCorrection((ENEMY_WORK*)&pG->Player, pOm);
             }
 
             // an idle box starts to fall when Sca_ck_hit_om reports SCA_HIT_DROP
             if ((pOm->Id == OM_BOX) && (pOm->Routine_0 == OM_FALL_IDLE) && ((Sca_ck_hit_om(pOm, SCA_OM, SCA_NO_PUSH) & SCA_HIT_DROP) != 0))
             {
-                Om_fall_dir_ck(pOm);
+                checkObjectFallDir(pOm);
                 pOm->Routine_0 = OM_FALL_START;
             }
         }

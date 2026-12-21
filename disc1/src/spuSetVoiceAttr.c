@@ -16,7 +16,7 @@ extern union SpuUnion* spuRegs;
 extern USHORT gSpuVoiceNote[];
 #define _spu_voice_centerNote gSpuVoiceNote
 SHORT spuCalcPitch(LONG a0, LONG a1, LONG a2, LONG a3);
-ULONG func_80078FF4(ULONG a0, ULONG a1);
+ULONG spuSetTransferAddress(ULONG a0, ULONG a1);
 typedef struct
 {
     ULONG voice;
@@ -167,11 +167,11 @@ void spuSetVoiceAttr(SpuVoiceAttr* attr)
 
         if (setAll || mask & SPU_VOICE_WDSA)
         {
-            func_80078FF4(regOffset | 3, attr->addr);
+            spuSetTransferAddress(regOffset | 3, attr->addr);
         }
         if (setAll || mask & SPU_VOICE_LSAX)
         {
-            func_80078FF4(regOffset | 7, attr->loop_addr);
+            spuSetTransferAddress(regOffset | 7, attr->loop_addr);
         }
         if (setAll || mask & SPU_VOICE_ADSR_ADSR1)
         {

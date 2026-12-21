@@ -16,19 +16,24 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+/**
+ * Clears one DS (CD data-stream) queue entry: it zeroes the word at 0, the byte at 4 and bytes 5-8
+ * (written as a 4-iteration descending byte loop), then zeroes the three words at 0xC, 0x10 and 0x14.
+ * Bytes 9-0xB are left untouched.
+ */
 void dsClearQueueEntry(void *arg0) {
-    s32 var_v1;
-    void *var_v0;
+    s32 count;
+    void *p;
 
-    var_v1 = 3;
-    var_v0 = arg0 + 3;
+    count = 3;
+    p = arg0 + 3;
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s8 *, 4) = 0;
     do {
-        M2C_FIELD(var_v0, s8 *, 5) = 0;
-        var_v1 -= 1;
-        var_v0 -= 1;
-    } while (var_v1 >= 0);
+        M2C_FIELD(p, s8 *, 5) = 0;
+        count -= 1;
+        p -= 1;
+    } while (count >= 0);
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
     M2C_FIELD(arg0, s32 *, 0x14) = 0;

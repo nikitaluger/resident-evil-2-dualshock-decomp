@@ -1,40 +1,46 @@
 extern u8 gPlayerWork[];
-extern s32 gStatusFlags;
-extern void *D_800CFD90;
+extern s32 gGameStatusFlags;
+extern void *pPartsWork;
 extern s32 gAltPartsTmd;
 extern s32 gAltPartsTmd2;
 extern s32 gAltPartsPacket;
 extern s32 gAltPartsPacket2;
 extern s32 gRodemBufPtr;
-void func_80041060(u8 *arg0);
+void removeWeaponPartsCount(u8 *arg0);
 s32 setupPartsWork(u8 *arg0, s32 arg1);
 void Pl_weapon_chg(u8 *arg0);
-s32 func_8002E4F8(u8 *arg0, s32 arg1);
+s32 setupPartsBuffers(u8 *arg0, s32 arg1);
 void setupEnemyPartsModel(u8 *arg0);
 
+/**
+ * Player parts setup run from the scheduler. When the player model flag (0x10000) is set it refreshes
+ * the player's part data, installs the alternate TMD and packet pointers into the parts work block,
+ * rebuilds the per-part work, switches the equipped weapon and reloads the parts model. gRodemBufPtr
+ * tracks the next free buffer and is advanced by each setup step.
+ */
 void setupPlayerParts(void) {
-    u8 *pEm;
+    u8 *pPlayer;
     u8 *pParts;
-    s32 t1;
-    s32 t2;
-    s32 t3;
-    s32 t4;
+    s32 tmdPtr;
+    s32 tmdPtr2;
+    s32 packetPtr;
+    s32 packetPtr2;
 
-    pEm = gPlayerWork;
-    if ((gStatusFlags & 0x10000) != 0) {
-        func_80041060(pEm);
-        pParts = (u8 *)D_800CFD90;
-        t1 = gAltPartsTmd;
-        t2 = gAltPartsTmd2;
-        t3 = gAltPartsPacket;
-        t4 = gAltPartsPacket2;
-        *(s32 *)(pParts + 0x76C) = t1;
-        *(s32 *)(pParts + 0x774) = t2;
-        *(s32 *)(pParts + 0x770) = t3;
-        *(s32 *)(pParts + 0x778) = t4;
-        gRodemBufPtr = setupPartsWork(pEm, gRodemBufPtr);
-        Pl_weapon_chg(pEm);
-        gRodemBufPtr = func_8002E4F8(pEm, gRodemBufPtr);
-        setupEnemyPartsModel(pEm);
+    pPlayer = gPlayerWork;
+    if ((gGameStatusFlags & 0x10000) != 0) {
+        removeWeaponPartsCount(pPlayer);
+        pParts = (u8 *)pPartsWork;
+        tmdPtr = gAltPartsTmd;
+        tmdPtr2 = gAltPartsTmd2;
+        packetPtr = gAltPartsPacket;
+        packetPtr2 = gAltPartsPacket2;
+        *(s32 *)(pParts + 0x76C) = tmdPtr;
+        *(s32 *)(pParts + 0x774) = tmdPtr2;
+        *(s32 *)(pParts + 0x770) = packetPtr;
+        *(s32 *)(pParts + 0x778) = packetPtr2;
+        gRodemBufPtr = setupPartsWork(pPlayer, gRodemBufPtr);
+        Pl_weapon_chg(pPlayer);
+        gRodemBufPtr = setupPartsBuffers(pPlayer, gRodemBufPtr);
+        setupEnemyPartsModel(pPlayer);
     }
 }

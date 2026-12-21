@@ -20,22 +20,22 @@ extern f32 m2c_fbits;
 void func_80079320(s32); /* matched callee */
 s32 func_8009569C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_800956DC(s32);                         /* extern */
-M2C_UNK func_8009575C();                            /* extern */
-M2C_UNK func_8009576C();                            /* extern */
+M2C_UNK EnterCriticalSection();                            /* extern */
+M2C_UNK ExitCriticalSection();                            /* extern */
 extern s32 D_800AB23C;
 extern s32 D_800AB6A4;
-extern M2C_UNK func_80078A78;
+extern M2C_UNK spuWaitDma;
 
 void func_800792A4(void) {
     s32 temp_v0;
 
     if (D_800AB6A4 == 0) {
         D_800AB6A4 = 1;
-        func_8009575C();
-        func_80079320((s32) &func_80078A78);
+        EnterCriticalSection();
+        func_80079320((s32) &spuWaitDma);
         temp_v0 = func_8009569C(0xF0000009, 0x20, 0x2000, 0);
         D_800AB23C = temp_v0;
         func_800956DC(temp_v0);
-        func_8009576C();
+        ExitCriticalSection();
     }
 }

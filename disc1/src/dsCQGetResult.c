@@ -10,7 +10,7 @@ typedef struct {
 } DsRing;
 extern DsRing gDsResultRing;
 extern DsResult gDsResultTmp;
-extern int dsSync(void *p);
+extern int dsSyncWait(void *p);
 extern void cdResultCopy(void *dst, void *src);
 static inline int ringHead(void) { return gDsResultRing.head; }
 /* 7 means the command is (or was) in the ring; 0 means it has not been seen. */
@@ -78,7 +78,7 @@ int dsCQGetResult(int id, uc* result)
 {
     DsResult* entry;
     if (id != 0) {
-        dsSync(0);
+        dsSyncWait(0);
         if (ringState(id) == 7) {
             entry = findResult(id);
         } else {

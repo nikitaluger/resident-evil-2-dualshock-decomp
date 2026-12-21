@@ -17,15 +17,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800CFDD0;
-extern s8 D_800D4B3B;
-extern s16 D_800D4B3C;
+extern void *g_pEnemy;
+extern s8 gEspHitFlags;
+extern s16 gEnemyNeckLife;
 
 s32 func_80058E88(void *arg0) {
-    D_800D4B3B = 0;
-    D_800D4B3C = 0xC8;
-    *(s16 *) ((s8 *) *(void * volatile *) &D_800CFDD0 + 0x156) = 0xC8;
-    *(s16 *) ((s8 *) *(void * volatile *) &D_800CFDD0 + 0x162) = 0xC8;
+    gEspHitFlags = 0;
+    gEnemyNeckLife = 0xC8;
+    *(s16 *) ((s8 *) *(void * volatile *) &g_pEnemy + 0x156) = 0xC8;
+    *(s16 *) ((s8 *) *(void * volatile *) &g_pEnemy + 0x162) = 0xC8;
     M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) + 1);
     return 1;
 }

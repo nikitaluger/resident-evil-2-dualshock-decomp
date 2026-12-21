@@ -5,10 +5,10 @@ typedef struct {
     u8 *pFree_work;
 } GLOBAL;
 
-extern GLOBAL D_800CE2DC;
-extern void *D_800EAA88;
+extern GLOBAL gRoomWork;
+extern void *g_pSpriteWork;
 
 void func_80049A74(void) {
-    D_800EAA88 = D_800CE2DC.pFree_work;
-    D_800CE2DC.pFree_work = D_800CE2DC.pFree_work + (u32) (*(u8 *) ((s8 *) D_800CE2DC.pRoom + 7)) * 4;
+    g_pSpriteWork = gRoomWork.pFree_work;
+    gRoomWork.pFree_work = gRoomWork.pFree_work + (u32) (*(u8 *) ((s8 *) gRoomWork.pRoom + 7)) * 4;
 }

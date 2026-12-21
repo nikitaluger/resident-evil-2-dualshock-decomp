@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8008C804(M2C_UNK *, M2C_UNK);          /* extern */
-extern M2C_UNK func_8008C32C;
+M2C_UNK cdSetupReadCallback(M2C_UNK *, M2C_UNK);          /* extern */
+extern M2C_UNK cdReadSectorHandler;
 
 void func_8008C2F8(s32 arg0) {
     if ((arg0 & 0xFF) == 2) {
-        func_8008C804(&func_8008C32C, -1);
+        cdSetupReadCallback(&cdReadSectorHandler, -1);
     }
 }

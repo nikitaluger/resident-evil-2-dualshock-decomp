@@ -85,7 +85,7 @@ typedef struct SUPER_ON
 MATRIX* RotMatrix(SVECTOR*, MATRIX*);
 VOID CompM(MATRIX*, MATRIX*, MATRIX*);
 SVECTOR* func_8008DBA4(MATRIX*, SVECTOR*, SVECTOR*);
-VOID func_80046F98(SVECTOR*, SVECTOR*);
+VOID calcVectorRotation(SVECTOR*, SVECTOR*);
 /**
  * Runs one SUPER_ON task record: picks the parent matrix (world, player, enemy or object model),
  * builds the record's local translation/rotation, composes them, then writes the resulting world
@@ -161,7 +161,7 @@ ULONG setupSceSuperOn(SCE_TASK* pTask)
     rotVector.vy = 0;
     rotVector.vz = 0;
     func_8008DBA4((MATRIX*)&worldMatrix, &rotVector, (SVECTOR*)&worldDir);
-    func_80046F98(&worldDir, (SVECTOR*)&rotVector);
+    calcVectorRotation(&worldDir, (SVECTOR*)&rotVector);
     pEnemyWork->Cdir_x = rotVector.vx;
     pEnemyWork->Cdir_y = rotVector.vy;
     pEnemyWork->Cdir_z = rotVector.vz + ANGLE_90;

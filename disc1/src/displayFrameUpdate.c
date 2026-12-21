@@ -5,7 +5,7 @@ extern signed int D_800CE2FC;
 extern signed int gSystemFlg;
 extern unsigned char gMovieId;
 extern signed char D_800DFD5B;
-extern char D_800DFAE0[];
+extern char gBgWork[];
 extern char gVmWork[];
 extern char gVmDisp[];
 
@@ -37,10 +37,10 @@ void DrawSync(signed int arg0);
 signed int vsyncService(signed int arg0);
 void *sendDrawEnvPacket(void *arg0);
 signed int PutDispEnv(void *arg0);
-void func_80090534(void *arg0, signed int arg1, signed int arg2, signed int arg3);
-void func_8003331C(void);
+void clearImageRect(void *arg0, signed int arg1, signed int arg2, signed int arg3);
+void fadeInMovieVolume(void);
 signed int updateVmFrame(void);
-void func_80038BBC(signed int arg0);
+void updatePadInput(signed int arg0);
 void stopMoviePlayback(void);
 
 /**
@@ -61,7 +61,7 @@ void displayFrameUpdate(void) {
     DrawSync(0);
     vsyncService(2);
     p1 = &gCbufId;
-    p = D_800DFAE0;
+    p = gBgWork;
     sendDrawEnvPacket((void *)(((*p1) * 0x98) + p));
     p += 0x5C;
     PutDispEnv((void *)(((*p1) * 0x98) + p));
@@ -80,11 +80,11 @@ void displayFrameUpdate(void) {
         } else {
             pkt.f4 = 0xF00140;
         }
-        func_80090534(&pkt, 0, 0, 0);
+        clearImageRect(&pkt, 0, 0, 0);
         if (((SP *)p)->f18 == 0) {
             *(volatile signed int *)&gSystemFlg |= 0x8000;
             if (gMovieId != 0x11) {
-                func_8003331C();
+                fadeInMovieVolume();
             }
         }
     }
@@ -109,7 +109,7 @@ void displayFrameUpdate(void) {
             q->f5A = (unsigned short)((f5a & 0xFF7F) | 0x40);
         }
     } else if ((((q->f5A & 2) || ((unsigned short)((SP *)p)->f18 >= 0x3DU)) && (((SP *)p)->f20 != 0))) {
-        func_80038BBC(temp_a0);
+        updatePadInput(temp_a0);
         if (D_800CE2FC & 0x800) {
             signed int f5a;
             f5a = q->f5A;

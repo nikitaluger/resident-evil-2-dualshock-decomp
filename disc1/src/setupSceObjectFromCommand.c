@@ -1,4 +1,4 @@
-s32 Check_event_flg(s32 arg0, u32 arg1);
+s32 isEventFlagSet(s32 arg0, u32 arg1);
 extern s32 D_800A78E8;
 extern s32 D_800A7950;
 extern u8 gGame[];
@@ -33,7 +33,7 @@ char __repair_stack_padding[8];
     } else {
         pFlagSet = D_800A78E8;
     }
-    if (Check_event_flg(pFlagSet, flagNo) != 0) {
+    if (isEventFlagSet(pFlagSet, flagNo) != 0) {
         *(s8 *)(*(void **)(((temp_s1 * 4) + gameBase) + 0x2370)) = 0;
         if (modelIdx < 0x20U) {
             temp_v0 = gameBase + (modelIdx * 0x1F8);

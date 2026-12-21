@@ -27,7 +27,7 @@ extern u16 gPadHeld;
 extern s32 gKeyTrigger;
 extern s32 gSystemFlg;
 extern u8 D_800CFB99;
-extern u8 gTitleWork[];
+extern u8 gTitleMainRoutine[];
 
 /**
  * Handles the EX menu state machine: waits for the intro timer, reads up/down and confirm input to
@@ -35,7 +35,7 @@ extern u8 gTitleWork[];
  * Title_ex_sel.
  */
 void updateTitleExMenu(void) {
-    s8 *ti = (s8 *)gTitleWork;
+    s8 *ti = (s8 *)gTitleMainRoutine;
     s32 subRtn2;
     u8 cur;
 

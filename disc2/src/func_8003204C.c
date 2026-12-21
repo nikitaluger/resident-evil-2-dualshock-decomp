@@ -18,20 +18,20 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_8009570C();
-s32 func_8009575C();
-s32 func_8009576C();
-extern char D_800D765C[];
+s32 EnterCriticalSection();
+s32 ExitCriticalSection();
+extern char gTaskList[];
 
 void func_8003204C(s32 arg0) {
     s32 temp_a0;
     void *temp_s0;
 
     temp_a0 = arg0 << 7;
-    temp_s0 = temp_a0 + D_800D765C;
+    temp_s0 = temp_a0 + gTaskList;
     if (M2C_FIELD(temp_s0, u16 *, 0) != 0) {
         M2C_FIELD(temp_s0, u16 *, 0) = 0U;
-        func_8009575C(temp_a0);
+        EnterCriticalSection(temp_a0);
         func_8009570C(M2C_FIELD(temp_s0, s32 *, 8));
-        func_8009576C();
+        ExitCriticalSection();
     }
 }

@@ -8,9 +8,14 @@ typedef struct {
 void svmGetToneAtr(s16, s16, s16, S8 *);
 void setVagAtr(s16, s16, s16, S8 *);
 
-void seqHandleDeLimitL(s16 arg0, s16 arg1, s16 arg2, S8 arg3, u8 arg5, u8 arg6, u8 arg7,
-                   u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12) {
-    svmGetToneAtr(arg0, arg1, arg2, &arg3);
-    arg3.b = arg12;
-    setVagAtr(arg0, arg1, arg2, &arg3);
+/**
+ * Overrides the low-limit byte (offset 6) of one tone's VAG attribute record: fetches the record for
+ * (vab, program, tone) into the local buffer, replaces that byte with the given value, and writes the
+ * record back.
+ */
+void seqHandleDeLimitL(s16 vabId, s16 program, s16 tone, S8 atr, u8 arg5, u8 arg6, u8 arg7,
+                   u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 limitL) {
+    svmGetToneAtr(vabId, program, tone, &atr);
+    atr.b = limitL;
+    setVagAtr(vabId, program, tone, &atr);
 }

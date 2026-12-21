@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s8 D_801C4314;
+extern s8 g_selectCursor;
 
 void func_801C1608(void *arg0, void *arg1) {
     s32 var_v0;
     u8 temp_v1;
 
-    if (M2C_FIELD(arg0, u8 *, 4) != D_801C4314)
+    if (M2C_FIELD(arg0, u8 *, 4) != g_selectCursor)
     {
       var_v0 = 3;
     }

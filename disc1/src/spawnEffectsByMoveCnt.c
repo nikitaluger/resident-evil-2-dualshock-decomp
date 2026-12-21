@@ -1,5 +1,5 @@
 s32 espCall(s32 arg0, s16 arg1, s32 arg2, s16 *arg3);
-extern u16 Player_Cdir_y;
+extern u16 gPlayerFacingY;
 
 /**
  * Spawns ESP spark effects on an actor at specific frames of its current move:
@@ -32,6 +32,6 @@ void spawnEffectsByMoveCnt(u8 *actor) {
         pos[2] = 0x3C;
         espCall(0x03080900, 0, mat, pos);
         espCall(0x03080900, 0, mat, pos);
-        espCall(0x02000700, (s16)(Player_Cdir_y + 0x514), mat, pos);
+        espCall(0x02000700, (s16)(gPlayerFacingY + 0x514), mat, pos);
     }
 }

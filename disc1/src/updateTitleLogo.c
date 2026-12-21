@@ -5,10 +5,10 @@ extern u8 gTitleSlideShade2;
 extern u16 gTitleKido;
 extern u16 gTitleAdd;
 extern u16 gKeyPressed;
-extern TitleWork gTitleWork;
+extern TitleWork gTitleMainRoutine;
 
-void func_8002C2B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-u32 func_8002C350(s32 arg0);
+void setFadeEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+u32 isFadeDone(s32 arg0);
 void stageSoundEffect(s32 arg0, s32 arg1);
 void drawTitleLogoPrim(s32 arg0, s32 arg1, s32 arg2);
 
@@ -23,8 +23,8 @@ void updateTitleLogo(void) {
     u8 shade;
     u8 shade2;
 
-    func_8002C2B0(3, 0x7C00, 0, 0);
-    work = &gTitleWork;
+    setFadeEntry(3, 0x7C00, 0, 0);
+    work = &gTitleMainRoutine;
     switch (gTitleNextSubRoutine) {
     case 0:
         shade = gTitleSlideShade + 2;
@@ -51,8 +51,8 @@ void updateTitleLogo(void) {
         drawTitleLogoPrim(0x80, 0x80, 1);
         logoPos = gTitleKido + gTitleAdd;
         gTitleKido = logoPos;
-        func_8002C2B0(3, (s16) logoPos, 0, 0);
-        if (func_8002C350(3) != 0) {
+        setFadeEntry(3, (s16) logoPos, 0, 0);
+        if (isFadeDone(3) != 0) {
             stageSoundEffect(0x04060000, 0);
             {
                 s32 t;

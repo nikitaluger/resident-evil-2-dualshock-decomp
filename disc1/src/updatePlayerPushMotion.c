@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 void moveByFacingXZ(void *arg0, s32 arg1);
-s32 func_8001598C(void);
+s32 isStruggleInputTriggered(void);
 s32 updateMotionSequence(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void padVibSet0(s32 arg0, s32 arg1);
 void padVibSet1(s32 arg0, s32 arg1, s32 arg2);
@@ -101,7 +101,7 @@ void updatePlayerPushMotion(void *arg0) {
         }
     case 8:
         updateMotionSequence(arg0, M2C_FIELD(arg0, s32 *, 0x188), M2C_FIELD(arg0, s32 *, 0x18C), 0x10400);
-        res = func_8001598C();
+        res = isStruggleInputTriggered();
         timer0_new = M2C_FIELD(arg0, u16 *, 0x158) - 1;
         timer0_new -= res * 5;
         M2C_FIELD(arg0, s16 *, 0x158) = (s16)timer0_new;

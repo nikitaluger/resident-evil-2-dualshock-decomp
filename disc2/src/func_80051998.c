@@ -17,14 +17,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800A7884;
+extern M2C_UNK gSceFlagWork;
 
 s32 func_80051998(void *arg0) {
     s32 *temp_a2;
     u16 temp_a1;
 
     temp_a1 = M2C_FIELD(arg0, u16 *, 2);
-    temp_a2 = *((M2C_UNK *)((s8 *)&D_800A7884 + (M2C_FIELD(arg0, u16 *, 0) * 4))) + ((temp_a1 >> 3) & 0x1C);
+    temp_a2 = *((M2C_UNK *)((s8 *)&gSceFlagWork + (M2C_FIELD(arg0, u16 *, 0) * 4))) + ((temp_a1 >> 3) & 0x1C);
     if (M2C_FIELD(arg0, u16 *, 4) != 0) {
         *temp_a2 |= 0x80000000U >> (temp_a1 & 0x1F);
     } else {

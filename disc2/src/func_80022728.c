@@ -14,16 +14,16 @@ typedef struct {
     unsigned short Pos_y;
 } ESP_WORK;
 
-extern ESP_WORK *D_800DCB88;
+extern ESP_WORK *gEspWork;
 
 void func_80022728(void) {
     ESP_WORK *p;
 
-    p = D_800DCB88;
+    p = gEspWork;
     p->Add_y = 0;
     p->Free0 = 0;
     p->Speed_y = 0;
     p->Pos_y = (unsigned short) p->Pos_14;
-    D_800DCB88->Routine1 = 0;
-    D_800DCB88->Free3 &= 0xFFFE;
+    gEspWork->Routine1 = 0;
+    gEspWork->Free3 &= 0xFFFE;
 }

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800D765C;
+extern M2C_UNK gTaskList;
 extern M2C_UNK D_800D7660;
 
 void func_80031F88(s32 arg0, s32 arg1) {
@@ -25,7 +25,7 @@ void func_80031F88(s32 arg0, s32 arg1) {
 
     temp_a0 = arg0 << 5;
     *(&D_800D7660 + temp_a0) = arg1;
-    *(u16 *) (&D_800D765C + temp_a0) = 2;
+    *(u16 *) (&gTaskList + temp_a0) = 2;
 }
 
 

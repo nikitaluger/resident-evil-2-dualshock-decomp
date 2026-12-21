@@ -97,7 +97,7 @@ typedef struct DOOR_EX_WORK
 } DOOR_EX_WORK;
 extern DOOR_EX_WORK Dworkext;
 #define Dworkext Dworkext
-extern UCHAR D_800DFC1B;
+extern UCHAR gBgChangeFlag;
 #define SYS_EX_BATTLE 0x01000000UL
 #define SYS_DOOR 0x02000000UL
 #define STAT_DOOR_LOAD 0x00020000UL
@@ -115,18 +115,18 @@ extern UCHAR D_800DFC1B;
 VOID padVibInit(VOID);
 VOID checkSpecialItemFlags(VOID);
 VOID bgSetMode(ULONG Mode, ULONG Rgb);
-VOID func_80031F6C();
+VOID setCdAsyncSlotEntry();
 VOID TaskSleep(ULONG n);
 VOID loadDoorSoundVab(VOID);
-ULONG Check_event_flg(ULONG* p, ULONG x);
-VOID func_8004A3C0(VOID);
+ULONG isEventFlagSet(ULONG* p, ULONG x);
+VOID loadStageModule(VOID);
 VOID Snd_bgm_ck(VOID);
 VOID initKagePrims(VOID);
-VOID func_8001645C(VOID);
+VOID clearKageWork9Flags(VOID);
 VOID Room_set(VOID);
 ULONG cutCheck(ULONG Flg);
-VOID func_80013BC4(VOID);
-VOID func_800335C0(VOID);
+VOID runDoorDemoSequence(VOID);
+VOID runDoorTransitionTask(VOID);
 /**
  * Performs the room change behind a door: clears the screen, loads the door sound/vab and destination
  * data, then moves the player to the door's target position, floor and direction. Updates the saved
@@ -145,10 +145,10 @@ VOID changeRoomByDoor(VOID)
         checkSpecialItemFlags();
     }
     G.System_flg |= SYS_DOOR;
-    if (!SysFlag(SYS_EX_BATTLE) || !Check_event_flg(pG->SaveData.Zapping_flg, ZAPPING_EVENT_63))
+    if (!SysFlag(SYS_EX_BATTLE) || !isEventFlagSet(pG->SaveData.Zapping_flg, ZAPPING_EVENT_63))
     {
         BgSetMode(BG_MODE_CLEAR, 0, 0, 0);
-        func_80031F6C(TASK_SUB, func_80013BC4);
+        setCdAsyncSlotEntry(TASK_SUB, runDoorDemoSequence);
         TaskSleep(1);
         loadDoorSoundVab();
         TaskSleep(1);
@@ -157,7 +157,7 @@ VOID changeRoomByDoor(VOID)
     {
         Dworkext.rno = 0;
         G.Next_cut_no = G.SaveData.gCutNo;
-        func_80031F6C(TASK_SUB, func_800335C0);
+        setCdAsyncSlotEntry(TASK_SUB, runDoorTransitionTask);
         while (SysFlag(SYS_DOOR))
         {
             if (Dworkext.rno == 4)
@@ -179,7 +179,7 @@ VOID changeRoomByDoor(VOID)
     if (G.SaveData.Stage_no != G.pSce_aot_on->Next_stage % 9)
     {
         G.SaveData.Stage_no = G.pSce_aot_on->Next_stage % 9;
-        func_8004A3C0();
+        loadStageModule();
     }
     while (StatFlag(STAT_DOOR_LOAD))
     {
@@ -187,7 +187,7 @@ VOID changeRoomByDoor(VOID)
     }
     Snd_bgm_ck();
     initKagePrims();
-    func_8001645C();
+    clearKageWork9Flags();
     Room_set();
     while (SysFlag(SYS_DOOR))
     {
@@ -195,7 +195,7 @@ VOID changeRoomByDoor(VOID)
     }
     BgSetMode(BG_MODE_ROOM, 0, 0, 0);
     cutCheck(1);
-    D_800DFC1B = BG_CHG_NEW_CUT;
+    gBgChangeFlag = BG_CHG_NEW_CUT;
     TaskSleep(1);
     if (StatFlag(STAT_BG_CLEAR))
     {

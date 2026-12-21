@@ -18,15 +18,15 @@ extern ESP_WORK *gEspCurrent;
 extern void (*gEspRoutines[])();
 extern u8 gIdentityMatrix[];
 extern u8 gPlayerHitFlags[];
-extern s16 D_800CFE10;
-extern s8 D_800CFE12;
-extern u8 D_800D4B83[];
+extern s16 gPlayerPoison;
+extern s8 gPlayerPoisonDown;
+extern u8 gEnemy1Flag[];
 extern s32 gScaCollisionFlags;
 
 void *findHitEntity(s32 *, s32, s32);
 s32 scaCheckWaterHeight(s16, s16);
 s32 scaCheckFloor(s32 *, s32, s32, s32);
-s32 espSpawn(s32, s32, u8 *, void *);
+s32 spawnEspEffect(s32, s32, u8 *, void *);
 void padVibSet0(s32, s32);
 void padVibFadeSet(s32, s32, s32, s32);
 
@@ -49,19 +49,19 @@ void espProjectileHitUpdate(void) {
         if (hitEnt[8] < 0x10) {
             if ((gEspCurrent->Type & 8) != 0) {
                 gPlayerHitFlags[0] |= 0x80;
-                D_800CFE10 = 0x1518;
-                D_800CFE12 = 0x1E;
+                gPlayerPoison = 0x1518;
+                gPlayerPoisonDown = 0x1E;
             }
             padVibSet0(8, 0);
             padVibFadeSet(0xE, 0xB4, 0x3C, 0);
         } else if ((gEspCurrent->Type & 8) != 0) {
-            D_800D4B83[0] |= 1;
+            gEnemy1Flag[0] |= 1;
         }
         gEspRoutines[gEspCurrent->Free0]();
     } else {
         floorY = scaCheckWaterHeight(gEspCurrent->Pos_x, gEspCurrent->Pos_z);
         if ((floorY != 0) && (floorY < gEspCurrent->Pos_y)) {
-            espSpawn(0x030F2800, 0, gIdentityMatrix, &gEspCurrent->Pos_x);
+            spawnEspEffect(0x030F2800, 0, gIdentityMatrix, &gEspCurrent->Pos_x);
             gEspRoutines[gEspCurrent->Free0]();
         } else {
             pos[0] = gEspCurrent->Pos_x;
@@ -69,7 +69,7 @@ void espProjectileHitUpdate(void) {
             pos[2] = gEspCurrent->Pos_z;
             floorY = scaCheckFloor(pos, 2, 0x2000, 0);
             if (pos[1] > floorY) {
-                espSpawn(0x030F2800, 0, gIdentityMatrix, &gEspCurrent->Pos_x);
+                spawnEspEffect(0x030F2800, 0, gIdentityMatrix, &gEspCurrent->Pos_x);
                 gEspRoutines[gEspCurrent->Free0]();
             } else {
                 if (gScaCollisionFlags != 0) {

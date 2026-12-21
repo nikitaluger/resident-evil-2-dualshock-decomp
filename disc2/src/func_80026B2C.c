@@ -17,16 +17,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80032000(void); /* matched callee */
-M2C_UNK func_80031FB0(M2C_UNK);                     /* extern */
+void taskExit(void); /* matched callee */
+M2C_UNK taskSleep(M2C_UNK);                     /* extern */
 extern u8 D_800DFD11;
 
 void func_80026B2C(void) {
     if (D_800DFD11 == 0) {
         do {
-            func_80031FB0(1);
+            taskSleep(1);
         } while (D_800DFD11 == 0);
     }
     D_800DFD11 = 0;
-    func_80032000();
+    taskExit();
 }

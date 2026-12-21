@@ -20,8 +20,8 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK D_80196A94;
-extern u8 D_80197019;
+extern u8 g_titleFadeFlag;
 
 void func_801902C4(void) {
-    ((void (*)()) *(&D_80196A94 + D_80197019))();
+    ((void (*)()) *(&D_80196A94 + g_titleFadeFlag))();
 }

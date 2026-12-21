@@ -1,6 +1,6 @@
 extern u8 gIdentityMatrix[];
 extern u8 gGame[];
-extern u8 *D_800CFD90;
+extern u8 *pPartsWork;
 
 /**
  * Sets up one SCE object from a 16-byte record: chooses the object's matrix pointer from the record
@@ -30,7 +30,7 @@ s32 setupSceObjectMatrix(u8 *pSce) {
         break;
     case 0x40:
         if (index & 0x80) {
-            pMatrix = D_800CFD90 + (index & 0x7F) * 0xAC + 0x48;
+            pMatrix = pPartsWork + (index & 0x7F) * 0xAC + 0x48;
         } else {
             pMatrix = pGame + 0x3A34;
         }

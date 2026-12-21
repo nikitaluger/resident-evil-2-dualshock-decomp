@@ -41,16 +41,16 @@ typedef struct CD
     UCHAR Work_buf[2048];
     DslFILTER Filter;
 } CD;
-extern CD D_800D5300;
-#define Cd D_800D5300
+extern CD gCdWork;
+#define Cd gCdWork
 extern SHORT D_80010818[10];
 #define Xa_no D_80010818
 extern USHORT D_8009A37C[][3];
 #define Xa_sector00 D_8009A37C
 extern USHORT D_8009A3CC[][3];
 #define Xa_sector08 D_8009A3CC
-extern UCHAR D_8009A414[];
-#define cdmode D_8009A414[1]
+extern UCHAR gCdSetModeParam[];
+#define cdmode gCdSetModeParam[1]
 typedef struct SAVE_DATA
 {
     SHORT Stage_no;
@@ -97,11 +97,11 @@ extern fpos D_800988A4[];
 #define SS_SON 1
 INT dsCQEnqueue(INT, UCHAR*, UCHAR*, INT);
 VOID framesToTimecode(ULONG, DslLOC*);
-VOID func_8007CE70(INT, INT, INT);
-VOID func_80013B4C(ULONG);
-VOID func_8008AB74(VOID);
+VOID spuSetInputMix(INT, INT, INT);
+VOID fadeCdVolumeToLevel(ULONG);
+VOID dsCQInit(VOID);
 VOID setDsCommandHook(VOID (*)(UCHAR, UCHAR*));
-VOID func_80012D30(UCHAR, UCHAR*);
+VOID updateCdCommandStatus(UCHAR, UCHAR*);
 /**
  * Starts CD-XA streaming playback for a selected XA segment, configuring the CD filter/position and
  * issuing the seek/read commands.
@@ -146,7 +146,7 @@ VOID startCdXaPlayback(ULONG mode, ULONG no)
     Cd.Current_sector = pCd->Start_sector;
     framesToTimecode(Cd.Start_sector, &Cd.Fpos);
 
-    func_8007CE70(SS_SERIAL_A, SS_MIX, SS_SON);
+    spuSetInputMix(SS_SERIAL_A, SS_MIX, SS_SON);
 
     pCd->Xa_rtn_no = XA_RTN_INIT;
     pCd->Limit_break = 0;
@@ -154,12 +154,12 @@ VOID startCdXaPlayback(ULONG mode, ULONG no)
     Cd.Status = CD_STATUS_FAIL;
     pCd->Use_mode = CD_USE_XA;
 
-    func_80013B4C(CD_RAMP_UP);
+    fadeCdVolumeToLevel(CD_RAMP_UP);
 
     G.Status_flg |= STAT_VOICE_OVER;
 
-    func_8008AB74();
-    setDsCommandHook(func_80012D30);
+    dsCQInit();
+    setDsCommandHook(updateCdCommandStatus);
 
     while (dsCQEnqueue(DslPause, NULL, NULL, -1) == 0);
     while (dsCQEnqueue(DslSetfilter, &Cd.Filter.file, NULL, -1) == 0);

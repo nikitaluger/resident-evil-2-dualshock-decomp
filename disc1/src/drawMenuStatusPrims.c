@@ -1,7 +1,7 @@
 s32 getClut(s32 arg0, s32 arg1);
 void addPrimToList(s32 *arg0, s32 *arg1);
 extern u8 gCbufId[];
-extern s32 gStatusFlags;
+extern s32 gGameStatusFlags;
 extern u8 St_type;
 extern s16 D_800D5C2C;
 extern s16 D_800D5C2E;
@@ -46,7 +46,7 @@ void drawMenuStatusPrims(void) {
         primA++;
     } while (countA >= 4);
     if (St_type == 0) {
-        if (gStatusFlags & 0x10000000) {
+        if (gGameStatusFlags & 0x10000000) {
             idx = countB;
             do {
                 idx -= 1; countB -= 1;
@@ -66,7 +66,7 @@ void drawMenuStatusPrims(void) {
         addPrimToList(ot, (s32 *)primA);
         primA++;
     } while (countA != 0);
-    if ((St_type == 0) && (gStatusFlags & 0x10000000)) {
+    if ((St_type == 0) && (gGameStatusFlags & 0x10000000)) {
         idx = countB;
         do {
             idx -= 1;

@@ -4,7 +4,7 @@ extern char D_800A9B8C[];
 extern char D_800A9B8D[];
 extern char D_800A9B8E[];
 extern char D_800A9B8F[];
-extern char D_800AAA38[];
+extern char gMapStageInfo[];
 extern char D_800AAA3C[];
 extern u8 D_800D5C0A;
 
@@ -120,7 +120,7 @@ loop_8:
     color80B = 0x80;
     tableOffset = mapIndex * 8;
     entryCount = *(D_800AAA3C + tableOffset);
-    entryTable = *(s32 *)(D_800AAA38 + tableOffset);
+    entryTable = *(s32 *)(gMapStageInfo + tableOffset);
     do {
         entryCount -= 1;
         src = (SrcBytes *)(entryTable + entryCount * 0x10);

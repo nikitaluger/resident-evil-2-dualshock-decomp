@@ -16,16 +16,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80076A28(s32 *, s32); /* matched callee */
+void clearWords(s32 *, s32); /* matched callee */
 M2C_UNK CdRead(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
 M2C_UNK bgSetMode(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK setFadeMode(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_8002C2B0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-s32 func_8002C350(M2C_UNK);                         /* extern */
+M2C_UNK setFadeEntry(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+s32 isFadeDone(M2C_UNK);                         /* extern */
 M2C_UNK TaskSleep(M2C_UNK);                     /* extern */
-M2C_UNK buildSpritePrim(s32 *, s16 *, s16, M2C_UNK);  /* extern */
-s32 func_801BFD9C(M2C_UNK, M2C_UNK);                /* extern */
-s16 func_801BFE5C(M2C_UNK);                         /* extern */
+M2C_UNK buildMoveImagePrim(s32 *, s16 *, s16, M2C_UNK);  /* extern */
+s32 getMemCardTextCenterX(M2C_UNK, M2C_UNK);                /* extern */
+s16 getMemCardTextWidth(M2C_UNK);                         /* extern */
 extern s32 gSystemFlg;
 extern s8 gMainVloop;
 extern s32 *gSelectMenuWork;
@@ -41,42 +41,42 @@ void initMemoryCardScreen(s32 arg0) {
 
     work = gSelectMenuWork;
     setFadeMode(0x101, 0, 7, 3);
-    func_8002C2B0(1, 0, 0, 0);
+    setFadeEntry(1, 0, 0, 0);
     setFadeMode(0x102, 0, 7, 3);
-    func_8002C2B0(2, 0, 0, 0);
+    setFadeEntry(2, 0, 0, 0);
     setFadeMode(0x103, 0, 7, 1);
-    func_8002C2B0(3, 0, 0, 0);
-    func_80076A28(work, 0x47B);
+    setFadeEntry(3, 0, 0, 0);
+    clearWords(work, 0x47B);
     gMainVloop = 2;
     CdRead(0xE8, 0x80198000, 0, "MEMORY CARD BG");
     bgSetMode(0, 0);
     setFadeMode(0x200, -0x1800, 7, 1);
 loop_1:
-    if (func_8002C350(0) == 0) {
+    if (isFadeDone(0) == 0) {
         TaskSleep(1);
         goto loop_1;
     }
-    sp10[0] = (s16) ((s32) (0x68 - func_801BFE5C(0x22)) / 2);
-    sp10[2] = 0x140 - (((s32) (0x68 - func_801BFE5C(0x22)) / 2) * 2);
+    sp10[0] = (s16) ((s32) (0x68 - getMemCardTextWidth(0x22)) / 2);
+    sp10[2] = 0x140 - (((s32) (0x68 - getMemCardTextWidth(0x22)) / 2) * 2);
     sp10[1] = 0x114;
     sp10[3] = 0xE;
-    buildSpritePrim((s8 *) (s8 *) work + 0x9F4, sp10, sp10[0], 0x24);
+    buildMoveImagePrim((s8 *) (s8 *) work + 0x9F4, sp10, sp10[0], 0x24);
     sp10[1] = 0x18C;
     sp10[3] = 0x14;
-    buildSpritePrim((s8 *) work + 0xA24, sp10, sp10[0], 0x9C);
+    buildMoveImagePrim((s8 *) work + 0xA24, sp10, sp10[0], 0x9C);
     sp10[1] = 0x24;
     sp10[3] = 0xE;
-    buildSpritePrim((s8 *) work + 0xA0C, sp10, sp10[0], 0x114);
+    buildMoveImagePrim((s8 *) work + 0xA0C, sp10, sp10[0], 0x114);
     sp10[1] = 0x9C;
     sp10[3] = 0x14;
-    buildSpritePrim((s8 *) work + 0xA3C, sp10, sp10[0], 0x18C);
+    buildMoveImagePrim((s8 *) work + 0xA3C, sp10, sp10[0], 0x18C);
     M2C_FIELD(work, s16 *, 0x18) = 0;
-    M2C_FIELD(work, s16 *, 0x24) = (s16) (((s32) (0x68 - func_801BFE5C(0x22)) / 2) - 4);
+    M2C_FIELD(work, s16 *, 0x24) = (s16) (((s32) (0x68 - getMemCardTextWidth(0x22)) / 2) - 4);
     M2C_FIELD(work, s16 *, 0x26) = 0x32;
-    M2C_FIELD(work, s16 *, 0x28) = (s16) (func_801BFE5C(0x22) + 0xE2);
+    M2C_FIELD(work, s16 *, 0x28) = (s16) (getMemCardTextWidth(0x22) + 0xE2);
     M2C_FIELD(work, s16 *, 0x2A) = 0x6A;
     M2C_FIELD(work, s16 *, 0x11DA) = 0;
-    textX = func_801BFD9C(0x46, 1) - 0xB;
+    textX = getMemCardTextCenterX(0x46, 1) - 0xB;
     M2C_FIELD(work, s16 *, 0x11E4) = textX;
     M2C_FIELD(work, s16 *, 0x11DC) = textX;
     M2C_FIELD(work, s16 *, 0x11DE) = 0x3C;

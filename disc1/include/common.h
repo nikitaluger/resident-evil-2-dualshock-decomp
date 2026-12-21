@@ -31,29 +31,29 @@ u8 *cdIntToBcdPos(s32 arg0, u8 *arg1);
 /* readSeqDeltaTime matched byte-identically; it reads a packed byte stream and returns a scaled value. */
 s32 readSeqDeltaTime(s32 arg0, s16 arg1);
 
-/* DMA interrupt state shared by dmaInterruptHandler and func_80086A90: dmaChannelHandlers is the
+/* DMA interrupt state shared by dmaInterruptHandler and dmaSetChannelHandler: dmaChannelHandlers is the
  * per-channel callback table, pDmaIrqControl points at DICR (0x1F8010F4).
  * pDmaIrqControl must point to volatile s32, or reorg moves the flags store into the jump delay slot. */
 extern volatile s32 *pDmaIrqControl;
 extern s32 dmaChannelHandlers[];
 
 /* Same reorg rule as pDmaIrqControl: the store stays before jr $ra only through a
- * volatile pointer (func_80079160 matched byte-identically this way). */
-extern volatile s32 *D_800AB230;
+ * volatile pointer (spuSetAccessDelay matched byte-identically this way). */
+extern volatile s32 *pSpuAccessDelay;
 
 /* Same reorg rule: stores stay before branch/jr delay slots only through a volatile pointer. */
-extern volatile s32 *D_800AB22C;
+extern volatile s32 *gSpuDmaCtrl;
 
-/* func_80084E90 verified by a byte-identical match: parameter is u8 (target starts with
+/* setMaxVoice verified by a byte-identical match: parameter is u8 (target starts with
  * andi $v1,$a0,0xFF, a zero-extension). gSvMaxVoice is a byte global the game addresses
  * absolutely (lui/sb), so it stays `extern` here rather than $gp-relative. */
 extern u8 gSvMaxVoice;
-u32 func_80084E90(u8 arg0);
+u32 setMaxVoice(u8 arg0);
 
 extern u16 Room_player_flg[];
 
 /* vsyncService: timer/GPU sync helper. pGpuStatus/pTimer1Counter are pointers to hw regs. */
-extern volatile s32 *pGpuStatus;
+extern volatile s32 *gGpuRegs[];
 extern volatile s32 *pTimer1Counter;
 extern s32 lastTimer1Value;
 extern s32 lastVsyncCount;
@@ -92,7 +92,7 @@ s32 scaGetFloorLowY(void *arg0);
 int scaGetTypeHeight(void *pSca_dat);
 u32 getMatrixAxis(s32 *pM);
 u32 getMatrixAxisYaw(s32 *arg0);
-s32 func_800503BC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+s32 getRectRegionCode(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 
 /* openRodemTerminal matched: arg0 is s32 (plain addu copy, no andi), though only stored to a byte. */
 void openRodemTerminal(s32 arg0, s32 arg1);
@@ -202,7 +202,7 @@ s32 get_mode(s32 arg0, s32 arg1, s32 arg2);
 
 #define gte_getflg_v1(v) ({ register s32 _t asm("$3"); __asm__ volatile ("cfc2 %0, $31" : "=r" (_t)); (v) = _t; })
 
-/* Sqr0/Sqr12 libgte bodies (func_8008DF0C/func_8008DEE4): target stores via
+/* Sqr0/Sqr12 libgte bodies (gteLightSqr0/gteLightSqr12): target stores via
  * $a1 (swc2 $25-$27,0/4/8($a1)) and returns arg1 with `addu $v0,$a1,$zero` in
  * the jr $ra delay slot. Prelude gte_stlvnl(arg1) lets gcc allocate arg1 to
  * $v0 (return-copy preference) and hoist the copy to the entry block. The
@@ -212,10 +212,10 @@ s32 get_mode(s32 arg0, s32 arg1, s32 arg2);
 #define gte_stlvnl_tied(r) __asm__ volatile ("swc2 $25, 0(%0)\n\tswc2 $26, 4(%0)\n\tswc2 $27, 8(%0)" : "=r" (r) : "0" (r))
 /* $a1-pinned variant of the above (same register-asm statement-expression
  * mechanism as gte_ldarg_t0/gte_getflg_t0): the store base must be $a1 in
- * func_8008DF0C/func_8008DEE4; the assignment back to r is a coalesced copy. */
+ * gteLightSqr0/gteLightSqr12; the assignment back to r is a coalesced copy. */
 #define gte_stlvnl_a1(r) ({ register s32 *_t asm("$5"); _t = (r); __asm__ volatile ("swc2 $25, 0(%0)\n\tswc2 $26, 4(%0)\n\tswc2 $27, 8(%0)" : "=r" (_t) : "0" (_t)); (r) = _t; })
-/* Hazard nop between gte_ldlvl loads and sqr in func_8008DF0C (sqr 0) and
- * func_8008DEE4 (sqr 1): prelude gte_sqr0_b/gte_sqr12_b emit sqr with no nop,
+/* Hazard nop between gte_ldlvl loads and sqr in gteLightSqr0 (sqr 0) and
+ * gteLightSqr12 (sqr 1): prelude gte_sqr0_b/gte_sqr12_b emit sqr with no nop,
  * leaving the target's `nop` after the third lwc2 missing (score 120). */
 #define gte_sqr0_bn() __asm__ volatile ("nop\n\tsqr 0")
 #define gte_sqr12_bn() __asm__ volatile ("nop\n\tsqr 1")
@@ -316,7 +316,7 @@ s32 get_mode(s32 arg0, s32 arg1, s32 arg2);
 /* sortTmdGt3Flat second index temporary pinned to $v1 (target lh $v1,...; sll $v1) */
 #define gte_decl_i1_v1(p) register s32 p asm("$3")
 
-/* func_8006C6E4: force &D_800D5CCC materialisation into a temp register before +0xD38;
+/* updateFileScreen: force &D_800D5CCC materialisation into a temp register before +0xD38;
    a plain base+0xD38 folds to a single symbol+offset relocation (lui/addiu in $s6),
    but the target is lui/addiu $t0,%hi/%lo(D_800D5CCC) then addiu $s6,$t0,0xD38. */
 #define s6c6_addiu_d38(dst, src) __asm__ volatile ("addiu %0, %1, 0xd38" : "=r" (dst) : "r" (src))
@@ -605,11 +605,11 @@ s32 get_mode(s32 arg0, s32 arg1, s32 arg2);
 "sh $t6, 0xC(%2)" \
 : "=r" (_ret) : "r" (_a0), "r" (_a1) : "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory"); (ret) = _ret; })
 
-/* func_80195A38: pinned saved-register locals (target: base ptr $s1, flag ptr $s2) */
+/* initGameScenario: pinned saved-register locals (target: base ptr $s1, flag ptr $s2) */
 #define decl_s1p(p) register char *p asm("$17")
 #define decl_s2p(p) register s32 *p asm("$18")
 
-/* func_80195A38: main work struct at gGame (field offsets verified from target accesses) */
+/* initGameScenario: main work struct at gGame (field offsets verified from target accesses) */
 typedef struct S_80195A38 {
     u8 pad0[0x2140];
     s32 f2140;
@@ -706,8 +706,8 @@ typedef struct S_80195A38 {
    statement verbatim, so the function stays recoverable. Target: addu $t0,$a1,$zero; sw $ra,0($t0). */
 #define task_store_ra(p) __asm__ volatile ("addu $8, %0, $0\n\tsw $31, 0($8)" :: "r" (p) : "$8", "memory")
 
-/* Spad-stack trampolines, SUB.C (func_8007769C SetSpadStack, func_800776D8 ResetSpadStack,
-   func_80077708 SetSpadStack2, func_8007774C ResetSpadStack2). The oracle's C for all four is
+/* Spad-stack trampolines, SUB.C (spadSetStack SetSpadStack, switchToSpadStack ResetSpadStack,
+   setSpadStack2 SetSpadStack2, restoreSavedStack ResetSpadStack2). The oracle's C for all four is
    inline asm that saves/restores $29 through a $8-pinned pointer:
        __asm__ volatile ("move $8, %0\n\tsw $29, 0($8)" : : "r"(&pStack_bak) : "$8", "memory");
        __asm__ volatile ("move $29, %0" : : "r"(SPAD_STACK_TOP));
@@ -765,7 +765,7 @@ typedef struct S_80195A38 {
 
 /* GTE matrix multiply (Psy-Q gte_MulMatrix0(a, b, c)): load a's rotation+translation, then rotate
    each of b's three columns into c. Only the library-function form is in the project, so this macro
-   supplies the inline one used by ko_joint_trans2 (func_80027434). */
+   supplies the inline one used by ko_joint_trans2 (updatePartsTransform). */
 #define gte_MulMatrix0_c(m0, m1, m2) \
     __asm__ volatile ( \
         "lw $t4, 0(%0)\n\tlw $t5, 4(%0)\n\tctc2 $t4, $0\n\tctc2 $t5, $1\n\tlw $t4, 8(%0)\n\tlw $t5, 12(%0)\n\tlw $t6, 16(%0)\n\tctc2 $t4, $2\n\tctc2 $t5, $3\n\tctc2 $t6, $4\n\tlw $t4, 20(%0)\n\tlw $t5, 24(%0)\n\tctc2 $t4, $5\n\tlw $t6, 28(%0)\n\tctc2 $t5, $6\n\tctc2 $t6, $7\n" \
@@ -774,44 +774,44 @@ typedef struct S_80195A38 {
         "lhu $t4, 4(%1)\n\tlhu $t5, 10(%1)\n\tlhu $t6, 16(%1)\n\tmtc2 $t4, $9\n\tmtc2 $t5, $10\n\tmtc2 $t6, $11\n\tnop\n\tnop\n\t.word 0x4A49E012\n\tmfc2 $t4, $9\n\tmfc2 $t5, $10\n\tmfc2 $t6, $11\n\tsh $t4, 4(%2)\n\tsh $t5, 10(%2)\n\tsh $t6, 16(%2)" \
         : : "r" (m0), "r" (m1), "r" (m2) : "$12", "$13", "$14", "memory")
 
-/* SetSpadStack2 (func_80077708): the oracle's own C for this trampoline is inline assembly, so the
+/* SetSpadStack2 (setSpadStack2): the oracle's own C for this trampoline is inline assembly, so the
    body lives here verbatim - same mechanism as gte_ldlv0_c and task_store_ra. Clears
    SYS_SPAD_STACK (0x10000000 in G.System_flg at gSystemFlg), saves $sp into G.Sp_bak
-   (D_800CE554) and reloads it from pStack_bak (D_800C3C28). gcc emits the trailing jr $ra. */
+   (gSpadReturnStack) and reloads it from pStack_bak (gSpadSavedStack). gcc emits the trailing jr $ra. */
 #define spad_set_stack2_body() \
     __asm__ volatile ( \
         "lui $a0, 0xEFFF\n\t" \
         "lui $v1, %%hi(gSystemFlg)\n\taddiu $v1, $v1, %%lo(gSystemFlg)\n\t" \
         "ori $a0, $a0, 0xFFFF\n\t" \
         "lw $v0, 0($v1)\n\t" \
-        "lui $a1, %%hi(D_800CE554)\n\taddiu $a1, $a1, %%lo(D_800CE554)\n\t" \
+        "lui $a1, %%hi(gSpadReturnStack)\n\taddiu $a1, $a1, %%lo(gSpadReturnStack)\n\t" \
         "and $v0, $v0, $a0\n\t" \
         "sw $v0, 0($v1)\n\t" \
         "addu $t0, $a1, $zero\n\t" \
         "sw $sp, 0($t0)\n\t" \
-        "lui $a1, %%hi(D_800C3C28)\n\taddiu $a1, $a1, %%lo(D_800C3C28)\n\t" \
+        "lui $a1, %%hi(gSpadSavedStack)\n\taddiu $a1, $a1, %%lo(gSpadSavedStack)\n\t" \
         "addu $t0, $a1, $zero\n\t" \
         "lw $sp, 0($t0)" \
         : : : "$3", "$4", "$2", "$5", "$8", "memory")
 
-/* ResetSpadStack2 (func_8007774C): trampoline body verbatim, sibling of spad_set_stack2_body.
+/* ResetSpadStack2 (restoreSavedStack): trampoline body verbatim, sibling of spad_set_stack2_body.
    Sets SYS_SPAD_STACK (0x10000000) in G.System_flg at gSystemFlg, then restores $sp from G.Sp_bak
-   (D_800CE554). gcc emits the trailing jr $ra. */
+   (gSpadReturnStack). gcc emits the trailing jr $ra. */
 #define spad_reset_stack2_body() \
     __asm__ volatile ( \
         "lui $v0, %%hi(gSystemFlg)\n\taddiu $v0, $v0, %%lo(gSystemFlg)\n\t" \
         "lui $a0, 0x1000\n\t" \
         "lw $v1, 0($v0)\n\t" \
-        "lui $a1, %%hi(D_800CE554)\n\taddiu $a1, $a1, %%lo(D_800CE554)\n\t" \
+        "lui $a1, %%hi(gSpadReturnStack)\n\taddiu $a1, $a1, %%lo(gSpadReturnStack)\n\t" \
         "or $v1, $v1, $a0\n\t" \
         "sw $v1, 0($v0)\n\t" \
         "addu $t0, $a1, $zero\n\t" \
         "lw $sp, 0($t0)" \
         : : : "$2", "$3", "$4", "$5", "$8", "memory")
 
-/* ResetSpadStack (func_800776D8): trampoline body verbatim, sibling of spad_set_stack2_body.
+/* ResetSpadStack (switchToSpadStack): trampoline body verbatim, sibling of spad_set_stack2_body.
    Clears SYS_SPAD_STACK (0x10000000) in G.System_flg at gSystemFlg, then moves the POINTER variable
-   pStack_bak (D_800C3C28) into $sp with addu - note this one is lw of the pointer, not lw of a
+   pStack_bak (gSpadSavedStack) into $sp with addu - note this one is lw of the pointer, not lw of a
    stack value like ResetSpadStack2. gcc emits the trailing jr $ra. */
 #define spad_reset_stack_body() \
     __asm__ volatile ( \
@@ -819,22 +819,22 @@ typedef struct S_80195A38 {
         "lui $v1, %%hi(gSystemFlg)\n\taddiu $v1, $v1, %%lo(gSystemFlg)\n\t" \
         "ori $a0, $a0, 0xFFFF\n\t" \
         "lw $v0, 0($v1)\n\t" \
-        "lui $a1, %%hi(D_800C3C28)\n\tlw $a1, %%lo(D_800C3C28)($a1)\n\t" \
+        "lui $a1, %%hi(gSpadSavedStack)\n\tlw $a1, %%lo(gSpadSavedStack)($a1)\n\t" \
         "and $v0, $v0, $a0\n\t" \
         "sw $v0, 0($v1)\n\t" \
         "addu $sp, $a1, $zero" \
         : : : "$3", "$4", "$2", "$5", "memory")
 
-/* SetSpadStack (func_8007769C): trampoline body verbatim, the complement of spad_reset_stack_body.
+/* SetSpadStack (spadSetStack): trampoline body verbatim, the complement of spad_reset_stack_body.
    Sets SYS_SPAD_STACK (0x10000000) in G.System_flg at gSystemFlg, stores $sp into the pointer
-   variable pStack_bak (D_800C3C28), then loads SPAD_STACK_TOP (0x1F8003FC) into $sp via lui/ori.
+   variable pStack_bak (gSpadSavedStack), then loads SPAD_STACK_TOP (0x1F8003FC) into $sp via lui/ori.
    gcc emits the trailing jr $ra. */
 #define spad_set_stack_body() \
     __asm__ volatile ( \
         "lui $v0, %%hi(gSystemFlg)\n\taddiu $v0, $v0, %%lo(gSystemFlg)\n\t" \
         "lui $a0, 0x1000\n\t" \
         "lw $v1, 0($v0)\n\t" \
-        "lui $a1, %%hi(D_800C3C28)\n\taddiu $a1, $a1, %%lo(D_800C3C28)\n\t" \
+        "lui $a1, %%hi(gSpadSavedStack)\n\taddiu $a1, $a1, %%lo(gSpadSavedStack)\n\t" \
         "or $v1, $v1, $a0\n\t" \
         "sw $v1, 0($v0)\n\t" \
         "addu $t0, $a1, $zero\n\t" \
@@ -896,9 +896,9 @@ typedef struct S_80195A38 {
 #define gte_SetColorMatrix_c(m) __asm__ volatile ("lw $12, 0(%0)\n\tlw $13, 4(%0)\n\tctc2 $12, $16\n\tctc2 $13, $17\n\tlw $12, 8(%0)\n\tlw $13, 12(%0)\n\tlw $14, 16(%0)\n\tctc2 $12, $18\n\tctc2 $13, $19\n\tctc2 $14, $20" :: "r" (m) : "$12", "$13", "$14")
 #define gte_SetRotTransMatrix(m) do { gte_SetRotMatrix(m); gte_SetTransMatrix(m); } while (0)
 
-/* func_80095968: original ASPSX expands the indexed D_800C397C load through $v0;
+/* StopRCnt: original ASPSX expands the indexed rcntMask load through $v0;
    maspsx expands the compiler pseudo lw through $at. */
-#define stack_95968_mask(v, p, idx) ({ register s32 *_p asm("$5"); register s32 _i asm("$4"); register s32 _t asm("$3"); _p = (p); _i = (idx); __asm__ volatile ("lui $2, %%hi(D_800C397C)\n\taddu $2, $2, $4\n\tlw $2, %%lo(D_800C397C)($2)\n\tlw $3, 4($5)\n\tnor $2, $0, $2\n\tand $3, $3, $2" : "=r" (_t) : "r" (_p), "r" (_i) : "$2", "memory"); (v) = _t; })
+#define stack_95968_mask(v, p, idx) ({ register s32 *_p asm("$5"); register s32 _i asm("$4"); register s32 _t asm("$3"); _p = (p); _i = (idx); __asm__ volatile ("lui $2, %%hi(rcntMask)\n\taddu $2, $2, $4\n\tlw $2, %%lo(rcntMask)($2)\n\tlw $3, 4($5)\n\tnor $2, $0, $2\n\tand $3, $3, $2" : "=r" (_t) : "r" (_p), "r" (_i) : "$2", "memory"); (v) = _t; })
 
 /* checkRect checkRECT tail: emit the 4 rect field loads into a1/a2/a3/v0,
    load GPU_printf through v1, and store the 5th argument in the jalr delay slot. */
@@ -912,7 +912,7 @@ typedef struct S_80195A38 {
 #define gva_decl_voll(p) register u16 p asm("$5")
 #define gva_decl_ctr(p) register u16 p asm("$5")
 
-/* func_80097494 (_padSetMainMode): register-pinned locals from target: rtmp in $s3 ($19), res in $v1 ($3). */
+/* padSetMainMode (_padSetMainMode): register-pinned locals from target: rtmp in $s3 ($19), res in $v1 ($3). */
 #define pad97494_decl_s3(p) register s32 p asm("$19")
 #define pad97494_decl_v1(p) register s32 p asm("$3")
 
@@ -1018,8 +1018,30 @@ typedef struct EnemyAiWork {
     /* 0x224 */ u16 turnTimer;  /* frames left in the turn */
 } EnemyAiWork;
 
+/* ESP (enemy/special effect particle) work object, referenced through gEspCurrent.
+ * Fields verified from espSnapToFloor: pos at 0x34-0x38, floor result at 0x14,
+ * state byte at 0x0 (loaded from 0xB) and unk01 at 0x1. */
+typedef struct Esp {
+    /* 0x00 */ u8 state;
+    /* 0x01 */ s8 unk01;
+    /* 0x02 */ u8 hitState;   /* set to 0x40 by espClearHit */
+    /* 0x03 */ u8 hitFlag;    /* cleared by espClearHit */
+    /* 0x04 */ u8 pad04[0x4];
+    /* 0x08 */ u8 hitTimer;   /* cleared by espClearHit */
+    /* 0x09 */ u8 pad09[0x2];
+    /* 0x0B */ u8 stateSrc;
+    /* 0x0C */ u16 hitParam;  /* cleared by espClearHit */
+    /* 0x0E */ u8 pad0E[0x4];
+    /* 0x12 */ u16 hitBits;   /* bit 1 cleared by espClearHit */
+    /* 0x14 */ s32 floorY;
+    /* 0x18 */ u8 pad18[0x1C];
+    /* 0x34 */ s16 posX;
+    /* 0x36 */ s16 posY;
+    /* 0x38 */ s16 posZ;
+} Esp;
+
 /* Sequencer channel state, 0xB0 bytes per (sequence, channel) slot.
- * gSeqChannels[seq] points at that sequence's channel array; gSeqCount and
+ * gSeqChannelTable[seq] points at that sequence's channel array; gSeqCount and
  * gSeqChannelCount are the loop bounds. Offsets cross-checked across
  * readSeqEvent, seqNoteOn, SsSndCrescendo and initSeqChannels. */
 typedef struct SeqChannel {
@@ -1032,7 +1054,9 @@ typedef struct SeqChannel {
     /* 0x15 */ u8 paramStored;    /* 1 once the latched parameter has been stored */
     /* 0x16 */ u8 runningStatus; /* last MIDI status byte (running status) */
     /* 0x17 */ u8 channel;       /* MIDI channel, also indexes vol[] */
-    /* 0x18 */ u8 pad18[3];
+    /* 0x18 */ u8 pad18[1];
+    /* 0x19 */ u8 rpnLsb;        /* RPN LSB parameter byte */
+    /* 0x1A */ u8 pad1A[1];
     /* 0x1B */ u8 lastController; /* controller number of the last handled event */
     /* 0x1C */ u8 paramLatch;     /* 1 while a parameter byte is expected */
     /* 0x1D */ u8 paramCount;     /* remaining parameter bytes */
@@ -1082,6 +1106,59 @@ typedef struct {
     u16 Type;
     s32 Floor;
 } ScaData;
+
+/* Header at the front of a room's SCA record table; it shares the first
+ * ScaData record's 16 bytes. Num (+4) is the table length in records, and the
+ * data records start right after the header. */
+typedef struct ScaHead {
+    /* 0x0 */ u32 unk00;
+    /* 0x4 */ s32 Num;
+} ScaHead;
+
+/* SCE command entry: a command buffer record whose pointer field at +0x1C
+ * references packed u16 command fields (cmd, arg1, arg2). */
+typedef struct SceCmdEntry {
+    /* 0x00 */ u8 pad00[0x1C];
+    /* 0x1C */ void *cmdPtr;
+} SceCmdEntry;
+
+/* Packed u16 command fields read by sceExecCommandEntry: cmd at +0, arg1 at +2,
+ * arg2 at +4, combined into a single code for setSpecialItemCodeEntry. */
+typedef struct SceCmdFields {
+    /* 0x00 */ u8 pad00[2];
+    /* 0x02 */ u16 cmd;
+    /* 0x04 */ u16 arg1;
+    /* 0x06 */ u16 arg2;
+} SceCmdFields;
+
+/* Partial view of the enemy parts work area (offset 0x198 of ENEMY_WORK via pParts):
+ * state flag at +0xA14, motion/source value block at +0x764..+0x778, source pointers
+ * at +0xA1C..+0xA28. Seen by setupEnemyPartsState and initEnemyPartsWork. */
+typedef struct PartsWorkInitView {
+    /* 0x000 */ u8 pad000[0x764];
+    /* 0x764 */ s32 unk_764;
+    /* 0x768 */ u8 pad768[0x4];
+    /* 0x76C */ s32 unk_76C;
+    /* 0x770 */ s32 unk_770;
+    /* 0x774 */ s32 unk_774;
+    /* 0x778 */ s32 unk_778;
+    /* 0x77C */ u8 pad77C[0x298];
+    /* 0xA14 */ s32 state;   /* state flag, zeroed by setupEnemyPartsState */
+    /* 0xA18 */ u8 padA18[0x4];
+    /* 0xA1C */ s32 srcA1C;
+    /* 0xA20 */ s32 srcA20;
+    /* 0xA24 */ s32 srcA24;
+    /* 0xA28 */ s32 srcA28;
+} PartsWorkInitView;
+
+/* Partial ENEMY_WORK view used by setupEnemyPartsState:
+ * type/id field at 0x10E and the parts-work pointer at 0x198. */
+typedef struct EnemyPartsInitView {
+    /* 0x000 */ u8 pad000[0x10E];
+    /* 0x10E */ u16 type;
+    /* 0x110 */ u8 pad110[0x88];
+    /* 0x198 */ PartsWorkInitView *pParts;
+} EnemyPartsInitView;
 
 /* Partial ENEMY_WORK view used by the SCE parameter setter sceWorkSetParam:
  * one member per field that setter can write, at the ENEMY_WORK offsets
@@ -1172,6 +1249,11 @@ typedef struct {
     /* 0x10 */ u16 w, h;
 } SprtPrim;                /* 0x14 bytes */
 
+/* Status icon sprites (file/status screen). 2 groups x 2 sprites = 4 SPRTs at 0x8019C000. */
+typedef struct {
+    SprtPrim sprites[4];
+} StatusIconSpritePool;
+
 typedef struct {
     /* 0x00 */ u8 tag[4];
     /* 0x04 */ u8 r0, g0, b0;
@@ -1199,7 +1281,7 @@ typedef struct {
 
 /* Room RDT header fields used when starting the room scripts (see ROOM_WORK in
  * Room_set): pScdx and pScd are the two SCD event offset tables. The pointers
- * are kept as s32 because the script scheduler stores them in gSceneEvtPtr. */
+ * are kept as s32 because the script scheduler stores them in gSceneEventPtr. */
 typedef struct RoomScriptTables {
     /* 0x00 */ u8 pad00[0x48];
     /* 0x48 */ s32 pScdx; /* first SCD event offset table */
@@ -1209,3 +1291,398 @@ typedef struct RoomScriptTables {
 /* Hand-written SDK delay loop at 0x80095660 (6 instructions): countdown
  * 0x31FFFF held only in $t6, decrement in the branch delay slot. */
 #define delay_loop_31ffff() __asm__ volatile ("lui $14, 0x32\n\taddiu $14, $14, -1\n\t1:\n\tbnez $14, 1b\n\taddiu $14, $14, -1" ::: "$14")
+
+/* XZ point read by the cut hit test (Hit_ck_point4): a PSY-Q VECTOR's vx at +0 and
+   vz at +8; vy at +4 is not used by the 2D XZ test. */
+typedef struct HitPointXz {
+    /* 0x00 */ s32 vx;
+    /* 0x04 */ s32 vy;
+    /* 0x08 */ s32 vz;
+    /* 0x0C */ s32 pad;
+} HitPointXz;
+
+/* XZ corner view of a cut record (VCUT, stride 0x14): the four 2D corners start at +4.
+   Hit_ck_point4 tests a point against corners 0/1/3 and then 2/1/3. */
+typedef struct CutXzQuad {
+    /* 0x00 */ u8 pad00[4];
+    /* 0x04 */ s16 Xz[4][2];
+} CutXzQuad;
+
+/* Door resource record (12 bytes per door) in the Door_info table, indexed by
+ * door number. The door file holds both sound and texture data: loadDoorSoundVab
+ * reads Sound_size/Sound_sum, loadDoorTexture reads Data_size/Sector_offset/Data_sum.
+ * Same layout as the oracle's DOOR_INFO. */
+typedef struct DoorInfo {
+    /* 0x00 */ u16 Sound_size;
+    /* 0x02 */ u16 Data_size;
+    /* 0x04 */ u32 Sector_offset;
+    /* 0x08 */ u8 Sound_sum;
+    /* 0x09 */ u8 Data_sum;
+    /* 0x0A */ u16 Free;
+} DoorInfo;
+
+/* Partial ENEMY_WORK view used by the actor-vs-enemy hit check (oracle
+ * Oba_ck_em2, Oba_ck_em2) and the SCA hit check that follows it (oracle
+ * Sca_ck_em, Sca_ck_em). The collision resolver fills atEmNo/atEmFlg and
+ * calcAtdWorldPos fills the world position. */
+typedef struct EnemyHitWork {
+    /* 0x00 */ u8 pad00[0xD];
+    /* 0x0D */ u8 atEmNo;   /* oracle At_em_no: work number of the enemy that last pushed this actor, 0xFF = none */
+    /* 0x0E */ u16 atEmFlg; /* oracle At_em_flg: one bit per enemy slot that overlapped this actor, bit 15 = slot 0 */
+    /* 0x10 */ u8 pad10[0x28];
+    /* 0x38 */ s32 posX;    /* oracle Pos_x: world position, recomputed by calcAtdWorldPos */
+    /* 0x3C */ s32 posY;
+    /* 0x40 */ s32 posZ;
+} EnemyHitWork;
+
+/* Room area table reached through gCurrentRoom (the room work area) at +0x38: a u16
+ * count, one skipped u16, then `count` 12-byte rectangles. findAreaNo walks the
+ * entries backwards and returns the index of the rectangle containing (x, z),
+ * or 0xFF when the point is outside every rectangle. Edges are packed as
+ * [min,max) pairs, so the extents are x1-x0 and z1-z0. */
+typedef struct RoomArea {
+    /* 0x0 */ u16 x0; /* left edge */
+    /* 0x2 */ u16 z0; /* top edge */
+    /* 0x4 */ u16 x1; /* right edge, exclusive */
+    /* 0x6 */ u16 z1; /* bottom edge, exclusive */
+    /* 0x8 */ u16 unk8;
+    /* 0xA */ u16 unkA;
+} RoomArea;
+
+typedef struct RoomAreaTable {
+    /* 0x0 */ u16 count;
+    /* 0x2 */ u16 unk02;
+    /* 0x4 */ RoomArea areas[1];
+} RoomAreaTable;
+
+/* Partial PARTS_W view shared by the part-motion helpers (oracle Parts_down /
+ * Parts_bomb / Parts_ryu): the old-position words at 0x38-0x43, the blend
+ * timers at 0x79/0x86 and the Free work area at 0x98. Free is a per-motion
+ * overlay: the neck aim uses it as N_rot_y/N_rot_z/Add_dir_y/Add_dir_z, while
+ * the swinging-part update uses two rotation words driven by signed byte
+ * deltas plus a countdown timer. Offsets from the matched accesses and the
+ * oracle PART.H view. (Named PartsRyuView because sceExecPartsCommand already
+ * has a local PartsWorkView.) */
+typedef struct PartsRyuView {
+    /* 0x00 */ u32 beFlg;
+    /* 0x04 */ u8 pad04[0x34];
+    /* 0x38 */ s16 oldX;
+    /* 0x3A */ s16 oldY;
+    /* 0x3C */ s16 oldZ;
+    /* 0x3E */ s16 oldX2;
+    /* 0x40 */ s16 oldY2;
+    /* 0x42 */ s16 oldZ2;
+    /* 0x44 */ u8 pad44[0x35];
+    /* 0x79 */ s8 timer1;
+    /* 0x7A */ u8 pad7A[0xC];
+    /* 0x86 */ s16 timer3;
+    /* 0x88 */ u8 pad88[0x10];
+    /* 0x98 */ union {
+        s16 half[10];
+        struct {
+            /* 0x00 */ u16 rotY;   /* oracle N_rot_y */
+            /* 0x02 */ u16 rotZ;   /* oracle N_rot_z */
+            /* 0x04 */ u8 addY;    /* low byte of oracle Add_dir_y */
+            /* 0x05 */ u8 addZ;    /* high byte of oracle Add_dir_y */
+            /* 0x06 */ u16 timer;  /* oracle Add_dir_z, reused as a countdown */
+        } swing;
+    } free;
+} PartsRyuView;
+
+/* Head of ENEMY_WORK: only the facing angle at 0x76 (oracle Cdir_y). */
+typedef struct EnemyCdirView {
+    /* 0x00 */ u8 pad00[0x76];
+    /* 0x76 */ u16 cdirY;
+} EnemyCdirView;
+
+/* AOT (actor object table) trigger entry, one per scene trigger slot
+ * (G.Sce_aot[]). Id selects the handler in Sce_at_jump_tbl; Type bit 0x80
+ * selects the four-point form (SceAotEntryP4). The variable-length payload
+ * that the handler receives starts at Data. Layout per checkSceAot. */
+typedef struct SceAotEntry {
+    /* 0x00 */ u8 Id;
+    /* 0x01 */ u8 Type;
+    /* 0x02 */ u8 nFloor;
+    /* 0x03 */ u8 Super;
+    /* 0x04 */ s16 X;
+    /* 0x06 */ s16 Z;
+    /* 0x08 */ u16 W;
+    /* 0x0A */ u16 D;
+    /* 0x0C */ u16 Data[0];
+} SceAotEntry;
+
+/* Four-point AOT entry (Type & 0x80): four XZ corners replace X/Z/W/D, so the
+ * handler payload starts at 0x14. */
+typedef struct SceAotEntryP4 {
+    /* 0x00 */ u8 Id;
+    /* 0x01 */ u8 Type;
+    /* 0x02 */ u8 nFloor;
+    /* 0x03 */ u8 Super;
+    /* 0x04 */ s16 Xz[4][2];
+    /* 0x14 */ u16 Data[0];
+} SceAotEntryP4;
+
+/* Scene command stream cursor read through pSce+0x1C: Data walks the
+ * variable-length scene commands. */
+typedef struct SceCmdStream {
+    /* 0x00 */ u8 pad00[0x1C];
+    /* 0x1C */ u8 *Data;
+} SceCmdStream;
+
+/* SPU pitch helper: center * 2^(note/1536) in 12-bit fixed point (0x1000 = unity). This is the
+ * out-of-line _spu_2pitch; spuCalcPitch inlines the same computation. */
+u32 spu2Pitch(s32 center, u32 note);
+
+/* SPU heap record list (gSpuMemList, PsyQ _spu_memlist): 8-byte records scanned
+ * by SpuMalloc, spuGcMemoryList and spuCheckAddressInUse. The low 28 bits of
+ * addr are the SPU address; bit 31 flags a free block and bit 30 marks the end
+ * of the list. Sizes and addresses are in SPU address units (see gSpuAddrShift). */
+typedef struct SpuMemRecord {
+    /* 0x0 */ u32 addr;
+    /* 0x4 */ u32 size;
+} SpuMemRecord;
+
+/* Actor work fields touched by moveByFacingXZ: world position, facing angle and
+ * the local speed vector that gets rotated into world space. Player and enemy
+ * work share this layout (see PLAYER_WORK / ENEMY_WORK). */
+typedef struct ActorMoveWork {
+    /* 0x000 */ u8 pad00[0x38];
+    /* 0x038 */ s32 posX;
+    /* 0x03C */ s32 posY;
+    /* 0x040 */ s32 posZ;
+    /* 0x044 */ u8 pad44[0x32];
+    /* 0x076 */ u16 cdirY;   /* facing angle */
+    /* 0x078 */ u8 pad78[0xCC];
+    /* 0x144 */ s16 spd[3];  /* local speed vector (X, Y, Z) */
+} ActorMoveWork;
+
+/* GPU draw-area primitive (Psy-Q DR_AREA): a 4-byte primitive tag (24-bit
+ * link address + 8-bit payload word count) followed by the two clip commands
+ * built by makeClipStart/makeClipEnd. */
+typedef struct PrimTag {
+    /* 0x0 */ u8 addr[3]; /* primitive link address, low 24 bits */
+    /* 0x3 */ u8 len;     /* payload word count */
+} PrimTag;
+
+typedef struct DrawAreaPrim {
+    /* 0x0 */ PrimTag tag;
+    /* 0x4 */ u32 clipStart;
+    /* 0x8 */ u32 clipEnd;
+} DrawAreaPrim;
+
+/* X/Y origin and W/H extent of a screen rectangle. */
+typedef struct ClipRect {
+    /* 0x0 */ s16 x;
+    /* 0x2 */ s16 y;
+    /* 0x4 */ u16 w;
+    /* 0x6 */ u16 h;
+} ClipRect;
+
+/* Partial view of a pad-port work area as seen by the request dispatchers
+ * (layout matches PadPort): the pending request code plus the argument bytes
+ * its transfer handlers forward. */
+typedef struct PadRequestView {
+    /* 0x00 */ u8 pad00[0x46];
+    /* 0x46 */ u8 request; /* request code: 2, 3 or 4 */
+    /* 0x47 */ u8 arg47;   /* argument for the type-4 transfer */
+    /* 0x48 */ u8 pad48[0x9C];
+    /* 0xE4 */ u8 argE4;   /* argument for the type-3 transfer */
+} PadRequestView;
+
+/* Pad command work entry used by padWorkSetCommand / padWorkSetCommandEx /
+ * padDispatchRequest. padWorkSetCommandEx writes +0x2C (s32), +0x35 (s8),
+ * +0x36 (s8); padWorkSetCommand writes +0x28 (s32) and +0x34 (s8). */
+typedef struct PadWork {
+    /* 0x00 */ u8 pad00[0x28];
+    /* 0x28 */ s32 field_28;   /* set by padWorkSetCommand */
+    /* 0x2C */ s32 command;    /* set by padWorkSetCommandEx */
+    /* 0x30 */ u8 pad30[4];
+    /* 0x34 */ s8  field_34;   /* set by padWorkSetCommand */
+    /* 0x35 */ s8  field_35;   /* set by padWorkSetCommandEx */
+    /* 0x36 */ s8  field_36;   /* set by padWorkSetCommandEx */
+    /* 0x37 */ s8  field_37;   /* consumed/copied here by padConsumeField36 */
+} PadWork;
+
+/* Partial player work view: at +0x1A4 a pointer to the parts work
+ * (PartsWorkInitView). Read by setupPartsBuffers to copy TMD/packet
+ * pointers into globals. */
+typedef struct PlayerPartsPtrView {
+    /* 0x000 */ u8 pad0[0x1A4];
+    /* 0x1A4 */ void *partsWork;
+} PlayerPartsPtrView;
+
+/* Partial PARTS_W view used by the parts-node initialisers (initPlayerPartsNode):
+ * the node flag word at 0, the position at 0x2C-0x34, the linked part at 0x74 and
+ * the parent part at 0x94. PARTS_W entries are 0xAC bytes. */
+typedef struct PartsNodeView {
+    /* 0x00 */ s32 beFlg;
+    /* 0x04 */ u8 pad04[0x28];
+    /* 0x2C */ s32 posX;
+    /* 0x30 */ s32 posY;
+    /* 0x34 */ s32 posZ;
+    /* 0x38 */ u8 pad38[0x3C];
+    /* 0x74 */ s32 link;
+    /* 0x78 */ u8 pad78[0x1C];
+    /* 0x94 */ s32 parent;
+    /* 0x98 */ u8 pad98[0x14];
+} PartsNodeView;
+
+/* Actor work fields read by initPlayerPartsNode: the type/id byte at 8, the
+ * 12-bit type code at 0x10E and the parts-array base at 0x198. */
+typedef struct PartsOwnerView {
+    /* 0x000 */ u8 pad00[8];
+    /* 0x008 */ u8 id;
+    /* 0x009 */ u8 pad09[0x105];
+    /* 0x10E */ u16 type;
+    /* 0x110 */ u8 pad110[0x88];
+    /* 0x198 */ PartsNodeView *pParts;
+} PartsOwnerView;
+
+/* Mirror-plane command parameters read by execSceMirror from the SCD stream:
+ * a flag byte at 1, the plane position at 2 and the clip bounds at 4 and 6.
+ * The command is 8 bytes long. */
+typedef struct MirrorCmd {
+    /* 0x0 */ u8 pad00;
+    /* 0x1 */ u8 flag;
+    /* 0x2 */ u16 planePos;
+    /* 0x4 */ u16 clipMin;
+    /* 0x6 */ u16 clipMax;
+} MirrorCmd;
+
+/* Script task view used by execSceMirror: the command stream cursor at 0x1C. */
+typedef struct MirrorCmdOwner {
+    /* 0x00 */ u8 pad00[0x1C];
+    /* 0x1C */ MirrorCmd *pCmd;
+} MirrorCmdOwner;
+
+/* CD-ROM audio mixer levels (a CdlATV block): CD-DA and XA left/right channel
+ * volumes, programmed by setCdAudioVolume. The movie player keeps one at the
+ * start of its attribute block (gMovieAttrPtr). */
+typedef struct {
+    /* 0x0 */ u8 cddaL;
+    /* 0x1 */ u8 cddaR;
+    /* 0x2 */ u8 xaL;
+    /* 0x3 */ u8 xaR;
+} CdAudioVolume;
+
+/* Room light entry, 0x28 bytes, in the light array at gCurrentRoom+0x2C (see Gte_light).
+ * Range[3] at +0x22 holds the per-axis light range; the light SCE command writes one
+ * component and Gte_light uses them for point-light attenuation. */
+typedef struct RoomLight {
+    /* 0x00 */ u8 pad00[0x22];
+    /* 0x22 */ s16 Range[3];
+} RoomLight;
+
+/* Partial room work view for the light SCE command: the light array pointer. */
+typedef struct RoomLightTableView {
+    /* 0x00 */ u8 pad00[0x2C];
+    /* 0x2C */ RoomLight *pLight;
+} RoomLightTableView;
+
+/* Head of a scene (SCD) event task, as written by startSceneEvent. The
+ * scheduler reads state/status at 0/1, nFloor at 2 selects the 0x20-byte
+ * command block at 0xC0 + (nFloor << 5), id4/id8 are set to -1 while the
+ * event starts, pCmd at 0x1C is the SCD command cursor, and pCommandData
+ * at 0x140 points at the current command data. */
+typedef struct SceTaskHeadView {
+    /* 0x00 */ u8 state;
+    /* 0x01 */ u8 status;
+    /* 0x02 */ s8 nFloor;
+    /* 0x03 */ u8 pad03;
+    /* 0x04 */ s8 id4;
+    /* 0x05 */ u8 pad05[3];
+    /* 0x08 */ s8 id8;
+    /* 0x09 */ u8 pad09[0x13];
+    /* 0x1C */ u8 *pCmd;
+    /* 0x20 */ u8 pad20[0x120];
+    /* 0x140 */ u8 *pCommandData;
+} SceTaskHeadView;
+
+/* SCE vibration command payload, 6 bytes: command id at 0 and the two
+ * vibration parameters at 2 and 4, passed to padVibSet0. */
+typedef struct VibSetCmd {
+    /* 0x0 */ u16 cmd;
+    /* 0x2 */ u16 vib0;
+    /* 0x4 */ u16 vib1;
+} VibSetCmd;
+
+/* One 0x28-byte slot of gPrimFt4Pool: a POLY_FT4 packet's tag and color word
+ * followed by padding (the packet itself is 9 words). */
+typedef struct Ft4PrimSlot {
+    /* 0x00 */ u32 tag;   /* link address + 9-word payload length */
+    /* 0x04 */ u32 color; /* 0x2C808080: POLY_FT4 code with mid-grey RGB */
+    /* 0x08 */ u32 pad[8];
+} Ft4PrimSlot;
+
+/* Two-byte script command that starts a movie: the command id, then the movie
+ * id handed to initMovieWork. The command stream cursor advances past both. */
+typedef struct MovieCmd {
+    /* 0x0 */ u8 cmd;
+    /* 0x1 */ u8 movieId;
+} MovieCmd;
+
+/* Enemy work bytes used by runEnemyCommand to look up the AI command handler.
+ * Offset 5 is the column index, offset 8 the row index into gEnemyCmdTable[24][8]. */
+typedef struct EnemyCmdIndex {
+    /* 0x00 */ u8 pad00[5];
+    /* 0x05 */ u8 command;   /* column index into gEnemyCmdTable */
+    /* 0x06 */ u8 pad06[2];
+    /* 0x08 */ u8 routine;   /* row index into gEnemyCmdTable */
+} EnemyCmdIndex; /* at least 0x9 bytes */
+
+/* Head of the select/memcard menu work area (gSelectMenuWork): the pad port
+ * and the cursor display flag. cdisp is 0 while the cursor is drawn. */
+typedef struct SelectMenuWorkHead {
+    /* 0x0 */ u8 port;
+    /* 0x1 */ u8 cdisp;
+} SelectMenuWorkHead;
+
+typedef struct {
+    u16 x;
+    u16 y;
+    u16 z;
+    u16 pad;
+} AidaVertex;
+
+typedef struct {
+    AidaVertex *arr0;
+    void *pad04;
+    AidaVertex *arr1;
+} AidaVertexSource;
+
+typedef struct {
+    u8 pad00[8];
+    AidaVertexSource *inner;
+} AidaVertexArg;
+
+typedef struct {
+    u16 idx;
+    u16 pad;
+} AidaVertIndex;
+
+typedef struct {
+    u8 pad00[2];
+    u16 count;
+    AidaVertex *f04;
+    AidaVertex *f08;
+    AidaVertex *f0C;
+    AidaVertex *f10;
+    u16 off14[3];
+    u16 pad1A;
+    AidaVertex *f1C;
+    AidaVertex *f20;
+    AidaVertex *f24;
+    u8 pad28[4];
+    u16 off2C[3];
+    u16 pad32;
+    AidaVertIndex *idx;
+} AidaVertexBuffers;
+
+/* One entry of the ESP work block, cleared by initEspWorkEntries. 0x7C bytes per entry. */
+typedef struct EspWorkEntry {
+    /* 0x00 */ u8 field00;
+    /* 0x01 */ u8 field01;
+    /* 0x02 */ u8 pad02[0x16];
+    /* 0x18 */ s16 field18;
+    /* 0x1A */ u8 pad1A[0x62];
+} EspWorkEntry;

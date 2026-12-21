@@ -8,7 +8,7 @@ struct DslATV {
 void func_80013A7C(s32 arg0);
 void func_80084E24(void);
 void func_80084E38(void);
-void func_8008BE74(struct DslATV *arg0);
+void sendCdVolume(struct DslATV *arg0);
 
 void func_80059964(u8 sorm) {
     struct DslATV volume[2];
@@ -28,5 +28,5 @@ void func_80059964(u8 sorm) {
         volume[0].val2 = 127;
         volume[0].val3 = 0;
     }
-    func_8008BE74(volume);
+    sendCdVolume(volume);
 }

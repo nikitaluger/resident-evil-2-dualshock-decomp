@@ -1,26 +1,26 @@
 /* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
-void func_800792EC();
-void func_80086084();
+void spuInitTransferBuffer();
+void ResetCallback();
 s32 spuInitHardware();
-s32 func_80078FAC();
+s32 spuWriteReg();
 extern s32 spuTransferLock;
 extern s32 gSpuKeyOnMirror;
-extern s32 D_800AB288;
+extern s32 gSpuTransferMode;
 extern s32 D_800AB28C;
 extern s32 D_800AB290;
 extern s32 revWorkAreaStart;
 extern s32 D_800AB29C;
-extern s16 D_800AB2A0;
-extern s16 D_800AB2A2;
+extern s16 gReverbVolLeft;
+extern s16 gReverbVolRight;
 extern s32 D_800AB2A4;
 extern s32 D_800AB2A8;
 extern s32 gSpuKeyOnDeferred;
 extern s32 gSpuKeyPendingFlag;
 extern s16 D_800AB2E2;
 extern s32 gSpuKeyMode;
-extern s32 D_800AB6EC;
-extern s32 D_800AB6F0;
-extern s32 D_800AB6F4;
+extern s32 gSpuMemCount;
+extern s32 gSpuAllocLastNum;
+extern s32 gSpuMemList;
 extern s32 revWorkAreaStartTbl;
 
 /**
@@ -33,7 +33,7 @@ void spuReset(s32 mode) {
     s32 voiceCount;
     u16 volume;
 
-    func_80086084();
+    ResetCallback();
     spuInitHardware(mode);
     volume = 0xC000;
     if (mode == 0) {
@@ -44,20 +44,20 @@ void spuReset(s32 mode) {
             voiceReg -= 2;
         } while (--voiceCount >= 0);
     }
-    func_800792EC();
+    spuInitTransferBuffer();
     D_800AB28C = 0;
     D_800AB290 = 0;
     D_800AB29C = 0;
-    D_800AB2A0 = 0;
-    D_800AB2A2 = 0;
+    gReverbVolLeft = 0;
+    gReverbVolRight = 0;
     D_800AB2A4 = 0;
     revWorkAreaStart = revWorkAreaStartTbl;
     D_800AB2A8 = 0;
-    func_80078FAC(0xD1, revWorkAreaStartTbl, 0);
-    D_800AB6EC = 0;
-    D_800AB6F0 = 0;
-    D_800AB6F4 = 0;
-    D_800AB288 = 0;
+    spuWriteReg(0xD1, revWorkAreaStartTbl, 0);
+    gSpuMemCount = 0;
+    gSpuAllocLastNum = 0;
+    gSpuMemList = 0;
+    gSpuTransferMode = 0;
     spuTransferLock = 0;
     gSpuKeyOnMirror = 0;
     gSpuKeyPendingFlag = 0;

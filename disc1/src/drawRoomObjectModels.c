@@ -91,7 +91,7 @@ typedef struct {
     PARTS_W Parts;
 } OBJ_MODEL_WORK;
 
-extern u8 *pRoom;
+extern u8 *gCurrentRoom;
 extern OBJ_MODEL_WORK gRoomObjects[];
 extern MATRIX GsWSMATRIX;
 extern MATRIX gLightMatrix;
@@ -127,7 +127,7 @@ void drawRoomObjectModels(void) {
     u32 Cnt;
     u32 Toumei;
 
-    nOmodel = pRoom[2];
+    nOmodel = gCurrentRoom[2];
     Cnt = 0;
     while (Cnt < nOmodel) {
         pOm = &gRoomObjects[Cnt];

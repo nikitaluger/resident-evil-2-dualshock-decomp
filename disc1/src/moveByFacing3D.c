@@ -19,18 +19,24 @@ extern f32 m2c_fbits;
 M2C_UNK ApplyMatrixSV(M2C_UNK *, void *, s16 *);    /* extern */
 M2C_UNK RotMatrix(s16 *, M2C_UNK *);            /* extern */
 
-void moveByFacing3D(void *arg0, s32 arg1, s32 arg2) {
-    s16 sp10[4];
-    s16 sp18[16];
+/**
+ * Rotates the object's local offset vector (+0x144) by its facing angles (Cdir_y/Cdir_z at
+ * +0x76/+0x78) plus the given offsets, then adds the rotated vector to the object's world position
+ * (+0x38/+0x3C/+0x40). Sibling of moveByFacingXZ/moveByFacingMatrix; this variant has no parent
+ * matrix.
+ */
+void moveByFacing3D(void *self, s32 yawOfs, s32 rollOfs) {
+    s16 vec[4];
+    s16 rotMtx[16];
 
-    sp10[0] = 0;
-    sp10[1] = M2C_FIELD(arg0, u16 *, 0x76) + arg1;
-    sp10[2] = M2C_FIELD(arg0, u16 *, 0x78) + arg2;
-    RotMatrix(sp10, &sp18);
-    ApplyMatrixSV(&sp18, arg0 + 0x144, sp10);
-    M2C_FIELD(arg0, s32 *, 0x38) = (s32) (M2C_FIELD(arg0, s32 *, 0x38) + sp10[0]);
-    M2C_FIELD(arg0, s32 *, 0x3C) = (s32) (M2C_FIELD(arg0, s32 *, 0x3C) + sp10[1]);
-    M2C_FIELD(arg0, s32 *, 0x40) = (s32) (M2C_FIELD(arg0, s32 *, 0x40) + sp10[2]);
+    vec[0] = 0;
+    vec[1] = M2C_FIELD(self, u16 *, 0x76) + yawOfs;
+    vec[2] = M2C_FIELD(self, u16 *, 0x78) + rollOfs;
+    RotMatrix(vec, &rotMtx);
+    ApplyMatrixSV(&rotMtx, self + 0x144, vec);
+    M2C_FIELD(self, s32 *, 0x38) = (s32) (M2C_FIELD(self, s32 *, 0x38) + vec[0]);
+    M2C_FIELD(self, s32 *, 0x3C) = (s32) (M2C_FIELD(self, s32 *, 0x3C) + vec[1]);
+    M2C_FIELD(self, s32 *, 0x40) = (s32) (M2C_FIELD(self, s32 *, 0x40) + vec[2]);
 }
 
 

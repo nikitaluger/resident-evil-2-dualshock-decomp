@@ -16,8 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 setPartsWork(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, u8 *, 0x107) = (u8) ((u32) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x14), u32 *, -4) >> 1);
-    M2C_FIELD(arg0, s32 *, 0x198) = arg1;
-    return arg1 + (M2C_FIELD(arg0, u8 *, 0x107) * 0xAC);
+/**
+ * Builds an enemy's parts table: sets Parts_num (EM+0x107) from half the TMD object count stored just
+ * before pTmd, saves the parts array base in pSin_parts_ptr (EM+0x198), and returns the address just
+ * past the array (memTop + Parts_num * 0xAC).
+ */
+s32 setPartsWork(void *pEm, s32 memTop) {
+    M2C_FIELD(pEm, u8 *, 0x107) = (u8) ((u32) M2C_FIELD(M2C_FIELD(pEm, M2C_UNK **, 0x14), u32 *, -4) >> 1);
+    M2C_FIELD(pEm, s32 *, 0x198) = memTop;
+    return memTop + (M2C_FIELD(pEm, u8 *, 0x107) * 0xAC);
 }

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800428A0(void *); /* matched callee */
+void espResetWeaponPartState(void *); /* matched callee */
 M2C_UNK espCall(M2C_UNK, s16, s32, s16 *);    /* extern */
 M2C_UNK padVibSet0(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK padVibSet1(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
@@ -56,7 +56,7 @@ void spawnEffectsByState4(void *pWork) {
         endState = 9;
     }
     if (M2C_FIELD(pWork, u8 *, 0x14D) == endState) {
-        func_800428A0(pWork);
+        espResetWeaponPartState(pWork);
         padVibSet0(3, 0);
         padVibSet1(5, 0x96, 0x11);
     }

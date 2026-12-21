@@ -17,16 +17,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005278C(s16, s16);                        /* extern */
-extern void *D_800DCB88;
+s32 getGroundHeight(s16, s16);                        /* extern */
+extern void *gEspWork;
 
 void func_8001FA08(void) {
     s32 temp_v0;
     void *pE;
 
-    temp_v0 = func_8005278C(M2C_FIELD(D_800DCB88, s16 *, 0x34), M2C_FIELD(D_800DCB88, s16 *, 0x38));
+    temp_v0 = getGroundHeight(M2C_FIELD(gEspWork, s16 *, 0x34), M2C_FIELD(gEspWork, s16 *, 0x38));
     if (temp_v0 != 0) {
-        pE = D_800DCB88;
+        pE = gEspWork;
         if (temp_v0 < M2C_FIELD(pE, s16 *, 0x36)) {
             M2C_FIELD(pE, s8 *, 0) = 0;
             M2C_FIELD(pE, s16 *, 0x18) = 0;

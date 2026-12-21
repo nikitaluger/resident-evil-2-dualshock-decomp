@@ -96,15 +96,15 @@ typedef struct GSt
 
 extern GSt gGame;
 #define G gGame
-extern SCE_AOT* D_800EAD94;
-extern ULONG D_800EADE0;
-extern ULONG D_800EAE30;
-extern ULONG (*D_800A73C4[])(void*);
+extern SCE_AOT* pCAot;
+extern ULONG gSceWorkSrc0;
+extern ULONG gSceWorkSrc1;
+extern ULONG (*Sce_at_jump_tbl[])(void*);
 
-#define pCAot D_800EAD94
-#define Old_Fatari D_800EADE0
-#define Old_Uatari D_800EAE30
-#define Sce_at_jump_tbl D_800A73C4
+#define pCAot pCAot
+#define Old_Fatari gSceWorkSrc0
+#define Old_Uatari gSceWorkSrc1
+#define Sce_at_jump_tbl Sce_at_jump_tbl
 
 #define SCE_SUPER_ATTACH 0x80
 #define SCE_SUPER_ENEMY 0x40
@@ -119,7 +119,7 @@ extern ULONG (*D_800A73C4[])(void*);
 
 extern VOID Rot_vector(SHORT dir, SVECTOR* p, SVECTOR* q);
 extern ULONG Hit_ck_point4(VECTOR* p, VCUT* cp);
-extern ULONG Hit_ck_box(VECTOR* p, BOX* q);
+extern ULONG isPointInBoxXZ(VECTOR* p, BOX* q);
 
 /**
  * Checks scenario AOT triggers against an entity's current position and forward probe, dispatching the
@@ -217,7 +217,7 @@ ULONG checkSceAot(ENEMY_WORK* pEm, ULONG attribute, ULONG auto_flg)
             }
             else
             {
-                Hit_flg = Hit_ck_box((VECTOR*)&pEm->Pos_x, (BOX*)&Work[2]);
+                Hit_flg = isPointInBoxXZ((VECTOR*)&pEm->Pos_x, (BOX*)&Work[2]);
             }
             if (Hit_flg != 0)
             {
@@ -237,7 +237,7 @@ ULONG checkSceAot(ENEMY_WORK* pEm, ULONG attribute, ULONG auto_flg)
         }
         else
         {
-            Hit_flg = Hit_ck_box(&Vec, (BOX*)&Work[2]);
+            Hit_flg = isPointInBoxXZ(&Vec, (BOX*)&Work[2]);
         }
         if (!Hit_flg)
         {

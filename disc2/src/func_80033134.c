@@ -20,17 +20,17 @@ extern f32 m2c_fbits;
 void func_8008CC58(s32); /* matched callee */
 void func_80094ACC(s32); /* matched callee */
 M2C_UNK func_8003338C();                            /* extern */
-M2C_UNK func_8007CE28(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK setSpuCdExtReverbMix(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK func_80086BD4();                            /* extern */
-M2C_UNK func_8008A338(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_8008CC44(M2C_UNK);                     /* extern */
+M2C_UNK CdIssueCommand(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK cdSetSyncCallback(M2C_UNK);                     /* extern */
 
 void func_80033134(void) {
     func_8003338C();
     func_80094ACC(0);
     func_8008CC58(0);
-    func_8008CC44(0);
-    func_8008A338(9, 0, 0, -1);
+    cdSetSyncCallback(0);
+    CdIssueCommand(9, 0, 0, -1);
     func_80086BD4();
-    func_8007CE28(0, 0, 0);
+    setSpuCdExtReverbMix(0, 0, 0);
 }

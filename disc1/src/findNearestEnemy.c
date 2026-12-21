@@ -61,7 +61,7 @@ typedef struct {
 extern GLOBAL gGame;
 
 s32 SquareRoot0(s32);
-s32 Sca_ck_line(void *a, void *b, s32 c, s32 d);
+s32 scaCheckLine(void *a, void *b, s32 c, s32 d);
 s32 getTurnDirection(void *a, s32 b, s32 c, s16 d);
 s32 isEnemyInFrontSector(void *a, void *b);
 
@@ -106,7 +106,7 @@ s32 findNearestEnemy(ENEMY_WORK *pSelf, u32 maxDist, s16 halfAngle) {
         dz = pSelf->Pos_z - pOther->Pos_z;
         dist = SquareRoot0(dx * dx + dz * dz);
         if ((-1 < pOther->Life) &&
-            ((lineRes = Sca_ck_line((void *)pSelf->pSin_parts_ptr[pSelf->Neck_no].Workm.t,
+            ((lineRes = scaCheckLine((void *)pSelf->pSin_parts_ptr[pSelf->Neck_no].Workm.t,
                                        (void *)pOther->pSin_parts_ptr[pOther->Neck_no].Workm.t,
                                        0x2080, 1), lineRes == 0) &&
              (turnRes = getTurnDirection(pSelf, pOther->Pos_x, pOther->Pos_z, halfAngle), turnRes == 0))) {

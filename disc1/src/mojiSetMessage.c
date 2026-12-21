@@ -20,7 +20,7 @@ typedef struct ROOM_WORK
 typedef struct GLOBAL
 {
     UCHAR pad0[0x213C];
-    ROOM_WORK* pRoom;
+    ROOM_WORK* gCurrentRoom;
     UCHAR pad1[0x398C - 0x2140];
     ULONG System_flg;
     UCHAR pad2[0x39F0 - 0x3990];
@@ -55,8 +55,8 @@ typedef struct MOJIDISP
 
 extern GLOBAL gGame;
 #define G gGame
-extern MOJIDISP gMojiDisp;
-#define Moji gMojiDisp
+extern MOJIDISP gMojiDispPtr;
+#define Moji gMojiDispPtr
 
 extern UCHAR D_8009ECC4[];
 extern USHORT D_8009EF9C[];
@@ -99,7 +99,7 @@ extern USHORT D_800A1E7C[];
 /**
  * Opens a message in the Moji text display: given a screen position, attributes, message number and
  * stop data, it resolves the text pointer from the main/sub/room message tables or a raw pointer and
- * stores the text pointer plus display settings in gMojiDisp. Returns -1 when a message is already
+ * stores the text pointer plus display settings in gMojiDispPtr. Returns -1 when a message is already
  * showing, otherwise 0.
  */
 LONG mojiSetMessage(ULONG Pos_xy, USHORT Attr, ULONG Mess_no, ULONG Stop_data)
@@ -171,11 +171,11 @@ LONG mojiSetMessage(ULONG Pos_xy, USHORT Attr, ULONG Mess_no, ULONG Stop_data)
 #ifndef LOCALE_TEX_PAL
             Moji.Mess_attr |= MOJI_PROPORTIONAL;
 #endif
-            Moji.Mess_top = G.pRoom->pMessage_sub;
+            Moji.Mess_top = G.gCurrentRoom->pMessage_sub;
         }
         else
         {
-            Moji.Mess_top = G.pRoom->pMessage;
+            Moji.Mess_top = G.gCurrentRoom->pMessage;
         }
         pMoji->Mess_top += *(USHORT*)(pMoji->Mess_top + (Mess_no << 1));
         break;
@@ -214,11 +214,11 @@ LONG mojiSetMessage(ULONG Pos_xy, USHORT Attr, ULONG Mess_no, ULONG Stop_data)
 #ifndef LOCALE_TEX_PAL
                 pMoji->Mess_attr = Attr | MOJI_PROPORTIONAL;
 #endif
-                pMoji->Mess_top = pG->pRoom->pMessage_sub;
+                pMoji->Mess_top = pG->gCurrentRoom->pMessage_sub;
             }
             else
             {
-                pMoji->Mess_top = pG->pRoom->pMessage;
+                pMoji->Mess_top = pG->gCurrentRoom->pMessage;
             }
             pMoji->Mess_top += *(USHORT*)(pMoji->Mess_top + (Mess_no << 1));
             break;

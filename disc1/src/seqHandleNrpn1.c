@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 readSeqDeltaTime(s32, s16);                        /* extern */
-extern M2C_UNK gSeqChannels;
+extern M2C_UNK gSeqChannelTable;
 extern s32 gSeqNrpnHandler[][16];
 
 /**
@@ -29,7 +29,7 @@ void seqHandleNrpn1(s16 seqId, s16 channel, s8 value) {
     u8 paramNo;
     void *chan;
 
-    chan = ((s32 *)&gSeqChannels)[seqId] + (channel * 0xB0);
+    chan = ((s32 *)&gSeqChannelTable)[seqId] + (channel * 0xB0);
     if ((M2C_FIELD(chan, u8 *, 0x1C) == 1) && (M2C_FIELD(chan, u8 *, 0x15) == 0)) {
         M2C_FIELD(chan, s8 *, 0x1D) = value;
         M2C_FIELD(chan, u8 *, 0x1C) = 0U;

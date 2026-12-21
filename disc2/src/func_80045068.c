@@ -19,11 +19,11 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80042878(void *); /* matched callee */
-M2C_UNK func_8001BF10(M2C_UNK, s16, s32, s16 *);    /* extern */
-M2C_UNK func_80039498(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_80039530(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-M2C_UNK func_8005BA00(s32, void *);                 /* extern */
-s32 func_80069F54(s32);                             /* extern */
+M2C_UNK espCall(M2C_UNK, s16, s32, s16 *);    /* extern */
+M2C_UNK padVibSet0(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK padVibSet1(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK soundEffect(s32, void *);                 /* extern */
+s32 checkItemAvailable(s32);                             /* extern */
 
 void func_80045068(void *arg0) {
     s16 sp10[3];
@@ -36,11 +36,11 @@ void func_80045068(void *arg0) {
         sp10[0] = 0x78;
         sp10[1] = 0x4B0;
         sp10[2] = 0;
-        func_8001BF10(0x01002000, 0, temp_s0, sp10);
-        func_8001BF10(0x020C1000, M2C_FIELD(arg0, s16 *, 0x76), temp_s0, sp10);
-        func_8001BF10(0x03081200, 0, temp_s0, sp10);
+        espCall(0x01002000, 0, temp_s0, sp10);
+        espCall(0x020C1000, M2C_FIELD(arg0, s16 *, 0x76), temp_s0, sp10);
+        espCall(0x03081200, 0, temp_s0, sp10);
     }
-    if ((M2C_FIELD(arg0, u8 *, 0x14D) == 8) && (func_80069F54(M2C_FIELD(arg0, u16 *, 0x10E) & 0xFFF) == 0)) {
+    if ((M2C_FIELD(arg0, u8 *, 0x14D) == 8) && (checkItemAvailable(M2C_FIELD(arg0, u16 *, 0x10E) & 0xFFF) == 0)) {
         M2C_FIELD(arg0, s16 *, 6) = 1;
         M2C_FIELD(arg0, s32 *, 0x144) = 0;
         M2C_FIELD(arg0, s16 *, 0x148) = 0;
@@ -51,12 +51,12 @@ void func_80045068(void *arg0) {
     }
     if (M2C_FIELD(arg0, u8 *, 0x14D) == var_a0) {
         func_80042878(arg0);
-        func_80039498(3, 0);
-        func_80039530(5, 0x96, 0x11);
+        padVibSet0(3, 0);
+        padVibSet1(5, 0x96, 0x11);
     }
     temp_v1 = *M2C_FIELD(arg0, s32 **, 0x178);
     if (temp_v1 & 0x100000) {
-        func_8005BA00((temp_v1 & 0xF0000) | 0x01000001, arg0 + 0x38);
+        soundEffect((temp_v1 & 0xF0000) | 0x01000001, arg0 + 0x38);
     }
 }
 

@@ -1,5 +1,5 @@
-void func_80191AA8(void);
-void func_80191B10(void);
+void loadTitleMojiBackground(void);
+void copyTitleDataToWork(void);
 void TaskSleep(s32);
 void initMovieWork(s32);
 void closeBgmAndVabs(void);
@@ -9,7 +9,7 @@ extern s32 gSystemFlg;
 extern s8 gBgLoadActive;
 extern u8 gBgLoadState;
 extern u8 D_800DFD5B;
-extern s8 gTitleWork;
+extern s8 gTitleMainRoutine;
 
 /**
  * Title startup routine. Initializes the sound driver and core sound bank,
@@ -29,7 +29,7 @@ void titleStartup(void) {
     *pMovieState = 2;
     TaskSleep(1);
     if (gSystemFlg & 2) {
-        func_80191AA8();
+        loadTitleMojiBackground();
         if (*pMovieState != 0) {
             do {
                 TaskSleep(1);
@@ -39,18 +39,18 @@ void titleStartup(void) {
         while (gSystemFlg & 0x200) {
             TaskSleep(1);
         }
-        func_80191B10();
+        copyTitleDataToWork();
         if (D_800DFD5B == 2) {
             s32 *pSysFlags = &gSystemFlg;
             *pSysFlags &= ~2;
         }
     } else {
-        func_80191AA8();
-        func_80191B10();
+        loadTitleMojiBackground();
+        copyTitleDataToWork();
     }
     gBgLoadActive = 1;
     sysFlags = gSystemFlg;
-    pMainRoutine = &gTitleWork;
+    pMainRoutine = &gTitleMainRoutine;
     *pMainRoutine = 1;
     if (sysFlags & 8) {
         *pMainRoutine = 3;

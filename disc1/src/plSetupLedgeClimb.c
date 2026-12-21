@@ -26,7 +26,7 @@ typedef struct {
 
 s32 scaGetFloorLowY(void *arg0);
 int scaGetTypeHeight(void *pSca_dat);
-extern s32 gStatusFlags[];
+extern s32 gGameStatusFlags[];
 
 /**
  * Checks whether the player can climb a ledge given the actor's position and a collision rectangle,
@@ -95,6 +95,6 @@ s32 plSetupLedgeClimb(F49C_Ent *pEm, s32 radius, F49C_Sca *pT_xz) {
         }
     }
     pEm->unk_00 |= 8;
-    gStatusFlags[0] |= 0x40;
+    gGameStatusFlags[0] |= 0x40;
     return 1;
 }

@@ -31,23 +31,23 @@ u8 *cdIntToBcdPos(s32 arg0, u8 *arg1);
 /* readSeqDeltaTime matched byte-identically; it reads a packed byte stream and returns a scaled value. */
 s32 readSeqDeltaTime(s32 arg0, s16 arg1);
 
-/* func_80086A90 matched byte-identically: table base dmaChannelHandlers, flags pointer pDmaIrqControl.
+/* dmaSetChannelHandler matched byte-identically: table base dmaChannelHandlers, flags pointer pDmaIrqControl.
  * pDmaIrqControl must point to volatile s32, or reorg moves the flags store into the jump delay slot. */
 extern volatile s32 *pDmaIrqControl;
 extern s32 dmaChannelHandlers[];
 
 /* Same reorg rule as pDmaIrqControl: the store stays before jr $ra only through a
- * volatile pointer (func_80079160 matched byte-identically this way). */
-extern volatile s32 *D_800AB230;
+ * volatile pointer (spuSetAccessDelay matched byte-identically this way). */
+extern volatile s32 *pSpuAccessDelay;
 
 /* Same reorg rule: stores stay before branch/jr delay slots only through a volatile pointer. */
-extern volatile s32 *D_800AB22C;
+extern volatile s32 *gSpuDmaCtrl;
 
-/* func_80084E90 verified by a byte-identical match: parameter is u8 (target starts with
+/* setMaxVoice verified by a byte-identical match: parameter is u8 (target starts with
  * andi $v1,$a0,0xFF, a zero-extension). gSvMaxVoice is a byte global the game addresses
  * absolutely (lui/sb), so it stays `extern` here rather than $gp-relative. */
 extern u8 gSvMaxVoice;
-u32 func_80084E90(u8 arg0);
+u32 setMaxVoice(u8 arg0);
 
 extern u16 Room_player_flg[];
 
@@ -87,7 +87,7 @@ s32 scaGetFloorLowY(void *arg0);
 int scaGetTypeHeight(void *pSca_dat);
 u32 getMatrixAxis(s32 *pM);
 u32 getMatrixAxisYaw(s32 *arg0);
-s32 func_800503BC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+s32 getRectRegionCode(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 
 /* openRodemTerminal matched: arg0 is s32 (plain addu copy, no andi), though only stored to a byte. */
 void openRodemTerminal(s32 arg0, s32 arg1);
@@ -197,7 +197,7 @@ s32 get_mode(s32 arg0, s32 arg1, s32 arg2);
 
 #define gte_getflg_v1(v) ({ register s32 _t asm("$3"); __asm__ volatile ("cfc2 %0, $31" : "=r" (_t)); (v) = _t; })
 
-/* Sqr0/Sqr12 libgte bodies (func_8008DF0C/func_8008DEE4): target stores via
+/* Sqr0/Sqr12 libgte bodies (gteLightSqr0/gteLightSqr12): target stores via
  * $a1 (swc2 $25-$27,0/4/8($a1)) and returns arg1 with `addu $v0,$a1,$zero` in
  * the jr $ra delay slot. Prelude gte_stlvnl(arg1) lets gcc allocate arg1 to
  * $v0 (return-copy preference) and hoist the copy to the entry block. The
@@ -207,10 +207,10 @@ s32 get_mode(s32 arg0, s32 arg1, s32 arg2);
 #define gte_stlvnl_tied(r) __asm__ volatile ("swc2 $25, 0(%0)\n\tswc2 $26, 4(%0)\n\tswc2 $27, 8(%0)" : "=r" (r) : "0" (r))
 /* $a1-pinned variant of the above (same register-asm statement-expression
  * mechanism as gte_ldarg_t0/gte_getflg_t0): the store base must be $a1 in
- * func_8008DF0C/func_8008DEE4; the assignment back to r is a coalesced copy. */
+ * gteLightSqr0/gteLightSqr12; the assignment back to r is a coalesced copy. */
 #define gte_stlvnl_a1(r) ({ register s32 *_t asm("$5"); _t = (r); __asm__ volatile ("swc2 $25, 0(%0)\n\tswc2 $26, 4(%0)\n\tswc2 $27, 8(%0)" : "=r" (_t) : "0" (_t)); (r) = _t; })
-/* Hazard nop between gte_ldlvl loads and sqr in func_8008DF0C (sqr 0) and
- * func_8008DEE4 (sqr 1): prelude gte_sqr0_b/gte_sqr12_b emit sqr with no nop,
+/* Hazard nop between gte_ldlvl loads and sqr in gteLightSqr0 (sqr 0) and
+ * gteLightSqr12 (sqr 1): prelude gte_sqr0_b/gte_sqr12_b emit sqr with no nop,
  * leaving the target's `nop` after the third lwc2 missing (score 120). */
 #define gte_sqr0_bn() __asm__ volatile ("nop\n\tsqr 0")
 #define gte_sqr12_bn() __asm__ volatile ("nop\n\tsqr 1")

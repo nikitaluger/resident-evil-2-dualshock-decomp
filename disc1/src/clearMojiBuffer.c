@@ -3,18 +3,22 @@ typedef struct {
     u32 *pBuff_ptr;
 } MOJI;
 
-extern MOJI D_800E8438;
+extern MOJI gMojiWork;
 
+/**
+ * Clears the whole moji character buffer (0xC0 words) and resets its write pointer to the start, so
+ * the next text starts from an empty buffer.
+ */
 void clearMojiBuffer(void) {
-    u32 *p;
-    s32 i;
+    u32 *buff;
+    s32 remaining;
 
-    p = D_800E8438.Moji_buff;
-    i = 0xC0;
+    buff = gMojiWork.Moji_buff;
+    remaining = 0xC0;
     do {
-        *p = 0;
-        i--;
-        p++;
-    } while (i != 0);
-    D_800E8438.pBuff_ptr = D_800E8438.Moji_buff;
+        *buff = 0;
+        remaining--;
+        buff++;
+    } while (remaining != 0);
+    gMojiWork.pBuff_ptr = gMojiWork.Moji_buff;
 }

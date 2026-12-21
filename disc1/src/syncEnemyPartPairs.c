@@ -1,4 +1,4 @@
-s32 Late_set();
+s32 setPolyTpage();
 extern u8 D_800A83A8[];
 extern u8 D_800A83A9[];
 typedef struct { s32 w[8]; } Words8;
@@ -60,8 +60,8 @@ void syncEnemyPartPairs(Arg *arg) {
         i = t * 2;
         p1 = &arg->base[D_800A83A8[i]];
         p2 = &arg->base[D_800A83A9[i]];
-        Late_set((s32)((char *)p1 + 4), 1, i);
-        Late_set((s32)((char *)p2 + 4), 1);
+        setPolyTpage((s32)((char *)p1 + 4), 1, i);
+        setPolyTpage((s32)((char *)p2 + 4), 1);
         tmp = p1->f8; p1->f8 = p2->f8; p2->f8 = tmp;
         tmp = p1->f10; p1->f10 = p2->f10; p2->f10 = tmp;
         tmp = p1->fC; p1->fC = p2->fC; p2->fC = tmp;

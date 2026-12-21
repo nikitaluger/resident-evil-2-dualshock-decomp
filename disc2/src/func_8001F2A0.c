@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800DCB88;
+extern void *gEspWork;
 
 void func_8001F2A0(void) {
-    M2C_FIELD(D_800DCB88, u16 *, 4) = (u16) (M2C_FIELD(D_800DCB88, u16 *, 4) + 0x100);
+    M2C_FIELD(gEspWork, u16 *, 4) = (u16) (M2C_FIELD(gEspWork, u16 *, 4) + 0x100);
 }

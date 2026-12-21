@@ -17,7 +17,7 @@ extern u8 D_801BFCFC[];
 extern u8 D_801BFD00[];
 extern u8 D_801BFD04[];
 extern u8 D_801BFD08[];
-extern u8 D_801C4320[];
+extern u8 gAttenuatedMarkerTable[];
 
 void mem_cpy(u8 *arg0, u8 *arg1, s32 arg2);
 
@@ -99,5 +99,5 @@ block_23:
     arg0[0x21] += (*(u16 *)(p + 0x84DC) / 10);
     arg0[0x23] += (*(u16 *)(p + 0x84DC) % 10);
     tmp = p[0x84C7];
-    mem_cpy(arg0 + 0x26, &D_801C4320[tmp * 0x1D], 0x1B);
+    mem_cpy(arg0 + 0x26, &gAttenuatedMarkerTable[tmp * 0x1D], 0x1B);
 }

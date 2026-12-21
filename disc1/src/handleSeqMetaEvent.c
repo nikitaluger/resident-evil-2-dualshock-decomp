@@ -4,7 +4,7 @@
 
 s32 restartSeqChannel();
 s32 selectVoiceByKey();
-extern char gSeqChannels[];
+extern char gSeqChannelTable[];
 
 /**
  * Handles a sequencer meta event for one channel/track: ages the track's event counter and, while it
@@ -26,7 +26,7 @@ void handleSeqMetaEvent(s16 arg0, s16 arg1) {
     void *temp_v1_6;
 
     temp_v0 = (s32) (arg0 << 0x10);
-    temp_v1 = (s32 *) gSeqChannels;
+    temp_v1 = (s32 *) gSeqChannelTable;
     pChannel = (s32 *) ((s8 *) temp_v1 + (temp_v0 >> 0xE));
     trackOfs = arg1 * 0xB0;
     pTrack = *pChannel + trackOfs;

@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800129B4(u8 arg0, u16 arg1);
-extern s32 D_800CFB90[];
+void xaPlaySegment(u8 arg0, u16 arg1);
+extern s32 gStatusFlag[];
 
 s32 func_80058000(void *pSce) {
-    func_800129B4(M2C_FIELD(M2C_FIELD(pSce, u8 **, 0x1C), u8 *, 1), M2C_FIELD(M2C_FIELD(pSce, u8 **, 0x1C), u16 *, 2));
-    D_800CFB90[0] |= 0x20;
+    xaPlaySegment(M2C_FIELD(M2C_FIELD(pSce, u8 **, 0x1C), u8 *, 1), M2C_FIELD(M2C_FIELD(pSce, u8 **, 0x1C), u16 *, 2));
+    gStatusFlag[0] |= 0x20;
     M2C_FIELD(pSce, u8 **, 0x1C) = M2C_FIELD(pSce, u8 **, 0x1C) + 4;
     return 1;
 }

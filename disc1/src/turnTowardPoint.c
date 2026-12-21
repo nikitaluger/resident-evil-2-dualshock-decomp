@@ -4,26 +4,32 @@ typedef union {
 } WORK_LH;
 s16 getDirectionAngle(s16 arg0, s16 arg1, s16 arg2, s16 arg3);
 
-void turnTowardPoint(u8 *pEm, s32 Vec_x, s32 Vec_z, s16 Add_dir) {
-    register s16 Dir;
-    u16 Sa;
-    u32 shifted_step;
-    s32 recovered_step;
+/**
+ * Turns an actor's facing angle (work+0x76) toward the point (targetX,targetZ) by at most turnStep per
+ * call. The desired direction comes from getDirectionAngle using the actor position at
+ * work+0x38/+0x40; the step is snapped when the target is within reach and wrapped across the 0x1000
+ * angle circle otherwise. A negative turnStep turns the opposite way.
+ */
+void turnTowardPoint(u8 *pWork, s32 targetX, s32 targetZ, s16 turnStep) {
+    register s16 targetDir;
+    u16 turnDist;
+    u32 shiftedStep;
+    s32 stepSigned;
 
-    Dir = getDirectionAngle(*(s16 *)(pEm + 0x38), *(s16 *)(pEm + 0x40), (s16)Vec_x, (s16)Vec_z);
-    shifted_step = (u32)Add_dir << 16;
-    recovered_step = (s32)shifted_step >> 16;
-    if ((s8)((WORK_LH){ shifted_step >> 16 }).hi.h < 0) {
-        Add_dir = -recovered_step;
-        Dir = (Dir + 0x800) & 0xFFF;
+    targetDir = getDirectionAngle(*(s16 *)(pWork + 0x38), *(s16 *)(pWork + 0x40), (s16)targetX, (s16)targetZ);
+    shiftedStep = (u32)turnStep << 16;
+    stepSigned = (s32)shiftedStep >> 16;
+    if ((s8)((WORK_LH){ shiftedStep >> 16 }).hi.h < 0) {
+        turnStep = -stepSigned;
+        targetDir = (targetDir + 0x800) & 0xFFF;
     }
-    Sa = Add_dir + (Dir - *(u16 *)(pEm + 0x76));
-    if ((Sa & 0xFFF) < Add_dir * 2) {
-        *(u16 *)(pEm + 0x76) = Dir;
+    turnDist = turnStep + (targetDir - *(u16 *)(pWork + 0x76));
+    if ((turnDist & 0xFFF) < turnStep * 2) {
+        *(u16 *)(pWork + 0x76) = targetDir;
     } else {
-        *(u16 *)(pEm + 0x76) -= Add_dir;
-        if ((Sa & 0xFFF) < 0x801) {
-            *(u16 *)(pEm + 0x76) = *(u16 *)(pEm + 0x76) + (Add_dir + Add_dir);
+        *(u16 *)(pWork + 0x76) -= turnStep;
+        if ((turnDist & 0xFFF) < 0x801) {
+            *(u16 *)(pWork + 0x76) = *(u16 *)(pWork + 0x76) + (turnStep + turnStep);
         }
     }
 }

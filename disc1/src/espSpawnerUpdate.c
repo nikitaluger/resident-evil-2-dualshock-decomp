@@ -1,5 +1,5 @@
-s32 Check_event_flg(s32, u32);
-s32 espSpawn(s32, s16, s32, void *);
+s32 isEventFlagSet(s32, u32);
+s32 spawnEspEffect(s32, s16, s32, void *);
 extern s32 Common_flg;
 extern u8 gEspSlots;
 typedef struct { u16 f0; u8 pad[122]; } Slot_800D8D08;
@@ -51,7 +51,7 @@ void espSpawnerUpdate(void) {
     EspSpawner *slot;
     u32 tmp;
 
-    if (Check_event_flg((s32) &Common_flg, 0x76U) != 0) {
+    if (isEventFlagSet((s32) &Common_flg, 0x76U) != 0) {
         slot = (EspSpawner *)gEspCurrent;
         frameCount = slot->life + 1;
         slot->life = frameCount;
@@ -61,7 +61,7 @@ void espSpawnerUpdate(void) {
             slot->prim = 0;
         } else if (!((slot->tick % 5) & 0xFFFF)) {
             slot->size = (u16) ((slot->size * 0x50) / 100);
-            { u32 t1c = slot->m1C << 0x18; u32 t3a = slot->m3A | 0x10000; spawnIdx = espSpawn(t1c | t3a, slot->m22, slot->m6C, (void *)((u8 *)slot + 0x2C)) & 0xFF; }
+            { u32 t1c = slot->m1C << 0x18; u32 t3a = slot->m3A | 0x10000; spawnIdx = spawnEspEffect(t1c | t3a, slot->m22, slot->m6C, (void *)((u8 *)slot + 0x2C)) & 0xFF; }
             if (spawnIdx < 0xFFU) {
                 tmp = (u32) ((spawnIdx * 0x7C) + &gEspSlots);
                 ((EspSlotHead *) tmp)->prim = 0xB803;
@@ -72,7 +72,7 @@ void espSpawnerUpdate(void) {
         slot = (EspSpawner *)gEspCurrent;
         slot->prim = 0x8000;
         if (!(tmp = slot->tick % 5)) {
-            { u32 t1c = slot->m1C << 0x18; u32 t3a = slot->m3A | 0x10000; spawnIdx2 = espSpawn(t1c | t3a, slot->m22, slot->m6C, (void *)((u8 *)slot + 0x2C)) & 0xFF; }
+            { u32 t1c = slot->m1C << 0x18; u32 t3a = slot->m3A | 0x10000; spawnIdx2 = spawnEspEffect(t1c | t3a, slot->m22, slot->m6C, (void *)((u8 *)slot + 0x2C)) & 0xFF; }
             if (spawnIdx2 < 0xFFU) {
                 D_800D8D08[spawnIdx2].f0 = 0xB803;
             }

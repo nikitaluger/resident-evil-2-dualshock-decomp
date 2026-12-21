@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002959C();
+s32 advanceAnimationFrame();
 
 void func_800431D0(void *arg0, s32 arg1, s32 arg2) {
-    if (func_8002959C(arg0, arg1, arg2, 0x400) != 0) {
+    if (advanceAnimationFrame(arg0, arg1, arg2, 0x400) != 0) {
         M2C_FIELD(arg0, s16 *, 6) = 1;
     }
 }

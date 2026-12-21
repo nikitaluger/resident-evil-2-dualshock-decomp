@@ -20,23 +20,23 @@ extern f32 m2c_fbits;
 s32 func_80086DFC(s32); /* matched callee */
 void func_8008721C(s32); /* matched callee */
 void func_8008CC58(s32); /* matched callee */
-M2C_UNK func_8008CC44(M2C_UNK);                     /* extern */
-M2C_UNK func_8009575C();                            /* extern */
-M2C_UNK func_8009576C();                            /* extern */
+M2C_UNK cdSetSyncCallback(M2C_UNK);                     /* extern */
+M2C_UNK EnterCriticalSection();                            /* extern */
+M2C_UNK ExitCriticalSection();                            /* extern */
 extern s8 *D_800ACD10;
 extern s8 *D_800ACD1C;
 extern s32 D_800ACDCC;
 
 void func_80086BD4(void) {
-    func_8009575C();
+    EnterCriticalSection();
     if (D_800ACDCC == 1) {
         func_8008CC58(0);
-        func_8008CC44(0);
+        cdSetSyncCallback(0);
     } else {
         func_8008721C(0);
         func_80086DFC(0);
     }
     *D_800ACD10 = 0;
     *(volatile s8 *)D_800ACD1C = 0;
-    func_8009576C();
+    ExitCriticalSection();
 }

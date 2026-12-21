@@ -15,14 +15,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 Check_event_flg(u32 *arg0, s32 arg1);
+s32 isEventFlagSet(u32 *arg0, s32 arg1);
 void mojiSetMessage(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void setItemWork();
 void drawItemIcon();
 extern u8 gGame[];
 extern u8 gStatus[];
 extern s32 D_800CFBE0;
-extern u8 gMessFlags;
+extern u8 gMessageFlags;
 
 typedef struct {
     u8 pad0[0x8854];
@@ -96,7 +96,7 @@ if (((SSaveField *)(pSave + ((*(u8 *)((s8 *)pSt + 0xC)) + ((*(u8 *)((s8 *)pSt + 
                 (*(u8 *)((s8 *)pSt + 4)) = 4;
                 break;
             default:
-                if (Check_event_flg((u32 *)&D_800CFBE0, (*(u8 *)((s8 *)(pSave + ((*(u8 *)((s8 *)pSt + 0xC)) << 2)) + 0x8854))) != 0) {
+                if (isEventFlagSet((u32 *)&D_800CFBE0, (*(u8 *)((s8 *)(pSave + ((*(u8 *)((s8 *)pSt + 0xC)) << 2)) + 0x8854))) != 0) {
                     (*(u8 *)((s8 *)pSt + 4)) = 3;
                     break;
                 } else {
@@ -106,7 +106,7 @@ if (((SSaveField *)(pSave + ((*(u8 *)((s8 *)pSt + 0xC)) + ((*(u8 *)((s8 *)pSt + 
             }
             break;
         case 1:
-            if ((gMessFlags & 0x80) == 0) {
+            if ((gMessageFlags & 0x80) == 0) {
                 (*(u8 *)((s8 *)pSt + 2)) = 4;
                 (*(u8 *)((s8 *)pSt + 3)) = 0;
             }

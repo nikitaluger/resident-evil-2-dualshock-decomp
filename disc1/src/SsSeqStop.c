@@ -18,6 +18,9 @@ extern f32 m2c_fbits;
 
 M2C_UNK resetSeqChannel(s16, M2C_UNK);                /* extern */
 
-void SsSeqStop(s16 arg0) {
-    resetSeqChannel(arg0, 0);
+/**
+ * Stops playback of the given sequence by resetting its channel 0.
+ */
+void SsSeqStop(s16 seqAccessNum) {
+    resetSeqChannel(seqAccessNum, 0);
 }

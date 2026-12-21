@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800696CC(u8);                              /* extern */
+s32 findItemSlotById(u8);                              /* extern */
 
 u32 func_800584C8(void *arg0) {
     void *temp_v0;
@@ -26,7 +26,7 @@ u32 func_800584C8(void *arg0) {
     temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x1C);
     temp_v1 = M2C_FIELD(temp_v0, u8 *, 1);
     M2C_FIELD(arg0, M2C_UNK **, 0x1C) = (void *) (temp_v0 + 2);
-    return (u32) ~func_800696CC(temp_v1) >> 0x1F;
+    return (u32) ~findItemSlotById(temp_v1) >> 0x1F;
 }
 
 

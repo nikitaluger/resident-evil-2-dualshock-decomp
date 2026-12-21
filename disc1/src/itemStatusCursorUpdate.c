@@ -28,8 +28,8 @@ typedef struct {
 extern GLOBAL gGame;
 extern STATUS gStatus;
 extern s32 gKeyTrigger;
-extern u8 D_800D5C06;
-extern u8 gStatus_Sub_rtn0;
+extern u8 gStatusExitFlg;
+extern u8 gStatusSubRoutine;
 void stageSoundEffect(s32, s32);
 
 /**
@@ -83,8 +83,8 @@ void itemStatusCursorUpdate(void) {
         stageSoundEffect(0x04050000, 0);
         pSt->Sub_rtn0 = 0;
     }
-    if (((gKeyTrigger & 0x4000) != 0) && (D_800D5C06 == 1)) {
+    if (((gKeyTrigger & 0x4000) != 0) && (gStatusExitFlg == 1)) {
         stageSoundEffect(0x04050000, 0);
-        gStatus_Sub_rtn0 = 0;
+        gStatusSubRoutine = 0;
     }
 }

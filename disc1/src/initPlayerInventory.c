@@ -73,9 +73,9 @@ extern MEMO_ST D_800AA1A0;
 #define StatFlag(m) ((G.Status_flg & (m)) != 0)
 #define Inventory(i) (G.SaveData.Item_work[(i)])
 extern VOID setFlagBit(ULONG* p, ULONG n);
-extern VOID FlgOff(ULONG* p, ULONG n);
+extern VOID clearFlagBit(ULONG* p, ULONG n);
 #define Flg_on(p, n) setFlagBit((p), (n))
-#define Flg_off(p, n) FlgOff((p), (n))
+#define Flg_off(p, n) clearFlagBit((p), (n))
 
 #define SYS_ARRANGE (1UL << 19)
 #define SYS_ENDING (1UL << 21)

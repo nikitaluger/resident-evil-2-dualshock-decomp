@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u16 D_800CFDC8;
+extern u16 gPlayerDamageFlag;
 
 s32 func_800592D0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) + 1);
-    return D_800CFDC8 != 0;
+    return gPlayerDamageFlag != 0;
 }

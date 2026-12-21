@@ -126,32 +126,32 @@ typedef struct VagAtr
     short reserved[4];
 } VagAtr;
 
-extern long gSndEvFlag;
+extern long gSoundEventFlag;
 extern struct ProgAtr *gSvProgAtr;
 extern VabHdr *gSvVabHdr;
 extern struct VagAtr *gSvVagAtr;
 extern unsigned char gSvMaxVoice;
 extern struct struct_svm gSvCurrent;
 extern struct SpuVoice gSpuVoices[];
-extern struct SeqStruct *gSeqChannels[];
+extern struct SeqStruct *gSeqChannelTable[];
 
-#define _snd_ev_flag gSndEvFlag
+#define _snd_ev_flag gSoundEventFlag
 #define _svm_pg gSvProgAtr
 #define _svm_vh gSvVabHdr
 #define _svm_tn gSvVagAtr
 #define _svm_cur gSvCurrent
 #define _svm_voice gSpuVoices
-#define _ss_score gSeqChannels
+#define _ss_score gSeqChannelTable
 #define _SsVmMaxVoice gSvMaxVoice
 
 s32 svmVSetUp(s32 arg0, s16 arg1);
-unsigned char func_80084778(unsigned char *, unsigned char *);
+unsigned char collectToneEntriesForKey(unsigned char *, unsigned char *);
 int svmKeyOffMatchingVoices(short, short, short, unsigned short);
 char svmAllocateVoice(int);
 void svmDoAllocate(void);
 void func_8008310C(char);
 void func_80083760(unsigned char, unsigned short);
-unsigned short func_80082F4C(void);
+unsigned short svmCalcCurrentNotePitch(void);
 
 /**
  * Starts a note on the sequence/sound virtual machine: looks up the sequence score, loads the current
@@ -196,7 +196,7 @@ int seqNoteOn(short seq_sep_no, short vabId, short prog, unsigned short note,
     }
     else
     {
-        vagCount = func_80084778(toneIdx, vagIdx);
+        vagCount = collectToneEntriesForKey(toneIdx, vagIdx);
         for (i = 0; i < vagCount; i++)
         {
             _svm_cur.tone_vag_idx = vagIdx[i];
@@ -236,7 +236,7 @@ int seqNoteOn(short seq_sep_no, short vabId, short prog, unsigned short note,
                 }
                 else
                 {
-                    func_80083760(vagCount, func_80082F4C());
+                    func_80083760(vagCount, svmCalcCurrentNotePitch());
                 }
                 voiceMask |= 1 << _svm_cur.voice;
             }

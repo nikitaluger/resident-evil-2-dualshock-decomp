@@ -1,43 +1,48 @@
-extern s32 *gSeqChannels[];
+extern s32 *gSeqChannelTable[];
 
-s32 readSeqDeltaTime(s32 arg0, s16 arg1) {
-    s32 temp_v0;
-    s32 var_v0;
-    u8 *temp_v1;
-    u8 *temp_v1_3;
-    u8 temp_v1_2;
-    s32 var_a0;
-    void *temp_a1;
-    s32 temp_shift;
-    s32 *base;
+/**
+ * Reads one MIDI-style variable-length delta time from a sequencer channel's event stream, scales it
+ * to ticks (value x 10) and accumulates it in the channel's pending-delta counter at +0x88. Returns
+ * the scaled delta, or 0 for a zero byte.
+ */
+s32 readSeqDeltaTime(s32 seqId, s16 channelId) {
+    s32 ticks;
+    s32 scaled;
+    u8 *pEvent;
+    u8 *pEvent2;
+    u8 eventByte;
+    s32 delta;
+    void *pChannel;
+    s32 seqShift;
+    s32 *channelTable;
 
-    temp_shift = arg0 << 0x10;
-    base = gSeqChannels;
-    temp_a1 = (void *)((u32)*(s32 *)((temp_shift >> 0xE) + (s32)base) + arg1 * 0xB0);
-    temp_v1 = *(u8 **)temp_a1;
-    *(u8 **)temp_a1 = temp_v1 + 1;
-    var_a0 = *temp_v1;
-    if (var_a0 == 0)
+    seqShift = seqId << 0x10;
+    channelTable = gSeqChannelTable;
+    pChannel = (void *)((u32)*(s32 *)((seqShift >> 0xE) + (s32)channelTable) + channelId * 0xB0);
+    pEvent = *(u8 **)pChannel;
+    *(u8 **)pChannel = pEvent + 1;
+    delta = *pEvent;
+    if (delta == 0)
     {
         return 0;
     }
-    if (var_a0 & 0x80)
+    if (delta & 0x80)
     {
-        var_a0 &= 0x7F;
+        delta &= 0x7F;
         do
         {
-            temp_v1_3 = *(u8 **)temp_a1;
-            *(u8 **)temp_a1 = temp_v1_3 + 1;
-            temp_v1_2 = *temp_v1_3;
-            var_a0 = (var_a0 << 7) + (temp_v1_2 & 0x7F);
-        } while (temp_v1_2 & 0x80);
-        var_v0 = var_a0 * 4;
+            pEvent2 = *(u8 **)pChannel;
+            *(u8 **)pChannel = pEvent2 + 1;
+            eventByte = *pEvent2;
+            delta = (delta << 7) + (eventByte & 0x7F);
+        } while (eventByte & 0x80);
+        scaled = delta * 4;
     }
     else
     {
-      var_v0 = var_a0 * 4;
+      scaled = delta * 4;
     }
-    temp_v0 = (var_v0 + var_a0) * 2;
-    *(s32 *)((u8 *)temp_a1 + 0x88) += temp_v0;
-    return temp_v0;
+    ticks = (scaled + delta) * 2;
+    *(s32 *)((u8 *)pChannel + 0x88) += ticks;
+    return ticks;
 }

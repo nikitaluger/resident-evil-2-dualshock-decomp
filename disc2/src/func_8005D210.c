@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80077318(s32, u32); /* matched callee */
-M2C_UNK func_80018648(s32);                         /* extern */
+s32 checkBitFlag(s32, u32); /* matched callee */
+M2C_UNK updateAimJointTransform(s32);                         /* extern */
 extern M2C_UNK D_800D480C;
 
 void func_8005D210(s32 arg0) {
-    if (func_80077318((s32) &D_800D480C, 0xFFU) != 0) {
-        func_80018648(arg0);
+    if (checkBitFlag((s32) &D_800D480C, 0xFFU) != 0) {
+        updateAimJointTransform(arg0);
     }
 }

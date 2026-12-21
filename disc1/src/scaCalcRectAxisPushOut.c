@@ -18,31 +18,33 @@ extern f32 m2c_fbits;
 
 M2C_UNK scaApplyRectAxisPush(void *, void *, s32, s32);    /* extern */
 
-void scaCalcRectAxisPushOut(void *arg0, s32 arg1, void *arg2) {
-    s16 temp_v1;
-    s16 temp_v1_3;
-    s32 temp_a0_2;
-    s32 temp_a1;
-    s32 temp_v1_2;
-    s32 temp_v1_4;
-    s32 var_a3;
-    s32 var_t1;
-    u16 temp_a0;
+/**
+ * Pushes an actor's collision box out of one SCA rectangle on the X and Z axes.
+ * For each axis it compares the two overlap depths (the actor center vs the
+ * rectangle's near and far sides, with a one-unit margin) and keeps the signed
+ * value for the nearer side, then hands both to scaApplyRectAxisPush, which
+ * moves the actor and resolves cases where both axes are blocked.
+ * Called by scaResolveRectAxisCollision when the box overlaps on both axes.
+ */
+void scaCalcRectAxisPushOut(ScaCollisionWork *pEm, s32 zRadius, ScaRect *pRect) {
+    s16 rectX;
+    s16 rectZ;
+    s32 pushX;
+    s32 pushZ;
+    s32 leftX;
+    s32 leftZ;
 
-    temp_v1 = M2C_FIELD(arg2, s16 *, 0);
-    temp_a0 = M2C_FIELD(arg0, u16 *, 0x90);
-    temp_a1 = M2C_FIELD(arg0, s32 *, 0x84);
-    var_t1 = ((M2C_FIELD(arg2, u16 *, 4) + temp_v1 + temp_a0) - temp_a1) + 1;
-    temp_v1_2 = ((temp_v1 - temp_a0) - temp_a1) - 1;
-    if (-temp_v1_2 < var_t1) {
-        var_t1 = temp_v1_2;
+    rectX = pRect->unk_00;
+    pushX = pRect->unk_04 + rectX + pEm->unk_90 - pEm->unk_84 + 1;
+    leftX = rectX - pEm->unk_90 - pEm->unk_84 - 1;
+    if (-leftX < pushX) {
+        pushX = leftX;
     }
-    temp_v1_3 = M2C_FIELD(arg2, s16 *, 2);
-    temp_a0_2 = M2C_FIELD(arg0, s32 *, 0x8C);
-    var_a3 = ((M2C_FIELD(arg2, u16 *, 6) + temp_v1_3 + arg1) - temp_a0_2) + 1;
-    temp_v1_4 = ((temp_v1_3 - arg1) - temp_a0_2) - 1;
-    if (-temp_v1_4 < var_a3) {
-        var_a3 = temp_v1_4;
+    rectZ = pRect->unk_02;
+    pushZ = pRect->unk_06 + rectZ + zRadius - pEm->unk_8C + 1;
+    leftZ = rectZ - zRadius - pEm->unk_8C - 1;
+    if (-leftZ < pushZ) {
+        pushZ = leftZ;
     }
-    scaApplyRectAxisPush(arg0, arg0 + 0x118, var_t1, var_a3);
+    scaApplyRectAxisPush(pEm, &pEm->unk_118, pushX, pushZ);
 }

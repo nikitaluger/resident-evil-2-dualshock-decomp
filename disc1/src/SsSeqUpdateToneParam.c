@@ -129,7 +129,7 @@ struct struct_svm {
     short field_0x1e;
 };
 
-struct SeqStruct* gSeqChannels[32];
+struct SeqStruct* gSeqChannelTable[32];
 extern void (*D_800CBC7C[20])();
 extern void getVabProgAttr(short, short, ProgAtr*);
 extern void svmGetToneAtr(short, short, short, VagAtr*);
@@ -145,7 +145,7 @@ void SsSeqUpdateToneParam(s16 arg0, s16 arg1, u8 arg2)
     s32 toneNum;
     u8 channel;
     struct SeqStruct* score;
-    score = &gSeqChannels[(s16)arg0][(s16)arg1];
+    score = &gSeqChannelTable[(s16)arg0][(s16)arg1];
     channel = score->channel_idx;
     getVabProgAttr(score->vab_id, score->programs[channel], &progAtr);
     if (score->unk1C == 1 && score->unk15 == 0) {

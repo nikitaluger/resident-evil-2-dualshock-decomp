@@ -17,7 +17,7 @@ typedef struct {
     void *pOn_om;
 } ENEMY_WORK;
 
-void *func_80038758(void *, void *);
+void *findObjectUnderEnemy(void *, void *);
 
 void func_80038680(ENEMY_WORK *pEm, AT_DATA *pOat, int X2, int W) {
     int Bak;
@@ -27,5 +27,5 @@ void func_80038680(ENEMY_WORK *pEm, AT_DATA *pOat, int X2, int W) {
     Bak = pEm->Pos_x;
     pEm->Pos_x = (pOat->X - pEat->Ofs_x) + ((X2 < 0) ? W : -W);
     pEat->X += pEm->Pos_x - Bak;
-    pEm->pOn_om = func_80038758(pEm, pEat);
+    pEm->pOn_om = findObjectUnderEnemy(pEm, pEat);
 }

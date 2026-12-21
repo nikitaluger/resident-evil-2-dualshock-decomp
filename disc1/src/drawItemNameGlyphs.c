@@ -19,8 +19,8 @@ typedef struct MOJIDISP
     SPRT* pSprt_keep;
     SPRT_8* pSprt_8_keep;
 } MOJIDISP;
-extern MOJIDISP gMojiDisp;
-#define Moji gMojiDisp
+extern MOJIDISP gMojiDispPtr;
+#define Moji gMojiDispPtr
 extern SCHAR D_8009DE34[174];
 #define Prop_tbl D_8009DE34
 extern UCHAR gCbufId;

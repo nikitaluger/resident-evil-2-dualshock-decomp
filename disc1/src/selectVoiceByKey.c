@@ -1,24 +1,29 @@
 typedef struct {
-    s16 f0;
+    s16 seqSepNo;
     u8 pad[52];
-} Slot_800CBCE0;
+} SvmVoice;
 
-extern Slot_800CBCE0 gSvmVoiceSeqSepNo[];
+extern SvmVoice gSvmVoiceSeqSepNo[];
 extern u8 gSvMaxVoice;
-extern s16 gSvCurVoice;
+extern s16 gCurrentSvmVoice;
 void svmSetVoiceKeyOff(s32 arg0);
 
-void selectVoiceByKey(s16 arg0) {
-    u8 var_s0;
+/**
+ * Finds the SPU voice whose seq/sep key equals `key` and keys it off:
+ * records the voice in gCurrentSvmVoice, then calls svmSetVoiceKeyOff.
+ * Only the first gSvMaxVoice entries of gSvmVoiceSeqSepNo are scanned.
+ */
+void selectVoiceByKey(s16 key) {
+    u8 voiceIdx;
 
-    var_s0 = 0;
+    voiceIdx = 0;
     if (gSvMaxVoice != 0) {
         do {
-            if (gSvmVoiceSeqSepNo[var_s0].f0 == arg0) {
-                gSvCurVoice = var_s0;
+            if (gSvmVoiceSeqSepNo[voiceIdx].seqSepNo == key) {
+                gCurrentSvmVoice = voiceIdx;
                 svmSetVoiceKeyOff(0);
             }
-            var_s0 += 1;
-        } while ((u32)(var_s0) < (u8)gSvMaxVoice);
+            voiceIdx += 1;
+        } while ((u32)(voiceIdx) < (u8)gSvMaxVoice);
     }
 }

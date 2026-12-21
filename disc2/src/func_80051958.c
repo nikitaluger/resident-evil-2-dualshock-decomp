@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80053110(u16, u8);                     /* extern */
-extern s32 D_800CFB94;
+M2C_UNK initSceneTask(u16, u8);                     /* extern */
+extern s32 gSystemFlags;
 
 s32 func_80051958(void *arg0) {
-    if (!(D_800CFB94 & 0x02000000)) {
-        func_80053110(M2C_FIELD(arg0, u16 *, 0), M2C_FIELD(arg0, u8 *, 3));
+    if (!(gSystemFlags & 0x02000000)) {
+        initSceneTask(M2C_FIELD(arg0, u16 *, 0), M2C_FIELD(arg0, u8 *, 3));
     }
     return 0;
 }

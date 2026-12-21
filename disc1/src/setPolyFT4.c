@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setPolyFT4(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 3) = 9;
-    M2C_FIELD(arg0, s8 *, 7) = 0x2C;
+/* Initialises a textured flat-shaded quad primitive: type byte 9 (POLY_FT4) and a clip flag of 0x2C at +0x7. */ void setPolyFT4(void *prim) {
+    M2C_FIELD(prim, s8 *, 3) = 9;
+    M2C_FIELD(prim, s8 *, 7) = 0x2C;
 }

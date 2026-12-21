@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800CE510;
-extern u8 D_800D41E8;
+extern M2C_UNK gSceAotTable;
+extern u8 gSceRegisteredPartCount;
 
 typedef struct {
     char pad0[0x1C];
@@ -29,9 +29,9 @@ typedef struct {
 s32 func_80054BBC(void *arg0) {
     void **temp_v1;
 
-    temp_v1 = (void **) ((M2C_FIELD((((Rec_func_80054AF4_arg0 *) arg0)->m1C), u8 *, 1) * 4) + (s8 *) &D_800CE510);
+    temp_v1 = (void **) ((M2C_FIELD((((Rec_func_80054AF4_arg0 *) arg0)->m1C), u8 *, 1) * 4) + (s8 *) &gSceAotTable);
     if (*temp_v1 == NULL) {
-        D_800D41E8 += 1;
+        gSceRegisteredPartCount += 1;
     }
     *temp_v1 = (((Rec_func_80054AF4_arg0 *) arg0)->m1C) + 2;
     (((Rec_func_80054AF4_arg0 *) arg0)->m1C) = (void *) ((((Rec_func_80054AF4_arg0 *) arg0)->m1C) + 32);

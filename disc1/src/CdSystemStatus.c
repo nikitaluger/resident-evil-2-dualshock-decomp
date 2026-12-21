@@ -18,6 +18,6 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK cdMode;
 
-s32 CdSystemStatus(s32 arg0) {
-    return *(&cdMode + arg0);
+/* Returns the CD system status/mode value at the given index in cdMode. */ s32 CdSystemStatus(s32 index) {
+    return *(&cdMode + index);
 }

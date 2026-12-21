@@ -1,6 +1,6 @@
-s32 Check_event_flg(s32 arg0, u32 arg1);
+s32 isEventFlagSet(s32 arg0, u32 arg1);
 extern char gEventFlags[];
-extern s32 gStatusFlags[];
+extern s32 gGameStatusFlags[];
 extern s32 D_800CFBD4;
 extern char gItemWork[];
 extern u8 gEquipNo;
@@ -13,20 +13,20 @@ extern u8 gEquipNo;
 u32 checkEquippedItemUsable(u32 id) {
     u32 equipNo;
 
-    if ((id == 0x12) && (Check_event_flg((s32)&gEventFlags, 0x12) != 0)) {
+    if ((id == 0x12) && (isEventFlagSet((s32)&gEventFlags, 0x12) != 0)) {
         *(s32 *)((u8 *)&D_800CFBD4 + 4) |= 0x800000;
     }
     if ((id == 0xF) && (*(u8 *)(gItemWork + gEquipNo * 4) == 0xFF)) {
-        gStatusFlags[0] |= 0x800000;
+        gGameStatusFlags[0] |= 0x800000;
         return 1;
     }
     if ((id == 0x11) && (*(u8 *)(gItemWork + gEquipNo * 4) == 0xFF)) {
-        gStatusFlags[0] |= 0x800000;
+        gGameStatusFlags[0] |= 0x800000;
         return 1;
     }
 
     equipNo = gEquipNo;
-    if ((equipNo != 0x80) && (Check_event_flg((s32)&gEventFlags, id) != 0)) {
+    if ((equipNo != 0x80) && (isEventFlagSet((s32)&gEventFlags, id) != 0)) {
         return 1;
     }
 

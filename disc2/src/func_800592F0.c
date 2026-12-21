@@ -18,16 +18,16 @@ extern f32 m2c_fbits;
 #endif
 
 extern s32 D_800CFBB4;
-extern s16 D_800CFDC8;
-extern s8 D_800CFDCA;
+extern s16 gPlayerDamageFlag;
+extern s8 gEspHitTimer;
 
 s32 func_800592F0(void *arg0) {
     s32 data;
     data = M2C_FIELD(arg0, s32 *, 0x1C);
     D_800CFBB4 = 1;
     M2C_FIELD(arg0, s32 *, 0x1C) = data + 1;
-    D_800CFDC8 = 0;
-    D_800CFDCA = 0;
+    gPlayerDamageFlag = 0;
+    gEspHitTimer = 0;
     return 1;
 }
 

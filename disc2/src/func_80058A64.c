@@ -14,14 +14,14 @@ typedef struct {
     LIGHT *pLight;
 } ROOM;
 
-extern ROOM *D_800CE2DC;
-extern short D_800D47D8;
+extern ROOM *gRoomWork;
+extern short gViewIndex;
 
 int func_80058A64(SCE_TASK *pSce) {
     unsigned char *pData;
 
     pData = pSce->Data;
-    D_800CE2DC->pLight[D_800D47D8].L[pData[1]] = *(short *) (pData + 2);
+    gRoomWork->pLight[gViewIndex].L[pData[1]] = *(short *) (pData + 2);
     pSce->Data = pData + 4;
     return 1;
 }

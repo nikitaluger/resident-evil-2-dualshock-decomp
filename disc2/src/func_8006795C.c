@@ -56,8 +56,8 @@ typedef struct GLOBAL
     ENEMY_WORK* pEnemy[4];
 } GLOBAL;
 
-extern GLOBAL D_800CC1A0;
-#define G D_800CC1A0
+extern GLOBAL gGpuWork;
+#define G gGpuWork
 
 #define RNO_INIT 0
 #define SPL_SP_MOTION 1
@@ -81,19 +81,19 @@ extern GLOBAL D_800CC1A0;
 #define ESP_TYPE_CLUT_SHIFT 3
 #define ESP_TYPE(move, clut) (((clut) << ESP_TYPE_CLUT_SHIFT) + (move))
 #define ESP_BIT(id, type, mag) (((id) << ESP_ID_SHIFT) | ((type) << ESP_TYPE_SHIFT) | (mag))
-#define EspCall(id, move, clut, mag, dir_y, pmat, svec) func_8001BF10(ESP_BIT((id), ESP_TYPE((move), (clut)), (mag)), (dir_y), (pmat), (svec))
-#define JointMove(pEm, Kan, Seq, dir, rate) func_8002959C((pEm), (Kan), (Seq), ((rate) | ((dir) << 16)))
-#define Sa_parts_allmv func_8004BAC8
-#define Texture_Move func_80017054
-#define Texture_Move_GT3 func_800171D0
-#define Texture_Move_GT4 func_800172F8
+#define EspCall(id, move, clut, mag, dir_y, pmat, svec) espCall(ESP_BIT((id), ESP_TYPE((move), (clut)), (mag)), (dir_y), (pmat), (svec))
+#define JointMove(pEm, Kan, Seq, dir, rate) advanceAnimationFrame((pEm), (Kan), (Seq), ((rate) | ((dir) << 16)))
+#define Sa_parts_allmv applySaDataToParts
+#define Texture_Move textureMoveAll
+#define Texture_Move_GT3 textureMoveGt3
+#define Texture_Move_GT4 textureMoveGt4
 
-extern VOID func_8004BAC8(ENEMY_WORK*, PARTS_W*);
-extern VOID func_8001BF10(ULONG, LONG, MATRIX*, SVECTOR*);
-extern VOID func_80017054(MODEL_WORK*, ULONG, ULONG, ULONG);
-extern VOID func_800171D0(MODEL_WORK*, ULONG, ULONG, ULONG, UCHAR*);
-extern VOID func_800172F8(MODEL_WORK*, ULONG, ULONG, ULONG, UCHAR*);
-extern LONG func_8002959C(ENEMY_WORK*, ULONG, ULONG, ULONG);
+extern VOID applySaDataToParts(ENEMY_WORK*, PARTS_W*);
+extern VOID espCall(ULONG, LONG, MATRIX*, SVECTOR*);
+extern VOID textureMoveAll(MODEL_WORK*, ULONG, ULONG, ULONG);
+extern VOID textureMoveGt3(MODEL_WORK*, ULONG, ULONG, ULONG, UCHAR*);
+extern VOID textureMoveGt4(MODEL_WORK*, ULONG, ULONG, ULONG, UCHAR*);
+extern LONG advanceAnimationFrame(ENEMY_WORK*, ULONG, ULONG, ULONG);
 
 VOID func_8006795C(register ENEMY_WORK* pEm, register ULONG Kan, register ULONG Seq)
 {

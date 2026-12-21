@@ -1,6 +1,6 @@
 extern void *pDoor;
 extern s32 D_800C3A84;
-extern void *D_800CE550;
+extern void *pSce_aot_on;
 extern s32 gSystemFlg[];
 extern s16 gTimVramXCursor;
 extern s16 D_800D4804;
@@ -15,7 +15,7 @@ extern Rec1082C D_8001082C;
 typedef struct { u32 m0; u8 pad4[0x20]; s32 m24; } RecD4DD8;
 extern RecD4DD8 gDoorWork;
 typedef struct { s32 m0; s32 m4; u8 pad8[4]; s32 mC; s32 m10; s32 m14; u8 pad18[0x216]; s16 m22E; u8 pad230[0x18]; s16 m248; } RecC3A80;
-void func_80015064(void);
+void loadDoorTexture(void);
 s32 Mapping_tim(s32 arg0);
 s32 Mapping_tmd(s32 arg0, s32 *arg1, s32 arg2, s32 arg3);
 void startSceneEvent(u8 *pSce, u32 Evt_no);
@@ -37,7 +37,7 @@ void initDoorModelResources(void) {
     void *pY;
     buf = D_8001082C;
     D_800C3A84 = 1;
-    func_80015064();
+    loadDoorTexture();
     pDoor = (void *)0x801BD000;
     var_a2 = 9;
     var_a3 = (s32)&D_800D4DFC;
@@ -66,7 +66,7 @@ void initDoorModelResources(void) {
     pX = pDoor;
     var_a1 = *(s32 *)0x801A1000;
     ((RecC3A80 *)pX)->m4 = var_a1;
-    pX = D_800CE550;
+    pX = pSce_aot_on;
     if (((u8 *)pX)[0xC] != 0x28) {
         var_a0 = 1;
         var_a2 = 0x15;
@@ -99,7 +99,7 @@ void initDoorModelResources(void) {
     setGeomScreen(0x122);
     setLookAtViewMatrix(&buf.m4, &buf.m10);
     bgSetMode(2, 0);
-    var_a0 = (s32)D_800CE550;
+    var_a0 = (s32)pSce_aot_on;
     D_800D4804 = ((u8 *)var_a0)[0xD] & 0xFF7F;
     D_800D4806 = 1;
     var_v1 = (u16 *)pDoor;

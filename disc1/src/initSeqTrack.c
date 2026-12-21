@@ -9,12 +9,12 @@ struct SeqStruct {
     s16 channel_mute; u8 unk82; u8 unk83; s32 unk84; s32 unk88; s32 tempo; s32 delta_value;
     u32 unk94; unsigned int flags; int v_time_l; int v_time_r; u32 unkA4; s32 unkA8; s32 unkAC;
 };
-extern struct SeqStruct *gSeqChannels[32];
+extern struct SeqStruct *gSeqChannelTable[32];
 extern u32 gSeqTempo;
 extern char D_80011E44[];
 extern char D_80011E5C[];
 extern void biosA0Printf();
-#define _ss_score gSeqChannels
+#define _ss_score gSeqChannelTable
 #define _SsReadDeltaValue readSeqDeltaTime
 #define VBLANK_MINUS gSeqTempo
 /**

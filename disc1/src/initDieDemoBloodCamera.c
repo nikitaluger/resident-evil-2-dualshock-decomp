@@ -68,10 +68,10 @@ typedef struct Enemy_8019070C {
 
 extern Global_8019070C dieDemo;
 extern s32 updateTitleLogo;
-extern s32 *D_800CFD90;
+extern s32 *pPartsWork;
 extern Enemy_8019070C *pPlayerEnemy;
-extern Enemy_8019070C *pEnemy1;
-extern u16 Player_Cdir_y[];
+extern Enemy_8019070C *gEnemy1Ptr;
+extern u16 gPlayerFacingY[];
 
 s32 isEnemyInFrontSector(void *arg0, void *arg1);
 void initDieDemoCameraMatrix(void);
@@ -112,9 +112,9 @@ void initDieDemoBloodCamera(void) {
     dieDemo.s.modePtr = cut;
     dieDemo.s.cnt = cut->cnt;
     dieDemo.s.dec = cut->dec;
-    dieDemo.s.ang = (*Player_Cdir_y) & 0xFFF;
+    dieDemo.s.ang = (*gPlayerFacingY) & 0xFFF;
 
-    if (isEnemyInFrontSector((void *)((u8 *)Player_Cdir_y - 0x76), pPlayerEnemy) != 0) {
+    if (isEnemyInFrontSector((void *)((u8 *)gPlayerFacingY - 0x76), pPlayerEnemy) != 0) {
         dieDemo.s.ang += cut->ang_a;
         dieDemo.s.angStep = cut->step_a;
     } else {
@@ -125,9 +125,9 @@ void initDieDemoBloodCamera(void) {
     switch (cut->mode) {
     case 0:
         if ((dieDemo.s.flag & 1) == 0) {
-            targetPos = (EntPos_8019070C *)((s8 *)D_800CFD90 + cut->index * 172 + 0x48);
+            targetPos = (EntPos_8019070C *)((s8 *)pPartsWork + cut->index * 172 + 0x48);
         } else {
-            targetPos = (EntPos_8019070C *)((s8 *)pEnemy1->base + cut->index * 172 + 0x48);
+            targetPos = (EntPos_8019070C *)((s8 *)gEnemy1Ptr->base + cut->index * 172 + 0x48);
         }
         break;
     case 1:

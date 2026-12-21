@@ -1,5 +1,5 @@
 extern char Item_info[];
-extern char D_800A9E20[];
+extern char Item_mix_tbl[];
 extern char Inventory[];
 extern char gItemWork[];
 extern u8 gEquipNo;
@@ -7,28 +7,33 @@ s32 findItemSlotById(s32 arg0);
 void removeInventoryItem(void);
 void setItemWorkNum(s32 arg0, s32 arg1);
 
+/**
+ * Uses the equipped item: reads its item data, finds the first item it is paired with, and moves up to
+ * Item_max units from that item's stack into the equipped slot (clearing the stack when it holds no
+ * more than Item_max). The equipped slot's work number is then refreshed with setItemWorkNum.
+ */
 void useEquippedItem(void) {
-    s32 temp;
-    s32 temp_v0;
-    s32 temp_v1;
-    s32 temp_a0;
-    u8 temp_a1;
-    s32 var_s0;
+    s32 target;
+    s32 itemDataOfs;
+    s32 slotOfs;
+    s32 availNum;
+    u8 targetNum;
+    s32 amount;
 
-    temp_v0 = *(Inventory + (gEquipNo * 4)) * 8;
-    temp_v0 = temp_v0;
-    var_s0 = *(Item_info + temp_v0);
-    temp = *(u8 *)(*(s32 *)(D_800A9E20 + temp_v0));
-    temp = findItemSlotById(temp) * 4;
-    temp_v1 = temp;
-    temp_a1 = *(gItemWork + temp_v1);
-    temp_a0 = temp_a1 & 0xFF;
-    if ((u32) var_s0 < (u32) temp_a0) {
-        *(gItemWork + temp_v1) = temp_a1 - var_s0;
+    itemDataOfs = *(Inventory + (gEquipNo * 4)) * 8;
+    itemDataOfs = itemDataOfs;
+    amount = *(Item_info + itemDataOfs);
+    target = *(u8 *)(*(s32 *)(Item_mix_tbl + itemDataOfs));
+    target = findItemSlotById(target) * 4;
+    slotOfs = target;
+    targetNum = *(gItemWork + slotOfs);
+    availNum = targetNum & 0xFF;
+    if ((u32) amount < (u32) availNum) {
+        *(gItemWork + slotOfs) = targetNum - amount;
     } else {
-        *(Inventory + temp_v1) = 0;
-        var_s0 = temp_a0;
+        *(Inventory + slotOfs) = 0;
+        amount = availNum;
         removeInventoryItem();
     }
-    setItemWorkNum(gEquipNo, *(gItemWork + (gEquipNo * 4)) + var_s0);
+    setItemWorkNum(gEquipNo, *(gItemWork + (gEquipNo * 4)) + amount);
 }

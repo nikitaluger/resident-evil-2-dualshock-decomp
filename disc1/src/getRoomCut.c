@@ -16,13 +16,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *pRoom;
+extern void *gCurrentRoom;
 
-void *getRoomCut(s32 arg0) {
+/**
+ * Walks the current room's cut table (gCurrentRoom->pVcut) in 0x14-byte entries until it finds the
+ * entry whose cut number (byte at offset 2) equals cutNo, and returns a pointer to that entry.
+ */
+void *getRoomCut(s32 cutNo) {
     void *pCcut;
 
-    pCcut = M2C_FIELD(pRoom, M2C_UNK **, 0x28);
-    while (M2C_FIELD(pCcut, u8 *, 2) != arg0) {
+    pCcut = M2C_FIELD(gCurrentRoom, M2C_UNK **, 0x28);
+    while (M2C_FIELD(pCcut, u8 *, 2) != cutNo) {
         pCcut = (void *) ((s8 *) pCcut + 0x14);
     }
     return pCcut;

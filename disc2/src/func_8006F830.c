@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8005BA00(M2C_UNK, M2C_UNK);            /* extern */
-extern s32 D_800CE2C8;
-extern s8 D_800D5BA9;
+M2C_UNK soundEffect(M2C_UNK, M2C_UNK);            /* extern */
+extern s32 keyTrigger;
+extern s8 gItemGetSequenceStep;
 
 void func_8006F830(void) {
-    if (D_800CE2C8 & 0x6000) {
-        func_8005BA00(0x04050000, 0);
-        D_800D5BA9 = 0;
+    if (keyTrigger & 0x6000) {
+        soundEffect(0x04050000, 0);
+        gItemGetSequenceStep = 0;
     }
 }

@@ -25,7 +25,7 @@ struct Obj {
 extern struct Obj *gPlayerEm;
 extern s32 Player_Pos_x;
 extern s32 Player_Pos_z;
-extern u16 Player_Cdir_y;
+extern u16 gPlayerFacingY;
 
 void RotMatrix(struct Vec3 *arg0, struct Big20 *arg1);
 void ApplyMatrixSV(struct Big20 *arg0, struct Vec3 *arg1, struct Out *arg2);
@@ -50,7 +50,7 @@ u32 calcClosestAimPoint(s16 arg0, s32 arg1, s32 arg2, void *arg3) {
 
     rot.z = 0;
     rot.x = 0;
-    rot.y = Player_Cdir_y + arg1;
+    rot.y = gPlayerFacingY + arg1;
     RotMatrix(&rot, &mtx);
     offset.x = arg0;
     offset.z = 0;
@@ -59,7 +59,7 @@ u32 calcClosestAimPoint(s16 arg0, s32 arg1, s32 arg2, void *arg3) {
     dx = (s16) (gPlayerEm->f38 - (pos1.x + Player_Pos_x));
     dy = (s16) (gPlayerEm->f40 - (pos1.y + Player_Pos_z));
     dist1 = SquareRoot0(dx * dx + dy * dy, gPlayerEm, dx * dx);
-    rot.y = Player_Cdir_y + arg2;
+    rot.y = gPlayerFacingY + arg2;
     RotMatrix(&rot, &mtx);
     ApplyMatrixSV(&mtx, &offset, &pos2);
     dx = (s16) (gPlayerEm->f38 - (pos2.x + Player_Pos_x));

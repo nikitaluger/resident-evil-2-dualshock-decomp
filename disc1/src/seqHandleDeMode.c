@@ -8,19 +8,24 @@ typedef struct {
 
 void svmGetToneAtr(s16, s16, s16, S784 *);
 void setVagAtr(s16, s16, s16, S784 *);
-void func_80081328(void);
-void func_80081348(void);
+void setReverbOff(void);
+void setReverbOn(void);
 
-void seqHandleDeMode(s16 arg0, s16 arg1, s16 arg2, S784 s) {
-    u8 tmp;
+/**
+ * Applies a tone-attribute update for one sequencer voice. It remembers the mode byte at atr+0x24,
+ * refills the attribute block via svmGetToneAtr, writes the mode byte back into atr+1, sends the block
+ * to setVagAtr, and then turns SPU reverb off for mode 0 or on for mode 4.
+ */
+void seqHandleDeMode(s16 seqNo, s16 channelNo, s16 toneNo, S784 atr) {
+    u8 mode;
 
-    tmp = s.f24;
-    svmGetToneAtr(arg0, arg1, arg2, &s);
-    s.f1 = tmp;
-    setVagAtr(arg0, arg1, arg2, &s);
-    if (tmp == 0) {
-        func_80081328();
-    } else if (tmp == 4) {
-        func_80081348();
+    mode = atr.f24;
+    svmGetToneAtr(seqNo, channelNo, toneNo, &atr);
+    atr.f1 = mode;
+    setVagAtr(seqNo, channelNo, toneNo, &atr);
+    if (mode == 0) {
+        setReverbOff();
+    } else if (mode == 4) {
+        setReverbOn();
     }
 }

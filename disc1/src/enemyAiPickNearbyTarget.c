@@ -1,6 +1,6 @@
 extern u8 *gNearEnemies;
 extern u8 *pNearEnemy1;
-extern u16 D_800DFADA;
+extern u16 gNearEnemyDist1;
 
 /**
  * Enemy AI target selection: checks the nearby actor pointers in turn and, when one is alive, eligible
@@ -35,7 +35,7 @@ void enemyAiPickNearbyTarget(u8 *pEm) {
         }
     }
     pTarget = pNearEnemy1;
-    nearDist = D_800DFADA;
+    nearDist = gNearEnemyDist1;
     if (pTarget != NULL) {
         dx2 = *(s32 *)(pTarget + 0x3C) - *(s32 *)(pEm + 0x3C);
         if ((*(s16 *)(pTarget + 0x156) >= 0) && !(*(u16 *)(pTarget + 0x10E) & 0x2000) && (nearDist < 0x7D0U)) {

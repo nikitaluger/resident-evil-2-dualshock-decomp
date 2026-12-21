@@ -21,7 +21,7 @@ void mizuDivAll(void *arg0, u32 arg1, u32 arg2);
 extern u8 D_8009DCA0[][2];
 extern u8 D_8009DCC0[];
 extern u16 D_8009DCD0[];
-extern s32 D_800CE338;
+extern s32 gDoorWorkBase;
 extern u8 gCbufId;
 
 /**
@@ -83,7 +83,7 @@ void updateObjectGridHitState(void *arg0, s32 arg1) {
         for (i = 0; i < Dz; i++) {
             for (j = 0; j < Dx; j++) {
                 if ((*A0 & (0x8000 >> j)) != 0) {
-                    if (Hit_ck_point4(Vec, D_800CE338) != 0) {
+                    if (Hit_ck_point4(Vec, gDoorWorkBase) != 0) {
                         M2C_FIELD(pP, s32 *, 0) |= 0x0C000000;
                     } else {
                         M2C_FIELD(pP, s32 *, 0) &= 0x00FFFFFF;
@@ -102,7 +102,7 @@ void updateObjectGridHitState(void *arg0, s32 arg1) {
         for (i = 0; i < Dz; i++) {
             for (j = 0; j < Dx; j++) {
                 if ((*A0 & (0x8000 >> j)) != 0) {
-                    if (Hit_ck_point4(Vec, D_800CE338) != 0) {
+                    if (Hit_ck_point4(Vec, gDoorWorkBase) != 0) {
                         M2C_FIELD(pP, s32 *, 0) |= 0x0C000000;
                     } else {
                         M2C_FIELD(pP, s32 *, 0) &= 0x00FFFFFF;

@@ -1,29 +1,38 @@
+/* Tone attribute block touched by the seqHandleDe* family: the two ADSR
+ * register words at 0x10/0x12, the patched parameter byte at 0x9 and the
+ * source parameter byte at 0x24. */
 typedef struct {
     u8 pad[9];
-    u8 f9;
+    u8 vibTime;          /* vibrato time, patched by seqHandleDeVibTime */
     u8 pad1[0x10 - 0xA];
-    s16 f10;
-    s16 f12;
+    s16 adsr1;
+    s16 adsr2;
     u8 pad2[0x24 - 0x14];
-    u8 f24;
+    u8 paramByte;        /* parameter copied into the patched field */
     u8 pad3[3];
-} S784;
+} ToneAttr;
 
+/* Raw 0x12-byte ADSR work record read by packAdsr. */
 typedef struct {
     u8 b[0x12];
-} S2;
+} AdsrWork;
 
-void svmGetToneAtr(s16 a0, s16 a1, s16 a2, S784 *s);
-void func_8007B7E8(S2 *in, s16 *o1, s16 *o2);
-void setVagAtr(s16 a0, s16 a1, s16 a2, S784 *s);
+void svmGetToneAtr(s16 a0, s16 a1, s16 a2, ToneAttr *tone);
+void packAdsr(AdsrWork *in, s16 *adsr1, s16 *adsr2);
+void setVagAtr(s16 a0, s16 a1, s16 a2, ToneAttr *tone);
 
-void seqHandleDeVibTime(s16 arg0, s16 arg1, s16 arg2, S784 s) {
-    S2 local;
-    s32 tmp;
+/**
+ * Sequencer handler for the vibrato-time parameter: saves the tone's parameter
+ * byte, refreshes the tone attributes from the voice table, patches the vibrato
+ * time, repacks the two ADSR register words and writes the attributes back.
+ */
+void seqHandleDeVibTime(s16 arg0, s16 arg1, s16 arg2, ToneAttr tone) {
+    AdsrWork adsr;
+    s32 savedParam;
 
-    tmp = s.f24;
-    svmGetToneAtr(arg0, arg1, arg2, &s);
-    s.f9 = tmp;
-    func_8007B7E8(&local, &s.f10, &s.f12);
-    setVagAtr(arg0, arg1, arg2, &s);
+    savedParam = tone.paramByte;
+    svmGetToneAtr(arg0, arg1, arg2, &tone);
+    tone.vibTime = savedParam;
+    packAdsr(&adsr, &tone.adsr1, &tone.adsr2);
+    setVagAtr(arg0, arg1, arg2, &tone);
 }

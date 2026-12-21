@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8007C9EC(s16, M2C_UNK);                /* extern */
+M2C_UNK seqTrackPreparePlayback(s16, M2C_UNK);                /* extern */
 
 void func_8007CABC(s16 arg0) {
-    func_8007C9EC(arg0, 0);
+    seqTrackPreparePlayback(arg0, 0);
 }

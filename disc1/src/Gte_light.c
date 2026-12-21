@@ -22,7 +22,7 @@ typedef struct {
     u16 Range[3];
 } LIGHT_CUT_DATA;
 
-extern ROOM_HEADER *pRoom;
+extern ROOM_HEADER *gCurrentRoom;
 extern s16 gCutNo;
 
 /**
@@ -37,7 +37,7 @@ void Gte_light(POSITION *pos) {
     s32 i;
     s32 atten;
 
-    pLight = (LIGHT_CUT_DATA *) ((s8 *) pRoom->pLight + gCutNo * 0x28);
+    pLight = (LIGHT_CUT_DATA *) ((s8 *) gCurrentRoom->pLight + gCutNo * 0x28);
     i = 0;
     do {
         if (pLight->Mode[i] == 0) {

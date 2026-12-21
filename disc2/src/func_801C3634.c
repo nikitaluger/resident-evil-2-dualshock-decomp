@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800956CC(s32);                         /* extern */
+M2C_UNK TestEvent(s32);                         /* extern */
 extern s32 D_800D8C8C;
 extern s32 D_800D8C94;
 extern s32 D_800D8C98;
 
 void func_801C3634(void) {
-    func_800956CC(D_800D8C8C);
-    func_800956CC(D_800D8C94);
-    func_800956CC(D_800D8C98);
+    TestEvent(D_800D8C8C);
+    TestEvent(D_800D8C94);
+    TestEvent(D_800D8C98);
 }

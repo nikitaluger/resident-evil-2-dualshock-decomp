@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 Rnd();
-M2C_UNK espSpawn(s32 arg0, s16 arg1, s32 arg2, void *arg3);
+M2C_UNK spawnEspEffect(s32 arg0, s16 arg1, s32 arg2, void *arg3);
 extern void *gEspCurrent;
 
 /**
@@ -44,13 +44,13 @@ void espFireSprayUpdate(void) {
     if (M2C_FIELD(gEspCurrent, u8 *, 3) != 0) {
         code1_1 = 0x26000000 | ((Rnd() % 3 + type) << 16) | (M2C_FIELD(gEspCurrent, u16 *, 0x3A));
         dir = (s16)(M2C_FIELD(gEspCurrent, s16 *, 0x22) + (Rnd() % 30) * 400);
-        espSpawn(code1_1, dir, M2C_FIELD(gEspCurrent, s32 *, 0x6C), (u8 *)gEspCurrent + 0x2C);
+        spawnEspEffect(code1_1, dir, M2C_FIELD(gEspCurrent, s32 *, 0x6C), (u8 *)gEspCurrent + 0x2C);
         code1_2 = 0x26000000 | ((Rnd() % 3 + type) << 16) | (M2C_FIELD(gEspCurrent, u16 *, 0x3A));
         dir = (s16)(M2C_FIELD(gEspCurrent, s16 *, 0x22) + (Rnd() % 30) * 400);
-        espSpawn(code1_2, dir, M2C_FIELD(gEspCurrent, s32 *, 0x6C), (u8 *)gEspCurrent + 0x2C);
+        spawnEspEffect(code1_2, dir, M2C_FIELD(gEspCurrent, s32 *, 0x6C), (u8 *)gEspCurrent + 0x2C);
         code1_3 = 0x26000000 | ((Rnd() % 3 + type) << 16) | (M2C_FIELD(gEspCurrent, u16 *, 0x3A));
         dir = (s16)(M2C_FIELD(gEspCurrent, s16 *, 0x22) + (Rnd() % 30) * 400);
-        espSpawn(code1_3, dir, M2C_FIELD(gEspCurrent, s32 *, 0x6C), (u8 *)gEspCurrent + 0x2C);
+        spawnEspEffect(code1_3, dir, M2C_FIELD(gEspCurrent, s32 *, 0x6C), (u8 *)gEspCurrent + 0x2C);
         if (M2C_FIELD(gEspCurrent, u8 *, 3) < 0x41) {
             M2C_FIELD(gEspCurrent, u16 *, 0x3A) = (M2C_FIELD(gEspCurrent, u16 *, 0x3A) * 0x3BB) / 1000;
         }

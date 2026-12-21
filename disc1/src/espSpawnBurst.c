@@ -59,8 +59,8 @@ extern ESP_WORK gEspSlots[96];
 
 extern INT Rnd(void);
 #define Rnd() Rnd()
-extern UCHAR espSpawn(ULONG bit, LONG dir_y, MATRIX* pmat, SVECTOR* svec);
-#define Esp_call3 espSpawn
+extern UCHAR spawnEspEffect(ULONG bit, LONG dir_y, MATRIX* pmat, SVECTOR* svec);
+#define Esp_call3 spawnEspEffect
 #define EspCall3T(id, type, mag, dir_y, pmat, svec) Esp_call3(ESP_BIT(id, type, mag), (LONG)(dir_y), (MATRIX*)(pmat), (SVECTOR*)(svec))
 
 /**

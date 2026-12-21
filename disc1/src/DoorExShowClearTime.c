@@ -87,8 +87,8 @@ extern VOID TaskSleep(ULONG Sleep_counter);
 #define Task_sleep TaskSleep
 extern INT vsyncService(INT mode);
 #define VSync vsyncService
-extern VOID FlgOff(ULONG* p, ULONG x);
-#define Flg_off FlgOff
+extern VOID clearFlagBit(ULONG* p, ULONG x);
+#define Flg_off clearFlagBit
 
 #define RGB(r, g, b) ((r) | ((g) << 8) | ((b) << 16))
 #define BgSetMode(mode, r, g, b) Bg_set_mode(mode, RGB(r, g, b))

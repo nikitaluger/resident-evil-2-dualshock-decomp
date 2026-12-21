@@ -1,9 +1,9 @@
 void CdRead(s32, s32, s32, s32);
 
 extern s32 gSystemFlg;
-extern s32 gStatusFlags;
+extern s32 gGameStatusFlags;
 extern u8 D_800CFC00;
-extern u8 *pEnemy1;
+extern u8 *gEnemy1Ptr;
 extern u8 D_801938A4;
 extern char D_80190004[];
 extern char D_80190010[];
@@ -27,8 +27,8 @@ void readDieDemoFile(void) {
     s32 fileName;
 
     idx = D_800CFC00;
-    if (((gSystemFlg & 0x100) == 0) && ((gStatusFlags & 0x10000000) != 0)) {
-        pEnemy = pEnemy1;
+    if (((gSystemFlg & 0x100) == 0) && ((gGameStatusFlags & 0x10000000) != 0)) {
+        pEnemy = gEnemy1Ptr;
         if (pEnemy[4] == 3) {
             D_801938A4 = 1;
             if ((pEnemy[8] & 4) != 0) {

@@ -17,7 +17,7 @@ extern s32 gCdStatus;
 extern s32 gCdStatusCode2;
 extern s32 gCdShellOpenCount;
 extern u8 gCdCommand;
-extern s32 gCdComstr[];
+extern s32 gCdCommandNames[];
 extern s32 gCdSyncModeTable[];
 extern volatile u8 gCdIntrSyncStatus[];
 extern volatile u8 gCdIntrReadyStatus;
@@ -100,7 +100,7 @@ s32 CdInterrupt(void) {
     if ((intrType == 5) && (0 < gCdDebugLevel)) {
         biosA0Printf(s_cdDiskErrorMsg);
         if (gCdDebugLevel > 0) {
-            biosA0Printf(s_cdDiskErrorDetailFmt, gCdComstr[gCdCommand], gCdStatus, gCdStatusCode2);
+            biosA0Printf(s_cdDiskErrorDetailFmt, gCdCommandNames[gCdCommand], gCdStatus, gCdStatusCode2);
         }
     }
 

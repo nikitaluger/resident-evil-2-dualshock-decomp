@@ -1,18 +1,23 @@
 extern s32 gSystemFlg;
-extern s32 D_800D8CB8[];
-extern s16 D_800D4826;
+extern s32 gRandomSeed[];
+extern s16 gRandomValue;
 s32 Rnd(void);
 
+/**
+ * Advances the game's random number: when gSystemFlg bit 0x01000000 is set it takes Rnd() from the
+ * hardware generator, otherwise it steps the 32-bit software seed in gRandomSeed (seed + (seed >> 15)
+ * << 16). The 16-bit result is published in gRandomValue.
+ */
 void updateRandom(void) {
-    u32 D0;
-    u32 D1;
+    u32 value;
+    u32 shifted;
 
     if (gSystemFlg & 0x01000000) {
-        D0 = Rnd();
+        value = Rnd();
     } else {
-        D1 = D_800D8CB8[0] << 1;
-        D0 = ((D_800D8CB8[0] + (D1 >> 16)) & 0xFFFF) + (D1 & 0xFFFF0000);
-        D_800D8CB8[0] = D0;
+        shifted = gRandomSeed[0] << 1;
+        value = ((gRandomSeed[0] + (shifted >> 16)) & 0xFFFF) + (shifted & 0xFFFF0000);
+        gRandomSeed[0] = value;
     }
-    D_800D4826 = D0;
+    gRandomValue = value;
 }

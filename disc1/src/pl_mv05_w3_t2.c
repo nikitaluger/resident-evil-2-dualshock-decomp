@@ -264,8 +264,8 @@ extern UCHAR gunJtgIndex[5];
 #define EspCall(id, move, clut, mag, dir_y, pmat, svec) espCall(ESP_BIT(id, ESP_TYPE(move, clut), mag), (LONG)(dir_y), (MATRIX*)(pmat), (SVECTOR*)(svec))
 #define JointMove(pEm, Kan, Seq, dir, rate) updateMotionSequence(pEm, (ULONG)(Kan), (ULONG)(Seq), JOINT_LATE(dir, rate))
 
-extern ULONG init_Weapon_at(ENEMY_WORK* pEm, ATTACK_WEAPON_TBL* At_tbl_top);
-#define init_Weapon_at init_Weapon_at
+extern ULONG initWeaponAttr(ENEMY_WORK* pEm, ATTACK_WEAPON_TBL* At_tbl_top);
+#define initWeaponAttr initWeaponAttr
 extern ULONG Weapon_at_ck(ENEMY_WORK* pEm, ULONG W_no, ATTACK_WEAPON_TBL* At_tbl_top);
 #define Weapon_at_ck Weapon_at_ck
 extern ULONG Tama_decrease_i(ULONG id, ULONG flag);
@@ -275,8 +275,8 @@ extern VOID padVibSet0(LONG Time, LONG Attr);
 extern VOID padVibSet1(LONG Time, LONG Power, LONG Attr);
 #define Pad_vib_set1 padVibSet1
 extern ULONG updateMotionSequence(ENEMY_WORK* pEm, ULONG Kan, ULONG Seq, ULONG Late_flg);
-extern VOID Pl_weapon_vib(ENEMY_WORK* pEm);
-#define Pl_weapon_vib Pl_weapon_vib
+extern VOID setPlayerWeaponVibration(ENEMY_WORK* pEm);
+#define setPlayerWeaponVibration setPlayerWeaponVibration
 extern VOID Pl_water(ENEMY_WORK* pEm);
 #define Pl_water Pl_water
 extern VOID updateMotionVelocity(ENEMY_WORK* pEm, ULONG Kan, ULONG Seq, ULONG R_flg);
@@ -315,7 +315,7 @@ VOID pl_mv05_w3_t2(ENEMY_WORK* pEm, ULONG Kan, ULONG Seq, ULONG Key)
         {
             jtg_sel = jtg_tbl[sub_st];
             At_tbl_top = &Pl_weapon_tbl[PlWeapon(pEm)][gunJtgIndex[jtg_sel]];
-            init_Weapon_at(pEm, At_tbl_top);
+            initWeaponAttr(pEm, At_tbl_top);
             ck_ret = Weapon_at_ck(pEm, WEP_AT(PlWeapon(pEm), (ULONG)jtg_sel) | WEP_AT_NO_DAMAGE, At_tbl_top);
             *(ULONG*)&pEm->Sce_free2 = ck_ret;
             if (ck_ret != 0)
@@ -337,7 +337,7 @@ VOID pl_mv05_w3_t2(ENEMY_WORK* pEm, ULONG Kan, ULONG Seq, ULONG Key)
             pEm->Routine_3 = PL_AIM3_FOLLOW_UP;
             SetMove(pEm, 11, 0, PL_HOKAN_NONE);
             Tama_decrease_i(PlWeapon(pEm), 1);
-            Pl_weapon_vib(pEm);
+            setPlayerWeaponVibration(pEm);
         }
         if (pEm->Move_cnt == 1)
         {

@@ -1,5 +1,5 @@
 u32 updateMotionSequence(u8 *work, u32 pKan, u32 pMotion, u32 flags);
-extern s32 gStatusFlags[];
+extern s32 gGameStatusFlags[];
 
 typedef struct {
     u16 v[3];
@@ -40,8 +40,8 @@ void plUpdateMotionRoutine(S_plMotion *p) {
     case 0:
         p->Move_no = tbl.v[p->Move_sel] + 0x70000;
         p->Routine_2 = 1;
-        gStatusFlags[0] &= ~0x80;
-        gStatusFlags[0] &= ~0x40;
+        gGameStatusFlags[0] &= ~0x80;
+        gGameStatusFlags[0] &= ~0x40;
         p->Timer0 = 0;
     case 1:
         updateMotionSequence(p, p->pKan, p->pMotion, 0x200);

@@ -53,7 +53,7 @@ extern PL_MAG_TBL gPlMagTbl[];
 
 u32 Rnd(void);
 void stageSoundEffect(u32 a, void *b);
-void func_8008DA44(void *a, void *b);
+void copyMatrixToRotMat(void *a, void *b);
 void RotMatrix(void *a, void *b);
 
 /**
@@ -104,14 +104,14 @@ void magDown(ENEMY_WORK *pEm) {
             if (pParts->Timer1 != 0 && (pParts->Timer3 & 1)) {
                 pParts->Cdir_x = 256;
                 RotMatrix(&pParts->Cdir_x, &pParts->M);
-                func_8008DA44(&pParts->M, &pParts->Workm);
+                copyMatrixToRotMat(&pParts->M, &pParts->Workm);
                 pParts->Workm.t[0] += pParts->Old_y;
                 pParts->Workm.t[2] += pParts->Old_z;
             }
             if (pParts->Timer1 == 0) {
                 pParts->Cdir_x = 256;
                 RotMatrix(&pParts->Cdir_x, &pParts->M);
-                func_8008DA44(&pParts->M, &pParts->Workm);
+                copyMatrixToRotMat(&pParts->M, &pParts->Workm);
                 pParts->Workm.t[0] += pParts->Old_y;
                 pParts->Workm.t[2] += pParts->Old_z;
             }

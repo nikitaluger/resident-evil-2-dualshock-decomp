@@ -1,4 +1,4 @@
-void SsSeqClose(s16);
+void sndSeqClose(s16);
 void SsSeqStop(s16);
 s32 SsIsEos(s8, s32);
 s32 svmResetAllVoices(s32);
@@ -8,7 +8,7 @@ extern u8 Vab_id[];
 extern u8 gBgmChannel[];
 extern s8 gBgmSeqId;
 extern s32 D_800D75DA;
-extern s32 D_800EADE4;
+extern s32 gBgmVabId;
 extern s32 RoomVbSize;
 
 /**
@@ -27,7 +27,7 @@ void closeBgmAndVabs(void) {
     pSeqId = &gBgmSeqId;
     slotOffset = 0;
     RoomVbSize = 0;
-    D_800EADE4 = 0;
+    gBgmVabId = 0;
     Reverb_flg = 0;
     do {
         if (gBgmChannel[slotOffset] != 0) {
@@ -38,7 +38,7 @@ void closeBgmAndVabs(void) {
         }
         seqId = *pSeqId;
         if (seqId >= 0) {
-            SsSeqClose((s16) seqId);
+            sndSeqClose((s16) seqId);
             (&gBgmSeqId)[slotOffset] = -1;
         }
         pSeqId += 8;

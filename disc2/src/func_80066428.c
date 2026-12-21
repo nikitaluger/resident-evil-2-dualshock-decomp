@@ -1,5 +1,5 @@
 /* identical to func_80066450 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
-/* draft from the matched look-alike func_80065E40 (100% similar), tried by autopilot */
+/* draft from the matched look-alike updateClimbPhase (100% similar), tried by autopilot */
 /* draft from the matched look-alike func_80065DD0 (100% similar), tried by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80066DC4();
+s32 runActorMotionSequence();
 
 void func_80066428(void *arg0) {
-    func_80066DC4(arg0, M2C_FIELD(arg0, s32 *, 400), M2C_FIELD(arg0, s32 *, 404));
+    runActorMotionSequence(arg0, M2C_FIELD(arg0, s32 *, 400), M2C_FIELD(arg0, s32 *, 404));
 }

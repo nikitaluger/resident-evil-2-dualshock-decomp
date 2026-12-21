@@ -16,18 +16,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800CE338;
+extern void *gDoorWorkBase;
 extern s32 gSystemFlg;
 extern M2C_UNK dieDemo;
 
+/**
+ * Initializes the die-demo camera matrix at dieDemo+0x1F4: it loads a preset orientation when system
+ * flag 0x800 is set, otherwise zeroes the eight matrix entries, then publishes the matrix pointer in
+ * gDoorWorkBase.
+ */
 void initDieDemoCameraMatrix(void) {
-    s16 temp_v0;
-    s16 var_a0;
-    s32 temp_v1;
-    void *temp_a1;
-    void *temp_v1_2;
+    s16 next;
+    s16 i;
+    s32 iShifted;
+    void *matrix;
+    void *entry;
 
-    temp_a1 = (M2C_UNK *)((s8 *)&dieDemo + 0x1F4);
+    matrix = (M2C_UNK *)((s8 *)&dieDemo + 0x1F4);
     if (gSystemFlg & 0x800) {
         M2C_FIELD(&dieDemo, s16 *, 0x1F8) = -1;
         M2C_FIELD(&dieDemo, s16 *, 0x1FA) = 1;
@@ -38,15 +43,15 @@ void initDieDemoCameraMatrix(void) {
         M2C_FIELD(&dieDemo, s16 *, 0x204) = 1;
         M2C_FIELD(&dieDemo, s16 *, 0x206) = -1;
     } else {
-        var_a0 = 0;
+        i = 0;
         do {
-            temp_v1 = var_a0 << 0x10;
-            temp_v0 = var_a0 + 1;
-            var_a0 = temp_v0;
-            temp_v1_2 = temp_a1 + (temp_v1 >> 0xE);
-            M2C_FIELD(temp_v1_2, s16 *, 4) = 0;
-            M2C_FIELD(temp_v1_2, s16 *, 6) = 0;
-        } while (temp_v0 < 4);
+            iShifted = i << 0x10;
+            next = i + 1;
+            i = next;
+            entry = matrix + (iShifted >> 0xE);
+            M2C_FIELD(entry, s16 *, 4) = 0;
+            M2C_FIELD(entry, s16 *, 6) = 0;
+        } while (next < 4);
     }
-    D_800CE338 = temp_a1;
+    gDoorWorkBase = matrix;
 }

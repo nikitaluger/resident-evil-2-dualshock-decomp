@@ -5,13 +5,13 @@ typedef struct {
     u8 pad[0x54];
 } CdlCmd;
 
-void func_800860E4(s32 arg0, s32 arg1);
+void spuInstallDmaCallback(s32 arg0, s32 arg1);
 s32 setIntMask(s32 arg0);
 
 extern volatile s32 *gGpuStatusReg;
 extern volatile s32 *gDma2ChcrReg;
 extern s32 D_800B2708[];
-extern void (*D_800B270C)(void);
+extern void (*gDrawSyncCallback)(void);
 extern volatile s32 D_800B27F4;
 extern volatile s32 D_800B27F8;
 extern volatile s32 D_800B27FC;
@@ -34,8 +34,8 @@ s32 processCdCommandQueue(void) {
     if ((gGpuTimeoutQueueA != gGpuTimeoutQueueB) && !(*gDma2ChcrReg & 0x01000000)) {
         statusReg = &D_800B27F4;
         do {
-            if ((((gGpuTimeoutQueueB + 1) & 0x3F) == gGpuTimeoutQueueA) && (D_800B270C == NULL)) {
-                func_800860E4(2, 0);
+            if ((((gGpuTimeoutQueueB + 1) & 0x3F) == gGpuTimeoutQueueA) && (gDrawSyncCallback == NULL)) {
+                spuInstallDmaCallback(2, 0);
             }
             while (!(*gGpuStatusReg & 0x04000000)) {
             }
@@ -47,12 +47,12 @@ s32 processCdCommandQueue(void) {
         } while ((gGpuTimeoutQueueA != gGpuTimeoutQueueB) && !(*gDma2ChcrReg & 0x01000000));
     }
     setIntMask(D_800B2810);
-    if ((gGpuTimeoutQueueA == gGpuTimeoutQueueB) && !(*gDma2ChcrReg & 0x01000000) && (D_800B2708[0] != 0) && (D_800B270C != NULL)) {
+    if ((gGpuTimeoutQueueA == gGpuTimeoutQueueB) && !(*gDma2ChcrReg & 0x01000000) && (D_800B2708[0] != 0) && (gDrawSyncCallback != NULL)) {
         volatile s32 *pendingFlag;
 
         pendingFlag = &D_800B2708[0];
         *pendingFlag = 0;
-        D_800B270C();
+        gDrawSyncCallback();
     }
     return (gGpuTimeoutQueueA - gGpuTimeoutQueueB) & 0x3F;
 }

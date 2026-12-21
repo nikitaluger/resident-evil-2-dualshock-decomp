@@ -15,15 +15,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 angleRemaining(void *pEm, s32 Dir, s32 Add_dir) {
-    u32 Rot;
+/* Computes the signed remaining rotation from the enemy's facing (+0x76) toward targetDir in steps of addDir; returns 0 if within range, ±addDir otherwise. */ s32 angleRemaining(void *pEnemyWork, s32 targetDir, s32 addDir) {
+    u32 rotDiff;
 
-    Rot = (Add_dir + (Dir - M2C_FIELD(pEm, u16 *, 0x76))) & 0xFFF;
-    if ((s32) Rot < (s16) Add_dir * 2) {
+    rotDiff = (addDir + (targetDir - M2C_FIELD(pEnemyWork, u16 *, 0x76))) & 0xFFF;
+    if ((s32) rotDiff < (s16) addDir * 2) {
         return 0;
     }
-    if (Rot > 0x800) {
-        return -(s16) Add_dir;
+    if (rotDiff > 0x800) {
+        return -(s16) addDir;
     }
-    return (s16) Add_dir;
+    return (s16) addDir;
 }

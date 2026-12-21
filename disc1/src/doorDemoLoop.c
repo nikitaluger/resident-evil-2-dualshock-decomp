@@ -45,7 +45,7 @@ typedef struct {
     s16 m4C32;
 } StatusFlags;
 
-extern StatusFlags gStatusFlags;
+extern StatusFlags gGameStatusFlags;
 
 /* The current door; 0x22E is its frame counter. */
 typedef struct {
@@ -78,16 +78,16 @@ void doorDemoLoop(void) {
     }
     if (D_800D86E9 != 0) {
         do {
-            if (!(gStatusFlags.flags & 0x20000)) {
-                gStatusFlags.m4C2E = 0;
+            if (!(gGameStatusFlags.flags & 0x20000)) {
+                gGameStatusFlags.m4C2E = 0;
             }
             runSceneTasks();
             updateDoorModels();
             if ((u32) (((Door *) pDoor)->frameCount - 0x29) < 0xDBU) {
-                if (gStatusFlags.m4C32 == 0x32) {
+                if (gGameStatusFlags.m4C32 == 0x32) {
                     MessPrint(0x20, 0xC8, gDoorMsgOfs + gDoorMsgText, 0x4000);
                 }
-                if (gStatusFlags.m4C32 == 0x34) {
+                if (gGameStatusFlags.m4C32 == 0x34) {
                     MessPrint(0x20, 0xB8, gDoorMsgOfs2.upper + gDoorMsgText, 0x4000);
                     MessPrint(0x20, 0xC8, gDoorMsgOfs2.lower + gDoorMsgText, 0x4000);
                 }

@@ -14,14 +14,14 @@ struct SPRT {
     s16 h;
 };
 void func_8008FAA8(u8 *arg0);
-s32 func_8008F7E0(s32 arg0, s32 arg1);
+s32 computeClut(s32 arg0, s32 arg1);
 
 void func_800751A4(void) {
     register struct SPRT *sp;
     register u32 clut;
     register u32 i;
 
-    clut = func_8008F7E0(0, 0x1E5) & 0xFFFF;
+    clut = computeClut(0, 0x1E5) & 0xFFFF;
     sp = (struct SPRT *)0x80199200;
     i = 0x46;
     do {

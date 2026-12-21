@@ -26,7 +26,7 @@ extern u8 gGame;
 extern u8 gStatus_Sub_rtn1;
 extern s32 gSystemFlg;
 extern u16 gTimVramXCursor;
-extern u8 gMessFlags;
+extern u8 gMessageFlags;
 extern u8 *pAot_data;
 extern u8 Save_stage_no[];
 extern u8 File_tag_bk[];
@@ -35,14 +35,14 @@ extern u8 D_800A9CDC[];
 extern u8 D_800A9CE7[];
 extern u8 D_800D0348[];
 
-s32 func_80032138(s32 arg0);
+s32 getCdAsyncSlotStatus(s32 arg0);
 void setFlagBit(s32 arg0, u32 arg1);
 void St_disp_file2(void);
 void mojiSetMessage(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
 void stageSoundEffect(u32 arg0, u32 arg1);
-void func_80031F6C(u32 arg0, void *arg1);
+void setCdAsyncSlotEntry(u32 arg0, void *arg1);
 void Mapping_tim(void *arg0);
-void func_8001CEFC(u32 arg0, u32 arg1, void *arg2);
+void espKill(u32 arg0, u32 arg1, void *arg2);
 void fileMojiLoad(void);
 
 /**
@@ -115,7 +115,7 @@ void fileScreenMain(void) {
     shared408:
         stageSoundEffect(0x4080000, 0);
         st->f15 = 1;
-        func_80031F6C(2, (void *)fileMojiLoad);
+        setCdAsyncSlotEntry(2, (void *)fileMojiLoad);
         goto end724;
     case 1:
         if (gSystemFlg < 0) {
@@ -142,7 +142,7 @@ void fileScreenMain(void) {
         if (st->f02 != 2) {
             goto reset0;
         }
-        if (func_80032138(2) != 0) {
+        if (getCdAsyncSlotStatus(2) != 0) {
             goto fail;
         }
         gTimVramXCursor = 0xA17;
@@ -169,7 +169,7 @@ void fileScreenMain(void) {
         if (st->f02 != 4) {
             goto reset0;
         }
-        if (func_80032138(2) == 0) {
+        if (getCdAsyncSlotStatus(2) == 0) {
             goto success4;
         }
     fail:
@@ -198,7 +198,7 @@ void fileScreenMain(void) {
         St_disp_file2();
         return;
     case 6:
-        if ((gMessFlags & 0x80) != 0) {
+        if ((gMessageFlags & 0x80) != 0) {
             return;
         }
         hdr = pAot_data;
@@ -218,7 +218,7 @@ void fileScreenMain(void) {
         }
         entryFlags = entry[7];
         if ((entryFlags & 0x80) != 0) {
-            func_8001CEFC(5, ((entryFlags & 0x60) >> 2) | 7, D_800D0348 + objIdx * 504);
+            espKill(5, ((entryFlags & 0x60) >> 2) | 7, D_800D0348 + objIdx * 504);
         }
         stageSoundEffect(0x4050000, 0);
         st->f01 = 0;

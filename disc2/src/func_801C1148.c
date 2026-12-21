@@ -17,23 +17,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80032000(void); /* matched callee */
-M2C_UNK func_8002BDA8(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_80032128(M2C_UNK);                     /* extern */
-M2C_UNK func_800594EC();                            /* extern */
-M2C_UNK func_8005B2BC(M2C_UNK, M2C_UNK);            /* extern */
+void taskExit(void); /* matched callee */
+M2C_UNK bgSetMode(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK taskSignal(M2C_UNK);                     /* extern */
+M2C_UNK stopAllSeqAndCloseVabs();                            /* extern */
+M2C_UNK bgmFadeSet(M2C_UNK, M2C_UNK);            /* extern */
 extern u8 D_800CFBB8;
 extern s8 D_800DFD0F;
-extern s8 D_801C4314;
+extern s8 g_selectCursor;
 extern M2C_UNK D_801C2B0C;
 
 void func_801C1148(void) {
-    func_8005B2BC(0x1E, 0x18);
-    func_800594EC();
-    D_800CFBB8 = *((s8 *)((s8 *)&D_801C2B0C + 0x86 + (D_801C4314 * 0x14)));
-    func_8002BDA8(2, 0);
-    func_8002BDA8(1, 0);
+    bgmFadeSet(0x1E, 0x18);
+    stopAllSeqAndCloseVabs();
+    D_800CFBB8 = *((s8 *)((s8 *)&D_801C2B0C + 0x86 + (g_selectCursor * 0x14)));
+    bgSetMode(2, 0);
+    bgSetMode(1, 0);
     D_800DFD0F = 0;
-    func_80032128(0);
-    func_80032000();
+    taskSignal(0);
+    taskExit();
 }

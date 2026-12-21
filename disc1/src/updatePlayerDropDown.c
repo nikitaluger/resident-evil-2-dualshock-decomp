@@ -20,8 +20,8 @@ void moveByFacingXZ(void *arg0, s32 arg1);
 s32 scaCheckFloor(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void Sca_ck_hit(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void playFootstepSE(s32 arg0, s32 arg1, void *arg2);
-extern s32 gStatusFlags;
-extern void *pEnemy1;
+extern s32 gGameStatusFlags;
+extern void *gEnemy1Ptr;
 extern s16 D_800A264C[];
 
 /**
@@ -111,7 +111,7 @@ void updatePlayerDropDown(register void *arg0) {
         M2C_FIELD(arg0, u8 *, 7) = M2C_FIELD(arg0, u8 *, 7) + (u8)res;
         break;
     case 6:
-        if (((gStatusFlags & 0x10000000) == 0) || (arg0 != pEnemy1)) {
+        if (((gGameStatusFlags & 0x10000000) == 0) || (arg0 != gEnemy1Ptr)) {
             if (M2C_FIELD(arg0, u8 *, 5) == 0x17) {
                 next_state = (M2C_FIELD(arg0, u8 *, 5) = 4);
             } else {

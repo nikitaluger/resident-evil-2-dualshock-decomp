@@ -3,14 +3,14 @@ struct S80011964 {
     s16 b;
     s16 c;
 };
-extern struct S80011964 D_80011964;
+extern struct S80011964 gEnemyWalkMotionIds;
 void moveByFacingXZ(u8 *arg0, s32 arg1);
 void updateMotionVelocity(u8 *arg0, u8 *arg1, u8 *arg2, u32 arg3);
 void updateMotionSequence(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 void playFootstepSE(s32 arg0, s32 arg1, u8 *arg2);
 
 /**
- * Per-frame motion update for an actor. On the first entry it seeds a base height from D_80011964 and
+ * Per-frame motion update for an actor. On the first entry it seeds a base height from gEnemyWalkMotionIds and
  * arms two 0x3C-frame timers; afterwards it advances the motion velocity and sequence, plays a
  * footstep sound when the motion flags say so, counts the timers down (forcing state 0x401 when they
  * expire), and finally moves the actor by its facing.
@@ -22,7 +22,7 @@ s32 __repair_phase_temp_v1_2;
     u8 state;
     u16 timer;
 
-    heightOffsets = D_80011964;
+    heightOffsets = gEnemyWalkMotionIds;
     state = arg0[6];
     if (state != 0) {
         if (state == 1) {

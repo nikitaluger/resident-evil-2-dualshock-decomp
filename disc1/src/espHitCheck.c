@@ -1,4 +1,4 @@
-void espSpawn(s32 id, s16 dirY, void *matrix, void *pos);
+void spawnEspEffect(s32 id, s16 dirY, void *matrix, void *pos);
 void padVibSet0(s32 arg0, s32 arg1);
 void padVibFadeSet(int arg0, int arg1, int arg2, int arg3);
 void *findHitEntity(s32 *pos, s32 range, s32 type);
@@ -41,7 +41,7 @@ void espHitCheck(void) {
         hitEntity = findHitEntity(hitPos, 0x1F4, 5);
         if (hitEntity != NULL) {
             stageSoundEffect(0x031D0001, hitPos);
-            espSpawn(0x030F2000, gEspCurrent->dirY, &gIdentityMatrix, (s8 *)gEspCurrent + 0x34);
+            spawnEspEffect(0x030F2000, gEspCurrent->dirY, &gIdentityMatrix, (s8 *)gEspCurrent + 0x34);
             if (((u8 *)hitEntity)[8] < 0x10) {
                 padVibSet0(8, 0);
                 padVibFadeSet(0xE, 0xB4, 0x3C, 0);

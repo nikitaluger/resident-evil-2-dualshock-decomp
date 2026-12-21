@@ -17,19 +17,24 @@ extern f32 m2c_fbits;
 #endif
 
 s32 readSeqDeltaTime(s16, s16);                        /* extern */
-M2C_UNK func_80083F1C(u8, u8, s32);                 /* extern */
+M2C_UNK svmSetProgVol(u8, u8, s32);                 /* extern */
 M2C_UNK svmSetVoiceVolPan(s16, u8, u8, u16, s32);       /* extern */
-extern M2C_UNK gSeqChannels;
+extern M2C_UNK gSeqChannelTable;
 
-void seqHandleExpression(s16 arg0, s16 arg1, s32 arg2) {
-    u8 temp_s1;
-    void *temp_s0;
-    void *temp_s3;
+/**
+ * Applies a sequencer expression event: sets the channel voice's program volume, updates that voice's
+ * volume and pan, and reloads the channel's delta time. seqNo selects the sequence and sepNo the
+ * channel within it.
+ */
+void seqHandleExpression(s16 seqNo, s16 sepNo, s32 value) {
+    u8 chan;
+    void *score;
+    void *perChan;
 
-    temp_s0 = *(&gSeqChannels + arg0) + (arg1 * 0xB0);
-    temp_s1 = M2C_FIELD(temp_s0, u8 *, 0x17);
-    temp_s3 = temp_s0 + temp_s1;
-    func_80083F1C(M2C_FIELD(temp_s0, u8 *, 0x26), M2C_FIELD(temp_s3, u8 *, 0x37), arg2 & 0xFF);
-    svmSetVoiceVolPan((s16) (arg0 | (arg1 << 8)), M2C_FIELD(temp_s0, u8 *, 0x26), M2C_FIELD(temp_s3, u8 *, 0x37), M2C_FIELD(((temp_s1 * 2) + temp_s0), u16 *, 0x60), (s32) M2C_FIELD(temp_s3, u8 *, 0x27));
-    M2C_FIELD(temp_s0, s32 *, 0x90) = readSeqDeltaTime(arg0, arg1);
+    score = *(&gSeqChannelTable + seqNo) + (sepNo * 0xB0);
+    chan = M2C_FIELD(score, u8 *, 0x17);
+    perChan = score + chan;
+    svmSetProgVol(M2C_FIELD(score, u8 *, 0x26), M2C_FIELD(perChan, u8 *, 0x37), value & 0xFF);
+    svmSetVoiceVolPan((s16) (seqNo | (sepNo << 8)), M2C_FIELD(score, u8 *, 0x26), M2C_FIELD(perChan, u8 *, 0x37), M2C_FIELD(((chan * 2) + score), u16 *, 0x60), (s32) M2C_FIELD(perChan, u8 *, 0x27));
+    M2C_FIELD(score, s32 *, 0x90) = readSeqDeltaTime(seqNo, sepNo);
 }

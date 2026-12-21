@@ -15,11 +15,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u16 D_800CFE10;
+extern u16 gPlayerPoison;
 extern s8 Pl_stk_in;
 extern s8 Ana_mode;
 extern u8 D_800A2694[];
-extern s32 gStatusFlags[];
+extern s32 gGameStatusFlags[];
 
 /**
  * Updates the player's move state: recomputes the life-condition tier (fine/caution/danger) from HP,
@@ -41,7 +41,7 @@ void plUpdateMoveState(void *player, u32 padHeld, u32 padTrig) {
         if (life < 0x65) {
             *pLifeTier = 1;
         }
-        if (D_800CFE10 != 0) {
+        if (gPlayerPoison != 0) {
             *pLifeTier = 1;
         }
         if (life < 0x15) {
@@ -69,7 +69,7 @@ void plUpdateMoveState(void *player, u32 padHeld, u32 padTrig) {
             M2C_FIELD(player, s16 *, 0x76) = M2C_FIELD(player, s16 *, 0x76) - ((Pl_stk_in != 0) ? turnDelta / 0x69 : turnDelta / 0x5A);
         }
         if ((padTrig & 0x80) != 0) {
-            gStatusFlags[0] |= 0x200000;
+            gGameStatusFlags[0] |= 0x200000;
         }
         if (((padHeld & 0x100) != 0) && ((M2C_FIELD(player, u16 *, 0x10E) & 0xFFF) != 0)) {
             M2C_FIELD(player, s32 *, 4) = 0x501;

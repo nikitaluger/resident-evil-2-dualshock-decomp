@@ -1,17 +1,22 @@
-/* identical to func_8008C158 (matched), with its names changed by decompdecomp */
+/* identical to dsCQExecSync (matched), with its names changed by decompdecomp */
 s32 dsCQEnqueue(s32, s32, s32, s32);
 s32 dsCQGetResult(s32, s32);
 
-s32 sendCdCommand(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_v0;
-    s32 temp_v0_2;
+/**
+ * Sends a CD command and waits for it: enqueues the command type (arg0 low byte) with the given name,
+ * polls dsCQGetResult until a status is available and copies the result block into arg2. Returns 1
+ * when the final status is 2 (success), otherwise 0. Used by the movie playback setup.
+ */
+s32 sendCdCommand(s32 cmdType, s32 name, s32 resultBlock) {
+    s32 status;
+    s32 handle;
 
-    temp_v0_2 = dsCQEnqueue(arg0 & 0xFF, arg1, 0, 0);
-    if (temp_v0_2 == 0) {
+    handle = dsCQEnqueue(cmdType & 0xFF, name, 0, 0);
+    if (handle == 0) {
         return 0;
     }
     do {
-        temp_v0 = dsCQGetResult(temp_v0_2, arg2) & 0xFF;
-    } while (temp_v0 == 0);
-    return temp_v0 == 2;
+        status = dsCQGetResult(handle, resultBlock) & 0xFF;
+    } while (status == 0);
+    return status == 2;
 }

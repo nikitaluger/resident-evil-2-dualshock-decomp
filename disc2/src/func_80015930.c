@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_800154AC(s16, s16, s16, s16);              /* extern */
+s16 getDirectionAngle(s16, s16, s16, s16);              /* extern */
 
 s32 func_80015930(void *arg0, void *arg1) {
-    return (((M2C_FIELD(arg1, s16 *, 0x76) - func_800154AC(M2C_FIELD(arg0, s16 *, 0x38), M2C_FIELD(arg0, s16 *, 0x40), M2C_FIELD(arg1, s16 *, 0x38), M2C_FIELD(arg1, s16 *, 0x40))) + 0x400) & 0xFFF) < 0x800;
+    return (((M2C_FIELD(arg1, s16 *, 0x76) - getDirectionAngle(M2C_FIELD(arg0, s16 *, 0x38), M2C_FIELD(arg0, s16 *, 0x40), M2C_FIELD(arg1, s16 *, 0x38), M2C_FIELD(arg1, s16 *, 0x40))) + 0x400) & 0xFFF) < 0x800;
 }

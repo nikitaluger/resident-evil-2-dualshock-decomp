@@ -1,4 +1,4 @@
-extern s32 gStatusFlags[];
+extern s32 gGameStatusFlags[];
 s32 Rnd(void);
 s32 espCall(s32 arg0, s16 arg1, void *arg2, s16 *arg3);
 s32 updateMotionSequence(void *arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -38,7 +38,7 @@ void updateEspEmitters(void *work, s32 arg1, s32 arg2, s32 flags) {
         *(s16 *)((u8 *)work + 0x76) = (s16)((u16)*(s16 *)((u8 *)work + 0x76) + 0x40);
     }
     if (updateMotionSequence(work, arg1, arg2, 0x10100) != 0) {
-        s32 *p = gStatusFlags;
+        s32 *p = gGameStatusFlags;
         *(s32 *)((u8 *)work + 4) = 1;
         *(u8 *)((u8 *)work + 0x1C0) = (u8)(*(u8 *)((u8 *)work + 0x1C0) & 0xED);
         *p &= ~0x80;

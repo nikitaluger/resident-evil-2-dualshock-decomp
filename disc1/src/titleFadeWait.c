@@ -1,8 +1,8 @@
 s32 setFadeMode(s32, s32, s32, s32);
-s32 func_8002C2B0(s32, s32, s32, s32);
-u32 func_8002C350(s32);
+s32 setFadeEntry(s32, s32, s32, s32);
+u32 isFadeDone(s32);
 s32 stageSoundEffect(s32, s32);
-extern u8 gTitleWork[];
+extern u8 gTitleMainRoutine[];
 extern u8 gTitleFadePhase;
 
 /**
@@ -13,7 +13,7 @@ extern u8 gTitleFadePhase;
  */
 s32 titleFadeWait(s32 start) {
     s32 var_a1;
-    u8 *titleWork = (u8 *)&gTitleWork;
+    u8 *titleWork = (u8 *)&gTitleMainRoutine;
 
     if (start == 0) {
         switch (gTitleFadePhase) {
@@ -23,13 +23,13 @@ s32 titleFadeWait(s32 start) {
             gTitleFadePhase++;
             /* fallthrough */
         case 1:
-            if (func_8002C350(0) != 0) {
+            if (isFadeDone(0) != 0) {
                 titleWork[0x42]++;
             }
             return 0;
         case 2:
             setFadeMode(0x200, 0x80, 7, 1);
-            func_8002C2B0(0, 0x1000, 0x101010, 0);
+            setFadeEntry(0, 0x1000, 0x101010, 0);
             gTitleFadePhase++;
             goto block_17;
         case 3:
@@ -45,13 +45,13 @@ s32 titleFadeWait(s32 start) {
         goto block_17;
     }
     setFadeMode(0x200, 0x1800, 7, 1);
-    func_8002C2B0(0, 0x200, 0x101010, 0);
+    setFadeEntry(0, 0x200, 0x101010, 0);
     gTitleFadePhase++;
 block_17:
-    if (func_8002C350(0) == 0) {
+    if (isFadeDone(0) == 0) {
         return 0;
     }
     setFadeMode(0x200, 0, 7, 1);
-    func_8002C2B0(0, 0x7FFF, 0xFFFFFF, 0);
+    setFadeEntry(0, 0x7FFF, 0xFFFFFF, 0);
     return 1;
 }

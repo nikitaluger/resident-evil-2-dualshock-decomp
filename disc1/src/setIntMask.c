@@ -1,9 +1,13 @@
 extern volatile u16 *gIntMaskPtr;
 
-u16 setIntMask(u16 arg0) {
-    u16 temp_v0;
+/**
+ * Sets the PS1 interrupt mask register to the given value and returns the previous mask so callers can
+ * restore it.
+ */
+u16 setIntMask(u16 newMask) {
+    u16 previousMask;
 
-    temp_v0 = *gIntMaskPtr;
-    *gIntMaskPtr = arg0;
-    return temp_v0;
+    previousMask = *gIntMaskPtr;
+    *gIntMaskPtr = newMask;
+    return previousMask;
 }

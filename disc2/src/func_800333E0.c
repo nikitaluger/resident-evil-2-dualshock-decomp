@@ -6,7 +6,7 @@ typedef struct {
     u8 f3;
 } Strct800E8980;
 
-void func_8008BE74(Strct800E8980 *arg0);
+void sendCdVolume(Strct800E8980 *arg0);
 extern u8 D_800CE599;
 extern Strct800E8980 *D_800E8938;
 
@@ -36,5 +36,5 @@ void func_800333E0(u32 arg0) {
         p->f1 = temp;
         p->f0 = temp;
     }
-    func_8008BE74(D_800E8938);
+    sendCdVolume(D_800E8938);
 }

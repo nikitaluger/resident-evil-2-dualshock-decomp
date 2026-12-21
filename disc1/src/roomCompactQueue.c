@@ -1,5 +1,5 @@
 void mem_cpy(u8 *, u8 *, s32);
-void func_8005A338(void);
+void roomLoadVab(void);
 
 typedef struct {
     s32 f0;
@@ -98,6 +98,6 @@ void roomCompactQueue(void) {
         pG->room->f8 -= shiftSize;
         pG->room->fC -= shiftSize;
         pG->f2144 = pG->room->f10 - shiftSize;
-        func_8005A338();
+        roomLoadVab();
     }
 }

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 /* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
 
 s32 Rnd();
-s32 espSpawn();
+s32 spawnEspEffect();
 s32 checkEnemyWeaponHit();
 s32 scaCheckFloor();
 s32 scaCheckWaterHeight();
@@ -61,9 +61,9 @@ void espShotCollisionUpdate(void) {
     }
     if (M2C_FIELD(gEspCurrent, u8 *, 3) != 0) {
         if (M2C_FIELD(gEspCurrent, u8 *, 2) == 3) {
-            espSpawn(0x040C2000, 0, gIdentityMatrix, gEspCurrent + 0x34);
+            spawnEspEffect(0x040C2000, 0, gIdentityMatrix, gEspCurrent + 0x34);
             if (saved_reg_s0 == 2) {
-                espSpawn((((Rnd() % 5) * 0x64) + 0x2100) | 0x05060000, 0, gIdentityMatrix, gEspCurrent + 0x34);
+                spawnEspEffect((((Rnd() % 5) * 0x64) + 0x2100) | 0x05060000, 0, gIdentityMatrix, gEspCurrent + 0x34);
             }
         }
     } else {
@@ -76,7 +76,7 @@ void espShotCollisionUpdate(void) {
         if (temp_v0 != 0) {
             if (temp_v0 < M2C_FIELD(gEspCurrent, s16 *, 0x36)) {
                 M2C_FIELD(gEspCurrent, u16 *, 0x3A) = (u16) ((M2C_FIELD(gEspCurrent, u16 *, 0x3A) * 0x41) / 100);
-                espSpawn(0x030F2000, 0, gIdentityMatrix, gEspCurrent + 0x34);
+                spawnEspEffect(0x030F2000, 0, gIdentityMatrix, gEspCurrent + 0x34);
                 saved_reg_s0 = 3;
             }
         }

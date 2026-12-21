@@ -65,12 +65,12 @@ extern T2 D_80011A88;
 extern T3 D_80011A98;
 extern SMain *D_800CFDD8;
 
-void func_8004BAC8(SMain *s, void *p);
-s32 func_8001BF10(s32 a0, s32 a1, void *a2, void *a3);
-void func_80017054(u8 *p, u16 tex, u32 mv, s16 clut);
-void func_800171D0(u8 *p, u16 tex, u32 mv, s16 clut, u8 *poly);
-void func_800172F8(u8 *p, u16 tex, u32 mv, s16 clut, u8 *poly);
-u32 func_8002959C(u8 *a0, u32 a1, u32 a2, u32 a3);
+void applySaDataToParts(SMain *s, void *p);
+s32 espCall(s32 a0, s32 a1, void *a2, void *a3);
+void textureMoveAll(u8 *p, u16 tex, u32 mv, s16 clut);
+void textureMoveGt3(u8 *p, u16 tex, u32 mv, s16 clut, u8 *poly);
+void textureMoveGt4(u8 *p, u16 tex, u32 mv, s16 clut, u8 *poly);
+u32 advanceAnimationFrame(u8 *a0, u32 a1, u32 a2, u32 a3);
 
 void func_80067024(SMain *s2) {
     s16 v18[3];
@@ -100,20 +100,20 @@ void func_80067024(SMain *s2) {
         p3->fAC0 |= 1;
         p = s2->f198;
         p->f88->f10 = 0x200;
-        func_8004BAC8(s2, p);
+        applySaDataToParts(s2, p);
         p2 = s2->f198;
         p2->fB48->f10 = 0x200;
-        func_8004BAC8(s2, &p2->fAC0);
+        applySaDataToParts(s2, &p2->fAC0);
         p = s2->f198;
         v18[0] = 0xC8;
         v18[1] = -0x190;
         m = -0xC8;
         v18[2] = m;
-        func_8001BF10(0x1770, s2->f76, p->f48, v18);
+        espCall(0x1770, s2->f76, p->f48, v18);
         v18[0] = 0x96;
         v18[1] = -0x15E;
         v18[2] = m;
-        func_8001BF10(0x1770, s2->f76 + 0x800, p->f48, v18);
+        espCall(0x1770, s2->f76 + 0x800, p->f48, v18);
         s2->f158 = 0;
         s2->f16A = 5;
         s2->f16B = 0;
@@ -131,11 +131,11 @@ void func_80067024(SMain *s2) {
                 v18[0] = 0xC8;
                 v18[1] = s2->f158 * 0x1E - 0x190;
                 v18[2] = s2->f158 * 0xF - 0xC8;
-                func_8001BF10(0x10BB8, s2->f76, p->f48, v18);
+                espCall(0x10BB8, s2->f76, p->f48, v18);
                 v18[0] = 0x64;
                 v18[1] = s2->f158 * 0x19 - 0x15E;
                 v18[2] = s2->f158 * 0xF - 0xC8;
-                func_8001BF10(0x1388, s2->f76 + 0x800, p->f48, v18);
+                espCall(0x1388, s2->f76 + 0x800, p->f48, v18);
                 s2->f158++;
             }
         }
@@ -143,17 +143,17 @@ void func_80067024(SMain *s2) {
             if (s2->f16A >= 4) {
                 p = s2->f198;
                 p->f88->f10 += 0xC8;
-                func_8004BAC8(s2, p);
+                applySaDataToParts(s2, p);
                 p2 = s2->f198;
                 p2->fB48->f10 += 0xC8;
-                func_8004BAC8(s2, &p2->fAC0);
+                applySaDataToParts(s2, &p2->fAC0);
             } else {
                 p = s2->f198;
                 p->f88->f10 -= 0x50;
-                func_8004BAC8(s2, p);
+                applySaDataToParts(s2, p);
                 p2 = s2->f198;
                 p2->fB48->f10 -= 0x50;
-                func_8004BAC8(s2, &p2->fAC0);
+                applySaDataToParts(s2, &p2->fAC0);
             }
             {
                 u8 v = s2->f16A;
@@ -163,20 +163,20 @@ void func_80067024(SMain *s2) {
         }
         if (s2->f14C.b[1] == 0x28) {
             p = s2->f198;
-            func_80017054(p->f04, s2->f104 + 2, 0, s2->f105 + 0x1E2);
+            textureMoveAll(p->f04, s2->f104 + 2, 0, s2->f105 + 0x1E2);
         }
         if (s2->f14C.b[1] == 0x32) {
             u8 *q;
 
             q = s2->f198->f564;
-            func_800171D0(q, s2->f104 + 2, 0xC0FFFA, s2->f105 + 0x1E2, &buf[0x00]);
-            func_800172F8(q, s2->f104 + 2, 0xC0FFFA, s2->f105 + 0x1E2, &buf[0x28]);
-            func_800171D0(q, s2->f104 + 2, 0x2F0000, s2->f105 + 0x1E2, &buf[0x38]);
-            func_800172F8(q, s2->f104 + 2, 0x2F0000, s2->f105 + 0x1E2, &buf[0x48]);
-            func_80017054(s2->f198->f610, s2->f104 + 2, 0, s2->f105 + 0x1E2);
-            func_80017054(s2->f198->f6BC, s2->f104 + 2, 0, s2->f105 + 0x1E2);
-            func_80017054(s2->f198->f814, s2->f104 + 2, 0, s2->f105 + 0x1E2);
-            func_80017054(s2->f198->f8C0, s2->f104 + 2, 0, s2->f105 + 0x1E2);
+            textureMoveGt3(q, s2->f104 + 2, 0xC0FFFA, s2->f105 + 0x1E2, &buf[0x00]);
+            textureMoveGt4(q, s2->f104 + 2, 0xC0FFFA, s2->f105 + 0x1E2, &buf[0x28]);
+            textureMoveGt3(q, s2->f104 + 2, 0x2F0000, s2->f105 + 0x1E2, &buf[0x38]);
+            textureMoveGt4(q, s2->f104 + 2, 0x2F0000, s2->f105 + 0x1E2, &buf[0x48]);
+            textureMoveAll(s2->f198->f610, s2->f104 + 2, 0, s2->f105 + 0x1E2);
+            textureMoveAll(s2->f198->f6BC, s2->f104 + 2, 0, s2->f105 + 0x1E2);
+            textureMoveAll(s2->f198->f814, s2->f104 + 2, 0, s2->f105 + 0x1E2);
+            textureMoveAll(s2->f198->f8C0, s2->f104 + 2, 0, s2->f105 + 0x1E2);
         }
         if (s2->f14C.b[1] >= 0x33 && s2->f16B == 0) {
             p = s2->f198;
@@ -185,23 +185,23 @@ void func_80067024(SMain *s2) {
                 p->f88->f10 = 0x1000;
                 s2->f16B = 1;
             }
-            func_8004BAC8(s2, p);
+            applySaDataToParts(s2, p);
             p4 = s2->f198;
             p4->fB48->f10 += 0xC8;
             p = (S198 *)((u8 *)p4 + 0xAC0);
             if ((s16)p4->fB48->f10 > 0x1000) {
                 p4->fB48->f10 = 0x1000;
             }
-            func_8004BAC8(s2, p);
+            applySaDataToParts(s2, p);
         }
         if ((u32)(s2->f14C.b[1] - 0x24) < 0x13 && (s2->f14C.b[1] & 3) == 0) {
             p = s2->f198;
-            func_8001BF10(0x21770, s2->f76, p->f48, 0);
+            espCall(0x21770, s2->f76, p->f48, 0);
         }
         if (s2->f14C.b[1] == 0x46) {
             D_800CFDD8->f6 = 5;
         }
-        s2->f6 += func_8002959C((u8 *)s2, a, b, 0x100);
+        s2->f6 += advanceAnimationFrame((u8 *)s2, a, b, 0x100);
         break;
     }
     case 2:
@@ -214,41 +214,41 @@ void func_80067024(SMain *s2) {
         if ((u32)(*(u16 *)((u8 *)s2 + 0x158) - 0x78) < 0xA) {
             p = s2->f198;
             p->f88->f10 += 0x64;
-            func_8004BAC8(s2, p);
+            applySaDataToParts(s2, p);
             p2 = s2->f198;
             p2->fB48->f10 += 0x64;
-            func_8004BAC8(s2, &p2->fAC0);
+            applySaDataToParts(s2, &p2->fAC0);
         }
         if ((u32)(*(u16 *)((u8 *)s2 + 0x158) - 0x72) < 5) {
             p = s2->f198;
             p->f88->f10 -= 0xC8;
-            func_8004BAC8(s2, p);
+            applySaDataToParts(s2, p);
             p2 = s2->f198;
             p2->fB48->f10 -= 0xC8;
-            func_8004BAC8(s2, &p2->fAC0);
+            applySaDataToParts(s2, &p2->fAC0);
         }
         if ((u32)(*(u16 *)((u8 *)s2 + 0x158) - 0x67) < 0xA) {
             p = s2->f198;
             p->f88->f10 += 0x50;
-            func_8004BAC8(s2, p);
+            applySaDataToParts(s2, p);
             p2 = s2->f198;
             p2->fB48->f10 += 0x50;
-            func_8004BAC8(s2, &p2->fAC0);
+            applySaDataToParts(s2, &p2->fAC0);
         }
         if ((u32)(*(u16 *)((u8 *)s2 + 0x158) - 0x61) < 5) {
             p = s2->f198;
             p->f88->f10 -= 0xA0;
-            func_8004BAC8(s2, p);
+            applySaDataToParts(s2, p);
             p2 = s2->f198;
             p2->fB48->f10 -= 0xA0;
-            func_8004BAC8(s2, &p2->fAC0);
+            applySaDataToParts(s2, &p2->fAC0);
         }
         {
             u16 v = *(u16 *)((u8 *)s2 + 0x158);
 
             if ((u32)(v - 0x74) < 0x18 && (v & 7) == 0) {
                 p = s2->f198;
-                func_8001BF10(0x20FA0, s2->f76, p->f48, 0);
+                espCall(0x20FA0, s2->f76, p->f48, 0);
                 v = *(u16 *)((u8 *)s2 + 0x158);
             }
             s2->f158 = v - 1;

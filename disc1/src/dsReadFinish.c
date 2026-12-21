@@ -16,20 +16,25 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8008CCA0(s32); /* matched callee */
-M2C_UNK dsCQEnqueue(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_8008AB74();                            /* extern */
-M2C_UNK func_8008C8D8();                            /* extern */
+void dsSetIntrCallback(s32); /* matched callee */
+s32 dsCQEnqueue(s32, u8 *, s32, s32); /* extern */
+void dsCQInit(void);                            /* extern */
+void dsRestoreEventHook(void);                            /* extern */
 extern s32 gDsReadMode;
-extern s32 D_800AD318;
+extern s32 gDsReadSyncCallbackPrev;
 extern s32 gDsReadBusy;
 
+/**
+ * Finishes the current CD data read: resets the command queue and the event
+ * hook, restores the CD interrupt callback that dsStartRead saved (mode-1
+ * reads only), then queues CD command 9 and clears the read-busy flag.
+ */
 void dsReadFinish(void) {
     if (gDsReadBusy == 1) {
-        func_8008AB74();
-        func_8008C8D8();
+        dsCQInit();
+        dsRestoreEventHook();
         if (gDsReadMode & 1) {
-            func_8008CCA0(D_800AD318);
+            dsSetIntrCallback(gDsReadSyncCallbackPrev);
         }
         dsCQEnqueue(9, 0, 0, -1);
     }

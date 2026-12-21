@@ -1,6 +1,6 @@
-void func_80086084(void);
-void func_800860B4(s32 arg0, void *arg1);
-void func_80088B20(void);
+void ResetCallback(void);
+void InterruptCallback(s32 arg0, void *arg1);
+void cdInterruptHandler(void);
 s32 CdSync(s32 arg0, s32 arg1);
 s32 cdIssueCommandSync(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void biosB0Printf(void *arg0);
@@ -17,7 +17,7 @@ extern s8 gCdCommand;
 extern s8 *gCdReg0;
 extern s8 *gCdReg2;
 extern u8 *gCdReg3;
-extern s32 *D_800AD0C4;
+extern s32 *gComDelay;
 extern volatile s8 gCdIntrSyncStatus;
 extern volatile u8 gCdIntrReadyStatus;
 extern volatile u8 gCdIntrCommandStatus;
@@ -37,8 +37,8 @@ s32 cdInit(void) {
     gCdCallbackSync = 0;
     gCdStatusCode2 = 0;
     gCdStatus = 0;
-    func_80086084();
-    func_800860B4(2, func_80088B20);
+    ResetCallback();
+    InterruptCallback(2, cdInterruptHandler);
     *gCdReg0 = 1;
     if (*gCdReg3 & 7) {
         do {
@@ -52,7 +52,7 @@ s32 cdInit(void) {
     (*(volatile s8 *)((char *)D_800AD0D0 - 0x4)) = 2;
     *gCdReg0 = 0;
     *(volatile u8 *)gCdReg3 = 0;
-    *(volatile s32 *)D_800AD0C4 = 0x1325;
+    *(volatile s32 *)gComDelay = 0x1325;
     cdIssueCommandSync(1, 0, 0, 0);
     if (gCdStatus & 0x10) {
         cdIssueCommandSync(1, 0, 0, 0);

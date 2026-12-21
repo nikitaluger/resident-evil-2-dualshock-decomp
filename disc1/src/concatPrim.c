@@ -16,14 +16,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 concatPrim(void *arg0, void *arg1) {
-    s32 temp_v1;
+/**
+ * Chains the primitive list pSrc onto pDst: adds pSrc's payload length to pDst's and clears pSrc's
+ * link address so it ends the list. Returns -1 when the combined length exceeds 0x10, else 0.
+ */
+s32 concatPrim(void *pDst, void *pSrc) {
+    s32 totalLen;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 3) + M2C_FIELD(arg1, u8 *, 3) + 1;
-    if (temp_v1 >= 0x11) {
+    totalLen = M2C_FIELD(pDst, u8 *, 3) + M2C_FIELD(pSrc, u8 *, 3) + 1;
+    if (totalLen >= 0x11) {
         return -1;
     }
-    M2C_FIELD(arg0, u8 *, 3) = (u8) temp_v1;
-    M2C_FIELD(arg1, s32 *, 0) = 0;
+    M2C_FIELD(pDst, u8 *, 3) = (u8) totalLen;
+    M2C_FIELD(pSrc, s32 *, 0) = 0;
     return 0;
 }

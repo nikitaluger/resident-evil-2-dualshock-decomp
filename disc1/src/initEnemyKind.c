@@ -64,12 +64,12 @@ typedef struct EnemyEntity {
 extern u16 D_80011620[];
 extern u16 D_80011658[];
 extern s16 D_800116C8[];
-extern s32 gStatusFlags[];
+extern s32 gGameStatusFlags[];
 extern void (*D_800A834C[])(EnemyEntity *);
 
 void *memcpy(void *dst, const void *src, u32 n);
 u32 updateMotionSequence(u8 *arg0, u32 arg1, u32 arg2, u32 arg3);
-void func_80016480(u32 *pK, u32 Off, u32 Half, u32 Color, void *pPos);
+void setKageWork(u32 *pK, u32 Off, u32 Half, u32 Color, void *pPos);
 
 /**
  * Initializes a common enemy/object entity by type ID.
@@ -120,18 +120,18 @@ void initEnemyKind(EnemyEntity *ent, void *arg1, void *arg2) {
     ent->unk_9C = sizeTable[ent->id - 0x40 + 0x1C];
     ent->unk_90 = sizeTable[ent->id - 0x40 + 0x1C];
     ent->unk_92 = sizeTable[ent->id - 0x40 + 0x1C];
-    func_80016480(&ent->kageWork, 0, shadowTable[ent->id - 0x40] | (shadowTable[ent->id - 0x40 + 0x1C] << 16), 0, (void *)((u8 *)ent->pModel + 0x5C));
+    setKageWork(&ent->kageWork, 0, shadowTable[ent->id - 0x40] | (shadowTable[ent->id - 0x40 + 0x1C] << 16), 0, (void *)((u8 *)ent->pModel + 0x5C));
     status = ent->statusFlg;
     ent->statusFlg = status | 0x1000;
     if (ent->statusFlg & 0x400) {
-        gStatusFlags[0] |= 0x10000000;
+        gGameStatusFlags[0] |= 0x10000000;
         ent->statusFlg &= 0xEFFF;
     } else {
         ent->statusFlg = status | 0x5000;
         ent->shadowOfs = -1;
         ent->shadowOfs2 = -1;
         if (ent->id == 0x41 || ent->id == 0x43 || ent->id == 0x45 || ent->id == 0x4F) {
-            gStatusFlags[0] &= 0xEFFFFFFF;
+            gGameStatusFlags[0] &= 0xEFFFFFFF;
         }
     }
     if (ent->statusFlg & 0x4000) {

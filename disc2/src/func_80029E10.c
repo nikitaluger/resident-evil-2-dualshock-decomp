@@ -85,9 +85,9 @@ typedef struct GSt
     ENEMY_WORK* pEm;
 } GSt;
 
-extern GSt D_800CC1A0;
-#define G D_800CC1A0
-extern VOID func_8008E1AC(SVECTOR* p, MATRIX* m);
+extern GSt gGpuWork;
+#define G gGpuWork
+extern VOID RotMatrix(SVECTOR* p, MATRIX* m);
 
 #define JOINT_LATE_DIR 0xFFFF0000
 #define JOINT_LATE_RATE 0xFFFF
@@ -212,7 +212,7 @@ ULONG func_80029E10(JOINT_P* pJp, ULONG Kan_t_ptr, ULONG Seq_t_ptr, ULONG Late_f
             k = -1;
             *(LONG*)&pJp->P0_sv.vx = KAN_XY0(*data_ptr);
             pJp->P0_sv.vz = KAN_Z0(*data_ptr, data_ptr[1]);
-            func_8008E1AC(&pJp->P0_sv, &pJp->P0_m);
+            RotMatrix(&pJp->P0_sv, &pJp->P0_m);
         }
 
         Jp_flg >>= 1;
@@ -326,7 +326,7 @@ ULONG func_80029E10(JOINT_P* pJp, ULONG Kan_t_ptr, ULONG Seq_t_ptr, ULONG Late_f
             {
                 *(LONG*)&pP_ptr1->Cdir_x = *(LONG*)&pP_ptr1->Rot_x;
                 pP_ptr1->Cdir_z = pP_ptr1->Rot_z;
-                func_8008E1AC((SVECTOR*)&pP_ptr1->Rot_x, (MATRIX*)pP_ptr1->M);
+                RotMatrix((SVECTOR*)&pP_ptr1->Rot_x, (MATRIX*)pP_ptr1->M);
             }
             Jp_flg >>= 1;
             pP_ptr1++;
@@ -339,7 +339,7 @@ ULONG func_80029E10(JOINT_P* pJp, ULONG Kan_t_ptr, ULONG Seq_t_ptr, ULONG Late_f
             if (Jp_flg & 1)
             {
                 HOKAN_BLEND((SVECTOR*)&pP_ptr1->Cdir_x, (SVECTOR*)&pP_ptr1->Rot_x, (SVECTOR*)&pP_ptr1->Cdir_x, Pos_y, ONE - Pos_y, ck, ck1, ck2);
-                func_8008E1AC((SVECTOR*)&pP_ptr1->Cdir_x, (MATRIX*)pP_ptr1->M);
+                RotMatrix((SVECTOR*)&pP_ptr1->Cdir_x, (MATRIX*)pP_ptr1->M);
             }
             Jp_flg >>= 1;
             pP_ptr1++;

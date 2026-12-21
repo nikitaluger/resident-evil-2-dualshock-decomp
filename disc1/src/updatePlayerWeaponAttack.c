@@ -33,13 +33,13 @@ extern u8 Pl_weapon_tbl[];
 extern s32 gKeyTrigger;
 
 void checkHandAim(void *arg0, s32 arg1, s16 arg2);
-void init_Weapon_at(void *, void *);
+void initWeaponAttr(void *, void *);
 void Weapon_at_ck(void *, s32, void *);
 u32 updateMotionSequence(u8 *arg0, u32 arg1, u32 arg2, u32 arg3);
 s32 stageSoundEffect(u32 arg0, void *arg1);
 void padVibFadeSet(int arg0, int arg1, int arg2, int arg3);
 s32 checkEquippedItemUsable(u32 arg0);
-s32 func_8006A23C(void);
+s32 hasMixItemInInventory(void);
 void Pl_water(void *arg0);
 s32 Tama_decrease_i(u32 arg0, s32 arg1);
 void padVibSet0(s32 arg0, s32 arg1);
@@ -72,7 +72,7 @@ void updatePlayerWeaponAttack(S47C6C *ent, u32 motionParam1, u32 motionParam2, s
         {
             s32 weaponTableOffset = (ent->f10E & 0xFFF) * 24;
             u8 *attackTableBase = &Pl_weapon_tbl[gunJtgIndex[playerKind] * 8];
-            init_Weapon_at(ent, (void *)(weaponTableOffset + (s32)attackTableBase));
+            initWeaponAttr(ent, (void *)(weaponTableOffset + (s32)attackTableBase));
         }
         ((u8 *)ent)[7] = 2;
         ((u8 *)ent)[0x16B] = 9;
@@ -151,7 +151,7 @@ void updatePlayerWeaponAttack(S47C6C *ent, u32 motionParam1, u32 motionParam2, s
                 return;
             }
             if (gKeyTrigger & 0x40) {
-                if (func_8006A23C() != 0) {
+                if (hasMixItemInInventory() != 0) {
                     ent->f006 = 4;
                 } else {
                     stageSoundEffect(0x1010001, ent->buf38);

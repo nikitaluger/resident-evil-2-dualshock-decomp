@@ -16,6 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 isEnemyInFrontSector(void *arg0, void *arg1) {
-    return (((M2C_FIELD(arg1, s16 *, 0x76) - M2C_FIELD(arg0, s16 *, 0x76)) + 0x400) & 0xFFF) < 0x800;
+/**
+ * Returns nonzero if `other`'s facing angle (cdirY, +0x76) is within the front 180-degree sector
+ * relative to `actor`'s facing angle.
+ */
+s32 isEnemyInFrontSector(void *actor, void *other) {
+    return (((M2C_FIELD(other, s16 *, 0x76) - M2C_FIELD(actor, s16 *, 0x76)) + 0x400) & 0xFFF) < 0x800;
 }

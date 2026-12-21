@@ -15,12 +15,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8008AC04();
-s32 func_8008AC64();
+s32 cdGetReadStatus();
+s32 getCdDriveStatus();
 s32 TaskSleep();
 s32 vsyncService();
 s32 dsCQEnqueue();
-s32 func_8008AB74();
+s32 dsCQInit();
 s32 framesToTimecode();
 s32 setDsCommandHook();
 s32 setDsEventHook();
@@ -31,7 +31,7 @@ extern char D_800988AB[];
 extern s32 D_8009A40C;
 extern s32 D_8009A410;
 extern char D_8009A428[];
-extern char D_800D5300[];
+extern char gCdWork[];
 extern char D_800D5304[];
 extern u8 D_800D531F[];
 extern s32 CdSyncCallback;
@@ -43,7 +43,7 @@ typedef struct { u8 f0; u8 pad_1[0x2]; s8 f3; u8 pad_4[0x4]; u32 f8; u32 fC; u8 
  * retrying on errors. Returns the number of bytes read.
  */
 u32 CdRead(u32 fileId, u32 *dst, u32 mode, u8 *checksum) {
-    s8 *cdWork = (s8 *)D_800D5300;
+    s8 *cdWork = (s8 *)gCdWork;
     s32 status;
     u32 prevMode;
 
@@ -76,7 +76,7 @@ retry:
     ((PtrRec_pCd *) cdWork)->f28 = ((PtrRec_pCd *) cdWork)->f14;
     ((PtrRec_pCd *) cdWork)->fC = ((PtrRec_pCd *) cdWork)->f8;
 
-    func_8008AB74();
+    dsCQInit();
     framesToTimecode(((PtrRec_pCd *) cdWork)->f28, (s32)D_800D5304);
     setDsCommandHook(&CdSyncCallback);
 
@@ -89,10 +89,10 @@ retry:
     do { status = dsCQEnqueue(6, (s32)D_800D5304, 0, -1); } while (status == 0);
 
     while (1) {
-        status = func_8008AC04();
+        status = cdGetReadStatus();
 
         if (status == 1) {
-            if ((func_8008AC64() & 0x20) == 0) {
+            if ((getCdDriveStatus() & 0x20) == 0) {
                 ((PtrRec_pCd *) cdWork)->f0 = 6;
             } else if (((PtrRec_pCd *) cdWork)->fC == 0 && ((PtrRec_pCd *) cdWork)->f18 == 0) {
                 if (M2C_FIELD(D_800D531F, u8 *, 0) == M2C_FIELD(D_800D531F, u8 *, -1) || M2C_FIELD(D_800D531F, u8 *, -0x1D) == 1) {

@@ -1,19 +1,19 @@
 void setPrimSemiTrans(void *arg0, s32 arg1);
-void func_8008FB34(void *arg0);
-void func_80191B10(void);
+void initSprtFlatPrim(void *arg0);
+void copyTitleDataToWork(void);
 s32 bgSetMode(s32 arg0, s32 arg1, s32 *arg2);
 s32 setFadeMode(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 func_8002C2B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 setFadeEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void setGeomOffset(s32 arg0, s32 arg1);
 void initDrawModePrim(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 initTitleSprites(void);
-extern u8 D_800CE5E1;
+extern u8 gSoundOutputMode;
 extern s32 gSystemFlg;
 extern s32 gEventFlags;
 extern s8 gMainVloop;
 extern s8 gBgLoadActive;
 extern s32 gTitleTilePrims;
-extern u8 gTitleWork;
+extern u8 gTitleMainRoutine;
 extern s8 gTitleSubRoutine0;
 extern s8 gTitleNextSubRoutine;
 extern s8 gTitleSubPhase;
@@ -71,20 +71,20 @@ void initGameOverScreen(void) {
     gTitleFadeStep = 0x20;
     gTitleFadeValue2 = 0;
     pFlags = &gSystemFlg;
-    state = &gTitleWork;
+    state = &gTitleMainRoutine;
     if ((*pFlags) & 2) {
         (*pFlags) &= ~2;
         bgSetMode(2, 0, pFlags);
-        func_80191B10();
+        copyTitleDataToWork();
         setFadeMode(0x100, 0, 7, 1);
-        func_8002C2B0(0, 0x7F80, 0, 0);
+        setFadeEntry(0, 0x7F80, 0, 0);
         gTitleBgY = 0xF0;
         gTitleSubRoutine0 = 6;
     } else {
         bgSetMode(0, 0, pFlags);
-        func_80191B10();
+        copyTitleDataToWork();
         setFadeMode(0x200, 0, 7, 1);
-        func_8002C2B0(0, 0x7C00, 0, 0);
+        setFadeEntry(0, 0x7C00, 0, 0);
         gTitleAdd = -0x400;
         gTitleKido = 0x7C00;
         gTitleSubRoutine0 = 1;
@@ -98,7 +98,7 @@ void initGameOverScreen(void) {
         do {
             entry = (u8 *)rowOffset;
             entry += (s32)spr;
-            func_8008FB34(entry);
+            initSprtFlatPrim(entry);
             setPrimSemiTrans(entry, 1);
             col += 1;
             spr += 0x10;
@@ -109,7 +109,7 @@ void initGameOverScreen(void) {
     initDrawModePrim(state + 0x2C, 0, 0, 0xC8, 0);
     initTitleSprites();
     *state += 1;
-    if (D_800CE5E1 & 0x20) {
+    if (gSoundOutputMode & 0x20) {
         gEventFlags |= ~0x20FF;
     } else {
         gEventFlags &= 0x2001;

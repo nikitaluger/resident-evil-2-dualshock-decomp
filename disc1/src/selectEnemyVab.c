@@ -6,7 +6,7 @@ typedef struct {
     u8 pad_list_end[0x4433 - 4];
     u8 result;
 } Glob80052B38;
-extern Glob80052B38 pEnemy1;
+extern Glob80052B38 gEnemy1Ptr;
 
 /**
  * Looks up the enemy VAB id for the current pair of recently spawned enemy types, stores it in the
@@ -82,20 +82,20 @@ void selectEnemyVab(void) {
             groupType = *groupPtr;
             vabId += 1;
         } while (groupType != tableTerminator);
-        pEnemy1.result = 0xFF;
+        gEnemy1Ptr.result = 0xFF;
         return;
     }
 fail:
-    pEnemy1.result = 0xFF;
+    gEnemy1Ptr.result = 0xFF;
     return;
 found:
-    pEnemy1.result = vabId;
-    list = pEnemy1.list;
+    gEnemy1Ptr.result = vabId;
+    list = gEnemy1Ptr.list;
     if (ppEnemyEnd != (void *)list)
     {
         recentTypesBase = D_800D8CD0;
         constOne = 1;
-        listEndPtr = (void **)((u8 *)&pEnemy1.result - 0x5F17);
+        listEndPtr = (void **)((u8 *)&gEnemy1Ptr.result - 0x5F17);
         do
         {
             object = *list;

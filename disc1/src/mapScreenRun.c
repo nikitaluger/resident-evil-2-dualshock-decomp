@@ -1,7 +1,7 @@
 void DrawSync(s32);
 s32 CdRead(s32, s32, s32, void *);
 s32 setFadeMode(s32, s32, s32, s32);
-s32 func_8002C350(s32);
+s32 isFadeDone(s32);
 s32 TaskSleep(s32);
 s32 stageSoundEffect(s32, s32);
 void initMapScreenSprtBlocks(void);
@@ -32,10 +32,10 @@ extern u8 D_800A941B[];
 extern u32 cdMsgMapFile;
 extern u16 D_80098E00;
 extern u8 D_80098E02;
-extern s32 D_800D5308;
-extern s32 D_800D5314;
+extern s32 Cd_Fsize;
+extern s32 Cd_Fsector;
 extern s16 D_800D531C;
-extern u8 D_800D531E;
+extern u8 Cd_Fsum;
 extern u8 D_800D69F2;
 
 /**
@@ -81,10 +81,10 @@ s32 mapScreenRun(void) {
     filePos = (D_80098E02 << 0x10) + D_80098E00;
     tblOfs = *(u16 *)(&D_800AAA3E[status->m1A * 8]) * 8;
     D_800D531C = 0xAB;
-    D_800D5314 = filePos;
-    D_800D5308 = *(s32 *)(&D_800A9414[tblOfs]);
-    D_800D531E = *(u8 *)(&D_800A941B[tblOfs]);
-    D_800D5314 = filePos + ((*(u8 *)(&D_800A941A[tblOfs]) << 0x10) + *(u16 *)(&D_800A9418[tblOfs]));
+    Cd_Fsector = filePos;
+    Cd_Fsize = *(s32 *)(&D_800A9414[tblOfs]);
+    Cd_Fsum = *(u8 *)(&D_800A941B[tblOfs]);
+    Cd_Fsector = filePos + ((*(u8 *)(&D_800A941A[tblOfs]) << 0x10) + *(u16 *)(&D_800A9418[tblOfs]));
     CdRead(0xAB, 0x801A0000, 2, &cdMsgMapFile);
     imageRect[0] = 0x1C0;
     imageRect[1] = 0x100;
@@ -98,6 +98,6 @@ s32 mapScreenRun(void) {
         TaskSleep(1);
         mapScreenDrawRooms();
         mapScreenDrawGrid();
-    } while (func_8002C350(0) == 0);
+    } while (isFadeDone(0) == 0);
     return stageSoundEffect(0x04090000, 0);
 }

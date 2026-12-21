@@ -1,5 +1,5 @@
 s32 espCall(s32, s16, s32, s16 *);    /* extern */
-extern u16 Player_Cdir_y;
+extern u16 gPlayerFacingY;
 
 /**
  * Alternate ESP effect spawner for a neighbouring player-move table entry: at
@@ -26,6 +26,6 @@ void spawnEffectsByMove1And3Alt(u8 *actor) {
         pos[2] = 0x3C;
         espCall(0x03080900, 0, mat, pos);
         espCall(0x03080900, 0, mat, pos);
-        espCall(0x02000700, (s16) (Player_Cdir_y + 0x514), mat, pos);
+        espCall(0x02000700, (s16) (gPlayerFacingY + 0x514), mat, pos);
     }
 }

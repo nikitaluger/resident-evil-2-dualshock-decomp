@@ -17,19 +17,24 @@ typedef struct {
 } S2;
 
 void svmGetToneAtr(s16 a0, s16 a1, s16 a2, S784 *s);
-void func_8007B78C(u16 a0, u16 a1, S2 *out);
-void func_8007B7E8(S2 *in, s16 *o1, s16 *o2);
+void unpackSPUEnvelope(u16 a0, u16 a1, S2 *out);
+void packAdsr(S2 *in, s16 *o1, s16 *o2);
 void setVagAtr(s16 a0, s16 a1, s16 a2, S784 *s);
 
-void seqHandleDeAdsrArE(s16 arg0, s16 arg1, s16 arg2, S784 s) {
-    S2 local;
-    s32 tmp;
+/**
+ * Reads the selected tone's VAG attributes, adjusts its ADSR envelope (forces exponential attack and
+ * overrides one rate field with the tone's stored parameter), repacks the envelope and writes it back
+ * to the tone's VAG record.
+ */
+void seqHandleDeAdsrArE(s16 vabId, s16 program, s16 tone, S784 s) {
+    S2 adsr;
+    s32 toneParam;
 
-    tmp = s.f24;
-    svmGetToneAtr(arg0, arg1, arg2, &s);
-    func_8007B78C(s.f10, s.f12, &local);
-    local.fA = 1;
-    local.f2 = tmp;
-    func_8007B7E8(&local, &s.f10, &s.f12);
-    setVagAtr(arg0, arg1, arg2, &s);
+    toneParam = s.f24;
+    svmGetToneAtr(vabId, program, tone, &s);
+    unpackSPUEnvelope(s.f10, s.f12, &adsr);
+    adsr.fA = 1;
+    adsr.f2 = toneParam;
+    packAdsr(&adsr, &s.f10, &s.f12);
+    setVagAtr(vabId, program, tone, &s);
 }

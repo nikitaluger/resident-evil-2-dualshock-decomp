@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,11 +15,29 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 padActTableSize(void *arg0) {
-    s32 a;
-    s32 b;
+/* Partial view of the pad port work area used to size the act/comb table:
+ * id count at 0xE3, actuator count at 0xE9 and the data bytes received so far
+ * at 0xEC (same layout as PadConfigPort in padReceiveActData). */
+typedef struct PadActSizePort {
+    /* 0x00 */ u8 pad_0[0xE3];
+    /* 0xE3 */ u8 idCount;
+    /* 0xE4 */ u8 pad_E4[5];
+    /* 0xE9 */ u8 actCount;
+    /* 0xEA */ u8 pad_EA[2];
+    /* 0xEC */ s32 dataLength;
+} PadActSizePort;
 
-    a = ((s32) (M2C_FIELD(arg0, u8 *, 0xE3) + 1) >> 1) * 4;
-    b = (((M2C_FIELD(arg0, u8 *, 0xE9) * 5) + 3) & 0xFFC) + 4;
-    return a + b + M2C_FIELD(arg0, s32 *, 0xEC);
+/**
+ * Computes the size in bytes of the controller's act/comb configuration table:
+ * 4 bytes per two ids, 5 bytes per actuator rounded up to a word plus a 4-byte
+ * header, plus the data already received. padReceiveActData uses it to check
+ * the table fits the 0x80-byte act buffer before parsing it.
+ */
+s32 padActTableSize(PadActSizePort *port) {
+    s32 idTableSize;
+    s32 actTableSize;
+
+    idTableSize = ((s32) (port->idCount + 1) >> 1) * 4;
+    actTableSize = (((port->actCount * 5) + 3) & 0xFFC) + 4;
+    return idTableSize + actTableSize + port->dataLength;
 }

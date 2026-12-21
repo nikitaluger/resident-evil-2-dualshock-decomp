@@ -1,0 +1,81 @@
+/* identical to func_80078660 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (matched), with its names changed by decompdecomp */
+s32 spuDelay(void);
+void spuWriteDma(void *arg0, s32 arg1);
+void biosPrintf(void *arg0, void *arg1);
+extern s32 *gSpuRegisters;
+extern s32 *D_800AB1E8;
+extern u16 g_spuMemAddr;
+extern s32 g_spuDmaDirect;
+extern s32 D_800AB1F8;
+extern s32 D_800AB1FC;
+extern s32 g_spuAddrShift;
+extern s32 D_800AB204;
+extern s32 D_800AB208;
+extern s32 gSpuTransferBusy;
+extern volatile s32 gSpuDmaCallback;
+extern volatile s32 D_800AB214;
+extern s32 g_spuTimeoutFormat;
+extern s32 D_80011DE8;
+extern u8 D_800AB218[16];
+extern s16 g_spuKonQueue[];
+typedef struct { u8 pad00[0x180]; volatile u16 f180; volatile u16 f182; volatile u16 f184; volatile u16 f186; volatile u16 f188; volatile u16 f18A; volatile u16 f18C; volatile u16 f18E; volatile u16 f190; volatile u16 f192; volatile u16 f194; volatile u16 f196; volatile u16 f198; volatile u16 f19A; u8 pad19C[0x1AA - 0x19C]; volatile u16 f1AA; volatile u16 f1AC; volatile u16 f1AE; volatile u16 f1B0; volatile u16 f1B2; volatile u16 f1B4; volatile u16 f1B6; } SBase;
+typedef struct { u16 f0; u16 f2; u16 f4; u16 f6; u16 f8; u16 fA; u8 padC[4]; } SRow;
+/**
+ * Initialises the SPU: resets its control registers and waits for the reset transfer to complete, then
+ * programs the mixer registers and clears the voice volume table. When arg0 is 0 it also resets every
+ * voice to full volume and runs the key-on/key-off register delays before enabling the SPU.
+ */
+s32 spuInit(s32 arg0) {
+    s32 n; u32 waitCount; s16 *volTable; SRow *voiceReg; s32 result;
+    *D_800AB1E8 |= 0xB0000;
+    g_spuDmaDirect = 0; D_800AB1F8 = 0; g_spuMemAddr = 0;
+    ((SBase *)gSpuRegisters)->f180 = 0;
+    ((SBase *)gSpuRegisters)->f182 = 0;
+    ((SBase *)gSpuRegisters)->f1AA = 0;
+    spuDelay();
+    ((SBase *)gSpuRegisters)->f180 = 0;
+    ((SBase *)gSpuRegisters)->f182 = 0;
+    waitCount = 0;
+    while (((SBase *)gSpuRegisters)->f1AE & 0x7FF) {
+        waitCount++;
+        if (waitCount >= 0xF01) { biosPrintf(&g_spuTimeoutFormat, &D_80011DE8); break; }
+    }
+    n = 0; volTable = g_spuKonQueue;
+    D_800AB1FC = 2; g_spuAddrShift = 3; D_800AB204 = 8; D_800AB208 = 7;
+    ((SBase *)gSpuRegisters)->f1AC = 4;
+    ((SBase *)gSpuRegisters)->f184 = 0;
+    ((SBase *)gSpuRegisters)->f186 = 0;
+    ((SBase *)gSpuRegisters)->f18C = 0xFFFF;
+    ((SBase *)gSpuRegisters)->f18E = 0xFFFF;
+    ((SBase *)gSpuRegisters)->f198 = 0;
+    ((SBase *)gSpuRegisters)->f19A = 0;
+    do { *volTable = 0; n++; volTable++; } while (n < 0xA);
+    result = 0;
+    if (arg0 == 0) {
+        ((SBase *)gSpuRegisters)->f190 = 0;
+        ((SBase *)gSpuRegisters)->f192 = 0;
+        ((SBase *)gSpuRegisters)->f194 = 0;
+        ((SBase *)gSpuRegisters)->f196 = 0;
+        ((SBase *)gSpuRegisters)->f1B0 = 0;
+        ((SBase *)gSpuRegisters)->f1B2 = 0;
+        ((SBase *)gSpuRegisters)->f1B4 = 0;
+        ((SBase *)gSpuRegisters)->f1B6 = 0;
+        g_spuMemAddr = 0x200;
+        spuWriteDma(D_800AB218, 0x10);
+        n = 0; voiceReg = (SRow *)gSpuRegisters;
+        do { voiceReg->f0 = 0; voiceReg->f2 = 0; voiceReg->f4 = 0x3FFF; voiceReg->f6 = 0x200; voiceReg->f8 = 0; voiceReg->fA = 0; voiceReg++; n++; } while (n < 0x18);
+        ((SBase *)gSpuRegisters)->f188 = 0xFFFF;
+        ((SBase *)gSpuRegisters)->f18A = 0xFF;
+        spuDelay(); spuDelay(); spuDelay(); spuDelay();
+        ((SBase *)gSpuRegisters)->f18C = 0xFFFF;
+        ((SBase *)gSpuRegisters)->f18E = 0xFF;
+        spuDelay(); spuDelay(); spuDelay();
+        result = spuDelay();
+        result = 0;
+    }
+    gSpuTransferBusy = 1;
+    ((SBase *)gSpuRegisters)->f1AA = 0xC000;
+    gSpuDmaCallback = 0;
+    D_800AB214 = 0;
+    return result;
+}

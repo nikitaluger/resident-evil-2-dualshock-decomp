@@ -118,7 +118,7 @@ typedef struct ROOM_WORK
 typedef struct GLOBAL
 {
     UCHAR pad0[0x213C];
-    ROOM_WORK* pRoom;
+    ROOM_WORK* gCurrentRoom;
     UCHAR pad1[0x2148 - 0x2140];
     ENEMY_WORK* pEm;
 } GLOBAL;
@@ -130,7 +130,10 @@ extern ULONG SquareRoot0(ULONG v);
 #define SquareRoot0 SquareRoot0
 extern VOID OuterProduct0(VECTOR* a, VECTOR* b, VECTOR* c);
 #define OuterProduct0 OuterProduct0
-VOID setEnemyRoute(UCHAR hontai_area, UCHAR target_area, SHORT target_x, SHORT target_z)
+/**
+ * Computes an enemy's navigation route from its current area to a target area.
+ */
+VOID setEnemyRoute(UCHAR start_area, UCHAR target_area, SHORT target_x, SHORT target_z)
 {
     USHORT tnari_st[16]; // per-depth stack of neighbour-area masks still to try
     USHORT* tnari_pt;    // top of tnari_st
@@ -141,13 +144,13 @@ VOID setEnemyRoute(UCHAR hontai_area, UCHAR target_area, SHORT target_x, SHORT t
     USHORT* ll_pt;       // top of ll_st
     SHORT poxz_st[34];   // per-depth waypoint x/z pairs, plus the target pair past the top
     SHORT* poxz_pt;      // top of poxz_st
-    UCHAR area_no;       // area at the current search depth
+    UCHAR current_area;       // area at the current search depth
     LONG D6;             // shortest complete path length found so far
     LONG D7;             // length of the candidate path, or the previous area while descending
     SHORT D0;            // x of the waypoint on the edge between two areas
     SHORT D1;            // z of the waypoint on the edge between two areas
     UCHAR root[16];      // area numbers along the current path, one per depth
-    UCHAR deep;          // current search depth
+    UCHAR depth;          // current search depth
     SHORT* pBlock;       // the room's area table
     SHORT* pA;           // area record being left, at its x0
     SHORT* pB;           // area record being entered, at its x0
@@ -178,7 +181,7 @@ VOID setEnemyRoute(UCHAR hontai_area, UCHAR target_area, SHORT target_x, SHORT t
 
     edge_radius = 800;
 
-    pBlock = G.pRoom->pBlock;
+    pBlock = G.gCurrentRoom->pBlock;
 
     pEm = G.pEm;
 
@@ -192,16 +195,16 @@ VOID setEnemyRoute(UCHAR hontai_area, UCHAR target_area, SHORT target_x, SHORT t
     pMM = MinMax;
     pSf = Sflg;
 
-    *tuuka_pt = 1 << hontai_area;
+    *tuuka_pt = 1 << start_area;
 
-    *tnari_pt = pBlock[hontai_area * 6 + 7];
+    *tnari_pt = pBlock[start_area * 6 + 7];
     poxz_pt[0] = pEm->Pos_x;
     poxz_pt[1] = pEm->Pos_z;
-    area_no = hontai_area;
+    current_area = start_area;
     *ll_pt = 0;
     D6 = 2147483647;
-    root[0] = area_no;
-    deep = 0;
+    root[0] = current_area;
+    depth = 0;
 
     while (*tnari_st || tnari_pt != tnari_st)
     {
@@ -211,10 +214,10 @@ VOID setEnemyRoute(UCHAR hontai_area, UCHAR target_area, SHORT target_x, SHORT t
             tnari_pt--;
             ll_pt--;
             poxz_pt -= 2;
-            deep--;
+            depth--;
             pMM -= 4;
 
-            area_no = root[deep];
+            current_area = root[depth];
             pSf--;
             continue;
         }
@@ -223,7 +226,7 @@ VOID setEnemyRoute(UCHAR hontai_area, UCHAR target_area, SHORT target_x, SHORT t
         {
             *tnari_pt &= ~target_bit;
 
-            pA = pBlock + area_no * 6 + 2;
+            pA = pBlock + current_area * 6 + 2;
             pB = pBlock + target_area * 6 + 2;
 
             edge_side = pA[3] - pB[1];
@@ -295,14 +298,14 @@ VOID setEnemyRoute(UCHAR hontai_area, UCHAR target_area, SHORT target_x, SHORT t
 
             D7 = *ll_pt + SquareRoot0(((poxz_pt[0] - D0) >> 3) * ((poxz_pt[0] - D0) >> 3) + ((poxz_pt[1] - D1) >> 3) * ((poxz_pt[1] - D1) >> 3)) + SquareRoot0(((target_x - D0) >> 3) * ((target_x - D0) >> 3) + ((target_z - D1) >> 3) * ((target_z - D1) >> 3));
 
-            root[deep + 1] = target_area;
+            root[depth + 1] = target_area;
 
             if (D7 < D6)
             {
                 D6 = D7;
 
                 // overwrites area_no, the area the next descent leaves, with the path's first area
-                area_no = root[1];
+                current_area = root[1];
                 dest_x = poxz_st[2];
                 dest_z = poxz_st[3];
                 Tv0.vx = MinMax[4];
@@ -316,9 +319,9 @@ VOID setEnemyRoute(UCHAR hontai_area, UCHAR target_area, SHORT target_x, SHORT t
         }
         else
         {
-            D7 = area_no;
+            D7 = current_area;
 
-            for (area_no = 0; !((*tnari_pt >> area_no) & 1); area_no++)
+            for (current_area = 0; !((*tnari_pt >> current_area) & 1); current_area++)
             {
             }
 
@@ -327,14 +330,14 @@ VOID setEnemyRoute(UCHAR hontai_area, UCHAR target_area, SHORT target_x, SHORT t
             pMM += 4;
             do
             {
-                area_mask = 1 << area_no;
+                area_mask = 1 << current_area;
                 area_mask = ~area_mask;
             } while (0);
             *tnari_pt &= area_mask;
             pSf++;
 
             pA = pBlock + D7 * 6 + 2;
-            pB = pBlock + area_no * 6 + 2;
+            pB = pBlock + current_area * 6 + 2;
 
             edge_side = pA[3] - pB[1];
             Min_z = pA[1];
@@ -401,13 +404,13 @@ VOID setEnemyRoute(UCHAR hontai_area, UCHAR target_area, SHORT target_x, SHORT t
 
             poxz_pt[0] = D0;
             poxz_pt[1] = D1;
-            deep++;
-            root[deep] = area_no;
+            depth++;
+            root[depth] = current_area;
 
             tnari_pt++;
             tuuka_pt++;
-            *tuuka_pt = tuuka_pt[-1] | (1 << area_no);
-            *tnari_pt = pBlock[area_no * 6 + 7] & ~*tuuka_pt;
+            *tuuka_pt = tuuka_pt[-1] | (1 << current_area);
+            *tnari_pt = pBlock[current_area * 6 + 7] & ~*tuuka_pt;
         }
     }
 

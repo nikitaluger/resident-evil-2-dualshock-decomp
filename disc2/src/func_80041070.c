@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u8 D_800CFBAB;
+extern u8 gActorCount;
 
 void func_80041070(void *arg0, void *arg1) {
-    if (D_800CFBAB != 0) {
+    if (gActorCount != 0) {
         M2C_FIELD(arg0, s8 *, 0x1ED) = 0;
         M2C_FIELD(arg0, u8 *, 0x1EC) = (u8) M2C_FIELD(M2C_FIELD(arg1, M2C_UNK **, 4), u8 *, 1);
     }

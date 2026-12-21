@@ -17,24 +17,24 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80069538();                                /* extern */
-M2C_UNK func_80072C24();                            /* extern */
-M2C_UNK func_80073A68();                            /* extern */
-M2C_UNK func_80073E88();                            /* extern */
-M2C_UNK func_800743B0();                            /* extern */
-M2C_UNK func_80074B68();                            /* extern */
-M2C_UNK func_80074F04();                            /* extern */
-M2C_UNK func_80075464(s32);                         /* extern */
+s32 getEcgState();                                /* extern */
+M2C_UNK drawStatusItemQuantities();                            /* extern */
+M2C_UNK drawStatusSelectionCursor();                            /* extern */
+M2C_UNK drawStatusScreenQuad();                            /* extern */
+M2C_UNK drawStatusItemGrid();                            /* extern */
+M2C_UNK drawItemList();                            /* extern */
+M2C_UNK drawEquipSelectionSprites();                            /* extern */
+M2C_UNK drawStatusEcg(s32);                         /* extern */
 extern M2C_UNK D_800A9A68;
-extern u8 D_800D5BA9;
+extern u8 gItemGetSequenceStep;
 
 void func_8006A72C(void) {
-    ((void (*)()) *(&D_800A9A68 + D_800D5BA9))();
-    func_80074B68();
-    func_80072C24();
-    func_80074F04();
-    func_80075464(func_80069538());
-    func_80073A68();
-    func_80073E88();
-    func_800743B0();
+    ((void (*)()) *(&D_800A9A68 + gItemGetSequenceStep))();
+    drawItemList();
+    drawStatusItemQuantities();
+    drawEquipSelectionSprites();
+    drawStatusEcg(getEcgState());
+    drawStatusSelectionCursor();
+    drawStatusScreenQuad();
+    drawStatusItemGrid();
 }

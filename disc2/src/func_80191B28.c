@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80010778(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK copyWords16(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 
 void func_80191B28(void) {
-    func_80010778(0x80198000, 0x80132420, 0x25814);
+    copyWords16(0x80198000, 0x80132420, 0x25814);
 }

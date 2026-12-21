@@ -51,10 +51,10 @@ extern PARTS_W *gPartsWork;
 extern u32 *gPacketBuffer;
 
 void mem_cpy(void *dst, void *src, s32 size);
-void func_8002E1B4(void *tmd_top);
-void func_8002E240(void *tmd_top);
-void func_8002E1FC(void *tmd_top, void *p_top);
-void func_8002E288(void *tmd_top, void *p_top);
+void tmdSwapVectorXY(void *tmd_top);
+void tmdSwapVectorXYZW(void *tmd_top);
+void swapGt3UvPairs(void *tmd_top, void *p_top);
+void swapGt4UvPairs(void *tmd_top, void *p_top);
 u32 buildModelGt3Primitives(void *pMw, u32 *G_packet, u32 Flg);
 u32 PresetObjectGT4_neo(void *pMw, u32 *G_packet, u32 Flg);
 
@@ -101,8 +101,8 @@ void setupEnemyPartsModel(ENEMY_WORK *pEm) {
         *(s32 *)&((TMD_MEM *)pWork->pTmd2)->prim_top += primOfs;
         pWork->pSuper = pPart->pSuper;
         pWork->pOya_parts = pPart->pOya_parts;
-        func_8002E1B4(pWork->pTmd);
-        func_8002E240(pWork->pTmd2);
+        tmdSwapVectorXY(pWork->pTmd);
+        tmdSwapVectorXYZW(pWork->pTmd2);
         pPart++;
         pWork++;
     } while (--remainingParts);
@@ -112,8 +112,8 @@ void setupEnemyPartsModel(ENEMY_WORK *pEm) {
     do {
         dstPtr = buildModelGt3Primitives((void *)&pWork->Attribute, (u32 *)dstPtr, 0);
         dstPtr = PresetObjectGT4_neo((void *)&pWork->Attribute, (u32 *)dstPtr, 0);
-        func_8002E1FC(pWork->pTmd, (void *)pWork->pPacket);
-        func_8002E288(pWork->pTmd2, (void *)pWork->pPacket2);
+        swapGt3UvPairs(pWork->pTmd, (void *)pWork->pPacket);
+        swapGt4UvPairs(pWork->pTmd2, (void *)pWork->pPacket2);
         pWork->Poly_rgb = 0xF0A0A0;
         pWork++;
     } while (--partCount);

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK espSpawn(M2C_UNK, M2C_UNK, void *, s16 *); /* extern */
+M2C_UNK spawnEspEffect(M2C_UNK, M2C_UNK, void *, s16 *); /* extern */
 M2C_UNK padVibSet0(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK padVibFadeSet(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 void *findHitEntity(s32 *, M2C_UNK, M2C_UNK);       /* extern */
@@ -56,7 +56,7 @@ void espHitEffectUpdate(void) {
             hitOffset[0] = pos[0] - M2C_FIELD(hitEnt, s32 *, 0x38);
             hitOffset[1] = pos[1] - M2C_FIELD(hitEnt, s32 *, 0x3C);
             hitOffset[2] = pos[2] - M2C_FIELD(hitEnt, s32 *, 0x40);
-            espSpawn(0x030F1000, 0, hitEnt + 0x24, hitOffset);
+            spawnEspEffect(0x030F1000, 0, hitEnt + 0x24, hitOffset);
         }
         esp = gEspCurrent;
         M2C_FIELD(esp, s8 *, 1) = 0;

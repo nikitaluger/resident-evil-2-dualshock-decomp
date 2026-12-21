@@ -5,39 +5,44 @@ extern s16 D_800D7664;
 extern s32 gSvProgAtr;
 extern s32 gSvVabHdr;
 extern s32 gSvVagAtr;
-extern s8 D_800DCC31;
+extern s8 gSvCurVabId;
 extern s8 D_800DCC36;
 extern s8 gSvToneBank;
 extern u8 gSvVabUsed[];
 
-s32 svmVSetUp(s32 arg0, s16 arg1) {
-    s32 a;
-    s32 b;
-    s32 c;
-    s8 x;
-    s8 y;
+/**
+ * Selects a VAB program for subsequent SVM voice operations. Validates the VAB id and program index,
+ * caches the current VAB/prog/tone pointers and current VAB/program ids, and returns 0 on success or
+ * -1 on invalid input.
+ */
+s32 svmVSetUp(s32 vabId, s16 prog) {
+    s32 vabHdr;
+    s32 progAtr;
+    s32 vagAtr;
+    s8 vabIdByte;
+    s8 progByte;
 
-    x = arg0;
-    y = arg1;
-    if ((u32)(arg0 & 0xFFFF) < 0x10) {
-        arg0 = (s16)arg0;
-        if (gSvVabUsed[arg0] != 1) {
+    vabIdByte = vabId;
+    progByte = prog;
+    if ((u32)(vabId & 0xFFFF) < 0x10) {
+        vabId = (s16)vabId;
+        if (gSvVabUsed[vabId] != 1) {
             return -1;
         }
-        if ((s16)arg1 < D_800D7664) {
+        if ((s16)prog < D_800D7664) {
             goto repair_exit;
         }
     }
     return -1;
 repair_exit:
-    a = D_800D5270[arg0];
-            b = D_800D5228[arg0];
-            D_800DCC31 = x;
-            c = D_800D52B8[arg0];
-            (&gSvToneBank)[-1] = y;
-            gSvToneBank = *(s32 *)(((s16)arg1 << 4) + b + 8);
-            gSvVabHdr = a;
-            gSvProgAtr = b;
-            gSvVagAtr = c;
+    vabHdr = D_800D5270[vabId];
+            progAtr = D_800D5228[vabId];
+            gSvCurVabId = vabIdByte;
+            vagAtr = D_800D52B8[vabId];
+            (&gSvToneBank)[-1] = progByte;
+            gSvToneBank = *(s32 *)(((s16)prog << 4) + progAtr + 8);
+            gSvVabHdr = vabHdr;
+            gSvProgAtr = progAtr;
+            gSvVagAtr = vagAtr;
             return 0;
 }

@@ -17,15 +17,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u32 func_80015FE8();                                /* extern */
-extern void *D_800CE2DC;
+u32 randByte();                                /* extern */
+extern void *gRoomWork;
 
 s32 func_8004AA28(void) {
     u16 temp_s0;
 
-    temp_s0 = *M2C_FIELD(D_800CE2DC, u16 **, 0x38);
+    temp_s0 = *M2C_FIELD(gRoomWork, u16 **, 0x38);
     if (temp_s0 == 0) {
         return 0xFF;
     }
-    return (func_80015FE8() % temp_s0) & 0xFF;
+    return (randByte() % temp_s0) & 0xFF;
 }

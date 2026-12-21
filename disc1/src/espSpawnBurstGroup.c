@@ -1,4 +1,4 @@
-s32 espSpawn(s32 arg0, s16 arg1, void *arg2, void *arg3);
+s32 spawnEspEffect(s32 arg0, s16 arg1, void *arg2, void *arg3);
 void espUpdateSlot(s32 arg0);
 void updateEspCurrentAnim(void);
 s32 scaCheckFloor(s32 *arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -33,7 +33,7 @@ extern u8 gIdentityMatrix;
 extern S23554Obj *gEspCurrent;
 
 /**
- * Spawns a burst of ESP slots for the current effect: it repeatedly asks espSpawn for a free slot,
+ * Spawns a burst of ESP slots for the current effect: it repeatedly asks spawnEspEffect for a free slot,
  * then initializes a run of slots, and stops once a spawned slot would sit above the floor (or
  * spawning fails). Restores the original current slot and marks it finished.
  */
@@ -56,7 +56,7 @@ void espSpawnBurstGroup(void) {
     do {
         count += 1;
         if (!(count & 3)) {
-            slot = espSpawn(savedEsp->unk_3A | 0x1C020000, savedEsp->unk_22, &gIdentityMatrix, (u8 *)savedEsp + 0x2C) & 0xFF;
+            slot = spawnEspEffect(savedEsp->unk_3A | 0x1C020000, savedEsp->unk_22, &gIdentityMatrix, (u8 *)savedEsp + 0x2C) & 0xFF;
             if (slot < 0xFF) {
                 gEspCurrent = &gEspSlots[slot];
                 i = count;

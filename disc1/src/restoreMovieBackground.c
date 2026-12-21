@@ -10,7 +10,7 @@ extern u16 gVmDispAttribute;
 extern u16 gVmDispIsRgb24;
 extern u8 gVmWork[];
 extern u8 gVmWorkStep;
-extern s8 D_800DFC1B;
+extern s8 gBgChangeFlag;
 
 /**
  * Restores the clear background after movie playback: while the movie attributes
@@ -43,7 +43,7 @@ s32 __repair_branch_temp_0;
                     LoadImage(&clearRectA, (__repair_branch_temp_0 + 0xF) & ~0xF);
                     DrawSync(0);
                     bgSetMode(0, 0);
-                    D_800DFC1B = 1;
+                    gBgChangeFlag = 1;
                 } else {
 s32 __repair_branch_temp_1;
 
@@ -52,20 +52,20 @@ s32 __repair_branch_temp_1;
                     LoadImage(&clearRectA, (__repair_branch_temp_1 + 0xF) & ~0xF);
                     DrawSync(0);
                     bgSetMode(0, 0);
-                    D_800DFC1B = 2;
+                    gBgChangeFlag = 2;
                 }
                 break;
             case 1:
             {
                 s32 *pSystemFlg = &gSystemFlg;
-                D_800DFC1B = 0;
+                gBgChangeFlag = 0;
                 *pSystemFlg &= ~0x200;
             }
                 break;
             }
         } else {
             s32 *pSystemFlg = &gSystemFlg;
-            D_800DFC1B = 0;
+            gBgChangeFlag = 0;
             *pSystemFlg &= ~0x200;
         }
     } else {

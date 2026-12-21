@@ -1,39 +1,46 @@
 extern s32 gSpuAddrShift;
-extern s32 *D_800AB6F4;
+extern SpuMemRecord *gSpuMemList;
 
-s32 spuCheckAddressInUse(s32 arg0) {
-    u32 temp_a0;
-    u32 temp_v1;
-    s32 *var_a1;
-    u32 mask8000;
-    u32 mask4000;
-    u32 mask0FFF;
+/**
+ * Checks whether an SPU address falls in an area already allocated from the
+ * SPU heap. The address is converted to SPU address units, then the heap
+ * record list is walked: free blocks are skipped, the end marker stops the
+ * scan, and a used block whose range reaches the address returns 1.
+ * Returns 0 when the list is empty or nothing covers the address.
+ */
+s32 spuCheckAddressInUse(s32 addr) {
+    u32 addrUnits;
+    u32 blockAddr;
+    SpuMemRecord *block;
+    u32 freeBlockFlag;
+    u32 listEndFlag;
+    u32 addrMask;
 
-    temp_a0 = arg0 << gSpuAddrShift;
-    if (D_800AB6F4 == NULL) {
+    addrUnits = addr << gSpuAddrShift;
+    if (gSpuMemList == NULL) {
         return 0;
     }
-    mask8000 = 0x80000000;
-    mask4000 = 0x40000000;
-    mask0FFF = 0x0FFFFFFF;
-    var_a1 = D_800AB6F4;
+    freeBlockFlag = 0x80000000;
+    listEndFlag = 0x40000000;
+    addrMask = 0x0FFFFFFF;
+    block = gSpuMemList;
     for (;;) {
-        temp_v1 = var_a1[0];
-        if (temp_v1 & mask8000) {
-            var_a1 += 2;
+        blockAddr = block->addr;
+        if (blockAddr & freeBlockFlag) {
+            block++;
             continue;
         }
-        if (temp_v1 & mask4000) {
+        if (blockAddr & listEndFlag) {
             break;
         }
-        temp_v1 &= mask0FFF;
-        if (temp_v1 >= temp_a0) {
+        blockAddr &= addrMask;
+        if (blockAddr >= addrUnits) {
             return 1;
         }
-        if (temp_a0 < temp_v1 + var_a1[1]) {
+        if (addrUnits < blockAddr + block->size) {
             return 1;
         }
-        var_a1 += 2;
+        block++;
     }
     return 0;
 }

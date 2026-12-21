@@ -42,7 +42,7 @@ typedef struct {
     u32 Num;
 } SCA_HEAD;
 
-extern void *pRoom;
+extern void *gCurrentRoom;
 extern s16 Sca_hit_om;
 s32 scaGetAreaQuadrant(s32, s32, s32, s32);
 s32 scaResolveRectAxisCollision(void *, s32, SCA_DATA *);
@@ -72,7 +72,7 @@ u32 Sca_ck_hit_om(OBJ_MODEL_WORK *pOm, u32 Att, u32 Exclude) {
 
     Pos_x = pOm->Pos_x + pOm->Atd[0].Atw_x;
     Pos_z = pOm->Pos_z + pOm->Atd[0].Atw_z;
-    pSca = *(SCA_DATA **) ((u8 *) pRoom + 0x20);
+    pSca = *(SCA_DATA **) ((u8 *) gCurrentRoom + 0x20);
     pScaEnd = pSca + ((SCA_HEAD *) pSca)->Num;
     Quadrant = scaGetAreaQuadrant(Pos_x, Pos_z, ((SCA_HEAD *) pSca)->Cx, ((SCA_HEAD *) pSca)->Cz);
     Rx = pOm->Atd[0].W;

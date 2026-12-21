@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_8008AC0C(void); /* matched callee */
-M2C_UNK func_80085E58(M2C_UNK);                     /* extern */
-extern u8 D_800D52B9;
+M2C_UNK vblankTimer(M2C_UNK);                     /* extern */
+extern u8 gCdXaRtnNo;
 
 void func_80012CD8(void) {
     do {
-        func_80085E58(0);
+        vblankTimer(0);
         if (func_8008AC0C() == 0) {
-            D_800D52B9 = 2;
+            gCdXaRtnNo = 2;
         }
-    } while (D_800D52B9 != 2);
+    } while (gCdXaRtnNo != 2);
 }

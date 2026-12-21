@@ -7,7 +7,7 @@ extern u32 m2c_bits;
 extern f32 m2c_fbits;
 
 s32 Rnd();
-M2C_UNK func_80020758();
+M2C_UNK espCheckEnemyHit();
 extern void *gEspCurrent;
 
 /**
@@ -24,7 +24,7 @@ void updateEspEffectState(void) {
 
     if (M2C_FIELD(gEspCurrent, s16 *, 0x4A) != 0) {
         if (((u16) M2C_FIELD(gEspCurrent, u16 *, 0x16) >= 0x10U) && ((u16) M2C_FIELD(gEspCurrent, u16 *, 4) >= 0x1001U)) {
-            func_80020758();
+            espCheckEnemyHit();
         }
         M2C_FIELD(gEspCurrent, u16 *, 0x16) = (u16) (M2C_FIELD(gEspCurrent, u16 *, 0x16) + 1);
     }

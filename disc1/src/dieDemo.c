@@ -69,14 +69,14 @@ typedef struct {
 
 extern GLOBAL_MIN gGame;
 extern ULONG gSystemFlg;
-extern TITLE_WORK gTitleWork;
+extern TITLE_WORK gTitleMainRoutine;
 extern ULONG gPadTrigger;
 extern USHORT gPadHeld;
 extern USHORT gKeyPressed;
 extern ULONG gKeyTrigger;
 
 #define G gGame
-#define Ti gTitleWork
+#define Ti gTitleMainRoutine
 #define GpOt0 gPadTrigger
 #define Padd1 gPadHeld
 #define Padd1_trg gKeyPressed
@@ -114,7 +114,7 @@ extern ULONG gKeyTrigger;
 #define FADE_ATTR(slot, blend) (((blend) << 8) | (slot))
 #define FadeSet(slot, blend, add, mask, pri) setFadeMode(FADE_ATTR((slot), (blend)), (add), (mask), (pri))
 #define RGB(r, g, b) (((r) << 16) | ((g) << 8) | (b))
-#define FadeAdjust(slot, level, r, g, b, rect) func_8002C2B0((slot), (level), RGB((r), (g), (b)), (rect))
+#define FadeAdjust(slot, level, r, g, b, rect) setFadeEntry((slot), (level), RGB((r), (g), (b)), (rect))
 #define SoundEffect(a, b, c, d) stageSoundEffect(((a) * 0x1000000UL) + ((b) * 0x10000UL) + ((c) * 0x100UL), 0)
 #define Pad_vib_set0(a, b) padVibSet0((a), (b))
 #define Pad_vib_set1(a, b, c) padVibSet1((a), (b), (c))
@@ -122,13 +122,13 @@ extern ULONG gKeyTrigger;
 #define Title_logo_disp(a, b, c) drawTitleLogoPrim((a), (b), (c))
 #define Moji_spy_disp() drawTitleSelectSprites()
 #define Title_disp_flicker() updateTitleMenuBlink()
-#define Title_bg_reload() func_80191B10()
+#define Title_bg_reload() copyTitleDataToWork()
 #define Task_sleep(x) TaskSleep((x))
-#define Fade_status(slot) func_8002C350((slot))
+#define Fade_status(slot) isFadeDone((slot))
 
 void setFadeMode(s32, s32, s32, s32);
-s32 func_8002C2B0(s32, s32, s32, s32);
-s32 func_8002C350(s32);
+s32 setFadeEntry(s32, s32, s32, s32);
+s32 isFadeDone(s32);
 void TaskSleep(s32);
 void padVibSet0(s32, s32);
 void padVibSet1(s32, s32, s32);
@@ -138,7 +138,7 @@ void stageSoundEffect(s32, s32);
 void drawTitleLogoPrim(ULONG, ULONG, LONG);
 void drawTitleSelectSprites(void);
 void updateTitleMenuBlink(void);
-void func_80191B10(void);
+void copyTitleDataToWork(void);
 
 /**
  * Title-screen selection update (TITLE.C dieDemo). Advances the title logo fade, handles Start/confirm

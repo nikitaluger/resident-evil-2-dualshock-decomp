@@ -24,8 +24,8 @@ M2C_UNK updateMotionSequence(void *arg0, s32 arg1, s32 arg2, M2C_UNK arg3);
 M2C_UNK bgSetMode(M2C_UNK arg0, M2C_UNK arg1);
 M2C_UNK doorExRcut();
 M2C_UNK updateCameraOrbitView();
-M2C_UNK func_800348D0();
-M2C_UNK func_80034918();
+M2C_UNK clearDoorWorkArea();
+M2C_UNK initDoorCutEntry();
 M2C_UNK loadDoorSeVab();
 s32 vsyncService(M2C_UNK arg0);
 extern char D_80010AF8[];
@@ -141,8 +141,8 @@ void initDoorTransitionScene(void) {
     }
 
     doorExRcut();
-    func_800348D0();
+    clearDoorWorkArea();
     updateCameraOrbitView();
-    func_80034918();
+    initDoorCutEntry();
     bgSetMode(1, 0);
 }

@@ -6,9 +6,9 @@ typedef struct {
     void *pWork;
 } SCE_TASK;
 
-extern short D_800D47A4[];
+extern short gSceWorkVar[];
 
-int func_80055F28(void *, unsigned int);
+int getWorkField(void *, unsigned int);
 
 int func_80055E10(SCE_TASK *pSce) {
     unsigned int Dst_no;
@@ -19,6 +19,6 @@ int func_80055E10(SCE_TASK *pSce) {
     Dst_no = pData[1];
     Mem_no = pData[2];
     pSce->Data = (unsigned char *) (pData + 3);
-    D_800D47A4[Dst_no] = (short) func_80055F28(pSce->pWork, Mem_no);
+    gSceWorkVar[Dst_no] = (short) getWorkField(pSce->pWork, Mem_no);
     return 1;
 }

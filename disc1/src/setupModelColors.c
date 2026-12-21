@@ -1,29 +1,34 @@
-extern u8 D_800D7532[];
+extern u8 gCcPartsNum[];
 void applyPartsClut(u32 arg0, u8 *arg1);
-void func_800358F0(u32 arg0, u8 *arg1);
+void setCcTexturePage(u32 arg0, u8 *arg1);
 
+/**
+ * Walks the active CC parts and starts each part's CLUT or texture-page animation: a part whose flag
+ * byte has 0x80 goes to applyPartsClut, one with 0x40 goes to setCcTexturePage. gCcPartsNum holds the
+ * part count and the parts are 0x4C bytes apart starting at gCcWork.
+ */
 void setupModelColors(void) {
     volatile s32 Rsv[2];
-    u32 D0;
-    u32 i;
-    u8 *pCcp;
-    u8 temp_v1;
-    u8 *pCcol;
+    u32 partCount;
+    u32 partIndex;
+    u8 *pPart;
+    u8 partFlags;
+    u8 *pPartsNum;
 
-    pCcol = D_800D7532;
-    D0 = *pCcol;
-    i = 0;
-    if (D0 != 0) {
-        pCcp = pCcol - 0x8EA;
+    pPartsNum = gCcPartsNum;
+    partCount = *pPartsNum;
+    partIndex = 0;
+    if (partCount != 0) {
+        pPart = pPartsNum - 0x8EA;
         do {
-            temp_v1 = *pCcp;
-            if ((temp_v1 & 0x80) != 0) {
-                applyPartsClut(i, pCcp);
-            } else if ((temp_v1 & 0x40) != 0) {
-                func_800358F0(i, pCcp);
+            partFlags = *pPart;
+            if ((partFlags & 0x80) != 0) {
+                applyPartsClut(partIndex, pPart);
+            } else if ((partFlags & 0x40) != 0) {
+                setCcTexturePage(partIndex, pPart);
             }
-            i++;
-            pCcp += 0x4C;
-        } while (i < D0);
+            partIndex++;
+            pPart += 0x4C;
+        } while (partIndex < partCount);
     }
 }

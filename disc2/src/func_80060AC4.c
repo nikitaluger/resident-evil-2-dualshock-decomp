@@ -3,9 +3,9 @@
 typedef void (*FnA)(void *);
 typedef void (*Fn3)(void *, s32, s32);
 extern FnA D_800A87F0[];
-extern Fn3 D_800A8668[];
+extern Fn3 gEnemyMoveRoutines[];
 
 void func_80060AC4(void *arg0, s32 arg1, s32 arg2) {
     D_800A87F0[((u8 *)arg0)[5]](arg0);
-    D_800A8668[((u8 *)arg0)[5]](arg0, arg1, arg2);
+    gEnemyMoveRoutines[((u8 *)arg0)[5]](arg0, arg1, arg2);
 }

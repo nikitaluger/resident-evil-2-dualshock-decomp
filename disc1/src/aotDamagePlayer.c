@@ -20,7 +20,7 @@ s32 getDirectionAngle(s32, s32, s32, s32);
 M2C_UNK padVibSet0(M2C_UNK, M2C_UNK);
 M2C_UNK padVibSet1(M2C_UNK, M2C_UNK, M2C_UNK);
 extern struct { void *value; } gPlayerEm;
-extern void *D_800EAD94;
+extern void *pCAot;
 
 /**
  * AOT handler that damages the current entity: applies the AOT data's damage to Life and either sets
@@ -54,7 +54,7 @@ s32 aotDamagePlayer(void *aotData) {
                 M2C_FIELD(gPlayerEm.value, s8 *, 5) = (s8) M2C_FIELD(pAotData, u16 *, 0);
                 M2C_FIELD(gPlayerEm.value, s8 *, 6) = 0;
                 M2C_FIELD(gPlayerEm.value, s8 *, 7) = 0;
-                pushAngle = getDirectionAngle(M2C_FIELD(D_800EAD94, s16 *, 4) + ((u16) M2C_FIELD(D_800EAD94, u16 *, 8) >> 1), M2C_FIELD(D_800EAD94, s16 *, 6) + ((u16) M2C_FIELD(D_800EAD94, u16 *, 0xA) >> 1), M2C_FIELD(gPlayerEm.value, s32 *, 0x38), M2C_FIELD(gPlayerEm.value, s32 *, 0x40)) - M2C_FIELD(gPlayerEm.value, s16 *, 0x76);
+                pushAngle = getDirectionAngle(M2C_FIELD(pCAot, s16 *, 4) + ((u16) M2C_FIELD(pCAot, u16 *, 8) >> 1), M2C_FIELD(pCAot, s16 *, 6) + ((u16) M2C_FIELD(pCAot, u16 *, 0xA) >> 1), M2C_FIELD(gPlayerEm.value, s32 *, 0x38), M2C_FIELD(gPlayerEm.value, s32 *, 0x40)) - M2C_FIELD(gPlayerEm.value, s16 *, 0x76);
                 M2C_FIELD(gPlayerEm.value, s16 *, 0x144) = 0xC8;
                 moveByFacingXZ(gPlayerEm.value, pushAngle);
                 padVibSet0(4, 0);

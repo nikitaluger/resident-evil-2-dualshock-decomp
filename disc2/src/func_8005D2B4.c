@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8005E4E4();                            /* extern */
-M2C_UNK func_8005E6C8(s32);                         /* extern */
+M2C_UNK updatePartsSwap();                            /* extern */
+M2C_UNK copyPartsMatrices(s32);                         /* extern */
 
 void func_8005D2B4(s32 arg0) {
-    func_8005E4E4();
-    func_8005E6C8(arg0);
+    updatePartsSwap();
+    copyPartsMatrices(arg0);
 }

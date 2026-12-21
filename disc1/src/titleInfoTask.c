@@ -25,7 +25,7 @@ extern USHORT gKeyPressed;
 extern ULONG gPadTrigger;
 extern ULONG gKeyTrigger;
 extern ULONG gSystemFlg[];
-extern UCHAR gTitleWork;
+extern UCHAR gTitleMainRoutine;
 
 #define Frame D_80196E84
 #define Frame_d D_80196FA0
@@ -55,12 +55,12 @@ extern UCHAR gTitleWork;
 #define BG_MODE_CLEAR 2
 #define MOVIE_R200_3 5
 
-void func_800320E0(s32 arg0);
+void setCdAsyncSlotFlag(s32 arg0);
 void setFadeMode(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_8002C2B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 func_8002C350(s32 arg0);
+void setFadeEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 isFadeDone(s32 arg0);
 void TaskSleep(s32 arg0);
-void func_8008FB34(void *arg0);
+void initSprtFlatPrim(void *arg0);
 void setPrimSemiTrans(void *arg0, s32 arg1);
 u32 getTPage(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void initDrawModePrim(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
@@ -68,17 +68,17 @@ void addPrimToList(ULONG *arg0, void *arg1);
 void stageSoundEffect(s32 arg0, s32 arg1);
 void bgSetMode(s32 arg0, s32 arg1);
 void initMovieWork(s32 arg0);
-void func_8003210C(s32 arg0);
-void func_80031FE4(void);
+void clearCdAsyncSlotFlag(s32 arg0);
+void releaseCdAsyncSlot(void);
 
 #define FadeSet(slot, blend, add, mask, pri) setFadeMode(((blend) << 8) | (slot), (add), (mask), (pri))
-#define FadeAdjust(slot, level, r, g, b, rect) func_8002C2B0((slot), (level), ((r) << 16) | ((g) << 8) | (b), 0)
-#define Fade_status(slot) func_8002C350((slot))
-#define Task_suspend(level) func_800320E0((level))
+#define FadeAdjust(slot, level, r, g, b, rect) setFadeEntry((slot), (level), ((r) << 16) | ((g) << 8) | (b), 0)
+#define Fade_status(slot) isFadeDone((slot))
+#define Task_suspend(level) setCdAsyncSlotFlag((level))
 #define Task_sleep(n) TaskSleep((n))
-#define Task_signal(level) func_8003210C((level))
-#define Task_exit() func_80031FE4()
-#define SetTile(p) func_8008FB34((p))
+#define Task_signal(level) clearCdAsyncSlotFlag((level))
+#define Task_exit() releaseCdAsyncSlot()
+#define SetTile(p) initSprtFlatPrim((p))
 #define SetSemiTrans(p, s) setPrimSemiTrans((p), (s))
 #define GetTPage(a, b, c, d) getTPage((a), (b), (c), (d))
 #define SetDrawMode(p, a, b, c, d) initDrawModePrim((p), (a), (b), (c), 0)
@@ -90,7 +90,7 @@ void func_80031FE4(void);
 #define KeyTrgPad(mask) (Padd_trg & (mask))
 #define KeyTrgPad1(mask) (Padd1_trg & (mask))
 #define SysFlag(mask) (System_flg[0] & (mask))
-#define Ti_Main_rtn gTitleWork
+#define Ti_Main_rtn gTitleMainRoutine
 #define SE_BANK_CORE 4
 #define SE_2D 0
 #define SOUND_CORE_CURSOR 4

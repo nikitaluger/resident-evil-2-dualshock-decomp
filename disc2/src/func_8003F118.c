@@ -18,16 +18,16 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_800396B0();                            /* extern */
-M2C_UNK func_8005BA00(M2C_UNK, void *, void *);     /* extern */
-extern s32 D_800CFB90;
+M2C_UNK soundEffect(M2C_UNK, void *, void *);     /* extern */
+extern s32 gStatusFlag;
 
 void func_8003F118(void *arg0, s32 arg1) {
-    if ((!(arg1 & 0x10) || !(D_800CFB90 & 0x2000)) && (M2C_FIELD(arg0, u8 *, 6) == 5)) {
+    if ((!(arg1 & 0x10) || !(gStatusFlag & 0x2000)) && (M2C_FIELD(arg0, u8 *, 6) == 5)) {
         M2C_FIELD(arg0, u8 *, 6) = 6U;
         M2C_FIELD(arg0, s8 *, 0x14C) = 7;
         M2C_FIELD(arg0, s8 *, 0x14D) = 0;
         M2C_FIELD(arg0, s8 *, 0x14E) = 7;
-        func_8005BA00(0x02000001, arg0 + 0x38, arg0);
+        soundEffect(0x02000001, arg0 + 0x38, arg0);
         func_800396B0();
     }
 }

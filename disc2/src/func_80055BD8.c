@@ -12,10 +12,10 @@ typedef struct {
     short Num;
 } MEMBER_SET;
 
-void func_80055C88(void *, unsigned int, int);
+void setObjFieldByIndex(void *, unsigned int, int);
 
 int func_80055BD8(SCE_TASK *pSce) {
-    func_80055C88(pSce->pWork, (unsigned int) pSce->Data[1], (int) ((MEMBER_SET *) pSce->Data)->Num);
+    setObjFieldByIndex(pSce->pWork, (unsigned int) pSce->Data[1], (int) ((MEMBER_SET *) pSce->Data)->Num);
     pSce->Data += 4;
     return 1;
 }

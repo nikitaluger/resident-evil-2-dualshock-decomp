@@ -36,10 +36,10 @@ extern u8 gSystemFlg[];
 void setFadeMode(s32, s32, s32, s32);
 s32 setupEntityPartsMatrices(ENEMY_WORK *, s32, u32, void *);
 void TaskSleep(s32);
-void func_80034A04(void);
-void FlgOff(s32, u32);
+void initSoundVoice(void);
+void clearFlagBit(s32, u32);
 void bgSetMode(s32, s32);
-void func_8002C324(s32);
+void clearFadeSlot(s32);
 
 /**
  * Per-frame task for a door transition: for each remaining transition step it runs the entity's
@@ -70,10 +70,10 @@ void doorTransitionTask(void) {
         pEx->cnt--;
     }
     if ((pEx->flg & 0x40) != 0) {
-        func_80034A04();
+        initSoundVoice();
         pSys = (u8 *) &gSystemFlg;
         *(s32 *) pSys &= ~0x02000000;
-        FlgOff((s32) (pSys + 0x4EB8), 0x3F);
+        clearFlagBit((s32) (pSys + 0x4EB8), 0x3F);
         pEx->rno = 4;
         D_800D48D8 ^= 0xFF;
         bgSetMode(2, 0);
@@ -88,5 +88,5 @@ void doorTransitionTask(void) {
         Door_line0[1].Cnt = 0x1F;
         bgSetMode(1, 0);
     }
-    func_8002C324(3);
+    clearFadeSlot(3);
 }

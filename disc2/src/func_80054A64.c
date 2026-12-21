@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800CFB94[];
-s32 func_8002FE54(s32 arg0, u32 arg1, u32 arg2, u32 arg3);
+extern s32 gSystemFlags[];
+s32 startMessage(s32 arg0, u32 arg1, u32 arg2, u32 arg3);
 
 s32 func_80054A64(void *pSce) {
     u8 Mess_no;
@@ -30,7 +30,7 @@ s32 func_80054A64(void *pSce) {
     Attr_b = pData[3];
     Stop_hi = *(u16 *)(pData + 4);
     M2C_FIELD(pSce, u8 **, 0x1C) = pData + 6;
-    func_8002FE54(0, Attr_b | 0x300, (u32)Mess_no, (u32)Stop_hi << 0x10);
-    D_800CFB94[0] |= (u32)Stop_hi << 0x10;
+    startMessage(0, Attr_b | 0x300, (u32)Mess_no, (u32)Stop_hi << 0x10);
+    gSystemFlags[0] |= (u32)Stop_hi << 0x10;
     return 1;
 }

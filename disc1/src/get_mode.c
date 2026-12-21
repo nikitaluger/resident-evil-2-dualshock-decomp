@@ -1,30 +1,35 @@
 extern u8 gGpuScreenInfo;
-s32 get_mode(s32 arg0, s32 arg1, s32 arg2) {
-    s32 var_v0;
-    s32 var_v1;
-    s32 var_t1;
+/**
+ * Builds the GPU draw-mode command word (0xE1000000): dither/display-enable bits from dfe and dtd plus
+ * the texture-page bits from tpage, with the bit positions and tpage mask chosen by the current screen
+ * mode (gGpuScreenInfo).
+ */
+s32 get_mode(s32 dfe, s32 dtd, s32 tpage) {
+    s32 modeBits;
+    s32 modeBase;
+    s32 modeBitsCopy;
     if ((u32) (gGpuScreenInfo - 1) < 2U) {
-        var_v1 = 0xE1000000;
-        if (arg1 != 0) {
-            var_v1 = 0xE1000800;
+        modeBase = 0xE1000000;
+        if (dtd != 0) {
+            modeBase = 0xE1000800;
         }
-        var_v0 = arg2 & 0x27FF;
-        if (arg0 != 0) {
-            var_v0 |= 0x1000;
+        modeBits = tpage & 0x27FF;
+        if (dfe != 0) {
+            modeBits |= 0x1000;
         }
-        var_t1 = var_v0;
-        var_v0 = var_v1 | var_t1;
+        modeBitsCopy = modeBits;
+        modeBits = modeBase | modeBitsCopy;
     } else {
-        var_v1 = 0xE1000000;
-        if (arg1 != 0) {
-            var_v1 = 0xE1000200;
+        modeBase = 0xE1000000;
+        if (dtd != 0) {
+            modeBase = 0xE1000200;
         }
-        var_v0 = arg2 & 0x9FF;
-        if (arg0 != 0) {
-            var_v0 |= 0x400;
+        modeBits = tpage & 0x9FF;
+        if (dfe != 0) {
+            modeBits |= 0x400;
         }
-        var_t1 = var_v0;
-        var_v0 = var_v1 | var_t1;
+        modeBitsCopy = modeBits;
+        modeBits = modeBase | modeBitsCopy;
     }
-    return var_v0;
+    return modeBits;
 }

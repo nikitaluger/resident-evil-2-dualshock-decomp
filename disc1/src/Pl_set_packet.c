@@ -41,7 +41,7 @@ extern u32 *gAltPartsPacket2;
 
 void buildModelGt3Primitives(void *a, u32 *b, u32 c);
 void PresetObjectGT4_neo(void *a, u32 *b, u32 c);
-u32 Check_event_flg(u32 *a, u32 b);
+u32 isEventFlagSet(u32 *a, u32 b);
 void Texture_Move(void *a, u32 b, u32 c, s32 d);
 
 /**
@@ -84,7 +84,7 @@ void Pl_set_packet(void) {
         pPartsRestore[11].pTmd2 = Save_tmd2;
         pPartsRestore[11].pPacket = Save_pac;
         pPartsRestore[11].pPacket2 = Save_pac2;
-        if ((pPlayer->Id == 0 || pPlayer->Id == 2) && Check_event_flg(G.SaveData.Common_flg, 0x3E) != 0) {
+        if ((pPlayer->Id == 0 || pPlayer->Id == 2) && isEventFlagSet(G.SaveData.Common_flg, 0x3E) != 0) {
             pParts = pPlayer->pSin_parts_ptr;
             Texture_Move((void *)&pParts->Attribute, pPlayer->Tpage + 2, 0, pPlayer->Clut + 0x1E2);
         }

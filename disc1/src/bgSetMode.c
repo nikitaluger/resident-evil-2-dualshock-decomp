@@ -15,16 +15,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_800DFAE0[];
+extern char gBgWork[];
 
-void bgSetMode(u32 arg0, u32 arg1) {
-    s8 *pMain = (s8 *)D_800DFAE0;
+void bgSetMode(u32 mode, u32 value) {
+    s8 *pMain = (s8 *)gBgWork;
     u32 i;
 
-    M2C_FIELD(pMain, u8 *, 0x274) = (u8)arg0;
-    if (arg0 == 2) {
+    M2C_FIELD(pMain, u8 *, 0x274) = (u8)mode;
+    if (mode == 2) {
         for (i = 0; i < 2; i++) {
-            M2C_FIELD(pMain, s32 *, (i * 0x98) + 0x8C) = arg1;
+            M2C_FIELD(pMain, s32 *, (i * 0x98) + 0x8C) = value;
             M2C_FIELD(pMain, s32 *, (i * 0x98) + 0x90) = 0;
             M2C_FIELD(pMain, s32 *, (i * 0x98) + 0x94) = 0xF00140;
         }

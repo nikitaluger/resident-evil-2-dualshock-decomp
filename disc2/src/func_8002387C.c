@@ -12,13 +12,13 @@ typedef struct {
     unsigned char Anm_cnt;
 } ESP_WORK;
 
-extern ESP_WORK *D_800DCB88;
+extern ESP_WORK *gEspWork;
 
 void func_8002387C(void) {
-    if (D_800DCB88->Anm_cnt == D_800DCB88->Free0) {
-        D_800DCB88->Add_y = -1;
-        D_800DCB88->Add_x = -3;
-        D_800DCB88->Speed_x = (short) (D_800DCB88->Speed_x / 2);
-        D_800DCB88->Routine0 = 0;
+    if (gEspWork->Anm_cnt == gEspWork->Free0) {
+        gEspWork->Add_y = -1;
+        gEspWork->Add_x = -3;
+        gEspWork->Speed_x = (short) (gEspWork->Speed_x / 2);
+        gEspWork->Routine0 = 0;
     }
 }

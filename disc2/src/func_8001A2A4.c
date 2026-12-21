@@ -1,5 +1,5 @@
 /* identical to func_8001A2A4 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001A240 (matched), with its names changed by decompdecomp */
+/* identical to SetAnimationAndAdvanceFrame (matched), with its names changed by decompdecomp */
 s32 func_8002A490();
 
 s32 func_8001A2A4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {

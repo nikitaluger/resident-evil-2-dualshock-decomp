@@ -6,11 +6,11 @@ extern u8 gSvSregDirty[];
 extern s32 gSvEnvxHist[];
 extern s32 *gSvProgAtr;
 extern s32 *gSvVagAtr;
-extern u16 gSvDamper;
+extern u16 svDamper;
 extern u8 gSvToneBank;
 extern u8 gSvCurTone;
 extern u16 gSvCurToneVagIdx;
-extern s16 gSvCurVoice;
+extern s16 gCurrentSvmVoice;
 extern s16 gSvCurVoiceOffset[];
 extern s16 gSvCurField1E;
 
@@ -28,22 +28,22 @@ void svmDoAllocate(void) {
 
     envIdx = 0;
     pVoiceOffset = &gSvCurVoiceOffset[0]; { }
-    *pVoiceOffset = gSvCurVoice * 8;
+    *pVoiceOffset = gCurrentSvmVoice * 8;
     gSvCurField1E = gSvCurTone + gSvToneBank * 0x10;
-    *(u16 *)(gSpuVoiceUnk6 + gSvCurVoice * 0x36) = 0x7FFF;
+    *(u16 *)(gSpuVoiceUnk6 + gCurrentSvmVoice * 0x36) = 0x7FFF;
     { for (; envIdx < 16; envIdx++) {
         *(gSvEnvxHist + envIdx) &= ~(1 << *((&gSvCurVoiceOffset[0]) - 1));
     } }
     if ((s16)(gSvCurToneVagIdx & 1) > 0) {
         *(u16 *)(gSregBuffer3 + gSvCurVoiceOffset[0] * 2) = *(u16 *)((char *)gSvProgAtr + ((((s16)gSvCurToneVagIdx - 1) / 2) * 0x10) + 0xC);
-        gSvSregDirty[gSvCurVoice] |= 8;
+        gSvSregDirty[gCurrentSvmVoice] |= 8;
     } else {
         *(u16 *)(gSregBuffer3 + gSvCurVoiceOffset[0] * 2) = *(u16 *)((char *)gSvProgAtr + ((((s16)gSvCurToneVagIdx - 1) / 2) * 0x10) + 0xE);
-        gSvSregDirty[gSvCurVoice] |= 8;
+        gSvSregDirty[gCurrentSvmVoice] |= 8;
     }
     pVagAtr = gSvVagAtr;
     *(u16 *)(gSregBuffer4 + *(&gSvCurVoiceOffset[0]) * 2) = *(u16 *)((char *)pVagAtr + (((gSvToneBank * 0x10) + gSvCurTone) * 32) + 0x10);
-    *(u16 *)(gSregBuffer5 + *(&gSvCurVoiceOffset[0]) * 2) = *(u16 *)((char *)pVagAtr + (((gSvToneBank * 0x10) + gSvCurTone) * 32) + 0x12) + gSvDamper;
+    *(u16 *)(gSregBuffer5 + *(&gSvCurVoiceOffset[0]) * 2) = *(u16 *)((char *)pVagAtr + (((gSvToneBank * 0x10) + gSvCurTone) * 32) + 0x12) + svDamper;
     pVagAtr = gSvVagAtr;
-    gSvSregDirty[gSvCurVoice] |= 0x30;
+    gSvSregDirty[gCurrentSvmVoice] |= 0x30;
 }

@@ -177,14 +177,14 @@ extern GLOBAL gGame;
 #define OMA_CK_HIT_ONLY 2
 #define EM_BE_ENABLED 1
 VOID Cc_work(VOID);
-VOID func_80038B84(ENEMY_WORK* pEm);
+VOID Om_Jump_ck(ENEMY_WORK* pEm);
 VOID updateObjectModelFall(OBJ_MODEL_WORK* pOm);
 VOID Oma_set_at(OBJ_MODEL_WORK* pOm);
 ULONG Oma_ck_hit(ENEMY_WORK* pEm, OBJ_MODEL_WORK* pOm, ULONG Flg);
 ULONG checkPlayerObjectOverlap(ENEMY_WORK* pEm, OBJ_MODEL_WORK* pOm);
-VOID Oma_Spl_up(ENEMY_WORK* pEm, OBJ_MODEL_WORK* pOm);
+VOID objEnemySlideCorrection(ENEMY_WORK* pEm, OBJ_MODEL_WORK* pOm);
 ULONG Sca_ck_hit_om(OBJ_MODEL_WORK* pOm, ULONG Att, ULONG Exclude);
-VOID Om_fall_dir_ck(OBJ_MODEL_WORK* pOm);
+VOID checkObjectFallDir(OBJ_MODEL_WORK* pOm);
 ULONG Oma_on_om(OBJ_MODEL_WORK* pOm, OBJ_MODEL_WORK* pOm2);
 #define OM_FALL_DROP 2
 #define OM_FALL_BOUNCE 3
@@ -201,8 +201,8 @@ extern SHORT D_800C3B24;
 extern SHORT D_800C3B28;
 extern SVECTOR D_800C3B2C;
 extern UCHAR D_800C3B34;
-extern SHORT D_800DCB98;
-extern SHORT D_800DCBA2;
+extern SHORT Om_fall_dir_x;
+extern SHORT Om_fall_dir_z;
 #define Pos_spd D_800C3B10
 #define Pos_spd_add D_800C3B14
 #define Dir_spd D_800C3B18
@@ -243,8 +243,8 @@ VOID updateObjectModelFall(OBJ_MODEL_WORK* pOm)
         // fall through
 
     case OM_FALL_DROP:
-        pOm->Pos_x += Pos_spd * D_800DCB98;
-        pOm->Pos_z += Pos_spd * D_800DCBA2;
+        pOm->Pos_x += Pos_spd * Om_fall_dir_x;
+        pOm->Pos_z += Pos_spd * Om_fall_dir_z;
 
         if (Dir_sum < ANGLE_90)
         {
@@ -254,8 +254,8 @@ VOID updateObjectModelFall(OBJ_MODEL_WORK* pOm)
                 Dir_spd += ANGLE_90 - Dir_sum;
             }
 
-            Add_dir.vx = Dir_spd * -D_800DCBA2;
-            Add_dir.vz = D_800DCB98 * Dir_spd;
+            Add_dir.vx = Dir_spd * -Om_fall_dir_z;
+            Add_dir.vz = Om_fall_dir_x * Dir_spd;
         }
         else
         {
@@ -335,21 +335,21 @@ VOID updateObjectModelFall(OBJ_MODEL_WORK* pOm)
 
     case OM_FALL_BOUNCE:     // bounce up
         pOm->Pos_y -= 30;
-        pOm->Pos_x += D_800DCB98 * 20;
-        pOm->Pos_z += D_800DCBA2 * 20;
+        pOm->Pos_x += Om_fall_dir_x * 20;
+        pOm->Pos_z += Om_fall_dir_z * 20;
 
-        Add_dir.vx = -(D_800DCBA2 * 30);
-        Add_dir.vz = D_800DCB98 * 30;
+        Add_dir.vx = -(Om_fall_dir_z * 30);
+        Add_dir.vz = Om_fall_dir_x * 30;
 
         pOm->Routine_0++;
         break;
 
     case OM_FALL_SETTLE:     // settle
         pOm->Pos_y += 30;
-        pOm->Pos_x += D_800DCB98 * 20;
-        pOm->Pos_z += D_800DCBA2 * 20;
-        Add_dir.vx = D_800DCBA2 * 30;
-        Add_dir.vz = -(D_800DCB98 * 30);
+        pOm->Pos_x += Om_fall_dir_x * 20;
+        pOm->Pos_z += Om_fall_dir_z * 20;
+        Add_dir.vx = Om_fall_dir_z * 30;
+        Add_dir.vz = -(Om_fall_dir_x * 30);
 
         pOm->Routine_0 = OM_FALL_IDLE;
     }

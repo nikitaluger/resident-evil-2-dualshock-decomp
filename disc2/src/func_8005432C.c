@@ -9,7 +9,7 @@ typedef struct {
     unsigned short Bit_OnOff;
 } CK;
 
-extern unsigned int *D_800A7884[];
+extern unsigned int *gSceFlagWork[];
 
 int func_8005432C(SCE_TASK *pSce) {
     unsigned char *pData;
@@ -22,7 +22,7 @@ int func_8005432C(SCE_TASK *pSce) {
     D0 = pData[1];
     D1 = ((CK *) pData)->Bit_OnOff;
     pSce->Data = pData + 4;
-    pFlg = D_800A7884[D0] + ((D1 >> 5) & 7);
+    pFlg = gSceFlagWork[D0] + ((D1 >> 5) & 7);
     if (*pFlg & (0x80000000U >> (D1 & 0x1F))) {
         D2 = 1;
     } else {

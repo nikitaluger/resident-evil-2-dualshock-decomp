@@ -4,37 +4,48 @@ extern u8 *pEnemy;
 extern s8 gSelectMenuState;
 extern u8 gSelectMenuFlags;
 
+/**
+ * Applies the currently highlighted select-menu entry: for each of the four
+ * rotating entry works (0x248 bytes apart, reached through pEnemy) it copies
+ * the entry's parameter word and target angle out of the per-selection tables
+ * into the work, resets the work's animation step, and finally marks the menu
+ * flags as updated.
+ *
+ * The two table bases are select-overlay data; the address map currently names
+ * them through symbols of the memory-card overlay that is mapped at the same
+ * addresses.
+ */
 void applySelectMenuSelection(void) {
-    u32 i;
-    s8 *st;
-    u8 *t1;
-    u8 *base;
-    u8 *t2;
+    u32 entryNo;
+    s8 *menuState;
+    u8 *paramTable;
+    u8 *entryBase;
+    u8 *angleTable;
 
-    i = 0;
-    st = &gSelectMenuState;
-    t1 = readMemoryCardDirectory + 0xDC;
-    base = pEnemy;
-    t2 = checkMemoryCardFormat - 0xE8;
-    base += 0x146;
-    for (; i < 4; i++) {
-        u8 *r = base + i * 0x248;
-        u16 tmp16;
-        u32 p;
-        u32 q;
-        p = *st * 16;
-        p += (u32)t1;
-        *(u32 *)(r + 0xAE) = *(u32 *)(p + i * 4);
-        q = *st * 8;
-        q += (u32)t2;
-        tmp16 = *(u16 *)(q + i * 2);
-        *(u16 *)r = 0;
-        *(u16 *)(r + 0x18) = tmp16;
+    entryNo = 0;
+    menuState = &gSelectMenuState;
+    paramTable = readMemoryCardDirectory + 0xDC;
+    entryBase = pEnemy;
+    angleTable = checkMemoryCardFormat - 0xE8;
+    entryBase += 0x146;
+    for (; entryNo < 4; entryNo++) {
+        u8 *entry = entryBase + entryNo * 0x248;
+        u16 targetAngle;
+        u32 paramOfs;
+        u32 angleOfs;
+        paramOfs = *menuState * 16;
+        paramOfs += (u32)paramTable;
+        *(u32 *)(entry + 0xAE) = *(u32 *)(paramOfs + entryNo * 4);
+        angleOfs = *menuState * 8;
+        angleOfs += (u32)angleTable;
+        targetAngle = *(u16 *)(angleOfs + entryNo * 2);
+        *(u16 *)entry = 0;
+        *(u16 *)(entry + 0x18) = targetAngle;
     }
     {
-        u8 *q = &gSelectMenuFlags;
-        u8 v = *q;
+        u8 *flags = &gSelectMenuFlags;
+        u8 flagsValue = *flags;
         ((u8 *)checkMemoryCardFormat)[0x42] = 0;
-        *q = v | 1;
+        *flags = flagsValue | 1;
     }
 }

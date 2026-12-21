@@ -7,10 +7,10 @@ typedef struct {
     s32 flags;
 } Work;
 
-extern Work D_800CE2B8;
+extern Work padTrigger;
 extern Fn3 D_800A40B8[];
 
 void func_8003FF00(void *arg0) {
-    D_800CE2B8.flags |= 0x40;
+    padTrigger.flags |= 0x40;
     D_800A40B8[((u8 *)arg0)[5]](arg0, *(s32 *)((u8 *)arg0 + 0x108), *(s32 *)((u8 *)arg0 + 0x17C));
 }

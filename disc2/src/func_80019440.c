@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80019628();
-extern char D_8009AD78[];
+s32 buildVertexArrays();
+extern char g_jointHead[];
 
 void func_80019440(void *arg0, s32 arg1) {
-    func_80019628(arg0, M2C_FIELD(arg0, s32 *, 0x198), D_8009AD78, arg1);
+    buildVertexArrays(arg0, M2C_FIELD(arg0, s32 *, 0x198), g_jointHead, arg1);
 }

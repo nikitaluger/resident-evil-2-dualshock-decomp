@@ -1,19 +1,23 @@
 extern u8 gDsResultRing[];
-extern u8 D_800C3E88[];
+extern u8 gDsResultRingStatus[];
 extern s32 gDsResultRingHead[];
 void cdResultCopy(u8 *arg0, s32 arg1);
 
-void dsCQPush(s32 arg0, s32 arg1, s32 arg2) {
-    s32 *idx_ptr;
-    u8 *base;
+/**
+ * Push one CD result into the 8-entry result ring: store the command code, status byte and 8-byte
+ * payload, then advance the head index and wrap it to 0 after entry 7.
+ */
+void dsCQPush(s32 code, s32 status, s32 result) {
+    s32 *pHead;
+    u8 *pResult;
 
-    idx_ptr = gDsResultRingHead;
-    *(s32 *)(gDsResultRing + *idx_ptr * 0x10) = arg0;
-    *(s8 *)(D_800C3E88 + *idx_ptr * 0x10) = arg1;
-    base = (u8 *)idx_ptr - 0x7B;
-    cdResultCopy(base + *idx_ptr * 0x10, arg2);
-    *idx_ptr += 1;
-    if (*idx_ptr >= 8) {
-        *idx_ptr = 0;
+    pHead = gDsResultRingHead;
+    *(s32 *)(gDsResultRing + *pHead * 0x10) = code;
+    *(s8 *)(gDsResultRingStatus + *pHead * 0x10) = status;
+    pResult = (u8 *)pHead - 0x7B;
+    cdResultCopy(pResult + *pHead * 0x10, result);
+    *pHead += 1;
+    if (*pHead >= 8) {
+        *pHead = 0;
     }
 }

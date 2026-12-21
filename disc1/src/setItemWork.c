@@ -17,11 +17,16 @@ extern f32 m2c_fbits;
 
 extern u8 gGame[];
 
+/**
+ * Fills one entry of the item work area: for item slot `no` it stores the item id, count and size
+ * bytes at gGame + no*4 + 0x8854..0x8856. Called when inventory items are added, shifted, used or
+ * granted by a sequence.
+ */
 void setItemWork(u32 no, u32 id, u32 num, u32 size) {
-    u8 *pG;
+    u8 *pGame;
 
-    pG = gGame;
-    *(u8 *)(pG + no * 4 + 0x8854) = (u8)id;
-    *(u8 *)(pG + no * 4 + 0x8855) = (u8)num;
-    *(u8 *)(pG + no * 4 + 0x8856) = (u8)size;
+    pGame = gGame;
+    *(u8 *)(pGame + no * 4 + 0x8854) = (u8)id;
+    *(u8 *)(pGame + no * 4 + 0x8855) = (u8)num;
+    *(u8 *)(pGame + no * 4 + 0x8856) = (u8)size;
 }

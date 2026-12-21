@@ -1,28 +1,28 @@
 void allocTexDisplayBuffers();
-void func_80059438();
-void func_800769C4();
+void initSoundSystem();
+void clearVramRect();
 void setPrimSemiTrans();
-void func_8008FB34();
-void func_80094870();
+void initSprtFlatPrim();
+void mdecInit();
 s32 CdRead();
 s32 bgSetMode();
-s32 func_80031F00();
-s32 func_80031F6C();
+s32 loadCdModuleCurrentSlot();
+s32 setCdAsyncSlotEntry();
 s32 TaskSleep();
 s32 setSoundOutputMode();
 s32 Mapping_tim();
-s32 func_8008D26C();
-s32 func_80090304();
-s32 func_8009609C();
+s32 enableCdInterrupt();
+s32 SetDispMask();
+s32 padSetCurrentMainMode();
 extern char D_80010A08[];
 extern char D_8009DBAC[];
 extern char D_8009DBEC[];
-extern s32 D_800CE318;
-extern s8 D_800CE5E1;
+extern s32 gRndSeed;
+extern s8 gSoundOutputMode;
 extern s32 gSystemFlg;
 extern s8 D_800CFB85;
 extern s16 gTimVramXCursor;
-extern char D_800DFAE0[];
+extern char gBgWork[];
 extern u8 gBgLoadState[];
 extern s32 loadBackgroundWithFade;
 
@@ -50,14 +50,14 @@ char * __repair_loop_constant;
     char *primTable;
     s32 tableOffset;
 
-    func_80059438();
-    __repair_loop_constant = D_800DFAE0;
+    initSoundSystem();
+    __repair_loop_constant = gBgWork;
 outerIdx = 0;
-    func_8008D26C();
-    func_800769C4(0, 0, 0x400, 0x200);
-    func_80090304(1);
+    enableCdInterrupt();
+    clearVramRect(0, 0, 0x400, 0x200);
+    SetDispMask(1);
     bgSetMode(2, 0);
-    primBase = D_800DFAE0;
+    primBase = gBgWork;
     envBaseOffset = 0x13C;
     rectBase = 0;
     do {
@@ -73,7 +73,7 @@ loop_2:
         *(s16 *)((s8 *)rectPtr + 0x154) = 0x140;
         *(s16 *)((s8 *)rectPtr + 0x152) = 0;
         *(s16 *)((s8 *)rectPtr + 0x156) = 0xF0;
-        func_8008FB34(envPtr);
+        initSprtFlatPrim(envPtr);
         setPrimSemiTrans(envPtr, 1);
         *(s8 *)((s8 *)primPtr + 0x14C) = 0;
         *(s8 *)((s8 *)primPtr + 0x14D) = 0;
@@ -93,7 +93,7 @@ loop_2:
     } while (outerIdx < 4);
     TaskSleep(1);
     gBgLoadState[0] = 0;
-    func_80031F6C(1, &loadBackgroundWithFade);
+    setCdAsyncSlotEntry(1, &loadBackgroundWithFade);
     if (gBgLoadState[0] == 0) {
         do {
             TaskSleep(1);
@@ -101,7 +101,7 @@ loop_2:
     }
     outerIdx = 0;
     allocTexDisplayBuffers();
-    func_80094870(0);
+    mdecInit(0);
     primTable = D_8009DBAC;
     do {
         innerIdx = 0;
@@ -110,7 +110,7 @@ loop_2:
 loop_8:
         envPtr2 = (void *)tableOffset;
         envPtr2 += (s32)primPtr2;
-        func_8008FB34(envPtr2);
+        initSprtFlatPrim(envPtr2);
         setPrimSemiTrans(envPtr2, 1);
         innerIdx += 1;
         primPtr2 += 0x10;
@@ -120,7 +120,7 @@ loop_8:
         envPtr2 = (void *)(outerIdx << 4);
         done = (s32)D_8009DBEC;
         envPtr2 += done;
-        func_8008FB34(envPtr2);
+        initSprtFlatPrim(envPtr2);
         setPrimSemiTrans(envPtr2, 1);
         outerIdx += 1;
     } while (outerIdx < 2);
@@ -128,10 +128,10 @@ loop_8:
     gTimVramXCursor = 0x1C;
     Mapping_tim(0x8011A000);
     D_800CFB85 = 0;
-    D_800CE5E1 = 0;
+    gSoundOutputMode = 0;
     setSoundOutputMode(0);
-    func_8009609C(0, 1, 2);
-    D_800CE318 = 0xD2706CA4;
+    padSetCurrentMainMode(0, 1, 2);
+    gRndSeed = 0xD2706CA4;
     gSystemFlg |= 2;
-    func_80031F00(0);
+    loadCdModuleCurrentSlot(0);
 }

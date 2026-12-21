@@ -45,7 +45,7 @@ typedef struct SAVE_DATA
 typedef struct GLOBAL
 {
     UCHAR pad0[0x213C];
-    ROOM_WORK* pRoom;
+    ROOM_WORK* gCurrentRoom;
     UCHAR pad1[0x3C2C - (0x213C + 4)];
     ENEMY_WORK* pEnemy[34];
     UCHAR pad2[0x8600 - (0x3C2C + 34*4)];
@@ -94,7 +94,7 @@ VOID doorExRcut(VOID)
     RCUT* pCut;             // &Dworkext.rcut
 
     pEx = &Dworkext;
-    pRcut = (RCUT*)(G.SaveData.gCutNo * sizeof(RCUT) + (ULONG)G.pRoom->pRcut);
+    pRcut = (RCUT*)(G.SaveData.gCutNo * sizeof(RCUT) + (ULONG)G.gCurrentRoom->pRcut);
     pParts = G.pEnemy[0]->pSin_parts_ptr;
     pWork = &pParts->Workm;
 

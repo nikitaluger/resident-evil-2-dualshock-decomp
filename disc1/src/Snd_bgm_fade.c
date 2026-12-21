@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK SsSeqFadeOutWrapper(s8, M2C_UNK, u8);             /* extern */
+M2C_UNK fadeOutSeqChannelVol(s8, M2C_UNK, u8);             /* extern */
 extern s32 gSystemFlg;
 extern u8 gBgmChannel;
 extern s8 gBgmSeqId;
@@ -24,23 +24,27 @@ extern u8 Seq1_flg;
 extern s8 Seq1_no;
 extern u8 Seq2_flg;
 extern s8 Seq2_no;
-extern s8 D_800DBB70;
-extern s8 D_800DF340;
-extern u8 D_800DFADF;
+extern s8 gBgmFadeActive;
+extern s8 gBgmFadeMode;
+extern u8 gBgmFadeFrames;
 
-void Snd_bgm_fade(u8 arg0, s8 arg1) {
+/**
+ * Starts a BGM fade-out for the active main and sub sequences unless sound is disabled, recording the
+ * fade mode and frame duration.
+ */
+void Snd_bgm_fade(u8 fadeFrames, s8 fadeMode) {
     if (!(gSystemFlg & 0x2000)) {
-        D_800DBB70 = 1;
-        D_800DF340 = arg1;
-        D_800DFADF = arg0;
+        gBgmFadeActive = 1;
+        gBgmFadeMode = fadeMode;
+        gBgmFadeFrames = fadeFrames;
         if (gBgmChannel == 1) {
-            SsSeqFadeOutWrapper(gBgmSeqId, 0x7F, arg0 & 0xFF);
+            fadeOutSeqChannelVol(gBgmSeqId, 0x7F, fadeFrames & 0xFF);
         }
         if (Seq1_flg == 1) {
-            SsSeqFadeOutWrapper(Seq1_no, 0x7F, D_800DFADF);
+            fadeOutSeqChannelVol(Seq1_no, 0x7F, gBgmFadeFrames);
         }
         if (Seq2_flg == 1) {
-            SsSeqFadeOutWrapper(Seq2_no, 0x7F, D_800DFADF);
+            fadeOutSeqChannelVol(Seq2_no, 0x7F, gBgmFadeFrames);
         }
     }
 }

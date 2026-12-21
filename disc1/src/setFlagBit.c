@@ -1,7 +1,11 @@
 /* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
-void setFlagBit(s32 arg0, u32 arg1) {
-    s32 *temp_a2;
+/**
+ * Sets one bit in a bitfield array, using bitIndex>>5 to select the 32-bit word and
+ * 0x80000000>>(bitIndex&0x1F) as the bit mask.
+ */
+void setFlagBit(s32 bitfield, u32 bitIndex) {
+    s32 *wordPtr;
 
-    temp_a2 = ((arg1 >> 5) * 4) + arg0;
-    *temp_a2 |= 0x80000000U >> (arg1 & 0x1F);
+    wordPtr = ((bitIndex >> 5) * 4) + bitfield;
+    *wordPtr |= 0x80000000U >> (bitIndex & 0x1F);
 }

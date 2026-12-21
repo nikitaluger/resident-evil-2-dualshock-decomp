@@ -8,9 +8,9 @@ extern S10 D_80011024;
 extern u16 gKeyPressed;
 extern s32 gKeyTrigger;
 extern s32 gSystemFlg;
-extern s32 gStatusFlags[];
+extern s32 gGameStatusFlags[];
 extern s32 gEventFlags;
-s32 func_8006A23C();
+s32 hasMixItemInInventory();
 
 s32 checkEquippedItemUsable(s32);
 void stageSoundEffect(s32, void *);
@@ -64,7 +64,7 @@ u16 *__repair_phase_var_a1;
             return;
         }
     } else {
-        gStatusFlags[0] |= 0x40000;
+        gGameStatusFlags[0] |= 0x40000;
     }
     if (!(gEventFlags & 1)) {
         if ((gSystemFlg & 0x840) != 0x840) {
@@ -79,7 +79,7 @@ u16 *__repair_phase_var_a1;
             return;
         }
         if (gKeyTrigger & 0x40) {
-            if (func_8006A23C() != 0) {
+            if (hasMixItemInInventory() != 0) {
                 if ((u32)((*(u16 *)(((u8 *)work) + 0x10E) & 0xFFF) - 9) >= 3U) {
                     *(s16 *)(((u8 *)work) + 6) = 4;
                 } else {

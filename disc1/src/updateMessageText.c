@@ -23,7 +23,7 @@ typedef struct Work3027C {
 } Work3027C;
 
 extern u8 gMainVloop;
-extern s32 gStatusFlags[];
+extern s32 gGameStatusFlags[];
 extern s32 gStopFlags;
 extern s32 gKeyHeld;
 extern s32 gKeyTrigger;
@@ -61,7 +61,7 @@ void updateMessageText(Work3027C *pMoji) {
         pMess_end = pMoji->Mess_top;
         pMoji->Mcol_init = 0;
         pMoji->Mcol_next = 0;
-        gStatusFlags[0] &= ~0x40;
+        gGameStatusFlags[0] &= ~0x40;
         gStopFlags |= pMoji->Stop_data;
         /* fall through */
     case 1:

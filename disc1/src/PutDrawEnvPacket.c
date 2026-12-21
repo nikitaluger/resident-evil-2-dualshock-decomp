@@ -20,7 +20,7 @@ typedef struct DrawEnvInput {
 
 s32 makeClipStart(s16 arg0, s16 arg1);
 s32 makeClipEnd(s16 arg0, s16 arg1);
-s32 makeOffset(s32 arg0, s32 arg1);
+s32 makeDrawOffset(s32 arg0, s32 arg1);
 s32 makeTexWindow(u8 *arg0);
 extern s16 gGpuScreenW;
 extern s16 gGpuScreenH;
@@ -44,7 +44,7 @@ void PutDrawEnvPacket(void *dr_env, DrawEnvInput *env) {
     dst = (s32 *)dr_env;
     dst[1] = makeClipStart(src->clip.x, src->clip.y);
     dst[2] = makeClipEnd((s16) ((src->clip.w + (u16) src->clip.x) - 1), (s16) (((u16) src->clip.y + src->clip.h) - 1));
-    dst[3] = makeOffset(src->ofs[0], src->ofs[1]);
+    dst[3] = makeDrawOffset(src->ofs[0], src->ofs[1]);
     dst[4] = get_mode(src->dfe, src->dtd, src->tpage);
     dst[5] = makeTexWindow((u8 *)src + 0xC);
     dst[6] = 0xE6000000;

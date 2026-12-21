@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 void setFlagBit(s32, u32); /* matched callee */
-s32 Check_event_flg(s32, u32); /* matched callee */
-M2C_UNK setTableEntry(s32);                         /* extern */
+s32 isEventFlagSet(s32, u32); /* matched callee */
+M2C_UNK setSpecialItemCodeEntry(s32);                         /* extern */
 extern M2C_UNK Common_flg;
 extern M2C_UNK D_800D48BC;
 
@@ -36,23 +36,23 @@ void checkSpecialItemFlags(void) {
     u32 setCount;
 
     setCount = 0;
-    if (Check_event_flg((s32) &Common_flg, 0xFCU) == 0) {
+    if (isEventFlagSet((s32) &Common_flg, 0xFCU) == 0) {
         flagBit = 0xF8;
         do {
-            if (Check_event_flg((s32) &D_800D48BC, flagBit) != 0) {
+            if (isEventFlagSet((s32) &D_800D48BC, flagBit) != 0) {
                 setCount += 1;
             }
             flagBit += 1;
         } while (flagBit < 0x100U);
         if (setCount >= 7U) {
             setFlagBit((s32) &Common_flg, 0xFCU);
-            setTableEntry(0x0105FF34);
+            setSpecialItemCodeEntry(0x0105FF34);
             group1Index = 7;
             do {
                 if (group1Index == 0xF) {
                     group1Index = 0x10;
                 }
-                setTableEntry((group1Index << 0x10) | 0x0100FF34);
+                setSpecialItemCodeEntry((group1Index << 0x10) | 0x0100FF34);
                 group1Index += 1;
             } while (group1Index < 0x18U);
             group2Index = 0;
@@ -63,7 +63,7 @@ void checkSpecialItemFlags(void) {
                 if (group2Index == 0x17) {
                     group2Index = 0x19;
                 }
-                setTableEntry((group2Index << 0x10) | 0x0200FF34);
+                setSpecialItemCodeEntry((group2Index << 0x10) | 0x0200FF34);
                 group2Index += 1;
             } while (group2Index < 0x1CU);
             group3Index = 0;
@@ -71,7 +71,7 @@ void checkSpecialItemFlags(void) {
                 if (group3Index == 5) {
                     group3Index = 7;
                 }
-                setTableEntry((group3Index << 0x10) | 0x0300FF34);
+                setSpecialItemCodeEntry((group3Index << 0x10) | 0x0300FF34);
                 group3Index += 1;
             } while (group3Index < 0xCU);
         }

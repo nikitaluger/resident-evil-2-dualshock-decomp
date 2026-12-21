@@ -21,7 +21,7 @@ extern s32 gSystemFlg;
 extern s32 gEventFlags;
 
 u32 updateMotionSequence(u8 *arg0, u32 arg1, u32 arg2, u32 arg3);
-s32 func_8006A23C(void);
+s32 hasMixItemInInventory(void);
 s32 stageSoundEffect(s32, void *);
 s32 checkEquippedItemUsable(s32);
 
@@ -79,7 +79,7 @@ void updatePlayerWeaponAimReady(PlayerWork *pEm, u32 motionParam1, u32 motionPar
             return;
         }
         if (gKeyTrigger & 0x40) {
-            if (func_8006A23C() != 0) {
+            if (hasMixItemInInventory() != 0) {
                 pEm->routine23 = 4;
             } else {
                 stageSoundEffect(0x01010001, pEm->pos);

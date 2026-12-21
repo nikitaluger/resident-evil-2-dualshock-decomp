@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800845A0(s16, M2C_UNK, M2C_UNK);       /* extern */
+M2C_UNK ssGetSeqVol(s16, M2C_UNK, M2C_UNK);       /* extern */
 
 void func_8007F0BC(s32 arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    func_800845A0((s16) (arg0 | (arg1 << 8)), arg2, arg3);
+    ssGetSeqVol((s16) (arg0 | (arg1 << 8)), arg2, arg3);
 }

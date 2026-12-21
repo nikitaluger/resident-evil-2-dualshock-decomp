@@ -28,19 +28,19 @@ extern u8 D_800D5B80[];
 extern u8 D_800D5B81;
 extern u16 gMovieIsrgb24;
 extern u32 *gMovieAttrPtr;
-extern s32 func_8003324C;
-void func_80033370(void);
-void func_80086B8C(u32 *arg0, s32 arg1);
-void func_80088C04(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+extern s32 mdecDecodeSliceCallback;
+void fadeMovieVolume(void);
+void setStreamRing(u32 *arg0, s32 arg1);
+void StSetStream(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 u8 *framesToTimecode(u32 arg0, u8 *arg1);
 void dsCQEnqueue(s32 arg0, u8 *arg1, s32 arg2, s32 arg3);
-void func_8008C74C(u8 *arg0, s32 arg1);
-s32 func_80088D80(s32 *arg0, void **arg1);
+void dsQueueReadAtPos(u8 *arg0, s32 arg1);
+s32 StGetNext(s32 *arg0, void **arg1);
 s32 vsyncService(s32 arg0);
-void func_80094870(s32 arg0);
-void func_80094B14(u32 arg0);
+void mdecInit(s32 arg0);
+void dsSetIntrFlag1(u32 arg0);
 void func_80095004(u32 *arg0, u32 arg1);
-void func_80088C8C(u32 *arg0);
+void freeStreamRing(u32 *arg0);
 
 typedef struct {
     u32 m0;
@@ -115,9 +115,9 @@ u32 startMovieStream(u32 movieId) {
     (((Rec_func_80032CE8_D_800D763C *) gVmFramePtr)->m2) = 0;
     (((Rec_func_80032CE8_D_800D763C *) gVmFramePtr)->m0) = 0;
 
-    func_80033370();
-    func_80086B8C(gMovieAttrPtr + 1, 0x16);
-    func_80088C04(1, 0, 0xFFFFFFF, 0, 0);
+    fadeMovieVolume();
+    setStreamRing(gMovieAttrPtr + 1, 0x16);
+    StSetStream(1, 0, 0xFFFFFFF, 0, 0);
 
     sectorOffset = M2C_FIELD(D_800A2188 + (movieId << 5), u16 *, 0);
     filePos = D_800988A4 + M2C_FIELD(gMovieTbl + (movieId << 5), u32 *, 0) * 8;
@@ -136,17 +136,17 @@ u32 startMovieStream(u32 movieId) {
     dsCQEnqueue(9, (u8 *)0, 0, -1);
     dsCQEnqueue(0xE, cdModeParam, 0, -1);
     dsCQEnqueue(0xD, cdChannel, 0, -1);
-    func_8008C74C(cdLoc, 0x1C8);
+    dsQueueReadAtPos(cdLoc, 0x1C8);
 
-    for (timeout = 0; func_80088D80((s32 *)&bsBuff, (void **)&readHeader) != 0;) {
+    for (timeout = 0; StGetNext((s32 *)&bsBuff, (void **)&readHeader) != 0;) {
         vsyncService(0);
         if (++timeout >= 0xB5) {
             return 1;
         }
     }
 
-    func_80094870(0);
-    func_80094B14((u32)&func_8003324C);
+    mdecInit(0);
+    dsSetIntrFlag1((u32)&mdecDecodeSliceCallback);
     func_80095004(bsBuff, M2C_FIELD(vmWork, u32 *, (((Rec_func_80032CE8_pWork *) vmWork)->m11) * 4));
 
     (((Rec_func_80032CE8_pDisp *) vmDisp)->m6) = (((Rec_func_80032CE8_D_800D763C *) gVmFramePtr)->m4) = ((((Rec_func_80032CE8_pRead_header *) readHeader)->m12) + 8) & 0xFFF0;
@@ -154,6 +154,6 @@ u32 startMovieStream(u32 movieId) {
     (((Rec_func_80032CE8_pDisp *) vmDisp)->m4C) = ((((Rec_func_80032CE8_pRead_header *) readHeader)->m10) != 320) ? 0x30 : 0;
     (((Rec_func_80032CE8_pDisp *) vmDisp)->m58) = ((u32)(((Rec_func_80032CE8_pRead_header *) readHeader)->m10) + 8) >> 4;
     (((Rec_func_80032CE8_D_800D763C *) gVmFramePtr)->m0) = (((Rec_func_80032CE8_D_800D763C *) gVmFramePtr)->m2) = (((Rec_func_80032CE8_pRead_header *) readHeader)->m8);
-    func_80088C8C(bsBuff);
+    freeStreamRing(bsBuff);
     return 0;
 }

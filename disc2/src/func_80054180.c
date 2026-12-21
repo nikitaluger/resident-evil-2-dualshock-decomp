@@ -16,7 +16,7 @@ typedef struct {
     unsigned char *Ret_addr[4];
 } SCE_TASK;
 
-extern unsigned char *D_800D8C74[];
+extern unsigned char *gSceneCurrentTaskPtr[];
 
 int func_80054180(SCE_TASK *pSce) {
     unsigned int D0;
@@ -32,7 +32,7 @@ int func_80054180(SCE_TASK *pSce) {
     pSce->Ifel_ctr[Sub_ctr] = -1;
     pSce->Loop_ctr[Sub_ctr] = -1;
     pSce->pS_SP = pSce->Stack[Sub_ctr];
-    pData = D_800D8C74[0];
+    pData = gSceneCurrentTaskPtr[0];
     pSce->Data = pData + ((unsigned short *) pData)[D0];
     pSce->Sub_ctr = Sub_ctr;
     return 1;

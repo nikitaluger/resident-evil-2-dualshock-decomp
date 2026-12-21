@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80015930(void *, void *);
+s32 isTargetInFrontCone(void *, void *);
 s16 getDirectionAngle(s32, s32, s32, s32);
 M2C_UNK turnTowardPoint(void *, s32, s32, M2C_UNK);
 s32 getTurnDirection(void *, s32, s32, M2C_UNK);
@@ -105,7 +105,7 @@ block_23:
             M2C_FIELD(em, s32 *, 4) = 0x201;
             return;
         }
-        if ((dist < 0x7D0U) && (gPlayerWork[5] == 2) && (func_80015930(em, gPlayerWork) == 0)) {
+        if ((dist < 0x7D0U) && (gPlayerWork[5] == 2) && (isTargetInFrontCone(em, gPlayerWork) == 0)) {
             M2C_FIELD(em, s32 *, 4) = 0x301;
             return;
         }

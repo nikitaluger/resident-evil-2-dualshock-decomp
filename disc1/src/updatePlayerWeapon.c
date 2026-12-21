@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 typedef struct { s16 h[5]; } S11010;
 
 u32 updateMotionSequence(u8 *, u32, u32, u32);
-void init_Weapon_at(void *, void *);
-void Pl_weapon_vib(u8 *);
-s32 Check_event_flg(s32, u32);
+void initWeaponAttr(void *, void *);
+void setPlayerWeaponVibration(u8 *);
+s32 isEventFlagSet(s32, u32);
 M2C_UNK spawnGunFlashEffect(u8 *, void *);
 M2C_UNK Weapon_at_ck(u8 *, s32, void *);
 M2C_UNK checkHandAim(u8 *, s32, s32);
@@ -55,7 +55,7 @@ void updatePlayerWeapon(u8 *pEm, u32 pKan, u32 pSeq, s32 Key) {
     }
     checkHandAim(pEm, M2C_FIELD(M2C_FIELD(pEm, M2C_UNK **, 0x198), s32 *, 0x9C8), M2C_FIELD(pEm, u16 *, 0x10E) & 0xFFF);
     jtg = M2C_FIELD(pEm, u32 *, 0) >> 0x1D;
-    if (Check_event_flg((s32) &Common_flg, 0x7EU) != 0) {
+    if (isEventFlagSet((s32) &Common_flg, 0x7EU) != 0) {
         if (M2C_FIELD(pEm, u8 *, 0x14D) == 3) {
             M2C_FIELD(pEm, u8 *, 0x14D) = 0xAU;
             M2C_FIELD(pEm, s8 *, 0x14E) = 3;
@@ -73,11 +73,11 @@ void updatePlayerWeapon(u8 *pEm, u32 pKan, u32 pSeq, s32 Key) {
     } else {
 block_12:
         do {
-        init_Weapon_at(pEm, (u8 *)Pl_weapon_tbl + ((M2C_FIELD(pEm, u16 *, 0x10E) & 0xFFF) * 0x18) + (gunJtgIndex[jtg & 0xFF] * 8));
+        initWeaponAttr(pEm, (u8 *)Pl_weapon_tbl + ((M2C_FIELD(pEm, u16 *, 0x10E) & 0xFFF) * 0x18) + (gunJtgIndex[jtg & 0xFF] * 8));
         } while (0);
         Tama_decrease_i(M2C_FIELD(pEm, u16 *, 0x10E) & 0xFFF, 0);
         spawnGunFlashEffect(pEm, (u8 *) M2C_FIELD(pEm, M2C_UNK **, 0x198) + 0x764);
-        Pl_weapon_vib(pEm);
+        setPlayerWeaponVibration(pEm);
     }
     jtg32 = jtg & 0xFF;
     wepType = M2C_FIELD(pEm, u16 *, 0x10E) & 0xFFF;

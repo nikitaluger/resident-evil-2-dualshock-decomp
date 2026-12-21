@@ -39,10 +39,10 @@ typedef struct STATUS
     UCHAR Ibox_moxe;
 } STATUS;
 
-extern GLOBAL D_800CC1A0;
-#define G D_800CC1A0
-extern STATUS D_800D5BA8;
-#define St D_800D5BA8
+extern GLOBAL gGpuWork;
+#define G gGpuWork
+extern STATUS g_statusScreenWork;
+#define St g_statusScreenWork
 extern ITEM_DATA D_800A9DD8[];
 #define Item(id) D_800A9DD8[(id)]
 
@@ -60,19 +60,19 @@ extern ITEM_DATA D_800A9DD8[];
 #define MESS_SRC_SUB (1 << 10)
 #define MESS_ATTR_STATUS (MESS_ATTR_SPEEDUP | MOJI_PROPORTIONAL | MESS_ATTR_SEL_SE | MESS_SRC_SUB)
 #define MESS_POS(x, y) ((x) | ((y) << 16))
-#define MessageSet(x, y, attr, no, stop) func_8002FE54(MESS_POS(x, y), (attr), (no), (stop))
+#define MessageSet(x, y, attr, no, stop) startMessage(MESS_POS(x, y), (attr), (no), (stop))
 
-extern LONG func_80069668(ULONG type);
-#define Search_item func_80069668
-extern VOID func_80069714(VOID);
-#define Sort_item func_80069714
-extern VOID func_800698B4(ULONG type);
-#define Shift_item func_800698B4
-extern VOID func_80069BB4(ULONG set_no, ULONG* data_addr);
-#define Pix_trans func_80069BB4
-extern VOID func_80069C40(ULONG set_no, ULONG id, ULONG* data_addr);
-#define Pix_trans_pl func_80069C40
-extern LONG func_8002FE54(ULONG Pos_xy, USHORT Attr, ULONG Mess_no, ULONG Stop_data);
+extern LONG findInventorySlot(ULONG type);
+#define Search_item findInventorySlot
+extern VOID compactInventoryItems(VOID);
+#define Sort_item compactInventoryItems
+extern VOID shiftInventoryItems(ULONG type);
+#define Shift_item shiftInventoryItems
+extern VOID loadStatusItemIcon(ULONG set_no, ULONG* data_addr);
+#define Pix_trans loadStatusItemIcon
+extern VOID setupItemIcon(ULONG set_no, ULONG id, ULONG* data_addr);
+#define Pix_trans_pl setupItemIcon
+extern LONG startMessage(ULONG Pos_xy, USHORT Attr, ULONG Mess_no, ULONG Stop_data);
 VOID func_80070370(VOID)
 {
     register STATUS* pSt;

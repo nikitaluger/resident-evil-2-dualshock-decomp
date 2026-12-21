@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8008603C();                            /* extern */
-M2C_UNK func_8007A2FC();                            /* extern */
+M2C_UNK resetCallback();                            /* extern */
+M2C_UNK initSpuAndSeqState();                            /* extern */
 M2C_UNK func_8007A414();                            /* extern */
 
 void func_8007A3E4(void) {
-    func_8008603C();
+    resetCallback();
     func_8007A414();
-    func_8007A2FC();
+    initSpuAndSeqState();
 }

@@ -17,14 +17,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800197F4();
-s32 func_80019CD0();
+s32 blendJointVertexNormals();
+s32 sortJointPart();
 extern char D_8009AC1C[];
 
 void func_800193F0(void *arg0) {
     s32 temp_s0;
 
     temp_s0 = M2C_FIELD(arg0, s32 *, 0x198) + 0x158;
-    func_800197F4(arg0, temp_s0, D_8009AC1C);
-    func_80019CD0(arg0, temp_s0);
+    blendJointVertexNormals(arg0, temp_s0, D_8009AC1C);
+    sortJointPart(arg0, temp_s0);
 }

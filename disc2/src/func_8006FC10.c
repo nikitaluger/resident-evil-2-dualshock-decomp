@@ -53,20 +53,20 @@ typedef struct {
     s16 field_52;
 } STATUS;
 
-extern GLOBAL D_800CC1A0;
-extern STATUS D_800D5BA8;
-extern s32 D_800CFB2C;
-extern s32 D_800CE2C8;
+extern GLOBAL gGpuWork;
+extern STATUS g_statusScreenWork;
+extern s32 gSysFlag;
+extern s32 keyTrigger;
 extern u8 D_800D5BBE;
-extern u8 D_800D5BA9;
+extern u8 gItemGetSequenceStep;
 extern s8 D_800D5BCD;
-extern u8 D_800E86F4;
+extern u8 gItemUseFlags;
 
-void func_8005BA00(s32 arg0, s32 arg1);
-void func_800693D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_80069C40(u32 arg0, u32 arg1, s32 arg2);
+void soundEffect(s32 arg0, s32 arg1);
+void drawItemName(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void setupItemIcon(u32 arg0, u32 arg1, s32 arg2);
 void func_80070370(void);
-void func_80073308(s32 arg0);
+void drawItemCursor(s32 arg0);
 
 void func_8006FC10(void) {
     STATUS *pSt;
@@ -79,8 +79,8 @@ void func_8006FC10(void) {
     s32 tmp52b;
     s32 tmp52c;
 
-    pSt = &D_800D5BA8;
-    pG = &D_800CC1A0;
+    pSt = &g_statusScreenWork;
+    pG = &gGpuWork;
 
     switch (pSt->Sub_rtn1) {
     case 0: {
@@ -88,7 +88,7 @@ void func_8006FC10(void) {
 
         cur = pSt->Icursol_main;
         c_old = (u8)cur;
-        if (D_800CFB2C < 0) {
+        if (gSysFlag < 0) {
             if ((pG->Padd1 & 0x2000) != 0) {
                 if ((u8)cur < pG->Max_item_num - 1) {
                     if (pG->Item_work[(u8)cur].Size == 1) {
@@ -130,61 +130,61 @@ void func_8006FC10(void) {
                 }
             }
             if (c_old != pSt->Icursol_main) {
-                func_8005BA00(0x04040000, 0);
+                soundEffect(0x04040000, 0);
             }
         }
         if ((pG->Key_trg & 0x1000) != 0) {
-            func_8005BA00(0x04060000, 0);
+            soundEffect(0x04060000, 0);
             pSt->Sub_rtn1 = 1;
             goto fin;
         }
         if ((pG->Key_trg & 0x2000) != 0) {
-            func_8005BA00(0x04050000, 0);
+            soundEffect(0x04050000, 0);
             pSt->Sub_rtn0 = 0;
             goto fin;
         }
-        if (((D_800CE2C8 & 0x4000) != 0) && (D_800D5BBE == 1)) {
-            func_8005BA00(0x04050000, 0);
-            D_800D5BA9 = 1;
+        if (((keyTrigger & 0x4000) != 0) && (D_800D5BBE == 1)) {
+            soundEffect(0x04050000, 0);
+            gItemGetSequenceStep = 1;
         }
         break;
     }
     case 1: {
-        if (D_800CFB2C < 0) {
+        if (gSysFlag < 0) {
             if ((pG->Padd1 & 0x1000) != 0) {
-                func_8005BA00(0x02140000, 0);
+                soundEffect(0x02140000, 0);
                 pSt->Sub_rtn1 = 2;
                 temp = pG->Arr8880[(pSt->field_24 - 1) & 0x3F].field0;
-                func_80069C40(7, temp, temp * 0x4B0 + 0x8019C000);
+                setupItemIcon(7, temp, temp * 0x4B0 + 0x8019C000);
                 goto fin;
             }
             if ((pG->Padd1 & 0x4000) != 0) {
-                func_8005BA00(0x02140000, 0);
+                soundEffect(0x02140000, 0);
                 pSt->Sub_rtn1 = 3;
                 temp = pG->Arr8880[(pSt->field_24 + 5) & 0x3F].field0;
-                func_80069C40(7, temp, temp * 0x4B0 + 0x8019C000);
+                setupItemIcon(7, temp, temp * 0x4B0 + 0x8019C000);
                 goto fin;
             }
             if ((pG->Padd1 & 0x4) != 0) {
                 s32 tmp24_a1;
-                func_8005BA00(0x04060000, 0);
+                soundEffect(0x04060000, 0);
                 tmp24_a1 = pSt->field_24 - 5;
                 pSt->field_24 = tmp24_a1 & 0x3F; goto draw5;
             }
             if ((pG->Padd1 & 0x8) != 0) {
                 s32 tmp24_a2;
-                func_8005BA00(0x04060000, 0);
+                soundEffect(0x04060000, 0);
                 tmp24_a2 = pSt->field_24 + 5;
                 pSt->field_24 = tmp24_a2 & 0x3F; goto draw5;
             }
         }
         if ((pG->Key_trg & 0x2000) != 0) {
-            func_8005BA00(0x04050000, 0);
+            soundEffect(0x04050000, 0);
             pSt->Sub_rtn1 = 0;
             goto fin;
         }
         if ((pG->Key_trg & 0x1000) != 0) {
-            func_8005BA00(0x04060000, 0);
+            soundEffect(0x04060000, 0);
             pSt->Sub_rtn1 = 4;
             goto fin;
         }
@@ -201,7 +201,7 @@ void func_8006FC10(void) {
             if ((pG->Padd1 & 0x1000) == 0) {
                 pSt->Sub_rtn1 = 1;
             } else {
-                func_8005BA00(0x02140000, 0);
+                soundEffect(0x02140000, 0);
             }
             pSt->field_25 = 0;
             pSt->Sub_rtn2 = 0;
@@ -209,20 +209,20 @@ void func_8006FC10(void) {
         pSt->field_24 = tmp24_a3 & 0x3F;
 draw5:
             temp = pG->Arr8880[(pSt->field_24 - 1) & 0x3F].field0;
-            func_80069C40(7, temp, temp * 0x4B0 + 0x8019C000);
+            setupItemIcon(7, temp, temp * 0x4B0 + 0x8019C000);
             for (i = 0; i < 5; i++) {
                 temp = pG->Arr8880[(pSt->field_24 + i) & 0x3F].field0;
-                func_80069C40(i * 3 + 10, temp, temp * 0x4B0 + 0x8019C000);
+                setupItemIcon(i * 3 + 10, temp, temp * 0x4B0 + 0x8019C000);
             }
         } else {
             pSt->field_25 += 3;
         }
         if ((pG->Arr8880[(pSt->field_24 - 1) & 0x3F].field0) != 0) {
             tmp52 = D_800D5BCD + 9;
-            func_800693D0(pSt->field_50 + 7, pSt->field_52 + tmp52, 6, pG->Arr8880[(pSt->field_24 - 1) & 0x3F].field0);
+            drawItemName(pSt->field_50 + 7, pSt->field_52 + tmp52, 6, pG->Arr8880[(pSt->field_24 - 1) & 0x3F].field0);
         } else {
             tmp52b = D_800D5BCD + 9;
-            func_800693D0(pSt->field_50 + 7, pSt->field_52 + tmp52b, 6, 100);
+            drawItemName(pSt->field_50 + 7, pSt->field_52 + tmp52b, 6, 100);
         }
         break;
     }
@@ -236,16 +236,16 @@ draw5:
             if ((pG->Padd1 & 0x4000) == 0) {
                 pSt->Sub_rtn1 = 1;
             } else {
-                func_8005BA00(0x02140000, 0);
+                soundEffect(0x02140000, 0);
             }
             pSt->field_25 = 0;
             pSt->Sub_rtn2 = 0;
             pSt->field_24 = (pSt->field_24 + 1) & 0x3F;
             temp = pG->Arr8880[(pSt->field_24 + 5) & 0x3F].field0;
-            func_80069C40(7, temp, temp * 0x4B0 + 0x8019C000);
+            setupItemIcon(7, temp, temp * 0x4B0 + 0x8019C000);
             for (i = 0; i < 5; i++) {
                 temp = pG->Arr8880[(pSt->field_24 + i) & 0x3F].field0;
-                func_80069C40(i * 3 + 10, temp, temp * 0x4B0 + 0x8019C000);
+                setupItemIcon(i * 3 + 10, temp, temp * 0x4B0 + 0x8019C000);
             }
         } else {
             pSt->field_25 -= 3;
@@ -255,7 +255,7 @@ draw5:
             tmp3 = 100;
         }
         tmp52c = D_800D5BCD + 0x81;
-        func_800693D0(pSt->field_50 + 7, pSt->field_52 + tmp52c, 6, tmp3);
+        drawItemName(pSt->field_50 + 7, pSt->field_52 + tmp52c, 6, tmp3);
         break;
     }
     case 4: {
@@ -266,7 +266,7 @@ draw5:
     }
     case 5: {
         pSt->Exit_flg = 0;
-        if ((D_800E86F4 & 0x80) == 0) {
+        if ((gItemUseFlags & 0x80) == 0) {
             pSt->Sub_rtn1 = 1;
         }
         goto end;
@@ -275,7 +275,7 @@ draw5:
         break;
     }
 fin:
-    func_800693D0(0x10, 0xAF, 6, pG->Item_work[pSt->Icursol_main].Id);
+    drawItemName(0x10, 0xAF, 6, pG->Item_work[pSt->Icursol_main].Id);
 end:
-    func_80073308(pG->Item_work[pSt->Icursol_main].Size);
+    drawItemCursor(pG->Item_work[pSt->Icursol_main].Size);
 }

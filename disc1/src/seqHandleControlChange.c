@@ -1,4 +1,4 @@
-extern s32 *gSeqChannels[];
+extern s32 *gSeqChannelTable[];
 s32 readSeqDeltaTime(s32 arg0, s16 arg1);
 extern void (*D_800CBC50)(s16, s16, u8);
 extern void (*D_800CBC54)(s16, s16, u8);
@@ -28,7 +28,7 @@ void seqHandleControlChange(s16 arg0, s16 arg1, s32 arg2) {
 
     a0s = arg0;
     a1s = arg1;
-    pVoice = (u8 *)gSeqChannels[a0s] + a1s * 0xB0;
+    pVoice = (u8 *)gSeqChannelTable[a0s] + a1s * 0xB0;
     pSeq = *(u8 **)pVoice;
     ctrlNo = arg2 & 0xFF;
     *(u8 **)pVoice = pSeq + 1;

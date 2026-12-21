@@ -1,16 +1,16 @@
 void setFlagBit(s32, u32);
-s32 Check_event_flg(s32, u32);
+s32 isEventFlagSet(s32, u32);
 s32 mojiSetMessage(s32, s32, s32, s32);
 s32 stageSoundEffect(s32, s32);
 s32 findItemSlotById(u8);
 s32 itemUseFrontFunc(void);
 
 extern s32 gGame;
-extern void *D_800CE550;
-extern s32 gStatusFlags;
+extern void *pSce_aot_on;
+extern s32 gGameStatusFlags;
 extern s32 gStopFlags;
 extern s32 D_800CFDDC;
-extern void *pEnemy1;
+extern void *gEnemy1Ptr;
 extern s8 gDoorDemoFlg;
 extern u8 gMessItemId;
 
@@ -33,14 +33,14 @@ s32 sceAotItemGet(void *pItem) {
     if (D_800CFDDC != 0) {
         return 0;
     }
-    if (((gStatusFlags & 0x90000000) == 0x90000000) && ((*(s32 *)pEnemy1 & 1) != 0) && ((*(u16 *)((u8 *)pEnemy1 + 0x21C) & 0x2000) != 0)) {
+    if (((gGameStatusFlags & 0x90000000) == 0x90000000) && ((*(s32 *)gEnemy1Ptr & 1) != 0) && ((*(u16 *)((u8 *)gEnemy1Ptr + 0x21C) & 0x2000) != 0)) {
         messNo = 8;
         mojiSetMessage(0, 0x100, messNo, 0xFF000000);
         return 0;
     }
     itemFlg = pDat[0xF];
     if (itemFlg & 0x80) {
-        if (Check_event_flg((s32)(pG + 0x884C), itemFlg & 0x3F) == 0) {
+        if (isEventFlagSet((s32)(pG + 0x884C), itemFlg & 0x3F) == 0) {
             itemId = pDat[0x10];
             if (itemId == 0xFE) {
                 mojiSetMessage(0, 0x100, 0xA, 0xFF000000);
@@ -71,7 +71,7 @@ do_7730c:
         }
     }
     gDoorDemoFlg = 1;
-    D_800CE550 = pItem;
+    pSce_aot_on = pItem;
     gStopFlags |= 0xFF000000;
     return 0;
 }

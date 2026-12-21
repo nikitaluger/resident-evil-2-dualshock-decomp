@@ -1,6 +1,6 @@
 s32 espCall(s32, s16, s32, s16 *);
-extern s32 gStatusFlags[];
-extern u16 Player_Cdir_y;
+extern s32 gGameStatusFlags[];
+extern u16 gPlayerFacingY;
 
 /**
  * Spawns the ESP effect burst attached to a work object, picking the effect set from its state byte at
@@ -43,7 +43,7 @@ void spawnEffectsByState(void *pWork) {
         pos[2] = -0x50;
         pPos2 += 0x7AC;
         espCall(0x03080D00, 0, pPos2, pos);
-        espCall(0x02020900, (s16)(Player_Cdir_y + 0x514), pPos2, pos);
+        espCall(0x02020900, (s16)(gPlayerFacingY + 0x514), pPos2, pos);
     }
     if (((u8 *)pWork)[0x14D] == 6) {
         pPos3 = *(s32 *)((u8 *)pWork + 0x198);
@@ -52,5 +52,5 @@ void spawnEffectsByState(void *pWork) {
         pos[2] = -0x50;
         espCall(0x03080D00, 0, pPos3 + 0x7AC, pos);
     }
-    gStatusFlags[0] &= ~0x80;
+    gGameStatusFlags[0] &= ~0x80;
 }

@@ -20,6 +20,10 @@ s32 vsyncService(M2C_UNK);                         /* extern */
 extern s32 gGpuTimeoutDeadline;
 extern s32 gGpuTimeoutCount;
 
+/**
+ * Arms the GPU/transfer watchdog: records a deadline 240 vsync ticks (0xF0) from now and clears the
+ * elapsed-tick counter. Called before blocking GPU and CD operations so a hang can be detected.
+ */
 void gpuResetTimeout(void) {
     gGpuTimeoutDeadline = vsyncService(-1) + 0xF0;
     gGpuTimeoutCount = 0;

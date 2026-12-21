@@ -16,14 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 Check_event_flg();
+s32 isEventFlagSet();
 s32 buildHeadParts();
 extern s32 gRodemBufPtr;
-extern s32 gStatusFlags;
+extern s32 gGameStatusFlags;
 extern char D_800D4834[];
-extern u16 D_800D4B84;
-extern s32 func_800652FC;
-extern s32 func_8006531C;
+extern u16 gEnemy1Life;
+extern s32 runAidaJointMatrices;
+extern s32 noopCallback;
 
 /**
  * Initializes an enemy's model parts: when the 0x800 type flag is pending it swaps the TMD and packet
@@ -84,23 +84,23 @@ void initModelParts(void *pEm) {
     M2C_FIELD(pParts, s16 *, 0xB2C) = 0;
     M2C_FIELD(pParts, s16 *, 0xB58) = 0;
     M2C_FIELD(pParts, s16 *, 0xB5A) = 0;
-    if (Check_event_flg((s32) &D_800D4834, 0x50U) != 0) {
+    if (isEventFlagSet((s32) &D_800D4834, 0x50U) != 0) {
         M2C_FIELD(pParts, s32 *, 0xAC0) = 1;
     }
     pPartsC = M2C_FIELD(pEm, s32 **, 0x198);
     M2C_FIELD(pPartsC, s32 *, 0) |= 0x4000;
-    M2C_FIELD(pEm, s32 **, 0x204) = &func_800652FC;
-    M2C_FIELD(pEm, s32 **, 0x208) = &func_8006531C;
+    M2C_FIELD(pEm, s32 **, 0x204) = &runAidaJointMatrices;
+    M2C_FIELD(pEm, s32 **, 0x208) = &noopCallback;
     if (!(M2C_FIELD(pEm, u16 *, 0x10E) & 0x80)) {
         gRodemBufPtr = buildHeadParts(pEm, gRodemBufPtr);
     }
     M2C_FIELD(pEm, u16 *, 0x10E) |= 0x80;
-    if (gStatusFlags & 0x10000000) {
+    if (gGameStatusFlags & 0x10000000) {
         M2C_FIELD(pEm, s32 **, 0x1B8) = (void *) (D_800D4834 - 0x4C3C);
         M2C_FIELD(pEm, s8 *, 0x1C0) = 0;
         M2C_FIELD(pEm, s8 *, 4) = 1;
         M2C_FIELD(pEm, s8 *, 5) = 0;
-        tmp16 = D_800D4B84;
+        tmp16 = gEnemy1Life;
         M2C_FIELD(pEm, s16 *, 0x162) = 0xC8;
         M2C_FIELD(pEm, u16 *, 0x156) = tmp16;
     }

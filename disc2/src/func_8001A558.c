@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8008E1AC(s32, void *);                 /* extern */
+M2C_UNK RotMatrix(s32, void *);                 /* extern */
 
 void func_8001A558(void *arg0) {
     M2C_FIELD(arg0, s16 *, 0x13C) = 0;
     M2C_FIELD(arg0, s16 *, 0x13E) = 0;
     M2C_FIELD(arg0, s16 *, 0x140) = 0;
-    func_8008E1AC(arg0 + 0x13C, arg0 + 0x11C);
+    RotMatrix(arg0 + 0x13C, arg0 + 0x11C);
 }

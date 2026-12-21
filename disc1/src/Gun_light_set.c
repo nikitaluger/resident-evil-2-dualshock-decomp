@@ -11,10 +11,10 @@ typedef struct {
 
 void mem_cpy(u8 *arg0, u8 *arg1, s32 arg2); /* matched callee */
 void Rot_vector(s16 dir, s32 *p, s32 *q);       /* extern */
-extern void *pRoom;
+extern void *gCurrentRoom;
 extern s32 Player_Pos_x;
 extern s32 Player_Pos_z;
-extern s16 Player_Cdir_y;
+extern s16 gPlayerFacingY;
 extern s16 gCutNo;
 extern u8 Plight_cnt[2];
 extern u8 Plight_col_gb[2];
@@ -35,14 +35,14 @@ void Gun_light_set(void) {
     u8 *temp_s1;
     Scratch02C *scratch;
 
-    temp_s1 = (u8 *)M2C_FIELD(pRoom, s32 *, 0x2C) + (gCutNo * 0x28);
+    temp_s1 = (u8 *)M2C_FIELD(gCurrentRoom, s32 *, 0x2C) + (gCutNo * 0x28);
     mem_cpy(&Plight_bak[0], temp_s1, 0x28);
     temp_s1[3] = 0;
     *(s16 *)(temp_s1 + 0x26) = 1;
     scratch = (Scratch02C *)0x1F80002C;
     scratch->x = 0x4B0;
     scratch->y = 0;
-    Rot_vector(Player_Cdir_y, (s32 *)scratch, (s32 *)scratch);
+    Rot_vector(gPlayerFacingY, (s32 *)scratch, (s32 *)scratch);
     Plight_pos_y = -0x960;
     Plight_cnt[1] = 0xFF;
     Plight_col_gb[0] = 0xE6;

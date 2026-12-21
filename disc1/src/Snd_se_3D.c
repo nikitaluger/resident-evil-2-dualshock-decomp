@@ -30,7 +30,7 @@ typedef struct ROOM_WORK_PART
     RCUT* pRcut;
 } ROOM_WORK_PART;
 
-extern ROOM_WORK_PART* pRoom;          /* G.pRoom */
+extern ROOM_WORK_PART* gCurrentRoom;          /* G.gCurrentRoom */
 extern SHORT gCutNo;                  /* G.SaveData.gCutNo: active camera cut */
 extern UCHAR gSePanTbl[128];           /* direction/8 -> pan level */
 extern UCHAR gSeDistTbl[128];          /* distance -> attenuation */
@@ -42,7 +42,7 @@ extern SndVolume gSePanVol;           /* resulting left/right volume */
 int abs(int);
 INT SquareRoot0(INT);
 SHORT Snd_se_dir_ck(LONG, LONG, LONG, LONG);
-ULONG Sca_ck_line(VECTOR*, VECTOR*, ULONG, ULONG);
+ULONG scaCheckLine(VECTOR*, VECTOR*, ULONG, ULONG);
 
 /**
  * Positions a sound effect in 3D relative to the active camera cut.
@@ -61,7 +61,7 @@ VOID Snd_se_3D(VECTOR* pSrcPos, INT flg3d)
     register RCUT* pCut;
     VECTOR workPos;
 
-    pCut = &pRoom->pRcut[gCutNo];
+    pCut = &gCurrentRoom->pRcut[gCutNo];
     workPos.vx = abs(pCut->View_p[0] - pSrcPos->vx);
     workPos.vy = abs(pCut->View_p[1] - pSrcPos->vy);
     workPos.vz = abs(pCut->View_p[2] - pSrcPos->vz);
@@ -127,7 +127,7 @@ VOID Snd_se_3D(VECTOR* pSrcPos, INT flg3d)
     workPos.vy = pSrcPos->vy - 1500;
     workPos.vz = pSrcPos->vz;
 
-    if (flg3d != SE_3D_NO_LOS && Sca_ck_line((VECTOR*)pCut->View_p, &workPos, SCA_PL | SCA_EM, SCA_LINE_3D))
+    if (flg3d != SE_3D_NO_LOS && scaCheckLine((VECTOR*)pCut->View_p, &workPos, SCA_PL | SCA_EM, SCA_LINE_3D))
     {
         gSePanVol.left = gSePanVol.left * 65 / 100;
         gSePanVol.right = gSePanVol.right * 65 / 100;

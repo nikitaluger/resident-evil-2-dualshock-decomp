@@ -139,7 +139,7 @@ extern EDT_TABLE_WORK* pEdt_adr[6];
 extern SCHAR Vab_id[16];
 extern ULONG* pVh_tbl[8];
 extern UCHAR Reverb_flg;
-extern SEENTRY D_800D4CA0[24];
+extern SEENTRY gSePriorityTable[24];
 extern REQUEST gSpuVoiceTable[24];
 typedef struct { UCHAR pad[0x3A86]; SHORT Cdir_y; } GLOBAL_TAIL;
 extern GLOBAL_TAIL gGame;
@@ -149,12 +149,12 @@ extern GLOBAL_TAIL gGame;
 #define Vab_id Vab_id
 #define pVh_tbl pVh_tbl
 #define Reverb_flg Reverb_flg
-#define Se_pri D_800D4CA0
+#define Se_pri gSePriorityTable
 #define Entory gSpuVoiceTable
 
 #define EspCallMacro(id, move, clut, mag, dir_y, pmat, svec) espCall((((ULONG)(id)) << 24) | (((ULONG)(((clut) << 3) + (move))) << 16) | (ULONG)(mag), dir_y, pmat, svec)
 
-INT func_800528E8(LONG, LONG, ULONG);
+INT getFloorSoundBase(LONG, LONG, ULONG);
 void padVibFadeSet(LONG, LONG, LONG, LONG);
 UCHAR espCall(ULONG, LONG, MATRIX*, SVECTOR*);
 UCHAR sndSePriorityCheck(UCHAR, UCHAR);
@@ -168,7 +168,7 @@ VOID playFootstepSE(INT stepNo, INT foot, ENEMY_WORK* actor)
 {
     USHORT stepIndex = stepNo;       /* step number, narrowed from stepNo */
     USHORT footSide = foot;          /* foot, narrowed from foot */
-    register USHORT footSoundBase;   /* base EDT entry: func_800528E8 result, SOUND_CORE_WALK_NO for Id 0x0D, 0x1A in water */
+    register USHORT footSoundBase;   /* base EDT entry: getFloorSoundBase result, SOUND_CORE_WALK_NO for Id 0x0D, 0x1A in water */
     register ULONG progNo;           /* program number from the EDT entry */
     register ULONG toneNo;           /* tone number from the EDT entry */
     register ULONG seChannel;        /* SE channel of this step */
@@ -192,7 +192,7 @@ VOID playFootstepSE(INT stepNo, INT foot, ENEMY_WORK* actor)
     }
     else
     {
-        footSoundBase = func_800528E8(actor->Pos_x, actor->Pos_z, actor->nFloor);
+        footSoundBase = getFloorSoundBase(actor->Pos_x, actor->Pos_z, actor->nFloor);
         seEntry = pEdt_adr[SE_BANK_ROOM];
         vabId = ((SCHAR*)Vab_id)[SE_BANK_ROOM];
         vabHeader = (UCHAR*)pVh_tbl[SE_BANK_ROOM];

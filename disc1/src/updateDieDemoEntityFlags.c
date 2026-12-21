@@ -22,7 +22,7 @@ extern s32 gPlayerWork;
 extern s32 Player_Pos_x;
 extern s32 Player_Pos_z;
 extern void *pPlayerEnemy;
-extern void *pEnemy1;
+extern void *gEnemy1Ptr;
 extern s32 dieDemo;
 
 /**
@@ -67,7 +67,7 @@ void updateDieDemoEntityFlags(void) {
                         M2C_FIELD(entity, s32 *, 0) |= 0x80000;
                     }
                 } else {
-                    if (SquareRoot0((M2C_FIELD(pEnemy1, s32 *, 0x38) - M2C_FIELD(entity, s32 *, 0x38)) * (M2C_FIELD(pEnemy1, s32 *, 0x38) - M2C_FIELD(entity, s32 *, 0x38)) + (M2C_FIELD(pEnemy1, s32 *, 0x40) - M2C_FIELD(entity, s32 *, 0x40)) * (M2C_FIELD(pEnemy1, s32 *, 0x40) - M2C_FIELD(entity, s32 *, 0x40))) >= 0x1C21) {
+                    if (SquareRoot0((M2C_FIELD(gEnemy1Ptr, s32 *, 0x38) - M2C_FIELD(entity, s32 *, 0x38)) * (M2C_FIELD(gEnemy1Ptr, s32 *, 0x38) - M2C_FIELD(entity, s32 *, 0x38)) + (M2C_FIELD(gEnemy1Ptr, s32 *, 0x40) - M2C_FIELD(entity, s32 *, 0x40)) * (M2C_FIELD(gEnemy1Ptr, s32 *, 0x40) - M2C_FIELD(entity, s32 *, 0x40))) >= 0x1C21) {
                         if (M2C_FIELD(entity, u8 *, 8) != 41) {
                             M2C_FIELD(entity, s32 *, 0) |= 0x80000;
                         }
@@ -85,8 +85,8 @@ near_set:
         *(s32 *)pPlayerEnemy |= 8;
         return;
     }
-    *M2C_FIELD(pEnemy1, s32 **, 0x1B4) &= 0xFFF7FFFF;
-    *M2C_FIELD(pEnemy1, s32 **, 0x1B4) |= 8;
+    *M2C_FIELD(gEnemy1Ptr, s32 **, 0x1B4) &= 0xFFF7FFFF;
+    *M2C_FIELD(gEnemy1Ptr, s32 **, 0x1B4) |= 8;
     (*(s32 *)((s8 *)Room_player_flg + 0x2)) |= 0x80000;
-    M2C_FIELD(pEnemy1, s32 *, 0) &= 0xFFF7FFFF;
+    M2C_FIELD(gEnemy1Ptr, s32 *, 0) &= 0xFFF7FFFF;
 }

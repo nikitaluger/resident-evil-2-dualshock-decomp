@@ -1,27 +1,32 @@
 extern u8 *spuRegs;
 extern u32 gSpuKeyOnMirror;
 
-s32 spuGetVoiceState(u32 arg0) {
-    s32 var_a1;
-    s32 var_v1;
-    u16 status;
+/**
+ * Finds the lowest voice set in voiceMask and returns a 2-bit state for it: bit 0 is set while the
+ * voice is still keyed on, bit 1 when its ADSR envelope level has reached zero, so 0 or 3 means the
+ * voice is free. Returns -1 when no voice bit is set.
+ */
+s32 spuGetVoiceState(u32 voiceMask) {
+    s32 voice;
+    s32 bitIndex;
+    u16 envLevel;
 
-    var_a1 = -1;
-    for (var_v1 = 0; var_v1 < 0x18; var_v1++) {
-        if (arg0 & (1 << var_v1)) {
-            var_a1 = var_v1;
+    voice = -1;
+    for (bitIndex = 0; bitIndex < 0x18; bitIndex++) {
+        if (voiceMask & (1 << bitIndex)) {
+            voice = bitIndex;
             break;
         }
     }
-    if (var_a1 == -1) {
+    if (voice == -1) {
         return -1;
     }
-    status = *(u16 *)(spuRegs + ((var_a1 << 4) + 0xC));
-    if (gSpuKeyOnMirror & (1 << var_a1)) {
-        if (status != 0) {
+    envLevel = *(u16 *)(spuRegs + ((voice << 4) + 0xC));
+    if (gSpuKeyOnMirror & (1 << voice)) {
+        if (envLevel != 0) {
             return 1;
         }
         return 3;
     }
-    return (status != 0) * 2;
+    return (envLevel != 0) * 2;
 }

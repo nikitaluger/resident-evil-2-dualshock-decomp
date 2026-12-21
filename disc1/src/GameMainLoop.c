@@ -75,18 +75,18 @@ typedef struct GLOBAL
 typedef struct CD { UCHAR Cd_rtn_no; UCHAR Xa_rtn_no; } CD;
 typedef struct GAME { UCHAR Doordemo_flg; } GAME;
 
-extern MAIN D_800DFAE0;
-#define Main D_800DFAE0
+extern MAIN gBgWork;
+#define Main gBgWork
 extern GLOBAL gGame;
 #define G gGame
-extern CD D_800D5300;
-#define Cd D_800D5300
+extern CD gCdWork;
+#define Cd gCdWork
 extern GAME gDoorDemoFlg;
 #define Game gDoorDemoFlg
 extern TILE D_8009DBEC[2];
 #define Pause D_8009DBEC
-extern UCHAR D_800CBC20[];
-#define Act_mtr_lv D_800CBC20
+extern UCHAR gPadActuatorLevel[];
+#define Act_mtr_lv gPadActuatorLevel
 extern UCHAR D_800109E0[];
 extern RECT D_800109E8;
 
@@ -111,7 +111,7 @@ extern RECT D_800109E8;
 #define StopFlag(mask) (G.Stop_flg & (mask))
 #define RGB(r, g, b) ((r) | ((g) << 8) | ((b) << 16))
 #define BgSetMode(mode, r, g, b) bgSetMode((mode), RGB(r, g, b))
-#define FadeAdjust(slot, level, r, g, b, rect) func_8002C2B0((slot), (level), RGB(r, g, b), (rect))
+#define FadeAdjust(slot, level, r, g, b, rect) setFadeEntry((slot), (level), RGB(r, g, b), (rect))
 
 #define SYS_WESTERN_VER (1UL << 6)
 #define SYS_MOVIE (1UL << 9)
@@ -152,11 +152,11 @@ extern RECT D_800109E8;
 #define BGM_PAUSE_OFF 1
 #define MESS_POS(x, y) ((x) | ((y) << 16))
 
-extern VOID func_80078400(VOID);
+extern VOID mainLoopPreInitStub(VOID);
 extern VOID initSystem(VOID);
 #define Init_system initSystem
-extern VOID func_800908A8(ULONG* ot, ULONG n);
-#define ClearOTagR func_800908A8
+extern VOID clearOrderingTable(ULONG* ot, ULONG n);
+#define ClearOTagR clearOrderingTable
 extern VOID addPrimToList(ULONG* ot, VOID* prim);
 #define AddPrim addPrimToList
 extern LONG printText(ULONG x, ULONG y, ULONG c, ULONG p, UCHAR* pPtr);
@@ -166,52 +166,52 @@ extern VOID sndBgmPause(INT Resume);
 #define VSync vsyncService
 extern VOID DrawSync(ULONG mode);
 #define DrawSync DrawSync
-extern VOID func_80086084(VOID);
-#define ResetCallback func_80086084
-extern VOID func_80090534(RECT* rect, ULONG r, ULONG g, ULONG b);
-#define ClearImage func_80090534
+extern VOID ResetCallback(VOID);
+#define ResetCallback ResetCallback
+extern VOID clearImageRect(RECT* rect, ULONG r, ULONG g, ULONG b);
+#define ClearImage clearImageRect
 extern VOID bgSetMode(ULONG mode, ULONG rgb);
 #define Bg_set_mode bgSetMode
-extern VOID func_80032030(ULONG task);
-#define Task_kill func_80032030
+extern VOID releaseCdAsyncSlotAt(ULONG task);
+#define Task_kill releaseCdAsyncSlotAt
 extern VOID closeBgmAndVabs(VOID);
 #define Snd_sys_init2 closeBgmAndVabs
-extern VOID func_8007A280(VOID);
-#define SsEnd func_8007A280
-extern VOID func_8007CBC8(VOID);
-#define SsQuit func_8007CBC8
-extern VOID func_80059438(VOID);
-#define Snd_sys_init func_80059438
-extern VOID func_8002C610(VOID);
-#define Init_global func_8002C610
+extern VOID SsEnd(VOID);
+#define SsEnd SsEnd
+extern VOID SsQuit(VOID);
+#define SsQuit SsQuit
+extern VOID initSoundSystem(VOID);
+#define Snd_sys_init initSoundSystem
+extern VOID resetGameWork(VOID);
+#define Init_global resetGameWork
 extern VOID initMojiMode(VOID);
 #define Moji_mode_init initMojiMode
-extern VOID func_800778F8(VOID);
-#define Trans_pointer_set func_800778F8
-extern VOID func_80031E80(ULONG task, ULONG no);
-#define Task_lexecute func_80031E80
+extern VOID setFt4PrimBufferBase(VOID);
+#define Trans_pointer_set setFt4PrimBufferBase
+extern VOID loadCdModule(ULONG task, ULONG no);
+#define Task_lexecute loadCdModule
 extern VOID updateCdAsyncSlots(VOID);
 #define Scheduler updateCdAsyncSlots
-extern ULONG func_8002C350(ULONG no);
-#define Fade_status func_8002C350
-extern VOID func_8002C2B0(ULONG no, ULONG kido, ULONG rgb, RECT* rect);
-#define Fade_adjust func_8002C2B0
+extern ULONG isFadeDone(ULONG no);
+#define Fade_status isFadeDone
+extern VOID setFadeEntry(ULONG no, ULONG kido, ULONG rgb, RECT* rect);
+#define Fade_adjust setFadeEntry
 extern VOID PutDispEnv(DISPENV* disp);
 #define PutDispEnv PutDispEnv
 extern VOID initDrawModePrim(DR_MODE* p, ULONG a, ULONG b, ULONG tpage, VOID* p2);
 #define SetDrawMode initDrawModePrim
-extern VOID func_800909A0(ULONG* ot);
-#define DrawOTag func_800909A0
-extern VOID func_8003022C(VOID);
-#define Moji_trans_main func_8003022C
+extern VOID debugDrawOTag(ULONG* ot);
+#define DrawOTag debugDrawOTag
+extern VOID mojiTransMain(VOID);
+#define Moji_trans_main mojiTransMain
 extern VOID updateFadePrimitives(VOID);
 #define System_trans updateFadePrimitives
 extern VOID drawBackgroundAndSwapBuffers(VOID);
 #define Swap_Cbuff drawBackgroundAndSwapBuffers
-extern VOID func_80012984(VOID);
-#define Cd_system_control func_80012984
-extern VOID func_80038BBC(VOID);
-#define Pad_set func_80038BBC
+extern VOID maybeDispatchCdXa(VOID);
+#define Cd_system_control maybeDispatchCdXa
+extern VOID updatePadInput(VOID);
+#define Pad_set updatePadInput
 extern LONG mojiSetMessage(ULONG Pos_xy, USHORT Attr, ULONG Mess_no, ULONG Stop_data);
 #define Mess_set mojiSetMessage
 
@@ -226,7 +226,7 @@ VOID GameMainLoop(VOID)
     RECT rect_unused;     // not used; reserves a stack slot
     ULONG Fade_busy;      // Fade_status result: non-zero once fade 0 has finished
 
-    func_80078400();
+    mainLoopPreInitStub();
     Init_system();
 
     pMain = &Main;

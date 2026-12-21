@@ -24,7 +24,7 @@ typedef struct Entity {
     /* 0x1C1 */ u8 unk1C1;
 } Entity;
 
-s32 Sca_ck_line(s32, s32 *, s32, s32);
+s32 scaCheckLine(s32, s32 *, s32, s32);
 u32 SquareRoot0(s32);
 
 /**
@@ -65,7 +65,7 @@ s32 searchAimTarget(Entity *player, u32 range) {
                 sp10[0] = cur->unk84;
                 sp10[1] = *(s32 *)(((cur->unk1C1 * 0xAC) + cur->unk198) + 0x60);
                 sp10[2] = cur->unk8C;
-                if ((cur->unk156 >= 0) && (Sca_ck_line(player->unk198 + (player->unk1C1 * 0xAC) + 0x5C, sp10, 0x80, 1) == 0)) {
+                if ((cur->unk156 >= 0) && (scaCheckLine(player->unk198 + (player->unk1C1 * 0xAC) + 0x5C, sp10, 0x80, 1) == 0)) {
                     if (!(cur->unk10E & 0x2000)) {
                         if (dist < best0) {
                             best0 = dist;

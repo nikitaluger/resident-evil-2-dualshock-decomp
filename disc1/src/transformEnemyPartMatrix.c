@@ -39,7 +39,7 @@ extern MATRIX GsWSMATRIX;
 
 void updateBouncingPartPhysics(PARTS_W *pP_ptr, MATRIX *wm);
 void updateRotatingPartMotion(PARTS_W *pP_ptr);
-void func_80028EA4(PARTS_W *pP_ptr);
+void updateRyuPartMotion(PARTS_W *pP_ptr);
 
 /**
  * Composes an enemy part's local matrix with its parent/world matrices, optionally applies extra
@@ -116,6 +116,6 @@ void transformEnemyPartMatrix(void *pEm, PARTS_W *pP_ptr, u32 be_flg, MATRIX *wm
     if (be_flg & 8) {
         updateRotatingPartMotion(pP_ptr);
     } else if (be_flg & 0x10) {
-        func_80028EA4(pP_ptr);
+        updateRyuPartMotion(pP_ptr);
     }
 }

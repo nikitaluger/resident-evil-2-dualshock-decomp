@@ -18,7 +18,7 @@ typedef struct {
 extern u8 gCbufId;
 extern LINE_SCR gLineScreen;
 
-void buildSpritePrim(void *pMove, s16 *rect, s32 a, s32 b);
+void buildMoveImagePrim(void *pMove, s16 *rect, s32 a, s32 b);
 
 /**
  * Builds the sprite primitive for one horizontal line of a slide/wipe effect: it clips the line
@@ -49,7 +49,7 @@ void buildSlideLine(s32 lineNo, s32 slideOfs, s32 copyOfs, s32 drawOfs) {
         } else {
             lineRect.y = drawY + copyOfs;
         }
-        buildSpritePrim(pMove, (s16 *)&lineRect, 0, drawY);
+        buildMoveImagePrim(pMove, (s16 *)&lineRect, 0, drawY);
         if (copyOfs < 0) {
             pMove->tag = (pMove->tag & 0xFF000000) | (*pLine->pOt & 0xFFFFFF);
             *pLine->pOt = (*pLine->pOt & 0xFF000000) | ((u32)pMove & 0xFFFFFF);

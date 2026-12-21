@@ -15,8 +15,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 espSpawn(s32 arg0, s16 arg1, void *arg2, void *arg3);
-void func_8001F128(void);
+u8 spawnEspEffect(s32 arg0, s16 arg1, void *arg2, void *arg3);
+void espSnapToFloor(void);
 extern void *gEspCurrent;
 
 /* Strided view of the ESP slot array, starting 0x1A bytes into each (0x7C-byte)
@@ -43,19 +43,19 @@ void updateEspSpawnChain(void) {
     if (M2C_FIELD(gEspCurrent, s16 *, 0x42) >= 4) {
         if (M2C_FIELD(gEspCurrent, s8 *, 0x1B) != 0) {
             if (M2C_FIELD(gEspCurrent, s8 *, 0x1B) < 3) {
-                slot = espSpawn(M2C_FIELD(gEspCurrent, u16 *, 0x3A) | 0x0A000000, M2C_FIELD(gEspCurrent, s16 *, 0x22), M2C_FIELD(gEspCurrent, void **, 0x6C), (s8 *)gEspCurrent + 0x2C);
+                slot = spawnEspEffect(M2C_FIELD(gEspCurrent, u16 *, 0x3A) | 0x0A000000, M2C_FIELD(gEspCurrent, s16 *, 0x22), M2C_FIELD(gEspCurrent, void **, 0x6C), (s8 *)gEspCurrent + 0x2C);
                 if (slot < 0xFF) {
                     D_800D8D0A[slot].spawnDepth = M2C_FIELD(gEspCurrent, u8 *, 0x1B) + 1;
                 }
             }
         } else {
-            slot = espSpawn(M2C_FIELD(gEspCurrent, u16 *, 0x3A) | 0x0A000000, M2C_FIELD(gEspCurrent, s16 *, 0x22), M2C_FIELD(gEspCurrent, void **, 0x6C), (s8 *)gEspCurrent + 0x2C);
+            slot = spawnEspEffect(M2C_FIELD(gEspCurrent, u16 *, 0x3A) | 0x0A000000, M2C_FIELD(gEspCurrent, s16 *, 0x22), M2C_FIELD(gEspCurrent, void **, 0x6C), (s8 *)gEspCurrent + 0x2C);
             if (slot < 0xFF) {
                 D_800D8D0A[slot].spawnDepth = 1;
                 D_800D8D0A[slot].spawnTimer = 1;
             }
         }
-        func_8001F128();
+        espSnapToFloor();
         M2C_FIELD(gEspCurrent, u8 *, 1) = 0x35;
     } else {
         M2C_FIELD(gEspCurrent, s16 *, 0x42) = M2C_FIELD(gEspCurrent, s16 *, 0x42) + 1;

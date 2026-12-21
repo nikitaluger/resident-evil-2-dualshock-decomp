@@ -3,9 +3,9 @@ extern u16 D_800C3B9C;
 extern s16 D_800C3BA0;
 extern void *D_800C3BA4;
 extern u8 gGame[];
-extern s32 gStatusFlags;
+extern s32 gGameStatusFlags;
 extern s32 gStopFlags;
-extern u8 D_800D423B;
+extern u8 gHikidashiObjNo;
 extern u8 gBackFuncRtn;
 extern s8 St_type;
 extern s8 gDoorDemoFlg;
@@ -17,7 +17,7 @@ typedef struct {
 } Unk80051C64;
 
 /**
- * Front-function for the AOT drawer (Hikidashi) sequence, installed by func_80051C20. It runs a
+ * Front-function for the AOT drawer (Hikidashi) sequence, installed by aotHikidashiStart. It runs a
  * four-phase spring animation of the s16 at Ob_model[slot]+0x78 (velocity 1, acceleration 3, bounce at
  * -0x18F), playing a sound and masking the stop flags on entry, then sets the status-screen and
  * door-demo flags and finally restores the model and front-function state.
@@ -39,7 +39,7 @@ void aotHikidashiMotion(void) {
         gStopFlags |= 0x7F000000;
         stageSoundEffect(0x02150000, 0);
         gBackFuncRtn = 1;
-        D_800C3BA4 = (D_800D423B * 0x1F8) + 0x413C + pGame;
+        D_800C3BA4 = (gHikidashiObjNo * 0x1F8) + 0x413C + pGame;
         /* fallthrough */
     case 1:
         pModel = (Unk80051C64 *)D_800C3BA4;
@@ -65,7 +65,7 @@ void aotHikidashiMotion(void) {
             gDoorDemoFlg = 1;
             D_800C3B9C = 0;
             gBackFuncRtn = 3;
-            gStatusFlags |= 0x8000;
+            gGameStatusFlags |= 0x8000;
             /* fallthrough */
         } else {
             break;

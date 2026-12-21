@@ -1,17 +1,17 @@
 extern signed char gStatus;
 extern short gStatusFilePosX;
-extern signed char gStatus_Sub_rtn0;
+extern signed char gStatusSubRoutine;
 extern signed char gStatus_Sub_rtn1;
-u32 func_8002C350();
-void func_80031F6C();
-s32 func_80032138();
-u32 func_800692DC();
+u32 isFadeDone();
+void setCdAsyncSlotEntry();
+s32 getCdAsyncSlotStatus();
+u32 allocFileTag();
 s32 CdRead();
 s32 bgSetMode();
 s32 setFadeMode();
 s32 TaskSleep();
 s32 stageSoundEffect();
-s32 func_80069538();
+s32 getPlayerCondition();
 s32 statusItemDisp();
 s32 drawMenuStatusPrims();
 s32 drawStatusWindow();
@@ -32,15 +32,15 @@ extern u8 D_80098DFA;
 extern char D_800A7AB8[];
 extern s16 gTimVramXCursor;
 extern u8 gItemGet;
-extern s32 D_800D5308;
-extern s32 D_800D5314;
+extern s32 Cd_Fsize;
+extern s32 Cd_Fsector;
 extern s16 D_800D531C;
-extern u8 D_800D531E;
+extern u8 Cd_Fsum;
 extern s8 gStatusSelBook;
 extern s8 gStatusSelFile;
 extern s8 D_800D5C03;
 extern s8 D_800D5C05;
-extern s8 D_800D5C09;
+extern s8 gStatusViewMode;
 extern s32 fileMojiLoad;
 /**
  * Displays the status-screen examine view for an item or file, loading the needed assets and running
@@ -54,12 +54,12 @@ void statusExamineView(void) {
     status = &gStatus;
     if ((u8) gItemGet < 0x68U) {
         status[0] = 1;
-        gStatus_Sub_rtn0 = 2;
+        gStatusSubRoutine = 2;
         D_800D531C = 0xAA;
-        D_800D5308 = 0x3000;
-        D_800D5C09 = 0;
-        D_800D5314 = (D_80098DFA << 0x10) + D_80098DF8 + (gItemGet * 6);
-        D_800D531E = *(D_800A7AB8 + gItemGet);
+        Cd_Fsize = 0x3000;
+        gStatusViewMode = 0;
+        Cd_Fsector = (D_80098DFA << 0x10) + D_80098DF8 + (gItemGet * 6);
+        Cd_Fsum = *(D_800A7AB8 + gItemGet);
         CdRead(0xAA, 0x801A0000, 2, D_80011D5C);
         gTimVramXCursor = 0x817;
         Mapping_tim(0x801A0000);
@@ -72,24 +72,24 @@ void statusExamineView(void) {
             drawItemListPanel();
             statusItemDisp();
             drawEquipSelectionSprites();
-            statusDrawEcg(func_80069538());
+            statusDrawEcg(getPlayerCondition());
             drawMenuStatusPrims();
             drawStatusWindow();
             drawWindowFrame(0);
             drawStatusGaugePrims();
-        } while (func_8002C350(0) == 0);
+        } while (isFadeDone(0) == 0);
         return;
     }
-    fileInfo = func_800692DC(gItemGet - 0x68);
+    fileInfo = allocFileTag(gItemGet - 0x68);
     gStatusSelBook = (s8) (fileInfo >> 3);
     gStatusSelFile = fileInfo & 7;
     D_800D5C03 = 0;
-    D_800D5C09 = 1;
+    gStatusViewMode = 1;
     D_800D5C05 = 0;
-    func_80031F6C(2, (s32) &fileMojiLoad);
+    setCdAsyncSlotEntry(2, (s32) &fileMojiLoad);
     do {
         TaskSleep(1);
-    } while (func_80032138(2) != 0);
+    } while (getCdAsyncSlotStatus(2) != 0);
     primCtl = &gTimVramXCursor;
     *primCtl = 0x917;
     Mapping_tim(0x801A0000);
@@ -105,6 +105,6 @@ void statusExamineView(void) {
     do {
         TaskSleep(1);
         drawFilePageNavigation();
-    } while (func_8002C350(0) == 0);
+    } while (isFadeDone(0) == 0);
     stageSoundEffect(0x04080000, 0);
 }

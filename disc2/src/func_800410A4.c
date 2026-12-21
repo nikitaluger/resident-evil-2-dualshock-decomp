@@ -222,8 +222,8 @@ typedef struct GLOBAL_WEP {
     ENEMY_WORK* pEnemy[34];
 } GLOBAL_WEP;
 
-extern GLOBAL_WEP D_800CC1A0;
-#define G D_800CC1A0
+extern GLOBAL_WEP gGpuWork;
+#define G gGpuWork
 extern ATTACK_WEAPON_EM* D_800A6A44[48];
 #define PLD_COUNT 0x10
 #define pEnemy_damage_tbl ((ATTACK_WEAPON_EM**)D_800A6A44 + PLD_COUNT)
@@ -264,18 +264,18 @@ extern UCHAR D_800A6D70[3][9];
 #define SCA_WEP 0x80
 #define SCA_LINE_3D 1
 
-extern ULONG func_80050830(VECTOR* p0, VECTOR* p1, ULONG a2, ULONG a3);
-#define Sca_ck_line func_80050830
-extern LONG func_80041AF8(ATTACK_WEAPON_EM* pAwe, UCHAR Ck_flg, LONG* pMax, LONG* pMin);
-#define Set_MinMax func_80041AF8
-extern ULONG func_80041CBC(MODEL_WORK* p0, MODEL_WORK* p1, ATTACK_WORK* p2);
-#define Attack_r_ck0 func_80041CBC
-extern ULONG func_8008D2AC(ULONG x);
-#define SquareRoot0 func_8008D2AC
-extern LONG func_800154AC(LONG x0, LONG z0, LONG x1, LONG z1);
-#define Direction_ck func_800154AC
-extern INT func_80015FE8(VOID);
-#define Rnd func_80015FE8
+extern ULONG scaCheckLine(VECTOR* p0, VECTOR* p1, ULONG a2, ULONG a3);
+#define Sca_ck_line scaCheckLine
+extern LONG calcAttackDamageRange(ATTACK_WEAPON_EM* pAwe, UCHAR Ck_flg, LONG* pMax, LONG* pMin);
+#define Set_MinMax calcAttackDamageRange
+extern ULONG checkWeaponHit(MODEL_WORK* p0, MODEL_WORK* p1, ATTACK_WORK* p2);
+#define Attack_r_ck0 checkWeaponHit
+extern ULONG isqrt(ULONG x);
+#define SquareRoot0 isqrt
+extern LONG getDirectionAngle(LONG x0, LONG z0, LONG x1, LONG z1);
+#define Direction_ck getDirectionAngle
+extern INT randByte(VOID);
+#define Rnd randByte
 
 ULONG func_800410A4(ENEMY_WORK *pEm, ULONG W_no, ATTACK_WEAPON_TBL *At_tbl_top)
 {

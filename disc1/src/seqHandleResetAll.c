@@ -16,23 +16,28 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80081328(void); /* matched callee */
+void setReverbOff(void); /* matched callee */
 void resetSvDamper(void); /* matched callee */
 s32 readSeqDeltaTime(s16, s16);                        /* extern */
-extern M2C_UNK gSeqChannels;
+extern M2C_UNK gSeqChannelTable;
 
-void seqHandleResetAll(s16 arg0, s16 arg1) {
-    u8 temp_v1;
-    void *temp_s0;
+/**
+ * Resets one sequencer channel slot (gSeqChannelTable[seqNo] + channelNo*0xB0): flushes the note/voice
+ * state, restores the slot's MIDI channel running status, sets the channel volume to 0x7F and the
+ * pan/key value to 0x40, clears the parameter latches and reloads the slot's delta-time base.
+ */
+void seqHandleResetAll(s16 seqNo, s16 channelNo) {
+    u8 midiChannel;
+    void *pChannel;
 
-    temp_s0 = *(&gSeqChannels + arg0) + (arg1 * 0xB0);
-    func_80081328();
+    pChannel = *(&gSeqChannelTable + seqNo) + (channelNo * 0xB0);
+    setReverbOff();
     resetSvDamper();
-    temp_v1 = M2C_FIELD(temp_s0, u8 *, 0x17);
-    M2C_FIELD((temp_v1 + temp_s0), u8 *, 0x37) = temp_v1;
-    M2C_FIELD(temp_s0, s8 *, 0x18) = 0;
-    M2C_FIELD(temp_s0, s8 *, 0x19) = 0;
-    M2C_FIELD(((M2C_FIELD(temp_s0, u8 *, 0x17) * 2) + temp_s0), s16 *, 0x60) = 0x7F;
-    M2C_FIELD((temp_s0 + M2C_FIELD(temp_s0, u8 *, 0x17)), s8 *, 0x27) = 0x40;
-    M2C_FIELD(temp_s0, s32 *, 0x90) = readSeqDeltaTime(arg0, arg1);
+    midiChannel = M2C_FIELD(pChannel, u8 *, 0x17);
+    M2C_FIELD((midiChannel + pChannel), u8 *, 0x37) = midiChannel;
+    M2C_FIELD(pChannel, s8 *, 0x18) = 0;
+    M2C_FIELD(pChannel, s8 *, 0x19) = 0;
+    M2C_FIELD(((M2C_FIELD(pChannel, u8 *, 0x17) * 2) + pChannel), s16 *, 0x60) = 0x7F;
+    M2C_FIELD((pChannel + M2C_FIELD(pChannel, u8 *, 0x17)), s8 *, 0x27) = 0x40;
+    M2C_FIELD(pChannel, s32 *, 0x90) = readSeqDeltaTime(seqNo, channelNo);
 }

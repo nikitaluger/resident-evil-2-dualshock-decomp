@@ -118,19 +118,19 @@ extern SELECT_EM_SET D_801C2B80[4];
 #define SetBgm(bgm, main, sub) (*(USHORT *)(bgm) = (USHORT)(((sub) << 8) | (main)))
 #define EM_BE_ENABLED 1
 
-void func_800320E0(s32);
+void setCdAsyncSlotFlag(s32);
 void bgSetMode(s32, s32);
 void closeBgmAndVabs(void);
 void Snd_bgm_main_set(void);
 void bgmControl(s32);
 void loadCoreSoundVab(s32, s32);
-void func_801C0674(void);
+void loadSelectMenuTimData(void);
 void initSelectMenuSprites(void);
-void func_801BFDF0(void);
-void func_801BFDCC(ENEMY_WORK *);
+void selectViewInit(void);
+void resetEnemyPartsState(ENEMY_WORK *);
 UCHAR *initSelectPlayerModel(ENEMY_WORK *, UCHAR *, UCHAR, UCHAR);
 void initSelectMenuEntry(ENEMY_WORK *, s32);
-void func_801C16E4(ENEMY_WORK *);
+void initSelectMarker(ENEMY_WORK *);
 void setFadeMode(s32, s32, s32, s32);
 
 /**
@@ -149,7 +149,7 @@ VOID initSelectMenu(VOID)
     register SELECT* pWk;
 
     pWk = &Select_wk;
-    func_800320E0(0);
+    setCdAsyncSlotFlag(0);
     Main.Vloop = 2;
 
     Select_wk.pHeap = (UCHAR *)SELECT_HEAP_BASE;
@@ -169,7 +169,7 @@ VOID initSelectMenu(VOID)
 
     SndBgmCtr(BGM_MAIN, BGM_START);
     loadCoreSoundVab(0x15, CORE_VB_READ);
-    func_801C0674();
+    loadSelectMenuTimData();
     Main.Scrl_type = 1;
     initSelectMenuSprites();
 
@@ -196,10 +196,10 @@ VOID initSelectMenu(VOID)
     for (k = 0; k < 4; k++)
     {
         initSelectMenuEntry(pG->pEnemy[k], k);
-        func_801C16E4(pG->pEnemy[k]);
+        initSelectMarker(pG->pEnemy[k]);
     }
 
-    func_801BFDF0();
+    selectViewInit();
 
     pWk->Cursor_no = 1;
     pWk->Blink_cnt = 0;
@@ -209,12 +209,12 @@ VOID initSelectMenu(VOID)
     {
     case 0:
         pWk->Flg = SELECT_FLG_LOCK_CURSOR0 | SELECT_FLG_LOCK_CURSOR3;
-        func_801BFDCC(G.pEnemy[0]);
-        func_801BFDCC(G.pEnemy[3]);
+        resetEnemyPartsState(G.pEnemy[0]);
+        resetEnemyPartsState(G.pEnemy[3]);
         break;
     case 1:
         pWk->Flg = SELECT_FLG_LOCK_CURSOR3;
-        func_801BFDCC(G.pEnemy[3]);
+        resetEnemyPartsState(G.pEnemy[3]);
         break;
     }
 

@@ -16,18 +16,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80094D58();                            /* extern */
+M2C_UNK mdecWaitInSync();                            /* extern */
 extern s32 *pMdecInDmaMadr;
-extern s32 *D_800B2934;
+extern s32 *pMdecInDmaBcr;
 extern s32 *pMdecInDmaChcr;
-extern s32 *D_800B2960;
-extern s32 *D_800B2968;
+extern s32 *pMdecCommand;
+extern s32 *pDmaControl;
 
-void mdecLoadQuantTable(s32 *arg0, u32 arg1) {
-    func_80094D58();
-    *D_800B2968 |= 0x88;
-    *pMdecInDmaMadr = (s8 *) arg0 + 4;
-    *D_800B2934 = ((arg1 >> 5) << 0x10) | 0x20;
-    *D_800B2960 = *arg0;
+/**
+ * Loads a quantization table into the MDEC: waits for the input FIFO to drain, enables the
+ * MDECin/MDECout DMA channels, points DMA0 at the table data (the word after the table's command
+ * word), writes that command word to the MDEC, and starts a DMA of wordCount words in 32-word blocks.
+ */
+void mdecLoadQuantTable(s32 *quantTable, u32 wordCount) {
+    mdecWaitInSync();
+    *pDmaControl |= 0x88;
+    *pMdecInDmaMadr = (s8 *) quantTable + 4;
+    *pMdecInDmaBcr = ((wordCount >> 5) << 0x10) | 0x20;
+    *pMdecCommand = *quantTable;
     *pMdecInDmaChcr = 0x01000201;
 }

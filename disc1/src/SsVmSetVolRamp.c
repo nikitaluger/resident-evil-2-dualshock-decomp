@@ -1,4 +1,4 @@
-extern char gSeqChannels[];
+extern char gSeqChannelTable[];
 
 /**
  * Sets a sequencer channel's volume and ramp: stores the same volume and ramp
@@ -11,7 +11,7 @@ void SsVmSetVolRamp(s32 seq, s16 channel, s16 volume, s32 rampTime) {
     s32 absVol;
     SeqChannel *chan;
 
-    chan = (SeqChannel *)(*(u8 **)((char *)&gSeqChannels + ((seq << 0x10) >> 0xE)) + channel * 0xB0);
+    chan = (SeqChannel *)(*(u8 **)((char *)&gSeqChannelTable + ((seq << 0x10) >> 0xE)) + channel * 0xB0);
     flags = chan->flags;
     if (!(flags & 4)) {
         if (!(flags & 0x100)) {

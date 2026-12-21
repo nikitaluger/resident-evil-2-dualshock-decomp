@@ -31,23 +31,23 @@ u8 *cdIntToBcdPos(s32 arg0, u8 *arg1);
 /* readSeqDeltaTime matched byte-identically; it reads a packed byte stream and returns a scaled value. */
 s32 readSeqDeltaTime(s32 arg0, s16 arg1);
 
-/* func_80086A90 matched byte-identically: table base dmaChannelHandlers, flags pointer pDmaIrqControl.
+/* dmaSetChannelHandler matched byte-identically: table base dmaChannelHandlers, flags pointer pDmaIrqControl.
  * pDmaIrqControl must point to volatile s32, or reorg moves the flags store into the jump delay slot. */
 extern volatile s32 *pDmaIrqControl;
 extern s32 dmaChannelHandlers[];
 
 /* Same reorg rule as pDmaIrqControl: the store stays before jr $ra only through a
- * volatile pointer (func_80079160 matched byte-identically this way). */
-extern volatile s32 *D_800AB230;
+ * volatile pointer (spuSetAccessDelay matched byte-identically this way). */
+extern volatile s32 *pSpuAccessDelay;
 
 /* Same reorg rule: stores stay before branch/jr delay slots only through a volatile pointer. */
-extern volatile s32 *D_800AB22C;
+extern volatile s32 *gSpuDmaCtrl;
 
-/* func_80084E90 verified by a byte-identical match: parameter is u8 (target starts with
+/* setMaxVoice verified by a byte-identical match: parameter is u8 (target starts with
  * andi $v1,$a0,0xFF, a zero-extension). gSvMaxVoice is a byte global the game addresses
  * absolutely (lui/sb), so it stays `extern` here rather than $gp-relative. */
 extern u8 gSvMaxVoice;
-u32 func_80084E90(u8 arg0);
+u32 setMaxVoice(u8 arg0);
 
 extern u16 Room_player_flg[];
 
@@ -87,7 +87,7 @@ s32 scaGetFloorLowY(void *arg0);
 int scaGetTypeHeight(void *pSca_dat);
 u32 getMatrixAxis(s32 *pM);
 u32 getMatrixAxisYaw(s32 *arg0);
-s32 func_800503BC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+s32 getRectRegionCode(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 
 /* openRodemTerminal matched: arg0 is s32 (plain addu copy, no andi), though only stored to a byte. */
 void openRodemTerminal(s32 arg0, s32 arg1);

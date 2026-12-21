@@ -3,7 +3,7 @@ extern u8 gGame[];
 extern s32 gStopFlags;
 extern u8 gFrontFuncRtn;
 extern s32 gFrontFunc;
-extern u8 gMessFlags;
+extern u8 gMessageFlags;
 
 void mojiSetMessage(s32, s32, s32, s32);
 void removeInventoryItem(void);
@@ -20,8 +20,8 @@ void itemUseFrontFunc(void) {
     u8 *pItem;
 
     if (gFrontFuncRtn == 0) {
-        if (!(gMessFlags & 0x80)) {
-            if (!(gMessFlags & 1)) {
+        if (!(gMessageFlags & 0x80)) {
+            if (!(gMessageFlags & 1)) {
                 *(s8 *)(pG + gItemSlotNo * 4 + 0x8854) = 0;
                 *(s8 *)(pG + gItemSlotNo * 4 + 0x8856) = 0;
                 removeInventoryItem();
@@ -33,7 +33,7 @@ void itemUseFrontFunc(void) {
     } else {
         slot = gFrontFuncRtn - 1;
         gItemSlotNo = slot;
-        if (!(gMessFlags & 0x80)) {
+        if (!(gMessageFlags & 0x80)) {
             pItem = pG + slot * 4;
             count = *(u8 *)(pItem + 0x8855) - 1;
             *(u8 *)(pItem + 0x8855) = count;

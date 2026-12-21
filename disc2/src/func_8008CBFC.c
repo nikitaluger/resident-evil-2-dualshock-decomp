@@ -1,4 +1,4 @@
-/* identical to func_8008CC44 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
+/* identical to cdSetSyncCallback in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8008CC44(M2C_UNK *);                   /* extern */
-extern M2C_UNK func_8008C8F0;
+M2C_UNK cdSetSyncCallback(M2C_UNK *);                   /* extern */
+extern M2C_UNK cdReadSyncCallback;
 
 void func_8008CBFC(s32 arg0) {
     if ((arg0 & 0xFF) == 2) {
-        func_8008CC44(&func_8008C8F0);
+        cdSetSyncCallback(&cdReadSyncCallback);
     }
 }

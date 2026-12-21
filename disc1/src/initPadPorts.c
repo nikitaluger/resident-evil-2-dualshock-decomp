@@ -1,6 +1,6 @@
-void func_80097F30();
+void padConsumeField36();
 s32 func_80096570();
-s32 func_80098640();
+s32 updatePadPortState();
 extern s32 D_800C39DC;
 extern s32 D_800C39E0;
 extern s32 D_800C39F0;
@@ -36,8 +36,8 @@ loop:
         if (nextMode == 0) {
             *(s32 *)(portStateBase + (D_800C39DC * 4)) = 0;
         } else {
-            func_80098640(port, nextMode);
-            func_80097F30(port);
+            updatePadPortState(port, nextMode);
+            padConsumeField36(port);
         }
     }
     D_800C39E0 = 0;

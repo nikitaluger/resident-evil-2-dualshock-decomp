@@ -1,28 +1,32 @@
 typedef struct {
-    unsigned char field0;
-    unsigned char pad1;
-    short field2;
-    short field4;
-    short field6;
-    short field8;
-} SLOT;
+    u8 active;
+    u8 pad1;
+    s16 mode;
+    s16 frames;
+    s16 step;
+    s16 value;
+} PAD_VIB_SLOT;
 
-extern SLOT *D_800A2690;
-extern unsigned char D_800EAC28[];
+extern PAD_VIB_SLOT *gPadVibCurSlot;
+extern unsigned char gPadVibSlots[];
 
-SLOT *func_800397B8(unsigned char *);
-int func_800397E4(unsigned char *);
+PAD_VIB_SLOT *padVibGetFreeSlot(unsigned char *);
+int padVibCountActive(unsigned char *);
 
-void padVibFadeSet(int arg0, int arg1, int arg2, int arg3) {
-    SLOT *temp_v0;
+/**
+ * Starts a pad vibration fade: allocates a free vibration slot (if any remain and duration is nonzero),
+ * stores the duration/mode, and sets a fixed-point value ramp from start to end over the given frames.
+ */
+void padVibFadeSet(int duration, int start, int end, int mode) {
+    PAD_VIB_SLOT *slot;
 
-    if ((func_800397E4(D_800EAC28) < 0x20U) && (arg0 != 0)) {
-        temp_v0 = func_800397B8(D_800EAC28);
-        D_800A2690 = temp_v0;
-        temp_v0->field0 = 1;
-        D_800A2690->field4 = arg0;
-        D_800A2690->field2 = arg3;
-        D_800A2690->field8 = (short) (arg1 << 7);
-        D_800A2690->field6 = (short) (((arg2 - arg1) << 7) / arg0);
+    if ((padVibCountActive(gPadVibSlots) < 0x20U) && (duration != 0)) {
+        slot = padVibGetFreeSlot(gPadVibSlots);
+        gPadVibCurSlot = slot;
+        slot->active = 1;
+        gPadVibCurSlot->frames = duration;
+        gPadVibCurSlot->mode = mode;
+        gPadVibCurSlot->value = (short) (start << 7);
+        gPadVibCurSlot->step = (short) (((end - start) << 7) / duration);
     }
 }

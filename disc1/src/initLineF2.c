@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void initLineF2(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 3) = 3;
-    M2C_FIELD(arg0, s8 *, 7) = 0x40;
+/* Initializes a GPU LINE_F2 (flat 2-point line) primitive header: 3 points/length code at offset 3 and the 0x40 padding word at offset 7. */ void initLineF2(void *prim) {
+    M2C_FIELD(prim, s8 *, 3) = 3;
+    M2C_FIELD(prim, s8 *, 7) = 0x40;
 }

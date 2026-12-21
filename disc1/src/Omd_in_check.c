@@ -23,27 +23,32 @@ typedef struct {
     unsigned char pad2[0x1F8 - 0x84 - 0x1C];
 } OM_WORK;
 
-unsigned int Omd_in_check(VECTOR *pVec, OM_WORK *pOm, int R, unsigned int Flg) {
-    int a;
-    int b;
-    int c;
-    int dx;
-    int dz;
-    int dy;
+/**
+ * Box hit test: checks whether point pVec lies inside the XZ box of pOm's first AT_DATA entry with
+ * half-extents W+radius and D+radius, and when checkHeight is set also within height At_h-1. Returns 1
+ * on a hit, 0 otherwise.
+ */
+unsigned int Omd_in_check(VECTOR *pVec, OM_WORK *pOm, int radius, unsigned int checkHeight) {
+    int rangeX;
+    int rangeZ;
+    int rangeY;
+    int offsetX;
+    int offsetZ;
+    int offsetY;
 
-    dx = pVec->vx - pOm->Atd[0].X;
-    dz = pVec->vz - pOm->Atd[0].Z;
-    a = (unsigned int) pOm->Atd[0].W + R;
-    b = (unsigned int) pOm->Atd[0].D + R;
-    if ((unsigned int) (dx + a) > (unsigned int) (a * 2) || (unsigned int) (dz + b) > (unsigned int) (b * 2)) {
+    offsetX = pVec->vx - pOm->Atd[0].X;
+    offsetZ = pVec->vz - pOm->Atd[0].Z;
+    rangeX = (unsigned int) pOm->Atd[0].W + radius;
+    rangeZ = (unsigned int) pOm->Atd[0].D + radius;
+    if ((unsigned int) (offsetX + rangeX) > (unsigned int) (rangeX * 2) || (unsigned int) (offsetZ + rangeZ) > (unsigned int) (rangeZ * 2)) {
         return 0;
     }
-    if (Flg == 0) {
+    if (checkHeight == 0) {
         return 1;
     }
-    dy = pVec->vy - pOm->Atd[0].Y;
-    c = pOm->Atd[0].At_h - 1;
-    if (c < 0 || (unsigned int) (dy + c) > (unsigned int) (c * 2 + 1)) {
+    offsetY = pVec->vy - pOm->Atd[0].Y;
+    rangeY = pOm->Atd[0].At_h - 1;
+    if (rangeY < 0 || (unsigned int) (offsetY + rangeY) > (unsigned int) (rangeY * 2 + 1)) {
         return 0;
     }
     return 1;

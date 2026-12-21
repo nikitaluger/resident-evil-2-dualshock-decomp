@@ -4,15 +4,15 @@ typedef void (*FnA)(void *);
 typedef void (*Fn3)(void *, s32, s32);
 
 extern FnA D_800A89CC[];
-extern Fn3 D_800A8668[];
+extern Fn3 gEnemyMoveRoutines[];
 
-void func_800645B0(void *arg0, s32 arg1, s32 arg2);
+void updateCommonMotionRoutine(void *arg0, s32 arg1, s32 arg2);
 
 void func_80063D64(void *arg0, s32 arg1, s32 arg2) {
     D_800A89CC[((u8 *)arg0)[5]](arg0);
     if (((u8 *)arg0)[5] == 0) {
-        func_800645B0(arg0, arg1, arg2);
+        updateCommonMotionRoutine(arg0, arg1, arg2);
     } else {
-        D_800A8668[((u8 *)arg0)[5]](arg0, arg1, arg2);
+        gEnemyMoveRoutines[((u8 *)arg0)[5]](arg0, arg1, arg2);
     }
 }

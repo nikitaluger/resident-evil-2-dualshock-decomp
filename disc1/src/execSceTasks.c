@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void resetRoomState(void); /* matched callee */
-M2C_UNK func_80052E7C();                            /* extern */
+M2C_UNK sceWorkClrAt();                            /* extern */
 extern M2C_UNK gSceneTasks;
 
 /**
@@ -55,7 +55,7 @@ loop_2:
         taskOffset += 0x174;
     } while (taskIndex < 0xAU);
     resetRoomState();
-    func_80052E7C();
+    sceWorkClrAt();
 }
 
 

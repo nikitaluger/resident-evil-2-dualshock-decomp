@@ -7,15 +7,15 @@ extern u8 D_800A94BA[];
 extern u8 D_800A94BB[];
 extern u8 D_800A9AD0[];
 extern u8 File_tag_bk[];
-extern s32 D_800D5308;
-extern s32 D_800D5314;
+extern s32 Cd_Fsize;
+extern s32 Cd_Fsector;
 extern s16 D_800D531C;
-extern u8 D_800D531E;
+extern u8 Cd_Fsum;
 extern s8 gStatusSelBook;
 extern s8 gStatusSelFile;
 extern u8 D_800D5C03;
 extern u8 D_800D5C05;
-void func_80031FE4(void);
+void releaseCdAsyncSlot(void);
 void CdRead(s32 arg0, s32 arg1, s32 arg2, u8 *arg3);
 
 /**
@@ -38,10 +38,10 @@ void fileMojiLoad(void) {
     entryOfs = fileIdx * 8;
     D_800D531C = 0xA6;
     textPos = (D_80098DDA << 0x10) + D_80098DD8;
-    D_800D5314 = textPos;
-    D_800D5308 = *(s32 *)(D_800A94B4 + entryOfs);
-    D_800D531E = *(D_800A94BB + entryOfs);
-    D_800D5314 = textPos + ((*(D_800A94BA + entryOfs) << 0x10) + *(u16 *)(D_800A94B8 + entryOfs));
+    Cd_Fsector = textPos;
+    Cd_Fsize = *(s32 *)(D_800A94B4 + entryOfs);
+    Cd_Fsum = *(D_800A94BB + entryOfs);
+    Cd_Fsector = textPos + ((*(D_800A94BA + entryOfs) << 0x10) + *(u16 *)(D_800A94B8 + entryOfs));
     CdRead(0xA6, 0x801A0000, 3, D_80011C7C);
-    func_80031FE4();
+    releaseCdAsyncSlot();
 }

@@ -62,14 +62,14 @@ typedef struct ROOM_WORK {
     RCUT* pRcut;
 } ROOM_WORK;
 
-extern ROOM_WORK* pRoom;
+extern ROOM_WORK* gCurrentRoom;
 extern SHORT gCutNo;
 extern PSP* gCutSpriteState;
 extern TSPRT* gCutSprtPrims[2];
 
 /**
  * Builds the sprite primitives for the current background cut. It reads the cut's sprite groups from
- * pRoom->pRcut[gCutNo].pSp, marks the active sprite-state slots, and fills both primitive buffers with
+ * gCurrentRoom->pRcut[gCutNo].pSp, marks the active sprite-state slots, and fills both primitive buffers with
  * SPRT cells (screen position, texture page/CLUT, size) for every part of every group.
  */
 void setupCutSprites(VOID)
@@ -85,17 +85,17 @@ void setupCutSprites(VOID)
     register ULONG grp_cnt;
     register ULONG* pPrim;
 
-    pGrp = (GROUPWK*)pRoom->pRcut[gCutNo].pSp;
+    pGrp = (GROUPWK*)gCurrentRoom->pRcut[gCutNo].pSp;
 
     if (*(ULONG*)pGrp == 0xFFFFFFFF)
     {
-        pRoom->nSprite = 0;
+        gCurrentRoom->nSprite = 0;
         return;
     }
 
-    pRoom->nSprite = *(ULONG*)pGrp >> 16;
+    gCurrentRoom->nSprite = *(ULONG*)pGrp >> 16;
 
-    idx = spr_cnt = pRoom->nSprite;
+    idx = spr_cnt = gCurrentRoom->nSprite;
     pSprite = gCutSpriteState;
     do
     {

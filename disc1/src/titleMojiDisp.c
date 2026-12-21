@@ -71,13 +71,13 @@ typedef struct {
 } MOJI_Y_TBL;
 
 extern GLOBAL_MIN gGame;
-extern TITLE_WORK gTitleWork;
-extern MOJI_Y_TBL D_80196ADE[];
+extern TITLE_WORK gTitleMainRoutine;
+extern MOJI_Y_TBL gTitleMojiYTable[];
 
 #define G gGame
-#define Ti gTitleWork
+#define Ti gTitleMainRoutine
 #define GCbuf G.Cbuf_id
-#define Moji_work_tbl D_80196ADE
+#define Moji_work_tbl gTitleMojiYTable
 #define CELL_EX_MENU 42
 #define CELL_EX_SLIDE 50
 
@@ -90,6 +90,11 @@ extern MOJI_Y_TBL D_80196ADE[];
 #define AddPrim(ot, p) addPrimToList((ot), (void *)(p))
 void addPrimToList(ULONG *ot, void *p);
 
+/**
+ * Draws title-screen EX menu text sprites. Animates the four sliding header sprites when pass bit 1 is
+ * set, and positions/colors the four selectable menu rows for the current selection and movement
+ * animation when pass bit 2 is set, then adds the sprites to the ordering table.
+ */
 VOID titleMojiDisp(ULONG Cur, ULONG Pass_mask, LONG Disp_dist, LONG Disp_dir)
 {
     register ULONG i;

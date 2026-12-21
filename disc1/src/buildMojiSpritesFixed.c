@@ -30,7 +30,7 @@ typedef struct {
 } MOJIDISP;
 
 extern u8 gCbufId;
-extern MOJIDISP gMojiDisp;
+extern MOJIDISP gMojiDispPtr;
 
 /**
  * Builds 8x8 SPRT_8 glyph primitives for a packed moji string at a screen position, chaining them into
@@ -51,8 +51,8 @@ u8 *buildMojiSpritesFixed(u8 *mojiStr, u32 penX, MOJIDISP *moji) {
     SPRT_8 *pPrim;
     SPRT_8 *pPrimLimit;
 
-    pPrim = gMojiDisp.pSprt_8_keep;
-    pPrimLimit = gMojiDisp.Prim_sprt_8[gCbufId] + 384;
+    pPrim = gMojiDispPtr.pSprt_8_keep;
+    pPrimLimit = gMojiDispPtr.Prim_sprt_8[gCbufId] + 384;
 
     if (pPrim == pPrimLimit) {
         return moji->pBuff_ptr;
@@ -92,6 +92,6 @@ u8 *buildMojiSpritesFixed(u8 *mojiStr, u32 penX, MOJIDISP *moji) {
     } while (1);
 
     *pPrevPrim = (*pPrevPrim & 0xFF000000) | (listHeadTag & 0xFFFFFF);
-    gMojiDisp.pSprt_8_keep = pPrim;
+    gMojiDispPtr.pSprt_8_keep = pPrim;
     return (u8 *)(((u32)mojiStr + 2) >> 1 << 1);
 }

@@ -1,17 +1,21 @@
 extern u8 gTitleBlinkCounter[];
 extern u8 gTitleBlinkStep;
 
+/**
+ * Advances the title menu blink counter by the blink step and flips the step's sign once the counter
+ * wraps at 0 or reaches 0x31, producing the pulsing menu text.
+ */
 void updateTitleMenuBlink(void) {
-    u32 temp_v0_2;
-    u8 temp_v0;
+    u32 blinkCounterU;
+    u8 blinkCounter;
     s8 neg;
 
-    temp_v0 = gTitleBlinkCounter[0] + gTitleBlinkStep;
-    gTitleBlinkCounter[0] = temp_v0;
-    temp_v0_2 = temp_v0 & 0xFF;
-    if ((temp_v0_2 == 0) || (temp_v0_2 >= 0x31U)) {
-        s32 v = gTitleBlinkStep;
-        v = (v << 24) >> 24;
-        gTitleBlinkStep = (u8)-v;
+    blinkCounter = gTitleBlinkCounter[0] + gTitleBlinkStep;
+    gTitleBlinkCounter[0] = blinkCounter;
+    blinkCounterU = blinkCounter & 0xFF;
+    if ((blinkCounterU == 0) || (blinkCounterU >= 0x31U)) {
+        s32 step = gTitleBlinkStep;
+        step = (step << 24) >> 24;
+        gTitleBlinkStep = (u8)-step;
     }
 }

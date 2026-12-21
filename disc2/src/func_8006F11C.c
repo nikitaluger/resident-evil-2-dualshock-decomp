@@ -17,16 +17,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006E0D8();                            /* extern */
-M2C_UNK func_80075224();                            /* extern */
+M2C_UNK drawMapScreen();                            /* extern */
+M2C_UNK drawMapScreenGrid();                            /* extern */
 extern M2C_UNK D_800A9B50;
-extern u8 D_800D5BA9;
-extern u8 D_800D5BAA;
+extern u8 gItemGetSequenceStep;
+extern u8 fileScreenStep;
 
 void func_8006F11C(void) {
-    ((void (*)()) *(&D_800A9B50 + D_800D5BA9))();
-    if (D_800D5BAA == 0) {
-        func_8006E0D8();
+    ((void (*)()) *(&D_800A9B50 + gItemGetSequenceStep))();
+    if (fileScreenStep == 0) {
+        drawMapScreen();
     }
-    func_80075224();
+    drawMapScreenGrid();
 }

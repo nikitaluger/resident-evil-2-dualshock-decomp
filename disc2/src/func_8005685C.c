@@ -4,16 +4,16 @@ typedef struct {
     unsigned char *Data;
 } SCE_TASK;
 
-void *func_80056A10(signed char, signed char);
-void func_8001CEFC(unsigned char, unsigned char, void *);
+void *getWorkMatrix(signed char, signed char);
+void espKillWorkById(unsigned char, unsigned char, void *);
 
 int func_8005685C(SCE_TASK *pSce) {
     unsigned char *pData;
     void *pMat;
 
     pData = pSce->Data;
-    pMat = func_80056A10((signed char) pData[3], (signed char) pData[4]);
-    func_8001CEFC(pSce->Data[1], pSce->Data[2], pMat);
+    pMat = getWorkMatrix((signed char) pData[3], (signed char) pData[4]);
+    espKillWorkById(pSce->Data[1], pSce->Data[2], pMat);
     pSce->Data += 5;
     return 1;
 }

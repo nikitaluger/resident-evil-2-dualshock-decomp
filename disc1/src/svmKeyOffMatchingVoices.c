@@ -5,14 +5,14 @@ extern char gSvmVoiceNote[];
 extern char gSvmVoiceSeqSepNo[];
 extern char gSvmVoiceProg[];
 extern char gSvmVoiceVabId[];
-extern s16 gSvCurVoice;
+extern s16 gCurrentSvmVoice;
 extern u8 gSvMaxVoice;
 
 /**
  * Keys off every active SPU voice that matches a sequence separator, VAB id,
  * program and note, returning how many were released. Noise voices (VAG index
  * 0xFF) go through svmKeyOffNoiseVoice; other matching voices are recorded in
- * gSvCurVoice and released with svmSetVoiceKeyOff.
+ * gCurrentSvmVoice and released with svmSetVoiceKeyOff.
  */
 s32 svmKeyOffMatchingVoices(s32 seqSepNoIn, s32 vabIdIn, s32 progIn, s32 noteIn) {
     volatile u64 scratch;
@@ -42,7 +42,7 @@ s32 svmKeyOffMatchingVoices(s32 seqSepNoIn, s32 vabIdIn, s32 progIn, s32 noteIn)
                     svmKeyOffNoiseVoice(voiceNum);
                     voiceIndex += 1;
                 } else {
-                    gSvCurVoice = voiceIndex & 0xFF;
+                    gCurrentSvmVoice = voiceIndex & 0xFF;
                     svmSetVoiceKeyOff(0, voiceOffset);
                     keyedOffCount += 1;
                     goto block_9;

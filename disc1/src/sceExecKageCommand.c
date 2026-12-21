@@ -11,7 +11,7 @@ typedef struct {
 } SCE_TASK;
 
 extern u8 *pEnemy;
-extern u8 *pEnemy1;
+extern u8 *gEnemy1Ptr;
 extern u8 *pEnemy2[];
 
 void setKageColor(u32 *pK, u32 Color);
@@ -33,7 +33,7 @@ u32 sceExecKageCommand(SCE_TASK *pTask) {
         pKage = (KAGE_WORK *)*(u32 *)((u8 *)pEnemy + 0x16C);
         break;
     case 2:
-        pKage = (KAGE_WORK *)*(u32 *)((u8 *)pEnemy1 + 0x16C);
+        pKage = (KAGE_WORK *)*(u32 *)((u8 *)gEnemy1Ptr + 0x16C);
         break;
     case 3:
         pKage = (KAGE_WORK *)*(u32 *)((u8 *)pEnemy2[*(s8 *)(pTask->pData + 2)] + 0x16C);

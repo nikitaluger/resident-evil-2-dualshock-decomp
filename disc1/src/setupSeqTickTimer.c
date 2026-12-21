@@ -16,22 +16,22 @@ extern struct SndSeqTickEnv gSeqTickMode;
 #define SS_TICKVSYNC 5
 #define SS_TICK120 3
 #define SS_TICK240 2
-extern void func_800957A4(void);
-extern void func_800957B4(void);
-extern void func_80086114(void *);
-extern void func_8009599C(s32);
-extern void func_80095864(s32, s32, s32);
-extern s32 func_800860B4(s32, s32);
-extern void func_8007D690(void);
-extern void func_8007D6D0(void);
-#define EnterCriticalSection func_800957A4
-#define ExitCriticalSection func_800957B4
-#define VSyncCallback func_80086114
-#define ResetRCnt func_8009599C
-#define SetRCnt func_80095864
-#define InterruptCallback func_800860B4
-#define _SsTrapIntrVSync func_8007D690
-#define _SsSeqCalledTbyT_1per2 func_8007D6D0
+extern void EnterCriticalSection(void);
+extern void ExitCriticalSection(void);
+extern void ssVsyncCallback(void *);
+extern void resetRcntChannel(s32);
+extern void SetRCnt(s32, s32, s32);
+extern s32 InterruptCallback(s32, s32);
+extern void seqTick(void);
+extern void seqTickHalfRate(void);
+#define EnterCriticalSection EnterCriticalSection
+#define ExitCriticalSection ExitCriticalSection
+#define ssVsyncCallback ssVsyncCallback
+#define ResetRCnt resetRcntChannel
+#define SetRCnt SetRCnt
+#define InterruptCallback InterruptCallback
+#define _SsTrapIntrVSync seqTick
+#define _SsSeqCalledTbyT_1per2 seqTickHalfRate
 
 /**
  * Configures the sequencer tick source (VSYNC or RCNT alarm) and installs the
@@ -90,7 +90,7 @@ void setupSeqTickTimer(int useVsync) {
 
     if (_snd_seq_tick_env.vsync_tick) {
         EnterCriticalSection();
-        VSyncCallback(_snd_seq_tick_env.tick_cb);
+        ssVsyncCallback(_snd_seq_tick_env.tick_cb);
     } else {
         EnterCriticalSection();
         ResetRCnt(rcntSpec);

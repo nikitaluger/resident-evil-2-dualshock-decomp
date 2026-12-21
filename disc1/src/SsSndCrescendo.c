@@ -14,8 +14,8 @@ struct SeqStruct
     unsigned char padA4[0xB0 - 0xA4];
 };
 
-extern struct SeqStruct* gSeqChannels[32];
-#define _ss_score gSeqChannels
+extern struct SeqStruct* gSeqChannelTable[32];
+#define _ss_score gSeqChannelTable
 
 short SsVmGetSeqVol(short, short*, short*);
 short SsVmSetSeqVol(short, unsigned short, unsigned short, short);

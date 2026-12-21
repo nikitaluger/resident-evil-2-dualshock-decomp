@@ -4,20 +4,24 @@ struct RECT {
     s16 w;
     s16 h;
 };
-void func_8009072C(struct RECT *rect, u32 arg1, u32 arg2);
+void moveImageRect(struct RECT *rect, u32 arg1, u32 arg2);
 void DrawSync(s32 arg0);
 
-void moveItemIcon(register u32 base, register u32 object) {
-    struct RECT rect;
+/**
+ * Redraws one inventory item icon: builds the 20x30 icon rectangle for the source grid slot and
+ * blits it to the destination slot's screen position, then waits for the GPU to finish.
+ */
+void moveItemIcon(register u32 srcSlot, register u32 dstSlot) {
+    struct RECT iconRect;
 
-    rect.w = 0x14;
-    rect.h = 0x1E;
-    rect.x = (s16)(((base % 3) * 0x28 - 0x80) >> 1) + 0x2C0;
-    rect.y = (base / 3) * 0x1E + 0x100;
+    iconRect.w = 0x14;
+    iconRect.h = 0x1E;
+    iconRect.x = (s16)(((srcSlot % 3) * 0x28 - 0x80) >> 1) + 0x2C0;
+    iconRect.y = (srcSlot / 3) * 0x1E + 0x100;
     {
-        u32 dst_x = (object % 3) * 0x28;
-        u32 dst_y = 0x100 + 0x1E * (object / 3);
-        func_8009072C(&rect, 0x2C0 + ((dst_x - 0x80) >> 1), dst_y);
+        u32 dstX = (dstSlot % 3) * 0x28;
+        u32 dstY = 0x100 + 0x1E * (dstSlot / 3);
+        moveImageRect(&iconRect, 0x2C0 + ((dstX - 0x80) >> 1), dstY);
     }
     DrawSync(0);
 }

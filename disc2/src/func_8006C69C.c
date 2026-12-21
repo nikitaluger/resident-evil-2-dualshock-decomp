@@ -160,14 +160,14 @@ typedef struct GLOBAL
     SAVE_DATA SaveData;
 } GLOBAL;
 
-extern GLOBAL D_800CC1A0;
-#define G D_800CC1A0
-extern STATUS D_800D5BA8;
-#define St D_800D5BA8
-extern MATRIX D_8009DB00;
-#define GsIDMATRIX D_8009DB00
-extern FILE_DATA D_800AA100[];
-#define File_data D_800AA100
+extern GLOBAL gGpuWork;
+#define G gGpuWork
+extern STATUS g_statusScreenWork;
+#define St g_statusScreenWork
+extern MATRIX gIdentityMatrix;
+#define GsIDMATRIX gIdentityMatrix
+extern FILE_DATA gFileData[];
+#define File_data gFileData
 
 #define ST_FILE_TS 223
 #define ST_TMD_A ((UCHAR*)0x8019C300)
@@ -226,12 +226,12 @@ extern FILE_DATA D_800AA100[];
 #define SE_BANK(bank) ((bank) << SE_BANK_SFT)
 #define SE_NO(no) ((no) << SE_NO_SFT)
 #define SE_STAD(bank, no, mode) (SE_BANK(bank) | SE_NO(no) | (mode))
-#define SoundEffect(bank, no, mode, pVec) func_8005BA00(SE_STAD(bank, no, mode), pVec)
+#define SoundEffect(bank, no, mode, pVec) soundEffect(SE_STAD(bank, no, mode), pVec)
 #define MOJI_PRI_TEXT 2
 #define ITEM_FILE_TOP 104
 #define BG_MODE_CLEAR 2
 #define RGB(r, g, b) ((r) | ((g) << 8) | ((b) << 16))
-#define BgSetMode(mode, r, g, b) func_8002BDA8(mode, RGB(r, g, b))
+#define BgSetMode(mode, r, g, b) bgSetMode(mode, RGB(r, g, b))
 #define SysFlag(mask) (G.System_flg & (mask))
 #define CTPAGE(g) (*(USHORT*)&(g).Ctpage)
 #define CLUT_PAGE(tpage, clut) ((tpage) | ((clut) << 8))
@@ -240,27 +240,27 @@ extern FILE_DATA D_800AA100[];
 #define pKeyPress(mask) (pG->Key_trg & (mask))
 #define Memo(no) (File_data[(no)])
 
-ULONG func_80012FB8(ULONG File_no, ULONG* Address, ULONG Mode, UCHAR* Mess);
-INT func_80032154(ULONG Level);
+ULONG cdReadSectors(ULONG File_no, ULONG* Address, ULONG Mode, UCHAR* Mess);
+INT getTaskStatus(ULONG Level);
 VOID func_80031F88(ULONG Level, CODE_PTR pFuncall);
-VOID func_80017054(MODEL_WORK* pMw, INT tex_page, ULONG mvmu, INT clut_plus);
-VOID func_8002BDA8(ULONG Mode, ULONG Rgb);
-ULONG func_8002CBE0(MODEL_WORK* pMw, ULONG* G_packet, ULONG Flg);
-ULONG func_8002CD40(MODEL_WORK* pMw, ULONG* G_packet, ULONG Flg);
-VOID func_8005BA00(ULONG bits, VECTOR* pVec);
-VOID func_800693D0(LONG x, LONG y, ULONG at, ULONG id);
-VOID func_8006D3FC(VOID);
-VOID func_8006D508(ULONG type);
-VOID func_80073FCC(ULONG type);
-VOID func_80074118(ULONG type);
-VOID func_80075D7C(VOID);
-VOID func_80075E50(VOID);
-VOID func_80075F88(VOID);
-VOID func_80076170(VOID);
-VOID func_80076450(VOID);
-VOID func_800769B8(VOID* p, VOID* q, LONG r);
-VOID func_800769F8(ULONG* pTim_Adr);
-ULONG func_80076B18(ULONG Mode, ULONG* pTmd_adr, ULONG Ctp, ULONG Ccl);
+VOID textureMoveAll(MODEL_WORK* pMw, INT tex_page, ULONG mvmu, INT clut_plus);
+VOID bgSetMode(ULONG Mode, ULONG Rgb);
+ULONG buildGt3Packets(MODEL_WORK* pMw, ULONG* G_packet, ULONG Flg);
+ULONG buildGt4Packets(MODEL_WORK* pMw, ULONG* G_packet, ULONG Flg);
+VOID soundEffect(ULONG bits, VECTOR* pVec);
+VOID drawItemName(LONG x, LONG y, ULONG at, ULONG id);
+VOID readFilePage(VOID);
+VOID moveFileSelectCursor(ULONG type);
+VOID initWindowFramePrims(ULONG type);
+VOID drawStatusWindowFrame(ULONG type);
+VOID initFileScreenSpritePrims(VOID);
+VOID drawFilePageArrows(VOID);
+VOID initFilePagePrims(VOID);
+VOID drawFilePageView(VOID);
+VOID drawFileBooks(VOID);
+VOID memCopyBytes(VOID* p, VOID* q, LONG r);
+VOID loadTimImage(ULONG* pTim_Adr);
+ULONG setTmdTexture(ULONG Mode, ULONG* pTmd_adr, ULONG Ctp, ULONG Ccl);
 
 VOID func_8006C69C(VOID)
 {
@@ -287,16 +287,16 @@ VOID func_8006C69C(VOID)
     switch (St.Sub_rtn1)
     {
     case FILE_STEP_INIT:
-        func_80012FB8(ST_FILE_TS, (ULONG*)ST_LOAD_BUF, CD_READ_VSYNC, (UCHAR*)"FILE TIM TM2");
+        cdReadSectors(ST_FILE_TS, (ULONG*)ST_LOAD_BUF, CD_READ_VSYNC, (UCHAR*)"FILE TIM TM2");
 
         SetTexturePage(23, 9);
-        func_800769F8((ULONG*)ST_LOAD_BUF);
+        loadTimImage((ULONG*)ST_LOAD_BUF);
 
-        func_800769B8(ST_TMD_A, (ST_LOAD_BUF + 0x4E20), 1612);
-        func_80076B18(1, (ULONG*)ST_TMD_A, 0x17, 9);
+        memCopyBytes(ST_TMD_A, (ST_LOAD_BUF + 0x4E20), 1612);
+        setTmdTexture(1, (ULONG*)ST_TMD_A, 0x17, 9);
 
-        func_800769B8(ST_TMD_B, (ST_LOAD_BUF + 0x546C), 140);
-        func_80076B18(1, (ULONG*)ST_TMD_B, 0x17, 9);
+        memCopyBytes(ST_TMD_B, (ST_LOAD_BUF + 0x546C), 140);
+        setTmdTexture(1, (ULONG*)ST_TMD_B, 0x17, 9);
 
         i = 3;
         while (i)
@@ -318,11 +318,11 @@ VOID func_8006C69C(VOID)
             pOm->pSuper = (ULONG*)&GsIDMATRIX;
             *(MATRIX*)pOm->M = GsIDMATRIX;
 
-            pw = (ULONG*)func_8002CBE0(pOm, pw, 0);
+            pw = (ULONG*)buildGt3Packets(pOm, pw, 0);
 
-            pw = (ULONG*)func_8002CD40(pOm, pw, 0);
+            pw = (ULONG*)buildGt4Packets(pOm, pw, 0);
 
-            func_80017054(pOm, 23, 0, i + 489);
+            textureMoveAll(pOm, 23, 0, i + 489);
 
             j = 8;
             while (j)
@@ -341,14 +341,14 @@ VOID func_8006C69C(VOID)
                 pOm->pSuper = (ULONG*)St.Fmodel[i * 10].M;
                 *(MATRIX*)pOm->M = GsIDMATRIX;
 
-                pw = (ULONG*)func_8002CBE0(pOm, pw, 0);
+                pw = (ULONG*)buildGt3Packets(pOm, pw, 0);
 
-                pw = (ULONG*)func_8002CD40(pOm, pw, 0);
+                pw = (ULONG*)buildGt4Packets(pOm, pw, 0);
             }
         }
 
-        func_80073FCC(1);
-        func_80075D7C();
+        initWindowFramePrims(1);
+        initFileScreenSpritePrims();
 
         pSt->Frame_pos_y = 286;
         pSt->F_move_x = ANGLE_90;
@@ -363,7 +363,7 @@ VOID func_8006C69C(VOID)
         }
         else
         {
-            func_8006D508(0);
+            moveFileSelectCursor(0);
         }
 
         pSt->Sub_rtn1 = FILE_STEP_OPEN;
@@ -378,8 +378,8 @@ VOID func_8006C69C(VOID)
         pSt->Message_pos_y += (pSt->Sub_rtn2 + 1) * 2;
         pSt->Frame_pos_y -= (pSt->Sub_rtn2 + 2) * 2;
         pSt->Sub_pos_x -= 6;
-        func_80075E50();
-        func_80076450();
+        drawFilePageArrows();
+        drawFileBooks();
         break;
     case FILE_STEP_CLOSE:
         if (pSt->Sub_rtn2++ >= 12)
@@ -391,8 +391,8 @@ VOID func_8006C69C(VOID)
         pSt->Message_pos_y -= 14;
         pSt->Frame_pos_y += 13;
         pSt->Sub_pos_x += 6;
-        func_80075E50();
-        func_80076450();
+        drawFilePageArrows();
+        drawFileBooks();
         break;
     case FILE_STEP_BOOK_SELECT:
         if (SysFlag(SYS_PAD_REPEAT))
@@ -419,8 +419,8 @@ VOID func_8006C69C(VOID)
             pSt->Sub_rtn1 = FILE_STEP_CLOSE;
             SoundEffect(SE_BANK_CORE, SOUND_CORE_CANCEL, SE_2D, NULL);
         }
-        func_80075E50();
-        func_80076450();
+        drawFilePageArrows();
+        drawFileBooks();
         break;
     case FILE_STEP_BOOK_PREV:
     case FILE_STEP_BOOK_NEXT:
@@ -448,7 +448,7 @@ VOID func_8006C69C(VOID)
             }
             else
             {
-                func_8006D508(0);
+                moveFileSelectCursor(0);
             }
             pSt->F_move_x = ANGLE_90;
             pSt->F_move_y = 0;
@@ -477,8 +477,8 @@ VOID func_8006C69C(VOID)
                 pSt->F_move_x += pSt->Sub_rtn2 * 16;
             }
         }
-        func_80075E50();
-        func_80076450();
+        drawFilePageArrows();
+        drawFileBooks();
         break;
     case FILE_STEP_ZOOM_IN:
         if (pSt->Sub_rtn2++ >= 11)
@@ -490,7 +490,7 @@ VOID func_8006C69C(VOID)
         {
             pSt->Goffset_add += (SHORT)(pSt->Sub_rtn2 * 4 + 20);
         }
-        func_80076450();
+        drawFileBooks();
         break;
     case FILE_STEP_ZOOM_OUT:
         if (pSt->Sub_rtn2++ >= 11)
@@ -502,7 +502,7 @@ VOID func_8006C69C(VOID)
         {
             pSt->Goffset_add -= (SHORT)(pSt->Sub_rtn2 * 4 + 20);
         }
-        func_80076450();
+        drawFileBooks();
         break;
     case FILE_STEP_BOOK_OPEN:
     case FILE_STEP_BOOK_CLOSE:
@@ -518,7 +518,7 @@ VOID func_8006C69C(VOID)
             }
             pSt->Sub_rtn2 = 0;
         }
-        func_80076450();
+        drawFileBooks();
         break;
     case FILE_STEP_FILE_SELECT:
         old_file = pSt->F_sel_file;
@@ -526,11 +526,11 @@ VOID func_8006C69C(VOID)
         {
             if (pKeyPressPad1(PAD_UP))
             {
-                func_8006D508(1);
+                moveFileSelectCursor(1);
             }
             if (pKeyPressPad1(PAD_DOWN))
             {
-                func_8006D508(0);
+                moveFileSelectCursor(0);
             }
             if (old_file != pSt->F_sel_file)
             {
@@ -541,9 +541,9 @@ VOID func_8006C69C(VOID)
         {
             pSt->F_page_no = 0;
             pSt->Sub_rtn1 = FILE_STEP_READ_IN;
-            func_80075F88();
+            initFilePagePrims();
             pSt->Fread_char = 0;
-            func_80031F88(TASK_AUX, func_8006D3FC);
+            func_80031F88(TASK_AUX, readFilePage);
             SoundEffect(SE_BANK_CORE, SOUND_CORE_CONFIRM, SE_2D, NULL);
         }
         else if (pKeyPress(KEY_CANCEL))
@@ -551,22 +551,22 @@ VOID func_8006C69C(VOID)
             pSt->Sub_rtn1 = FILE_STEP_BOOK_CLOSE;
             SoundEffect(SE_BANK_CORE, SOUND_CORE_CANCEL, SE_2D, NULL);
         }
-        func_800693D0(16, 203, MOJI_PRI_TEXT, G.SaveData.File_tag_bk[pSt->F_sel_book * FILE_BOOK_FILES + pSt->F_sel_file] + ITEM_FILE_TOP);
-        func_80076450();
+        drawItemName(16, 203, MOJI_PRI_TEXT, G.SaveData.File_tag_bk[pSt->F_sel_book * FILE_BOOK_FILES + pSt->F_sel_file] + ITEM_FILE_TOP);
+        drawFileBooks();
         break;
     case FILE_STEP_READ_IN:
         if (pSt->Sub_rtn2++ >= 14)
         {
-            if (func_80032154(TASK_AUX) != TCB_FREE)
+            if (getTaskStatus(TASK_AUX) != TCB_FREE)
             {
                 pSt->Sub_rtn2 = FILE_LOAD_WAIT;
                 break;
             }
             SetTexturePage(23, 9);
-            func_800769F8((ULONG*)ST_LOAD_BUF);
+            loadTimImage((ULONG*)ST_LOAD_BUF);
             ctpage_code = ((ULONG)&G.Ctpage + 0x10000UL) ^ (ULONG)pSt;
             *(USHORT*)((ctpage_code ^ (ULONG)pSt) - 0x10000UL) = CLUT_PAGE(23, 10);
-            func_800769F8((ULONG*)ST_LOAD_BUF2);
+            loadTimImage((ULONG*)ST_LOAD_BUF2);
             pSt->Sub_rtn1 = FILE_STEP_NEXT_IN;
             pSt->Sub_rtn2 = 0;
             pSt->File_pos_x = 312;
@@ -582,7 +582,7 @@ VOID func_8006C69C(VOID)
             pSt->Itemlist_pos_x += 21;
             pSt->Message_pos_y += 21;
         }
-        func_80076450();
+        drawFileBooks();
         break;
     case FILE_STEP_READ_OUT:
 RTN_8:
@@ -605,7 +605,7 @@ RTN_8:
             pSt->Itemlist_pos_x -= 21;
             pSt->Message_pos_y -= 21;
         }
-        func_80076450();
+        drawFileBooks();
         break;
     case FILE_STEP_PAGE:
         page_max = Memo((UINT)G.SaveData.File_tag_bk[St.F_sel_book * FILE_BOOK_FILES + St.F_sel_file]).Page_max;
@@ -627,9 +627,9 @@ RTN_8:
         }
         if (pKeyPress(KEY_CANCEL))
         {
-            func_80012FB8(ST_FILE_TS, (ULONG*)ST_LOAD_BUF, CD_READ_VSYNC, (UCHAR*)"FILE TIM TM2");
+            cdReadSectors(ST_FILE_TS, (ULONG*)ST_LOAD_BUF, CD_READ_VSYNC, (UCHAR*)"FILE TIM TM2");
             SetTexturePage(23, 9);
-            func_800769F8((ULONG*)ST_LOAD_BUF);
+            loadTimImage((ULONG*)ST_LOAD_BUF);
             pSt->Sub_rtn1 = FILE_STEP_READ_OUT;
             SoundEffect(SE_BANK_CORE, SOUND_CORE_CANCEL, SE_2D, NULL);
             goto RTN_8;
@@ -660,19 +660,19 @@ RTN_8:
 file_page_load:
                         switch (0) default: SoundEffect(SE_BANK_CORE, SOUND_CORE_PAGE, SE_2D, NULL);
                         pSt->Fread_char = 1;
-                        func_80031F88(TASK_AUX, func_8006D3FC);
+                        func_80031F88(TASK_AUX, readFilePage);
                     }
                 } while (0);
             }
         }
-        func_80076170();
+        drawFilePageView();
         break;
     case FILE_STEP_PAGE_END:
         if (pKeyPress(KEY_CONFIRM | KEY_CANCEL))
         {
-            func_80012FB8(ST_FILE_TS, (ULONG*)ST_LOAD_BUF, CD_READ_VSYNC, (UCHAR*)"FILE TIM TM2");
+            cdReadSectors(ST_FILE_TS, (ULONG*)ST_LOAD_BUF, CD_READ_VSYNC, (UCHAR*)"FILE TIM TM2");
             SetTexturePage(23, 9);
-            func_800769F8((ULONG*)ST_LOAD_BUF);
+            loadTimImage((ULONG*)ST_LOAD_BUF);
             pSt->Sub_rtn1 = FILE_STEP_READ_OUT;
             SoundEffect(SE_BANK_CORE, SOUND_CORE_CONFIRM, SE_2D, NULL);
             goto RTN_8;
@@ -683,7 +683,7 @@ file_page_load:
             pSt->blink_sw0 = 0;
             pSt->blink_timer0 = 2;
         }
-        func_80076170();
+        drawFilePageView();
         break;
     case FILE_STEP_NEXT_OUT:
     case FILE_STEP_NEXT_IN:
@@ -691,13 +691,13 @@ file_page_load:
         {
             if (pSt->Sub_rtn1 == FILE_STEP_NEXT_OUT)
             {
-                if (func_80032154(TASK_AUX) != TCB_FREE)
+                if (getTaskStatus(TASK_AUX) != TCB_FREE)
                 {
                     pSt->Sub_rtn2 = FILE_LOAD_WAIT;
                     goto W_EXIT;
                 }
                 SetTexturePage(23, 10);
-                func_800769F8((ULONG*)ST_LOAD_BUF);
+                loadTimImage((ULONG*)ST_LOAD_BUF);
                 pSt->File_pos_x = 312;
                 pSt->Sub_rtn1 = FILE_STEP_NEXT_IN;
             }
@@ -720,7 +720,7 @@ file_page_load:
                 pSt->File_pos_x -= add[11 - pSt->Sub_rtn2];
             }
         }
-        func_80076170();
+        drawFilePageView();
         break;
     case FILE_STEP_PREV_OUT:
     case FILE_STEP_PREV_IN:
@@ -728,13 +728,13 @@ file_page_load:
         {
             if (pSt->Sub_rtn1 == FILE_STEP_PREV_OUT)
             {
-                if (func_80032154(TASK_AUX) != TCB_FREE)
+                if (getTaskStatus(TASK_AUX) != TCB_FREE)
                 {
                     pSt->Sub_rtn2 = FILE_LOAD_WAIT;
                     goto W_EXIT;
                 }
                 SetTexturePage(23, 10);
-                func_800769F8((ULONG*)ST_LOAD_BUF);
+                loadTimImage((ULONG*)ST_LOAD_BUF);
                 pSt->File_pos_x = -262;
                 pSt->Sub_rtn1 = FILE_STEP_PREV_IN;
             }
@@ -758,7 +758,7 @@ file_page_load:
             }
         }
 W_EXIT:
-        func_80076170();
+        drawFilePageView();
     }
-    func_80074118(1);
+    drawStatusWindowFrame(1);
 }

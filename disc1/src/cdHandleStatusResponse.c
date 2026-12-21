@@ -1,4 +1,4 @@
-extern s32 D_800AD238;
+extern s32 gCdReadyCallbackEnabled;
 extern u8 cdStatus;
 extern u8 cdStatusDetail;
 extern s32 cdMode;
@@ -31,7 +31,7 @@ void cdHandleStatusResponse(s32 code, u8 *pStatus) {
         if (*pStatus & 0x10) {
             cdMode = 2;
             cdPhase = 0xC;
-            if ((cdCommandCallback != NULL) && (D_800AD238 != 0)) {
+            if ((cdCommandCallback != NULL) && (gCdReadyCallbackEnabled != 0)) {
                 cdCommandCallback(5, pStatus);
             }
         } else {

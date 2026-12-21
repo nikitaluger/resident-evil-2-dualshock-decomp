@@ -3,24 +3,24 @@ typedef union {
     struct { u8 low; u8 h; } hi;
 } WORK_LH;
 
-void turnAngleToward(u8 *arg0, s16 arg1, s16 arg2) {
-    u16 Sa;
-    u32 shifted_step;
-    s32 recovered_step;
+/* Turns an actor's facing angle (at actor+0x76, the cdirY field) toward targetAngle by at most step per frame, wrapping at 4096 degrees; snaps to the target when within reach. Used by player and enemy turn routines. */ void turnAngleToward(u8 *actor, s16 targetAngle, s16 step) {
+    u16 delta;
+    u32 shiftedStep;
+    s32 recoveredStep;
 
-    shifted_step = (u32)arg2 << 16;
-    recovered_step = (s32)shifted_step >> 16;
-    if ((s8)((WORK_LH){ shifted_step >> 16 }).hi.h < 0) {
-        arg2 = -recovered_step;
-        arg1 = (arg1 + 0x800) & 0xFFF;
+    shiftedStep = (u32)step << 16;
+    recoveredStep = (s32)shiftedStep >> 16;
+    if ((s8)((WORK_LH){ shiftedStep >> 16 }).hi.h < 0) {
+        step = -recoveredStep;
+        targetAngle = (targetAngle + 0x800) & 0xFFF;
     }
-    Sa = arg2 + (arg1 - *(u16 *)(arg0 + 0x76));
-    if ((Sa & 0xFFF) < arg2 * 2) {
-        *(u16 *)(arg0 + 0x76) = arg1;
+    delta = step + (targetAngle - *(u16 *)(actor + 0x76));
+    if ((delta & 0xFFF) < step * 2) {
+        *(u16 *)(actor + 0x76) = targetAngle;
     } else {
-        *(u16 *)(arg0 + 0x76) -= arg2;
-        if ((Sa & 0xFFF) < 0x801) {
-            *(u16 *)(arg0 + 0x76) = *(u16 *)(arg0 + 0x76) + (arg2 + arg2);
+        *(u16 *)(actor + 0x76) -= step;
+        if ((delta & 0xFFF) < 0x801) {
+            *(u16 *)(actor + 0x76) = *(u16 *)(actor + 0x76) + (step + step);
         }
     }
 }

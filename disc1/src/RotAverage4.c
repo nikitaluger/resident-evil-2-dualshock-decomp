@@ -1,27 +1,32 @@
-s32 RotAverage4(void *arg0, void *arg1, void *arg2, void *arg3, void * volatile arg4, void * volatile arg5, void * volatile arg6, void * volatile arg7, void * volatile arg8, s32 * volatile arg9) {
-    s32 f1;
-    s32 f2;
-    s32 result;
-    void *q0;
-    void *q1;
-    s32 *q2;
-    gte_ldv3(arg0, arg1, arg2);
+/**
+ * libgte RotAverage4: perspective-transforms four vectors (three with RTPT, then
+ * one with RTPS), stores each screen coordinate pair, ORs the two GTE flag reads
+ * into *pFlag, writes the depth register to pDp and returns the average Z (OTZ).
+ */
+s32 RotAverage4(void *v0, void *v1, void *v2, void *v3, void * volatile sxy0, void * volatile sxy1, void * volatile sxy2, void * volatile sxy3, void * volatile pDp, s32 * volatile pFlag) {
+    s32 flgRtpt;
+    s32 flgRtps;
+    s32 otz;
+    void *p0;
+    void *p1;
+    s32 *p2;
+    gte_ldv3(v0, v1, v2);
     gte_rtpt_wait();
-    gte_ldarg_t0(q0, arg4);
-    gte_ldarg_t1(q1, arg5);
-    gte_ldarg_t2(q2, arg6);
-    gte_stsxy3(q0, q1, (void *)q2);
-    gte_getflg_v1(f1);
-    gte_ldv0(arg3);
+    gte_ldarg_t0(p0, sxy0);
+    gte_ldarg_t1(p1, sxy1);
+    gte_ldarg_t2(p2, sxy2);
+    gte_stsxy3(p0, p1, (void *)p2);
+    gte_getflg_v1(flgRtpt);
+    gte_ldv0(v3);
     gte_rtps_wait();
-    gte_ldarg_t0(q0, arg7);
-    gte_ldarg_t1(q1, arg8);
-    gte_ldarg_t2(q2, arg9);
-    gte_stsxy(q0);
-    gte_getflg_t0(f2);
-    gte_stdp(q1);
-    *q2 = f2 | f1;
+    gte_ldarg_t0(p0, sxy3);
+    gte_ldarg_t1(p1, pDp);
+    gte_ldarg_t2(p2, pFlag);
+    gte_stsxy(p0);
+    gte_getflg_t0(flgRtps);
+    gte_stdp(p1);
+    *p2 = flgRtps | flgRtpt;
     gte_avsz4_b();
-    gte_getotz(result);
-    return result;
+    gte_getotz(otz);
+    return otz;
 }

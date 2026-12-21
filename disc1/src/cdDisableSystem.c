@@ -1,18 +1,22 @@
-extern s32 D_800AD238;
+extern s32 gCdReadyCallbackEnabled;
 extern s32 cdMode;
 extern s32 cdPhase;
 void cdReset(void);
 
+/**
+ * Disables the CD ready callback and resets the CDROM controller. If the CD driver is in read mode
+ * (cdMode == 2) with phase 0xB, it steps the driver back to mode 1.
+ */
 void cdDisableSystem(void) {
-    D_800AD238 = 0;
+    gCdReadyCallbackEnabled = 0;
     cdReset();
     if (cdMode == 2) {
-        s32 mode;
+        s32 phase;
 
-        mode = cdPhase;
-        if (mode == 0xB) {
+        phase = cdPhase;
+        if (phase == 0xB) {
             cdMode = 1;
-            cdPhase = mode;
+            cdPhase = phase;
         }
     }
 }

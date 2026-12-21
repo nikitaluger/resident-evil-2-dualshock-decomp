@@ -10,18 +10,18 @@ struct GStruct {
 };
 extern struct GStruct gGame;
 
-void setItemWorkNum(register u32 no, register u32 num) {
-    register struct GStruct *pG;
+/* Sets the quantity of an item slot; when the item's Size field is 1 it also sets the next slot's quantity, when Size is 2 it sets the previous slot's quantity, then always sets the requested slot's quantity. Used by item use and decrease routines. */ void setItemWorkNum(register u32 itemNo, register u32 count) {
+    register struct GStruct *game;
     u32 itemSize;
 
-    pG = &gGame;
-    itemSize = pG->Item_work[no].Size;
+    game = &gGame;
+    itemSize = game->Item_work[itemNo].Size;
     if (itemSize == 0x01) {
-        pG->Item_work[no + 1].Num = num;
-        itemSize = pG->Item_work[no].Size;
+        game->Item_work[itemNo + 1].Num = count;
+        itemSize = game->Item_work[itemNo].Size;
     }
     if (itemSize == 0x02) {
-        pG->Item_work[no - 1].Num = num;
+        game->Item_work[itemNo - 1].Num = count;
     }
-    pG->Item_work[no].Num = num;
+    game->Item_work[itemNo].Num = count;
 }

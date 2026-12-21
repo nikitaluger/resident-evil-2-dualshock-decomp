@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80039464(s32, s16); /* matched callee */
+void setPadRepeat(s32, s16); /* matched callee */
 M2C_UNK stageSoundEffect(M2C_UNK, M2C_UNK);            /* extern */
 extern u16 gPadHeld;
 extern s32 gKeyTrigger;
@@ -41,7 +41,7 @@ u8 rodemCursorInput(void) {
 
     rodem = gRodemWorkBuf;
     moved = 0;
-    func_80039464(0xF000, 0x20A);
+    setPadRepeat(0xF000, 0x20A);
     if (gSystemFlg >= 0)
     {
     }

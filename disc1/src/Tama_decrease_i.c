@@ -1,4 +1,4 @@
-s32 Check_event_flg(s32 arg0, u32 arg1);
+s32 isEventFlagSet(s32 arg0, u32 arg1);
 void setItemWorkNum(u32 no, u32 num);
 extern u8 gEventFlags[];
 extern u8 gItemWork[];
@@ -18,7 +18,7 @@ s32 Tama_decrease_i(u32 itemId, s32 flag)
 
     itemNo = gEquipNo;
     num = *(gItemWork + (itemNo * 4));
-    if (Check_event_flg((s32)&gEventFlags, itemId) != 0) {
+    if (isEventFlagSet((s32)&gEventFlags, itemId) != 0) {
         return 1;
     }
     if (num == 0xFF) {

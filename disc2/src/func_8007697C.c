@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800904EC(s16 *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK clearImageRect(s16 *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
 void func_8007697C(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
     s16 sp10[4];
@@ -26,5 +26,5 @@ void func_8007697C(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
     sp10[1] = arg1;
     sp10[2] = arg2;
     sp10[3] = arg3;
-    func_800904EC(sp10, 0, 0, 0);
+    clearImageRect(sp10, 0, 0, 0);
 }

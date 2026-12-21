@@ -4,14 +4,14 @@ extern u8 D_800A93D2;
 extern u8 gGame;
 extern u8 D_800CE5E2;
 extern u8 D_800CE5E3;
-extern u8 D_800D46AC;
+extern u8 gInventorySlotCount;
 extern u8 Common_flg;
 extern u8 gStatus;
 extern u8 gEquipNo;
-extern u8 D_800D5BFA;
+extern u8 gEquipItemId;
 void setFlagBit(void *arg0, s32 arg1);
-void FlgOff(void *arg0, s32 arg1);
-s32 Check_event_flg(void *arg0, s32 arg1);
+void clearFlagBit(void *arg0, s32 arg1);
+s32 isEventFlagSet(void *arg0, s32 arg1);
 
 /**
  * Swaps or restores player-specific inventory/state data when switching between player characters
@@ -31,15 +31,15 @@ u8 *__repair_phase_ptr;
     idx = 0;
     if ((u32) (changeType - 0xE) < 2U) {
         D_800CE5E2 = gEquipNo;
-        D_800CE5E3 = D_800D46AC;
+        D_800CE5E3 = gInventorySlotCount;
         setFlagBit(&Common_flg, 0x7FU);
         tableBase = 0xB;
         if (changeType == 0xE) {
-            D_800D5BFA = 3;
+            gEquipItemId = 3;
             gEquipNo = 0;
             tableBase = 0;
         } else {
-            D_800D5BFA = 0;
+            gEquipItemId = 0;
             gEquipNo = 0x80;
         }
         game[0x84C4] = 8;
@@ -54,7 +54,7 @@ u8 *__repair_phase_ptr;
             slot[0x8856] = *(&D_800A93D2 + entryOffset);
         }
     } else {
-        if (Check_event_flg(&Common_flg, 0x7FU) != 0) {
+        if (isEventFlagSet(&Common_flg, 0x7FU) != 0) {
             for (; idx < 10; idx++) {
                 __repair_phase_ptr = game + idx * 4;
                 __repair_phase_ptr[0x8854] = __repair_phase_ptr[0x23FC];
@@ -73,6 +73,6 @@ u8 *__repair_phase_ptr;
             game[0x887D] = 1;
             game[0x887E] = 0;
         }
-        FlgOff(&Common_flg, 0x7FU);
+        clearFlagBit(&Common_flg, 0x7FU);
     }
 }

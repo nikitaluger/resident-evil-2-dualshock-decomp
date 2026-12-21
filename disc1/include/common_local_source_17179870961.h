@@ -28,13 +28,13 @@ typedef int s32_bool;
 
 u8 *cdIntToBcdPos(s32 arg0, u8 *arg1);
 
-/* func_80086A90 matched byte-identically: table base dmaChannelHandlers, flags pointer pDmaIrqControl.
+/* dmaSetChannelHandler matched byte-identically: table base dmaChannelHandlers, flags pointer pDmaIrqControl.
  * pDmaIrqControl must point to volatile s32, or reorg moves the flags store into the jump delay slot. */
 extern volatile s32 *pDmaIrqControl;
 extern s32 dmaChannelHandlers[];
 
-/* func_80084E90 verified by a byte-identical match: parameter is u8 (target starts with
+/* setMaxVoice verified by a byte-identical match: parameter is u8 (target starts with
  * andi $v1,$a0,0xFF, a zero-extension). gSvMaxVoice is a byte global the game addresses
  * absolutely (lui/sb), so it stays `extern` here rather than $gp-relative. */
 extern u8 gSvMaxVoice;
-u32 func_80084E90(u8 arg0);
+u32 setMaxVoice(u8 arg0);

@@ -1,44 +1,48 @@
 extern u8 *gRodemWorkBuf;
 
+/**
+ * Builds the RODEM terminal text sprite primitives from the work buffer contents and updates the
+ * cursor position and blink state.
+ */
 void renderRodemText(s32 Be_flg) {
-    u8 *pCom;
-    u8 *pCon;
-    u8 *pCol;
-    u8 *pSp;
-    u8 *pEnd;
-    u16 Uv;
-    u8 Cl;
-    u8 Cy;
-    u8 Cur;
+    u8 *work;
+    u8 *text;
+    u8 *color;
+    u8 *sprt;
+    u8 *sprtEnd;
+    u16 uv;
+    u8 chColor;
+    u8 cursorY;
+    u8 cursorBlink;
 
-    pCom = gRodemWorkBuf;
-    pCon = pCom + 4;
-    pCol = pCom + 0x16C;
-    pSp = pCom + 0x34F;
-    pEnd = pCom + 0x19CF;
+    work = gRodemWorkBuf;
+    text = work + 4;
+    color = work + 0x16C;
+    sprt = work + 0x34F;
+    sprtEnd = work + 0x19CF;
 
     do {
-        Uv = *pCon++ - 0x20;
-        Uv = ((Uv / 32) * 10 << 8) | ((Uv % 32) << 3);
+        uv = *text++ - 0x20;
+        uv = ((uv / 32) * 10 << 8) | ((uv % 32) << 3);
 
-        *(s32 *)(pSp - 0xB) = 0xA0008;
-        Cl = *pCol++;
-        *(s32 *)(pSp - 7) = Uv + ((Cl + 0x7B40) << 16);
+        *(s32 *)(sprt - 0xB) = 0xA0008;
+        chColor = *color++;
+        *(s32 *)(sprt - 7) = uv + ((chColor + 0x7B40) << 16);
 
-        *(s8 *)pSp = Be_flg;
-        pSp += 0x10;
-    } while (pSp < pEnd);
+        *(s8 *)sprt = Be_flg;
+        sprt += 0x10;
+    } while (sprt < sprtEnd);
 
-    *(s16 *)(pCom + 0x320) = (pCom[0] << 3) + 0x10;
-    Cy = pCom[1];
-    *(s16 *)(pCom + 0x322) = Cy * 10 + 0x15;
-    Cur = pCom[0x2D5];
-    pCom[0x2D5] = (Cur + 1) & 0x1F;
-    *(s16 *)(pCom + 0x32A) = pCom[0x2D7] + 0x7B40;
+    *(s16 *)(work + 0x320) = (work[0] << 3) + 0x10;
+    cursorY = work[1];
+    *(s16 *)(work + 0x322) = cursorY * 10 + 0x15;
+    cursorBlink = work[0x2D5];
+    work[0x2D5] = (cursorBlink + 1) & 0x1F;
+    *(s16 *)(work + 0x32A) = work[0x2D7] + 0x7B40;
     if (Be_flg != 0) {
-        pCom[0x32F] = pCom[0x2D5] & 0x10;
+        work[0x32F] = work[0x2D5] & 0x10;
     } else {
-        pCom[0x32F] = 0;
+        work[0x32F] = 0;
     }
-    pCom[0x33F] = Be_flg;
+    work[0x33F] = Be_flg;
 }

@@ -5,8 +5,8 @@ extern s16 gSvmVoiceTone[];
 extern s16 gSvmVoiceVabId[];
 extern s16 gSvmVoiceAutoVol[];
 extern s16 gSvmVoiceAutoPan[];
-extern s32 gSndEvFlag;
-extern s16 gSvCurVoice;
+extern s32 gSoundEventFlag;
+extern s16 gCurrentSvmVoice;
 
 s32 svmKeyOffNoiseVoice(s32 arg0);
 s32 svmSetVoiceKeyOff(s32 arg0);
@@ -21,10 +21,10 @@ s32 svmKeyOffVoice(s16 voice, s16 vabId, s16 prog, s16 tone, s32 note) {
     s32 voiceHalfOffset;
     s32 voiceHalfOffset2;
 
-    if (gSndEvFlag == 1) {
+    if (gSoundEventFlag == 1) {
         return -1;
     }
-    gSndEvFlag = 1;
+    gSoundEventFlag = 1;
     if ((voice >= 0) && (voice < 0x18)) {
         voiceHalfOffset = voice * 0x1B;
         if ((gSvmVoiceVabId[voiceHalfOffset] == vabId) &&
@@ -34,15 +34,15 @@ s32 svmKeyOffVoice(s16 voice, s16 vabId, s16 prog, s16 tone, s32 note) {
             (gSpuVoices[voiceHalfOffset] == 0xFF)) {
             svmKeyOffNoiseVoice((u8) voice);
         } else {
-            gSvCurVoice = voice;
+            gCurrentSvmVoice = voice;
             svmSetVoiceKeyOff(0);
         }
         voiceHalfOffset2 = voice * 0x1B;
         gSvmVoiceAutoPan[voiceHalfOffset2] = 0;
         gSvmVoiceAutoVol[voiceHalfOffset2] = 0;
-        gSndEvFlag = 0;
+        gSoundEventFlag = 0;
         return 0;
     }
-    gSndEvFlag = 0;
+    gSoundEventFlag = 0;
     return -1;
 }

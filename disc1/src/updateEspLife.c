@@ -28,7 +28,7 @@ extern u8 gIdentityMatrix[];
 extern Slot_800D8D3A D_800D8D3A[];
 extern void *gEspRoutines[];
 
-s32 espSpawn(s32, s16, void *, void *);
+s32 spawnEspEffect(s32, s16, void *, void *);
 s32 scaCheckFloor(s32 *, s32, s32, s32);
 
 /**
@@ -48,7 +48,7 @@ void updateEspLife(void) {
         esp->unk_08 = 0;
         esp->unk_0C = 0;
     } else if ((life >= 0x3D) && ((gEspCurrent->unk_02 % 15) == 0)) {
-        slot = espSpawn(((gEspCurrent->unk_3A * 4) / 5) | 0x05040000, gEspCurrent->unk_22, gIdentityMatrix, (u8 *)gEspCurrent + 0x34) & 0xFF;
+        slot = spawnEspEffect(((gEspCurrent->unk_3A * 4) / 5) | 0x05040000, gEspCurrent->unk_22, gIdentityMatrix, (u8 *)gEspCurrent + 0x34) & 0xFF;
         if (slot < 0xFFU) {
             D_800D8D3A[slot].unk_00 = 1;
         }

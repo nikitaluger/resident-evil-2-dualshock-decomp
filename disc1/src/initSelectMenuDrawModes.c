@@ -5,27 +5,31 @@ extern s32 *gSelectMenuWork;
 void initDrawModePrim(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void addPrimToList(void *arg0, void *arg1);
 
+/**
+ * Builds the eight draw-mode primitives for the current select-menu double buffer and links each one
+ * into the ordering table.
+ */
 void initSelectMenuDrawModes(void) {
-    s32 com;
-    s32 count;
-    u8 *bytep;
-    u8 *desc;
-    s32 offset;
-    s32 t;
-    s32 t2;
+    s32 workBase;
+    s32 remaining;
+    u8 *pCbufId;
+    u8 *pOtList;
+    s32 primOffset;
+    s32 packetOfs;
+    s32 packetOfs2;
 
-    com = (s32) gSelectMenuWork;
-    count = 8;
-    bytep = gCbufId;
-    desc = bytep - 0x2394;
-    offset = 0x60;
+    workBase = (s32) gSelectMenuWork;
+    remaining = 8;
+    pCbufId = gCbufId;
+    pOtList = pCbufId - 0x2394;
+    primOffset = 0x60;
     do {
-        desc -= 4;
-        offset -= 0xC;
-        t = (*bytep * 0x60) + 0x9F8;
-        initDrawModePrim((void *) (com + t + offset), 0, 0, 0x9A, 0);
-        count--;
-        t2 = (*bytep * 0x60) + 0x9F8;
-        addPrimToList((void *) ((*bytep << 12) + (s32) desc), (void *) (com + t2 + offset));
-    } while (count != 0);
+        pOtList -= 4;
+        primOffset -= 0xC;
+        packetOfs = (*pCbufId * 0x60) + 0x9F8;
+        initDrawModePrim((void *) (workBase + packetOfs + primOffset), 0, 0, 0x9A, 0);
+        remaining--;
+        packetOfs2 = (*pCbufId * 0x60) + 0x9F8;
+        addPrimToList((void *) ((*pCbufId << 12) + (s32) pOtList), (void *) (workBase + packetOfs2 + primOffset));
+    } while (remaining != 0);
 }

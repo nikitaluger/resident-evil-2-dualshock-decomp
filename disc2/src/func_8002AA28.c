@@ -17,19 +17,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002AA6C(M2C_UNK);                     /* extern */
-extern s32 D_800CFB90;
+M2C_UNK scrollStatusTextLine(M2C_UNK);                     /* extern */
+extern s32 gStatusFlag;
 
 void func_8002AA28(void) {
     M2C_UNK var_a0;
 
-    if (D_800CFB90 & 8) {
+    if (gStatusFlag & 8) {
         var_a0 = 1;
         goto block_3;
     }
     var_a0 = 2;
-    if (D_800CFB90 & 4) {
+    if (gStatusFlag & 4) {
 block_3:
-        func_8002AA6C(var_a0);
+        scrollStatusTextLine(var_a0);
     }
 }

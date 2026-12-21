@@ -19,9 +19,13 @@ extern f32 m2c_fbits;
 M2C_UNK SsVabClose(s8);                          /* extern */
 extern s8 Vab_id[];
 
-void Snd_vab_close(s32 arg0, s32 arg1) {
-    if (arg1 != 0) {
-        SsVabClose(*(Vab_id + arg0));
-        *(Vab_id + arg0) = -1;
+/**
+ * Closes a VAB sound-bank slot: when doClose is non-zero, closes the bank registered in Vab_id[slot]
+ * and marks the slot unused (-1).
+ */
+void Snd_vab_close(s32 vabSlot, s32 doClose) {
+    if (doClose != 0) {
+        SsVabClose(*(Vab_id + vabSlot));
+        *(Vab_id + vabSlot) = -1;
     }
 }

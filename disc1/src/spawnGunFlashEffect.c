@@ -50,7 +50,7 @@ typedef struct SAVE_DATA
 typedef struct GLOBAL
 {
     UCHAR pad0[0x213C];
-    ROOM_WORK* pRoom;
+    ROOM_WORK* gCurrentRoom;
     UCHAR pad1[0x3A0B - 0x2140];
     UCHAR Enemy_num;
     UCHAR pad2[0x8400 - 0x3A0C];
@@ -110,7 +110,7 @@ VOID spawnGunFlashEffect(ENEMY_WORK* enemy, PARTS_W* part)
     viewIndex = viewNo - 1;
     Ofs_dist = D_800A4114[viewIndex].Ofs_dist;
     Ofs_height = D_800A4114[viewIndex].Ofs_height;
-    cameraCut = &G.pRoom->pRcut[G.SaveData.gCutNo];
+    cameraCut = &G.gCurrentRoom->pRcut[G.SaveData.gCutNo];
     Dvx = cameraCut->View_r[0] - cameraCut->View_p[0];
     Dvz = cameraCut->View_r[2] - cameraCut->View_p[2];
     Dir = getDirectionAngle(cameraCut->View_p[0], cameraCut->View_p[2], cameraCut->View_r[0], cameraCut->View_r[2]);

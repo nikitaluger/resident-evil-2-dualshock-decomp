@@ -21,7 +21,7 @@ typedef struct {
 } Emitter;
 
 extern Emitter *pEnemy;
-extern Emitter *pEnemy1;
+extern Emitter *gEnemy1Ptr;
 extern Emitter *pEnemy2[];
 extern u8 gRoomObjects[];
 s32 stageSoundEffect(s32, s32 *, s32, s32);
@@ -56,7 +56,7 @@ s32 stageQueuedSoundEffect(SoundQueue *queue) {
         v1 = (s32)pEnemy;
         break;
     case 2:
-        v1 = (s32)pEnemy1;
+        v1 = (s32)gEnemy1Ptr;
         break;
     case 3:
         v1 = (s32)pEnemy2[(u32)a1 >> 8];

@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001CBE8(M2C_UNK, M2C_UNK, M2C_UNK *, s32); /* extern */
-extern M2C_UNK D_8009DB00;
-extern s32 D_800DCB88;
+M2C_UNK spawnEsp(M2C_UNK, M2C_UNK, M2C_UNK *, s32); /* extern */
+extern M2C_UNK gIdentityMatrix;
+extern s32 gEspWork;
 
 void func_8001F6A4(void) {
-    func_8001CBE8(0x030A1800, 0, &D_8009DB00, D_800DCB88 + 0x34);
+    spawnEsp(0x030A1800, 0, &gIdentityMatrix, gEspWork + 0x34);
 }

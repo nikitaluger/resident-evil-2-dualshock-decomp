@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #endif
 
 extern s32 func_801C3B70;
-extern M2C_UNK D_801C3B50;
+extern M2C_UNK gSelectCameraData;
 
 void func_801BFDF0(void) {
-    M2C_FIELD(&D_801C3B50, s32 *, 0x1C) = 0x1446;
+    M2C_FIELD(&gSelectCameraData, s32 *, 0x1C) = 0x1446;
     func_801C3B70 = -0x960;
-    M2C_FIELD(&D_801C3B50, s32 *, 0x24) = 0x30C;
-    M2C_FIELD(&D_801C3B50, s32 *, 0x30) = -0x7D0;
-    M2C_FIELD(&D_801C3B50, s32 *, 0x18) = 0;
-    M2C_FIELD(&D_801C3B50, s32 *, 0x2C) = 0;
-    M2C_FIELD(&D_801C3B50, s32 *, 0x34) = 0x82;
+    M2C_FIELD(&gSelectCameraData, s32 *, 0x24) = 0x30C;
+    M2C_FIELD(&gSelectCameraData, s32 *, 0x30) = -0x7D0;
+    M2C_FIELD(&gSelectCameraData, s32 *, 0x18) = 0;
+    M2C_FIELD(&gSelectCameraData, s32 *, 0x2C) = 0;
+    M2C_FIELD(&gSelectCameraData, s32 *, 0x34) = 0x82;
 }

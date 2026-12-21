@@ -6,17 +6,17 @@ extern s32 gDsReadBlockSize;
 extern s32 gDsReadPtr;
 extern s32 gDsReadBlockCount;
 extern s32 gDsReadMode;
-extern s32 D_800AD318;
+extern s32 gDsReadSyncCallbackPrev;
 extern s32 gDsReadStartTick;
 extern s32 gDsReadBusy;
 
-extern void (*func_8008C340)(void);
+extern void (*dsReadCompleteCallback)(void);
 extern void (*dsReadSyncCallback)(void);
 
 void *dsGetPosition(s32 arg0);
 s32 DsQueueCommandForPos(s32 arg0, DsPosition *arg1, s32 arg2, void *arg3, s32 arg4);
 s32 vsyncService(s32 arg0);
-s32 func_8008CCA0(void *arg0);
+s32 dsSetIntrCallback(void *arg0);
 
 /**
  * Starts a CD data read of blockCount blocks from the current disc position into
@@ -41,10 +41,10 @@ s32 dsStartRead(void *pPosition, s32 blockCount, s32 destPtr, s32 command) {
         position = *(DsPosition *)pPosition;
         command |= 0x20;
     }
-    result = DsQueueCommandForPos(command & 0xFF, &position, 6, &func_8008C340, -1);
+    result = DsQueueCommandForPos(command & 0xFF, &position, 6, &dsReadCompleteCallback, -1);
     gDsReadStartTick = vsyncService(-1);
     if (gDsReadMode & 1) {
-        D_800AD318 = func_8008CCA0(&dsReadSyncCallback);
+        gDsReadSyncCallbackPrev = dsSetIntrCallback(&dsReadSyncCallback);
     }
     gDsReadBusy = 1;
     return result;

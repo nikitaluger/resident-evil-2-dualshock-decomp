@@ -45,7 +45,7 @@ typedef struct {
 
 extern ESP_WORK *gEspCurrent;
 s32 Rnd(void);
-void espSpawn(s32, s16, s32, void *);
+void spawnEspEffect(s32, s16, s32, void *);
 
 /**
  * Steps an ESP effect's spawn schedule. On successive frames it spawns one or two child effects (with
@@ -57,15 +57,15 @@ void espBurstSpawnUpdate(void) {
 
     switch (gEspCurrent->Free0) {
     case 0:
-        espSpawn(gEspCurrent->Mag | 0x02060000, (s16) (gEspCurrent->DirY + (Rnd() % 30) * 400), (s32) gEspCurrent->pMat, &gEspCurrent->Hot_x);
+        spawnEspEffect(gEspCurrent->Mag | 0x02060000, (s16) (gEspCurrent->DirY + (Rnd() % 30) * 400), (s32) gEspCurrent->pMat, &gEspCurrent->Hot_x);
         break;
     case 1:
     case 3:
-        espSpawn(gEspCurrent->Mag | 0x02060000, (s16) (gEspCurrent->DirY + (Rnd() % 30) * 400), (s32) gEspCurrent->pMat, &gEspCurrent->Hot_x);
-        espSpawn(gEspCurrent->Mag | 0x02060000, (s16) (gEspCurrent->DirY + (Rnd() % 30) * 400), (s32) gEspCurrent->pMat, &gEspCurrent->Hot_x);
+        spawnEspEffect(gEspCurrent->Mag | 0x02060000, (s16) (gEspCurrent->DirY + (Rnd() % 30) * 400), (s32) gEspCurrent->pMat, &gEspCurrent->Hot_x);
+        spawnEspEffect(gEspCurrent->Mag | 0x02060000, (s16) (gEspCurrent->DirY + (Rnd() % 30) * 400), (s32) gEspCurrent->pMat, &gEspCurrent->Hot_x);
         break;
     case 6:
-        espSpawn(gEspCurrent->Mag | 0x02060000, (s16) (gEspCurrent->DirY + (Rnd() % 30) * 400), (s32) gEspCurrent->pMat, &gEspCurrent->Hot_x);
+        spawnEspEffect(gEspCurrent->Mag | 0x02060000, (s16) (gEspCurrent->DirY + (Rnd() % 30) * 400), (s32) gEspCurrent->pMat, &gEspCurrent->Hot_x);
         pSlot = gEspCurrent;
         pSlot->Routine1 = 0;
         pSlot->Routine0 = 0;

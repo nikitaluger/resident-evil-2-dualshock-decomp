@@ -1,42 +1,50 @@
-extern s32 D_800ADB4C;
+extern s32 gAtanTable;
 
-s32 atanFixed(s32 arg0) {
-    s32 sp[42];
-    s32 *var_a3;
-    s32 *var_t0;
-    s32 *var_t1;
-    s32 temp_v1;
-    s32 var_a2;
-    s32 *var_a1;
+/**
+ * Fixed-point arctangent of y via a 12-stage CORDIC rotation.
+ *
+ * The 42-word local holds three 14-word rows: X, Y and Z. X starts at the
+ * 0x1000 unit scale, Y at the input and Z at zero. Each stage rotates the
+ * vector by the matching gAtanTable angle, choosing the direction from the
+ * sign of Y, and the accumulated angle in Z is returned.
+ */
+s32 atanFixed(s32 y) {
+    s32 cordic[42];
+    s32 *pYNext;
+    s32 *pAtan;
+    s32 *pZNext;
+    s32 yi;
+    s32 stage;
+    s32 *pX;
 
-    var_a2 = 0;
-    var_t1 = &sp[29];
-    var_t0 = &D_800ADB4C;
-    var_a3 = &sp[15];
-    var_a1 = sp;
-    sp[0] = 0x1000;
-    sp[14] = arg0;
-    sp[28] = 0;
+    stage = 0;
+    pZNext = &cordic[29];
+    pAtan = &gAtanTable;
+    pYNext = &cordic[15];
+    pX = cordic;
+    cordic[0] = 0x1000;
+    cordic[14] = y;
+    cordic[28] = 0;
 __repair_rows:
     {
-        temp_v1 = *(s32 *)((u8 *)var_a1 + 0x38);
-        if (temp_v1 < 0) {
-            *(s32 *)((u8 *)var_a1 + 4) = *(s32 *)var_a1 - (temp_v1 >> var_a2);
-            *var_a3 = *(s32 *)((u8 *)var_a1 + 0x38) + (*(s32 *)var_a1 >> var_a2);
-            *var_t1 = *(s32 *)((u8 *)var_a1 + 0x70) - *var_t0;
+        yi = *(s32 *)((u8 *)pX + 0x38);
+        if (yi < 0) {
+            *(s32 *)((u8 *)pX + 4) = *(s32 *)pX - (yi >> stage);
+            *pYNext = *(s32 *)((u8 *)pX + 0x38) + (*(s32 *)pX >> stage);
+            *pZNext = *(s32 *)((u8 *)pX + 0x70) - *pAtan;
         } else {
-            *(s32 *)((u8 *)var_a1 + 4) = *(s32 *)var_a1 + (temp_v1 >> var_a2);
-            *var_a3 = *(s32 *)((u8 *)var_a1 + 0x38) - (*(s32 *)var_a1 >> var_a2);
-            *var_t1 = *(s32 *)((u8 *)var_a1 + 0x70) + *var_t0;
+            *(s32 *)((u8 *)pX + 4) = *(s32 *)pX + (yi >> stage);
+            *pYNext = *(s32 *)((u8 *)pX + 0x38) - (*(s32 *)pX >> stage);
+            *pZNext = *(s32 *)((u8 *)pX + 0x70) + *pAtan;
         }
-        var_t1 += 1;
-        var_t0 += 1;
-        var_a3 += 1;
-        var_a2 += 1;
-        var_a1 += 1;
-        if (var_a2 < 0xC) {
+        pZNext += 1;
+        pAtan += 1;
+        pYNext += 1;
+        stage += 1;
+        pX += 1;
+        if (stage < 0xC) {
             goto __repair_rows;
         }
     }
-    return sp[40];
+    return cordic[40];
 }

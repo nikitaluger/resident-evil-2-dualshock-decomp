@@ -11,10 +11,10 @@ extern volatile s32 *gGpuStatusReg;
 #define CMD_MONOCHROME_RECTANGLE(color) ((color & 0xFFFFFF) | 0x60000000)
 extern DR_ENV D_800C3F18;
 #define D_800E8640 D_800C3F18
-extern s32 func_80092408(s32);
-extern s32 func_800923BC(s32 *);
-#define _param func_80092408
-#define _cwc func_800923BC
+extern s32 readGpuInfo(s32);
+extern s32 startGpuDma(s32 *);
+#define _param readGpuInfo
+#define _cwc startGpuDma
 /**
  * Queues a GPU rectangle command for a RECT and colour: clamps the rectangle to the screen, then
  * either fills the rectangle in VRAM (when its position and width are 64-pixel aligned) or builds a

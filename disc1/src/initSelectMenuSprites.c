@@ -59,12 +59,12 @@ extern SELECT_XY D_801C3AE8[6];
 #define Select_sprt_def D_801C2AF0
 #define Select_sprt_pos D_801C3AE8
 
-#define SetSprt(p) initSpritePrim((void *)(p))
+#define SetSprt(p) initSprtTexPrim((void *)(p))
 #define SetSemiTrans(p, s) setPrimSemiTrans((void *)(p), (s))
 #define GetTPage(a, b, c, d) getTPage((a), (b), (c), (d))
 #define SetDrawMode(p, a, b, t, r) initDrawModePrim((void *)(p), (a), (b), (t), (r))
 
-void initSpritePrim(void *p);
+void initSprtTexPrim(void *p);
 void setPrimSemiTrans(void *p, s32 s);
 USHORT getTPage(s32, s32, s32, s32);
 void initDrawModePrim(void *p, s32, s32, s32, void *);

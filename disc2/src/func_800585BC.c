@@ -17,23 +17,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800696CC();
-s32 func_80069714();
-extern char D_800D49F4[];
-extern char D_800D49F5[];
-extern char D_800D49F6[];
+s32 findItemSlotById();
+s32 compactInventoryItems();
+extern char g_itemIdBySlot[];
+extern char gItemSlotData[];
+extern char g_itemCursorBySlot[];
 
 s32 func_800585BC(void *arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
 
-    temp_v0 = func_800696CC(M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x1C), u8 *, 1));
+    temp_v0 = findItemSlotById(M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x1C), u8 *, 1));
     if (temp_v0 >= 0) {
-        *(D_800D49F4 + temp_v0 * 4) = 0;
-        *(D_800D49F5 + temp_v0 * 4) = 0;
-        *(D_800D49F6 + temp_v0 * 4) = 0;
+        *(g_itemIdBySlot + temp_v0 * 4) = 0;
+        *(gItemSlotData + temp_v0 * 4) = 0;
+        *(g_itemCursorBySlot + temp_v0 * 4) = 0;
     }
-    func_80069714();
+    compactInventoryItems();
     M2C_FIELD(arg0, s32 **, 0x1C) = (void *) ((s8 *) M2C_FIELD(arg0, s32 **, 0x1C) + 2);
     return 1;
 }

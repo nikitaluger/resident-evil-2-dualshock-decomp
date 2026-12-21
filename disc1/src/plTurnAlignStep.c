@@ -2,7 +2,7 @@ void moveByFacingXZ(void *, s32);
 void updateMotionVelocity(u8 *, u8 *, u8 *, u32);
 u32 updateMotionSequence(u8 *, u32, u32, u32);
 s32 playFootstepSE(s32, s32, u8 *);
-extern s32 gStatusFlags[];
+extern s32 gGameStatusFlags[];
 extern u16 Room_player_flg[];
 
 typedef struct {
@@ -35,7 +35,7 @@ void plTurnAlignStep(u8 *pEm) {
     case 0:
         *(s32 *) ((s8 *) pEm + 0x14C) = 0x70000;
         *(u8 *) ((s8 *) pEm + 6) = 1;
-        gStatusFlags[0] |= 0x40;
+        gGameStatusFlags[0] |= 0x40;
         *(u8 *) ((s8 *) pEm + 0x1D3) = (u8) (*(u8 *) ((s8 *) pEm + 0x1D3) | 0x80);
     case 1:
         cdirY = *(u16 *) ((s8 *) pEm + 0x76);

@@ -1,4 +1,4 @@
-extern char gSeqChannels[];
+extern char gSeqChannelTable[];
 
 /**
  * Restarts a sequencer channel: resets repeat counters, clears active voice/control flags, sets play
@@ -18,7 +18,7 @@ void restartSeqChannel(s32 seqIndex, s16 channelIndex) {
     u8 *channelBytes6;
 
     seqIndexShifted = seqIndex << 0x10;
-    channelsBase = gSeqChannels;
+    channelsBase = gSeqChannelTable;
     seqEntry = (seqIndexShifted >> 0xE) + channelsBase;
     channelOffset = channelIndex * 0xB0;
     channel = *(s32 *)seqEntry + channelOffset;

@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u8 *D_800CE2DC;
-extern void *D_800EAA88;
+extern u8 *gRoomWork;
+extern void *g_pSpriteWork;
 
 void func_80049DC8(s32 arg0, s8 arg1) {
     u8 __repair_frame[8];
@@ -26,8 +26,8 @@ void func_80049DC8(s32 arg0, s8 arg1) {
     u32 temp_a3;
     void *var_v1;
 
-    temp_a3 = *D_800CE2DC;
-    var_v1 = D_800EAA88;
+    temp_a3 = *gRoomWork;
+    var_v1 = g_pSpriteWork;
     var_a2 = 0;
     if (temp_a3 != 0) {
         do {

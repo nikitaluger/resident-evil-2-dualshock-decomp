@@ -1,5 +1,5 @@
-s32 func_8008BEDC(s32 arg0, s32 arg1);
-s32 func_8008BEFC(s32 arg0, s32 arg1);
+s32 cdDmaRead(s32 arg0, s32 arg1);
+s32 cdDmaReadStart(s32 arg0, s32 arg1);
 void dsReadFinish(void);
 extern s32 gDsReadBlockSize;
 extern s32 gDsReadPtr;
@@ -21,7 +21,7 @@ void dsReadReadyCallback(s32 result, s32 userArg) {
     gDsReadLastTick = vsyncService(-1);
     if (gDsReadMode & 1) {
         if (gDsReadBlockCount > 0) {
-            func_8008BEFC(gDsReadPtr, gDsReadBlockSize);
+            cdDmaReadStart(gDsReadPtr, gDsReadBlockSize);
             gDsReadCallbackArg = userArg;
             return;
         }
@@ -34,7 +34,7 @@ void dsReadReadyCallback(s32 result, s32 userArg) {
         }
     } else {
         if (gDsReadBlockCount > 0) {
-            func_8008BEDC(gDsReadPtr, gDsReadBlockSize);
+            cdDmaRead(gDsReadPtr, gDsReadBlockSize);
             gDsReadPtr += gDsReadBlockSize * 4;
             gDsReadBlockCount -= 1;
         }

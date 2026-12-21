@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK *D_800CE2F0;
+extern M2C_UNK *pVcutArea;
 extern M2C_UNK D_800DCC08;
 
 void func_800348EC(void) {
@@ -38,7 +38,7 @@ void func_800348EC(void) {
         M2C_FIELD(temp_v1_2, s16 *, 6) = 0;
     }
 if (temp_v0 < 4) goto __repair_rows;
-    D_800CE2F0 = base;
+    pVcutArea = base;
 }
 
 

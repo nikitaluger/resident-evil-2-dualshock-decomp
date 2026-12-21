@@ -3,7 +3,11 @@ s32 getRoomCut();                                /* extern */
 extern s32 pCcutNext;
 extern s8 gNextCutNo;
 
-void cutChange(s8 arg0) {
-    gNextCutNo = arg0;
+/**
+ * Requests a cut change: stores the pending cut number and resolves it against the current room's cut
+ * table, saving the matching entry in pCcutNext.
+ */
+void cutChange(s8 cutNo) {
+    gNextCutNo = cutNo;
     pCcutNext = getRoomCut();
 }

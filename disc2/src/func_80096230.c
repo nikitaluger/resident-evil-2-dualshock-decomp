@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK (*D_800C3980)();
-extern void *D_800C39B8;
+extern void *g_sioStatReg;
 
 s32 func_80096230(void) {
 
-    if (M2C_FIELD(D_800C39B8, s32 *, 4) & 1) {
-        if (M2C_FIELD(D_800C39B8, s32 *, 0) & 1) {
+    if (M2C_FIELD(g_sioStatReg, s32 *, 4) & 1) {
+        if (M2C_FIELD(g_sioStatReg, s32 *, 0) & 1) {
             if (D_800C3980 != NULL) {
                 D_800C3980();
             }

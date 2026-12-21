@@ -1,6 +1,6 @@
 s32 padReceiveActData(void *arg0);
-s32 func_8009871C(void *arg0);
-extern s32 (*D_800C39A0)(void *);
+s32 padActConfigReady(void *arg0);
+extern s32 (*pPadResetSlot)(void *);
 
 /**
  * Per-frame update of one pad work object. It derives the pad mode nibble from the first
@@ -29,12 +29,12 @@ void padUpdateState(PadWork *p) {
         }
     }
     if (((p->inBuf[1] == 0) && ((p->state != 1) || (p->unk14 != 0)) && (p->unk50 == 0)) ||
-        ((func_8009871C(p) == 0) && (p->unk37 == 0) && (p->unk4A == 0) && (p->mode != prevMode))) {
-        D_800C39A0(p);
+        ((padActConfigReady(p) == 0) && (p->unk37 == 0) && (p->unk4A == 0) && (p->mode != prevMode))) {
+        pPadResetSlot(p);
     }
     p->unk4A = 0;
     if ((((u32)((p->state - 2) & 0xFF)) < 0xFCU) && (p->inBuf[0] != 0xF3)) {
-        D_800C39A0(p);
+        pPadResetSlot(p);
     }
     curState = p->state;
     if ((curState == 0) || (curState == 0xFF) || (p->unk36 != 0)) {

@@ -33,7 +33,7 @@ extern DOOR_EX Dworkext;
 s32 updateMotionSequence(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void setupEntityPartsMatrices(void *arg0, s32 arg1, s32 arg2, void *arg3);
 void setFadeMode(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_8002C2B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void setFadeEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void TaskSleep(s32 arg0);
 void updateCameraOrbitView(void);
 
@@ -70,9 +70,9 @@ void updateDoorTransition(void) {
                 }
             }
             setFadeMode(0x200, 0, 6, 1);
-            func_8002C2B0(0, 0x400, 0xFFFFFF, 0);
+            setFadeEntry(0, 0x400, 0xFFFFFF, 0);
             setFadeMode(0x203, 0, 7, 3);
-            func_8002C2B0(3, 0x400, 0xFFFFFF, 0);
+            setFadeEntry(3, 0x400, 0xFFFFFF, 0);
             updateCameraOrbitView();
             callback = pPlayer->pTbefore_func;
             if (callback != NULL) {

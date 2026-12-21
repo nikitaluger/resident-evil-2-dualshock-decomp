@@ -13,7 +13,7 @@ extern s8 D_800C3B64;
 extern u16 gKeyPressed;
 extern s32 gKeyHeld;
 extern s32 gRodemBufPtr[];
-extern s32 gStatusFlags[];
+extern s32 gGameStatusFlags[];
 extern u8 D_800CFB7C;
 extern u8 gRodemTerminalState;
 extern u8 gRodemTerminalSubstep;
@@ -79,7 +79,7 @@ void rodemTerminalUpdate(void) {
             s32 *cp = gRodemBufPtr;
             pWork = gRodemWorkBuf = (u8 *)cp[0];
             cp[0] = (s32)pWork + 0x53E0;
-            if (gStatusFlags[0] & 0x200) {
+            if (gGameStatusFlags[0] & 0x200) {
                 openRodemTerminal(D_800CFB7C >> 4, 0);
                 printRodemMessage(0, s_rodemRegisterFingerprintPrompt, &gRodemMessageDone);
             } else {
@@ -87,7 +87,7 @@ void rodemTerminalUpdate(void) {
             }
             gRodemMessageDone = 0;
             gRodemKeyPressed = 0;
-            if (gStatusFlags[0] & 0x200) {
+            if (gGameStatusFlags[0] & 0x200) {
                 gRodemTerminalState = 8;
                 break;
             }
@@ -139,8 +139,8 @@ void rodemTerminalUpdate(void) {
         case 7:
             printRodemMessage(1, s_rodemFingerprintMsg, &gRodemMessageDone);
             if ((gRodemMessageDone & gRodemKeyPressed) != 0) {
-                gStatusFlags[0] |= 0x200;
-                setFlagBit((s32)gStatusFlags + 0x4C7C, 0x5B);
+                gGameStatusFlags[0] |= 0x200;
+                setFlagBit((s32)gGameStatusFlags + 0x4C7C, 0x5B);
                 gRodemTerminalState = 0xC;
             }
             break;
@@ -159,7 +159,7 @@ void rodemTerminalUpdate(void) {
         case 0xA:
             printRodemMessage(1, s_rodemGuestValidMsg, &gRodemMessageDone);
             if ((gRodemMessageDone & gRodemKeyPressed) != 0) {
-                gStatusFlags[0] &= ~0x200;
+                gGameStatusFlags[0] &= ~0x200;
                 closeRodemTerminal(1);
                 return;
             }

@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8005BA00(s32, void *);                 /* extern */
+M2C_UNK soundEffect(s32, void *);                 /* extern */
 
 void func_80044114(void *arg0) {
     s32 temp_v1;
 
     temp_v1 = *M2C_FIELD(arg0, s32 **, 0x178);
     if (temp_v1 & 0x100000) {
-        func_8005BA00((temp_v1 & 0xF0000) | 0x01000001, arg0 + 0x38);
+        soundEffect((temp_v1 & 0xF0000) | 0x01000001, arg0 + 0x38);
     }
 }

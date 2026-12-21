@@ -24,7 +24,7 @@ typedef struct Entity {
 } Entity;
 
 s32 getTurnDirection(void *, s32, s32, s32);
-s32 Sca_ck_line(s32, s32 *, s32, s32);
+s32 scaCheckLine(s32, s32 *, s32, s32);
 
 /**
  * Scans active entities to pick a visible target for this entity, preferring a valid line-of-sight
@@ -90,7 +90,7 @@ loop_10:
         goto block_16;
     if (getTurnDirection(self, candidate->x, candidate->z, 0x400) != 0)
         goto block_16;
-    if (Sca_ck_line(self->unk198 + (self->unk1C1 * 0xAC) + 0x5C, targetPos, 0x80, 1) != 0)
+    if (scaCheckLine(self->unk198 + (self->unk1C1 * 0xAC) + 0x5C, targetPos, 0x80, 1) != 0)
         goto block_16;
     if (candidate->unk10E & 0xC000)
         goto block_16;

@@ -17,16 +17,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8007C5F0(s16, s16);                        /* extern */
-extern M2C_UNK D_800EA208;
+s32 seqReadDeltaTime(s16, s16);                        /* extern */
+extern M2C_UNK gSeqTrackWork;
 
 void func_8007A7D4(s16 arg0, s16 arg1) {
     u8 *temp_v1;
     void *temp_s0;
 
-    temp_s0 = *(&D_800EA208 + arg0) + (arg1 * 0xB0);
+    temp_s0 = *(&gSeqTrackWork + arg0) + (arg1 * 0xB0);
     temp_v1 = M2C_FIELD(temp_s0, u8 **, 0);
     M2C_FIELD(temp_s0, u8 **, 0) = (u8 *) (temp_v1 + 1);
     M2C_FIELD(temp_s0, u8 *, 0x26) = (u8) *temp_v1;
-    M2C_FIELD(temp_s0, s32 *, 0x90) = func_8007C5F0(arg0, arg1);
+    M2C_FIELD(temp_s0, s32 *, 0x90) = seqReadDeltaTime(arg0, arg1);
 }

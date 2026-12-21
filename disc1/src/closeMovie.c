@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,20 +15,26 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8008CCA0(s32); /* matched callee */
-void func_80094B14(s32); /* matched callee */
-M2C_UNK func_80033370();                            /* extern */
-M2C_UNK func_8007CE70(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-M2C_UNK func_80086C1C();                            /* extern */
-M2C_UNK dsCQEnqueue(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK setDsEventHook(M2C_UNK);                     /* extern */
+void fadeMovieVolume(void);
+void dsSetIntrFlag1(s32);
+void dsSetIntrCallback(s32);
+M2C_UNK setDsEventHook(M2C_UNK);
+M2C_UNK dsCQEnqueue(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+M2C_UNK closeCdSystem(void);
+M2C_UNK spuSetInputMix(M2C_UNK, M2C_UNK, M2C_UNK);
 
+/**
+ * Closes the movie playback system: fades the movie volume to zero, clears the
+ * DS interrupt flag and callback, detaches the DS event hook, enqueues a DS
+ * command 9 to shut down the DS thread, closes the CD system, and mutes both
+ * SPU input mixes (CD mix/reverb, external mix/reverb).
+ */
 void closeMovie(void) {
-    func_80033370();
-    func_80094B14(0);
-    func_8008CCA0(0);
+    fadeMovieVolume();
+    dsSetIntrFlag1(0);
+    dsSetIntrCallback(0);
     setDsEventHook(0);
     dsCQEnqueue(9, 0, 0, -1);
-    func_80086C1C();
-    func_8007CE70(0, 0, 0);
+    closeCdSystem();
+    spuSetInputMix(0, 0, 0);
 }

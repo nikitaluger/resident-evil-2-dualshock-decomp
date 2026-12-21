@@ -15,34 +15,37 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u32 Hit_ck_point4(s8 *p, s8 *cp) {
+/** Point-in-quad hit test for the cut records: projects a point and the four Xz corners
+    of the cut onto the X/Z plane and checks the point against the edges from two
+    diagonal corners. Returns 1 when the point is inside the quad, 0 otherwise. */
+u32 Hit_ck_point4(HitPointXz *pos, CutXzQuad *cut) {
     s32 x;
-    s32 y;
-    s32 a;
-    s32 b;
-    s32 c;
-    s32 d;
-    s32 e;
-    s32 f;
+    s32 z;
+    s32 ax;
+    s32 az;
+    s32 bx;
+    s32 bz;
+    s32 ox;
+    s32 oz;
 
-    e = M2C_FIELD(cp, s16 *, 4);
-    f = M2C_FIELD(cp, s16 *, 6);
-    x = M2C_FIELD(p, s32 *, 0) - e;
-    y = M2C_FIELD(p, s32 *, 8) - f;
-    a = M2C_FIELD(cp, s16 *, 8) - e;
-    b = M2C_FIELD(cp, s16 *, 0xA) - f;
-    c = M2C_FIELD(cp, s16 *, 0x10) - e;
-    d = M2C_FIELD(cp, s16 *, 0x12) - f;
-    if (a * y > b * x || c * y < d * x) {
+    ox = cut->Xz[0][0];
+    oz = cut->Xz[0][1];
+    x = pos->vx - ox;
+    z = pos->vz - oz;
+    ax = cut->Xz[1][0] - ox;
+    az = cut->Xz[1][1] - oz;
+    bx = cut->Xz[3][0] - ox;
+    bz = cut->Xz[3][1] - oz;
+    if (ax * z > az * x || bx * z < bz * x) {
         return 0;
     }
-    x -= M2C_FIELD(cp, s16 *, 0xC) - e;
-    y -= M2C_FIELD(cp, s16 *, 0xE) - f;
-    a -= M2C_FIELD(cp, s16 *, 0xC) - e;
-    b -= M2C_FIELD(cp, s16 *, 0xE) - f;
-    c -= M2C_FIELD(cp, s16 *, 0xC) - e;
-    d -= M2C_FIELD(cp, s16 *, 0xE) - f;
-    if (a * y < b * x || c * y > d * x) {
+    x -= cut->Xz[2][0] - ox;
+    z -= cut->Xz[2][1] - oz;
+    ax -= cut->Xz[2][0] - ox;
+    az -= cut->Xz[2][1] - oz;
+    bx -= cut->Xz[2][0] - ox;
+    bz -= cut->Xz[2][1] - oz;
+    if (ax * z < az * x || bx * z > bz * x) {
         return 0;
     }
     return 1;

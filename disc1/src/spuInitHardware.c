@@ -2,7 +2,7 @@ s32 spuDelay(void);
 void spuDmaWrite(void *data, s32 size);
 void biosA0Printf(void *fmt, void *arg);
 extern s32 *spuRegs;
-extern s32 *D_800AB22C;
+extern s32 *gSpuDmaCtrl;
 extern u16 spuTransferAddr;
 extern s32 spuTransferLock;
 extern s32 D_800AB23C;
@@ -10,8 +10,8 @@ extern s32 D_800AB240;
 extern s32 gSpuAddrShift;
 extern s32 D_800AB248;
 extern s32 D_800AB24C;
-extern s32 D_800AB250;
-extern volatile s32 spuTransferSaved;
+extern s32 gSpuTransferState;
+extern volatile s32 gSpuTransferCallback;
 extern volatile s32 D_800AB258;
 extern s32 spuTimeoutFmt;
 extern s32 spuWaitResetStr;
@@ -57,7 +57,7 @@ s32 spuInitHardware(s32 mode) {
     SRow *voice;
     s32 result;
 
-    *D_800AB22C |= 0xB0000;
+    *gSpuDmaCtrl |= 0xB0000;
     spuTransferLock = 0;
     D_800AB23C = 0;
     spuTransferAddr = 0;
@@ -131,9 +131,9 @@ s32 spuInitHardware(s32 mode) {
         result = spuDelay();
         result = 0;
     }
-    D_800AB250 = 1;
+    gSpuTransferState = 1;
     ((SBase *)spuRegs)->f1AA = 0xC000;
-    spuTransferSaved = 0;
+    gSpuTransferCallback = 0;
     D_800AB258 = 0;
     return result;
 }

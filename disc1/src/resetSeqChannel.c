@@ -1,6 +1,6 @@
 void resetSvDamper();
 void selectVoiceByKey();
-extern char gSeqChannels[];
+extern char gSeqChannelTable[];
 /**
  * Resets one sequence channel: clears its flag bits, reselects the channel's voice, resets its stream
  * pointers and status bytes, and reinitialises the 16 voice volumes to 0x7F.
@@ -20,7 +20,7 @@ void resetSeqChannel(s32 seqNo, s16 channel) {
     s32 seqIndex;
 
     seqIndex = (s32) (seqNo << 0x10);
-    chanTable = gSeqChannels;
+    chanTable = gSeqChannelTable;
     ppChan = (seqIndex >> 0xE) + chanTable;
     chanOfs = channel * 0xB0;
     pChan = *ppChan + chanOfs;

@@ -6,12 +6,12 @@ typedef struct {
     void *pWork;
 } SCE_TASK;
 
-extern short D_800D47A4[];
+extern short gSceWorkVar[];
 
-void func_80055C88(void *, unsigned int, int);
+void setObjFieldByIndex(void *, unsigned int, int);
 
 int func_80055C28(SCE_TASK *pSce) {
-    func_80055C88(pSce->pWork, (unsigned int) pSce->Data[1], (int) D_800D47A4[pSce->Data[2]]);
+    setObjFieldByIndex(pSce->pWork, (unsigned int) pSce->Data[1], (int) gSceWorkVar[pSce->Data[2]]);
     pSce->Data += 3;
     return 1;
 }

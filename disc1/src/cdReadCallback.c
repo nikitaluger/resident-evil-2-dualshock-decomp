@@ -1,5 +1,5 @@
-s32 func_8008BEDC(u8 *arg0, s32 arg1);
-s32 CdPosToInt(u8 *arg0);
+s32 cdDmaRead(u8 *arg0, s32 arg1);
+s32 cdPosToFrameCount(u8 *arg0);
 void mem_cpy(u8 *dst, u8 *src, s32 size);
 void setDsCommandHook(s32 arg0);
 void setDsEventHook(s32 arg0);
@@ -32,7 +32,7 @@ typedef struct SCd1376C {
     /* 0x868 */ s16 sizes[12];
 } SCd1376C;
 
-extern SCd1376C D_800D5300;
+extern SCd1376C gCdWork;
 extern u8 D_800D5303[];
 extern u8 D_800D5B58;
 
@@ -42,7 +42,7 @@ extern u8 D_800D5B58;
  * read state.
  */
 void cdReadCallback(s32 arg0) {
-    SCd1376C *g = &D_800D5300;
+    SCd1376C *g = &gCdWork;
     s32 idx = D_800D5B58;
     s32 n = 4;
     u8 *p;
@@ -54,9 +54,9 @@ void cdReadCallback(s32 arg0) {
         return;
     }
     if ((arg0 & 0xFF) == 1) {
-        while (func_8008BEDC(g->buf, 3) == 0) {
+        while (cdDmaRead(g->buf, 3) == 0) {
         }
-        if (g->unk_28 != CdPosToInt(g->buf)) {
+        if (g->unk_28 != cdPosToFrameCount(g->buf)) {
             g->state = 3;
             return;
         }
@@ -66,7 +66,7 @@ void cdReadCallback(s32 arg0) {
         g->unk_1A += 1;
         if (D_800D5303[0] == 1) {
             if ((u32) g->unk_0C >= 0x801U) {
-                while (func_8008BEDC(g->ptr30, 0x200) == 0) {
+                while (cdDmaRead(g->ptr30, 0x200) == 0) {
                 }
                 p = g->ptr30;
                 g->unk_0C -= 0x800;
@@ -79,7 +79,7 @@ void cdReadCallback(s32 arg0) {
                 g->ptr30 += 0x800;
                 return;
             }
-            while (func_8008BEDC(g->buf, 0x200) == 0) {
+            while (cdDmaRead(g->buf, 0x200) == 0) {
             }
             p = g->buf;
             mem_cpy(g->ptr30, p, (s32) g->unk_0C);
@@ -98,7 +98,7 @@ void cdReadCallback(s32 arg0) {
                 g->state = 5;
                 return;
             }
-            while (func_8008BEDC(g->ptr854 + (idx << 11), 0x200) == 0) {
+            while (cdDmaRead(g->ptr854 + (idx << 11), 0x200) == 0) {
             }
             g->flags[idx] = 1;
             if ((u32) g->unk_0C >= 0x801U) {

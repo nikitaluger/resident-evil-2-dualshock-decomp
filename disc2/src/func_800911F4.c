@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80091954(s16, s16);                        /* extern */
+s32 makeDrawOffset(s16, s16);                        /* extern */
 
 void func_800911F4(void *arg0, void *arg1) {
     M2C_FIELD(arg0, s8 *, 3) = 2;
-    M2C_FIELD(arg0, s32 *, 4) = func_80091954(M2C_FIELD(arg1, s16 *, 0), M2C_FIELD(arg1, s16 *, 2));
+    M2C_FIELD(arg0, s32 *, 4) = makeDrawOffset(M2C_FIELD(arg1, s16 *, 0), M2C_FIELD(arg1, s16 *, 2));
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }

@@ -10,17 +10,17 @@ typedef struct {
     unsigned short Mag;
 } ESP_WORK;
 
-extern ESP_WORK *D_800DCB88;
-extern unsigned char D_8009DB00;
+extern ESP_WORK *gEspWork;
+extern unsigned char gIdentityMatrix;
 
-int func_8001CBE8(int, int, void *, void *);
+int spawnEsp(int, int, void *, void *);
 
 void func_80025348(void) {
     ESP_WORK *self;
 
-    self = D_800DCB88;
+    self = gEspWork;
     self->Routine1 = 0;
     self->Routine0 = 0;
     self->Be_flg = 0;
-    func_8001CBE8(0x14000000 | D_800DCB88->Mag, 0, (void *) &D_8009DB00, (void *) &D_800DCB88->Pos_x);
+    spawnEsp(0x14000000 | gEspWork->Mag, 0, (void *) &gIdentityMatrix, (void *) &gEspWork->Pos_x);
 }

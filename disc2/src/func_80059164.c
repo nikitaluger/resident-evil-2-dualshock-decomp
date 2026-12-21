@@ -17,15 +17,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u16 D_800CFD06;
+extern u16 gPlayerLife;
 extern u16 D_800CFD12;
-extern s16 D_800CFDC8;
-extern s8 D_800CFDCA;
+extern s16 gPlayerDamageFlag;
+extern s8 gEspHitTimer;
 
 s32 func_80059164(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) + 1);
-    D_800CFDC8 = 0;
-    D_800CFDCA = 0;
-    D_800CFD06 = D_800CFD12;
+    gPlayerDamageFlag = 0;
+    gEspHitTimer = 0;
+    gPlayerLife = D_800CFD12;
     return 1;
 }

@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_801C3DA8(s32);                             /* extern */
-extern void *D_801C4320;
+extern void *gSaveDirTable;
 
 s32 func_801C2DA0(s32 arg0) {
     s32 ret;
     void *temp_s0;
 
-    temp_s0 = D_801C4320;
+    temp_s0 = gSaveDirTable;
     if (func_801C3DA8(arg0 * 0x10) != 0) {
         M2C_FIELD(temp_s0, s8 *, 0x1D) = 1;
         return M2C_FIELD(temp_s0, u8 *, 0x1E) != 0;

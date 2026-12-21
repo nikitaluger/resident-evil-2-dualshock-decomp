@@ -4,10 +4,10 @@ typedef struct {
     unsigned char *Data;
 } SCE_TASK;
 
-int func_8002ADDC(void);
+int detachLinePacket(void);
 
 int func_80058290(SCE_TASK *pSce) {
-    ((int (*)(void)) func_8002ADDC)();
+    ((int (*)(void)) detachLinePacket)();
     pSce->Data++;
     return 1;
 }

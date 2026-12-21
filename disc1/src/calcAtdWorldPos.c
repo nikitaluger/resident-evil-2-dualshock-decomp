@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8008DA44(s32, M2C_UNK *);
+M2C_UNK copyMatrixToRotMat(s32, M2C_UNK *);
 M2C_UNK ApplyMatrix(M2C_UNK *, u16 *, s32 *);
 M2C_UNK RotMatrix(u16 *, M2C_UNK *);
 
@@ -50,7 +50,7 @@ void calcAtdWorldPos(void *pActor, void *pPos) {
             rotVec[0] = 0;
             RotMatrix(rotVec, pMatrix);
             if (M2C_FIELD(pActor, s32 *, 0) & 0x02000000) {
-                func_8008DA44(M2C_FIELD(pActor, s32 *, 0x80), pMatrix);
+                copyMatrixToRotMat(M2C_FIELD(pActor, s32 *, 0x80), pMatrix);
             }
             rotVec[0] = M2C_FIELD(pAtdZ, u16 *, 8);
             rotVec[1] = M2C_FIELD(pAtdZ, u16 *, 0xC);

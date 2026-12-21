@@ -52,26 +52,34 @@ typedef struct padPort {
     u_short unkEC;
     u_short unkEE;
 } padPort;
-extern int (*D_800C39B8)(padPort*);
-extern void func_8009702C(padPort*);
+extern int (*padIsEngaged)(padPort*);
+extern void padActDispatchRequest(padPort*);
 extern int padParseConfigBlock(padPort*);
-#define _padFuncChkEng D_800C39B8
+#define _padFuncChkEng padIsEngaged
+/**
+ * Initialises a pad port from a configuration block.
+ *
+ * Gives up (returns 0) when the block is missing, the port already has action
+ * tables, or the pad engine reports itself engaged. Otherwise it carves the
+ * id, action and combo tables out of the block on 4-byte boundaries, installs
+ * the default callbacks, records the config size and returns 1.
+ */
 int padLoadActInfo(padPort* port, u_char* buf)
 {
-    int ids;
-    int acts;
+    int idTableAddr;
+    int actTableAddr;
     if (buf == NULL || port->actTable != NULL || _padFuncChkEng(port)) {
         return 0;
     }
     port->unk49 = 4;
-    ids = (((int)buf + 3) >> 2) << 2;
-    port->idTable = (u_short*)ids;
+    idTableAddr = (((int)buf + 3) >> 2) << 2;
+    port->idTable = (u_short*)idTableAddr;
     port->unk46 = 1;
-    port->unk14 = func_8009702C;
+    port->unk14 = padActDispatchRequest;
     port->unk18 = padParseConfigBlock;
     port->unk47 = 0;
-    acts = ids + (port->idCount + 1) / 2 * 4;
-    port->actTable = (padPort_act*)acts;
-    port->combTable = (padPort_comb*)(acts + ((port->actCount * sizeof(padPort_act) + 3) & ~3));
+    actTableAddr = idTableAddr + (port->idCount + 1) / 2 * 4;
+    port->actTable = (padPort_act*)actTableAddr;
+    port->combTable = (padPort_comb*)(actTableAddr + ((port->actCount * sizeof(padPort_act) + 3) & ~3));
     return 1;
 }

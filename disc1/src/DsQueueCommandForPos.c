@@ -27,7 +27,7 @@ extern DsCommandEntry* DsCQAlloc(void);
 extern void CdMemcpy(uc* dst, uc* src);
 extern int CdSystemStatus(int);
 extern void DsCQStart(void);
-extern int CdPosToInt(DslLOC* pos);
+extern int cdPosToFrameCount(DslLOC* pos);
 static inline int queueLen(void) { return gDsQueue.len; }
 static inline void queuePush(void) { ++gDsQueue.len; }
 /**
@@ -52,7 +52,7 @@ int DsQueueCommandForPos(uc mode, DslLOC* pos, uc cmd, DslCB callback, int count
     steps[n].param[0] = mode;
     steps[n].paramPtr = steps[n].param;
     ++n;
-    if (CdPosToInt(pos) < 0) {
+    if (cdPosToFrameCount(pos) < 0) {
         return 0;
     }
     steps[n].cmd = 2;

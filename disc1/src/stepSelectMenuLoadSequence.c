@@ -1,9 +1,9 @@
-void func_801C227C(void);
+void copySelectMenuSaveEntries(void);
 void updateSelectMenuMoji(s32 arg0);
 void buildSelectMenuSprites(s32 arg0);
 u32 stepSelectMenuText(u32 arg0, u8 *arg1, u32 *arg2);
-extern u8 func_801C35D8[];
-extern u8 func_801C3630[];
+extern u8 testSpuEvents[];
+extern u8 testSpuTransferEvents[];
 extern u8 writeMemoryCardFile[];
 extern u32 D_801C3B60;
 struct S801C3B90 {
@@ -25,42 +25,42 @@ extern struct S801C3B50 {
 
     switch (menuState->f42) {
     case 0:
-        func_801C227C();
+        copySelectMenuSaveEntries();
         D_801C3B60 = 0;
         menuState->f42 = 1;
         break;
     case 1:
-        stepSelectMenuText(1, func_801C35D8 + 0x8 + menuState->f784 * 210, &D_801C3B60);
+        stepSelectMenuText(1, testSpuEvents + 0x8 + menuState->f784 * 210, &D_801C3B60);
         if (D_801C3B60 != 0) {
             menuState->f42 = 2;
         }
         break;
     case 2:
-        stepSelectMenuText(1, func_801C35D8 + 0x26 + menuState->f784 * 210, &D_801C3B60);
+        stepSelectMenuText(1, testSpuEvents + 0x26 + menuState->f784 * 210, &D_801C3B60);
         if (D_801C3B60 != 0) {
             menuState->f42 = 3;
         }
         break;
     case 3:
-        stepSelectMenuText(1, func_801C35D8 + 0x44 + menuState->f784 * 210, &D_801C3B60);
+        stepSelectMenuText(1, testSpuEvents + 0x44 + menuState->f784 * 210, &D_801C3B60);
         if (D_801C3B60 != 0) {
             menuState->f42 = 4;
         }
         break;
     case 4:
-        stepSelectMenuText(1, func_801C3630 + 0xA + menuState->f784 * 210, &D_801C3B60);
+        stepSelectMenuText(1, testSpuTransferEvents + 0xA + menuState->f784 * 210, &D_801C3B60);
         if (D_801C3B60 != 0) {
             menuState->f42 = 5;
         }
         break;
     case 5:
-        stepSelectMenuText(1, func_801C3630 + 0x28 + menuState->f784 * 210, &D_801C3B60);
+        stepSelectMenuText(1, testSpuTransferEvents + 0x28 + menuState->f784 * 210, &D_801C3B60);
         if (D_801C3B60 != 0) {
             menuState->f42 = 6;
         }
         break;
     case 6:
-        stepSelectMenuText(1, func_801C3630 + 0x46 + menuState->f784 * 210, &D_801C3B60);
+        stepSelectMenuText(1, testSpuTransferEvents + 0x46 + menuState->f784 * 210, &D_801C3B60);
         if (D_801C3B60 != 0) {
             if (menuState->f784 == 3 || menuState->f784 == 0) {
                 menuState->f42 = 8;

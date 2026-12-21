@@ -194,7 +194,7 @@ typedef struct GLOBAL
     UCHAR pad0[0x44];
     ULONG Ot1[2][1024];
     UCHAR pad1[0x213C - 0x2044];
-    ROOM_WORK* pRoom;
+    ROOM_WORK* gCurrentRoom;
     UCHAR pad2[0x2150 - 0x2140];
     VCUT* Cccut;
     UCHAR pad3[0x23F8 - 0x2154];
@@ -206,8 +206,8 @@ typedef struct GLOBAL
     UCHAR pad6[0x8400 - 0x39F4];
     SAVE_DATA_PART SaveData;
 } GLOBAL;
-extern TRANS D_800C4418;
-#define Trans D_800C4418
+extern TRANS gPrimFt4Pool;
+#define Trans gPrimFt4Pool
 extern GLOBAL gGame;
 #define G gGame
 extern MATRIX GsWSMATRIX;
@@ -265,7 +265,7 @@ VOID EspDrawEffects(VOID)
     prim_offset <<= 10;
     pP_limit = (POLY_FT4*)((ULONG)&Trans.Prim_poly_ft4[0][384] + prim_offset);
 
-    view_r = (G.pRoom)->Cut[G.SaveData.gCutNo].ViewR;
+    view_r = (G.gCurrentRoom)->Cut[G.SaveData.gCutNo].ViewR;
     Proj = FOCAL_PIXELS(view_r);
 
     pCcut = G.Cccut;
@@ -335,7 +335,7 @@ loop_start:
                 Vec.vx = (LONG)pEff->Pos_x;
                 Vec.vy = (LONG)pEff->Pos_y;
                 Vec.vz = (LONG)pEff->Pos_z;
-                if (checkMirrorCutPlane((G.pRoom)->pRcut + G.SaveData.gCutNo, G.Mirror_flg, (VECTOR*)&Vec) != 0)
+                if (checkMirrorCutPlane((G.gCurrentRoom)->pRcut + G.SaveData.gCutNo, G.Mirror_flg, (VECTOR*)&Vec) != 0)
                 {
                     CompM(&GsMWSMATRIX, &workm2, &m);
                     gte_SetRotTransMatrix(&m);
@@ -375,7 +375,7 @@ loop_start:
             Vec.vx = (LONG)pEff->Pos_x;
             Vec.vy = (LONG)pEff->Pos_y;
             Vec.vz = (LONG)pEff->Pos_z;
-            if (checkMirrorCutPlane((G.pRoom)->pRcut + G.SaveData.gCutNo, G.Mirror_flg, (VECTOR*)&Vec) != 0)
+            if (checkMirrorCutPlane((G.gCurrentRoom)->pRcut + G.SaveData.gCutNo, G.Mirror_flg, (VECTOR*)&Vec) != 0)
             {
                 gte_SetRotTransMatrix((MATRIX*)&GsMWSMATRIX);
                 drawEspEffectSprites(pP, pEff, D1, nSpr, Proj, pOt, D0, D2);

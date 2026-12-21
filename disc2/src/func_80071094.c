@@ -78,10 +78,10 @@ typedef struct
     SHORT x1, y1;
 } LINE_F2;
 
-extern GLOBAL D_800CC1A0;
-#define G D_800CC1A0
-extern STATUS D_800D5BA8;
-#define St D_800D5BA8
+extern GLOBAL gGpuWork;
+#define G gGpuWork
+extern STATUS g_statusScreenWork;
+#define St g_statusScreenWork
 extern SHORT D_800D4C88;
 #define Move_x D_800D4C88
 extern USHORT D_800D7624;
@@ -122,12 +122,12 @@ extern USHORT D_800A9BF4[25][2];
 #define PAD_DOWN 0x4000
 #define KeyPressPad1(mask) (G.Padd1 & (mask))
 
-extern VOID func_8008F8D0(ULONG* ot, VOID* prim);
-#define AddPrim func_8008F8D0
-extern ULONG func_8008F7E0(ULONG x, ULONG y);
-#define GetClut func_8008F7E0
-extern VOID func_800693D0(LONG x, LONG y, ULONG at, ULONG id);
-#define St_disp_name func_800693D0
+extern VOID addPrimitive(ULONG* ot, VOID* prim);
+#define AddPrim addPrimitive
+extern ULONG computeClut(ULONG x, ULONG y);
+#define GetClut computeClut
+extern VOID drawItemName(LONG x, LONG y, ULONG at, ULONG id);
+#define St_disp_name drawItemName
 
 VOID func_80071094(VOID)
 {

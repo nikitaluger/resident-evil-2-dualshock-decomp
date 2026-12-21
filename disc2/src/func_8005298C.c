@@ -1,5 +1,5 @@
 /* identical to func_800529B4 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (matched), with its names changed by decompdecomp */
-extern unsigned char D_800D7820;
+extern unsigned char gObjWorkBase;
 extern int D_800D8C70;
 
 void func_8005298C(void) {
@@ -9,7 +9,7 @@ void func_8005298C(void) {
 
     i = 14;
     minus = -1;
-    pTask = &D_800D7820;
+    pTask = &gObjWorkBase;
     do {
         i--;
         *(signed char *) (pTask - 5) = (signed char) i;

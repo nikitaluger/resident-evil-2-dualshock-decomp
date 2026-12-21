@@ -64,7 +64,7 @@ typedef struct OmSub {
     /*0x18*/ u8 pad18[0x1F8 - 0x18];
 } OmSub;
 
-extern u8 gStatusFlags[];
+extern u8 gGameStatusFlags[];
 extern u8  gPlayerWork;
 extern u8  gRoomObjects[];
 extern void * gRoomObjectsEnd[3];
@@ -186,7 +186,7 @@ void pl_mv09(Work2 *p) {
         break;
     case 6:
         {
-            s32 *q = gStatusFlags;
+            s32 *q = gGameStatusFlags;
             *q &= ~0x40;
             if (p->pOn_om) {
                 Oma_push_out((void *)(q + 8), p->pOn_om, p->Sc_id << 8, 0x3E8);

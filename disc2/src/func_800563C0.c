@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80015614(s32, s16, s16, s16);              /* extern */
+s32 getTurnDirection(s32, s16, s16, s16);              /* extern */
 
 s32 func_800563C0(void *arg0) {
     void *temp_v1;
 
     temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0x1C);
     M2C_FIELD(arg0, M2C_UNK **, 0x1C) = (void *) (temp_v1 + 8);
-    return func_80015614(M2C_FIELD(arg0, s32 *, 0x154), M2C_FIELD(temp_v1, s16 *, 2), M2C_FIELD(temp_v1, s16 *, 4), M2C_FIELD(temp_v1, s16 *, 6)) == 0;
+    return getTurnDirection(M2C_FIELD(arg0, s32 *, 0x154), M2C_FIELD(temp_v1, s16 *, 2), M2C_FIELD(temp_v1, s16 *, 4), M2C_FIELD(temp_v1, s16 *, 6)) == 0;
 }

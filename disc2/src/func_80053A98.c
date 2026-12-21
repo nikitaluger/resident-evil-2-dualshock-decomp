@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800CFB90;
-extern u8 D_800E86F4;
+extern s32 gStatusFlag;
+extern u8 gItemUseFlags;
 
 s32 func_80053A98(void *arg0) {
     void *temp_v1;
 
-    if (!(D_800CFB90 & 0x20) && !(D_800E86F4 & 0x80)) {
+    if (!(gStatusFlag & 0x20) && !(gItemUseFlags & 0x80)) {
         temp_v1 = arg0 + M2C_FIELD(arg0, s8 *, 2);
         M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) + 1);
         M2C_FIELD(temp_v1, u8 *, 8) = (u8) (M2C_FIELD(temp_v1, u8 *, 8) - 1);

@@ -54,7 +54,7 @@ typedef struct {
     UCHAR Ex_cur;
 } TITLE_WORK;
 
-extern TITLE_WORK gTitleWork;
+extern TITLE_WORK gTitleMainRoutine;
 extern ULONG gPadTrigger;
 extern USHORT gPadHeld;
 extern USHORT gKeyPressed;
@@ -63,7 +63,7 @@ extern ULONG gSystemFlg[];
 extern UCHAR D_800CFB99;
 extern LONG D_80196F08;
 
-#define Ti gTitleWork
+#define Ti gTitleMainRoutine
 #define GpOt0 gPadTrigger
 #define Padd1 gPadHeld
 #define Padd1_trg gKeyPressed

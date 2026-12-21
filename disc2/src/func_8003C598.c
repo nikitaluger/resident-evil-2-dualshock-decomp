@@ -8,12 +8,12 @@ typedef struct {
     void *pSeq_t_ptr;
 } ENEMY_WORK;
 
-extern int D_800CE2C4;
-extern int D_800CE2C8;
+extern int keyHeld;
+extern int keyTrigger;
 extern void (*D_800A4010[])();
 extern void (*D_800A4040[])();
 
 void func_8003C598(ENEMY_WORK *pEm, unsigned int Kan, unsigned int Seq) {
-    D_800A4010[pEm->Routine_1](pEm, D_800CE2C4, D_800CE2C8);
+    D_800A4010[pEm->Routine_1](pEm, keyHeld, keyTrigger);
     D_800A4040[pEm->Routine_1](pEm, (unsigned int) pEm->pKan_t_ptr, (unsigned int) pEm->pSeq_t_ptr);
 }

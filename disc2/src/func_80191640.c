@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80031E9C(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_80031FB0(M2C_UNK);                     /* extern */
-extern s8 D_80197018;
-extern s16 D_8019702E;
-extern s32 D_80197034;
+M2C_UNK taskSleep(M2C_UNK);                     /* extern */
+extern s8 titleWork;
+extern s16 g_titleTileBrightness;
+extern s32 g_titleFadeFrames;
 
 void func_80191640(void) {
     func_80031E9C(2, 7);
-    func_80031FB0(1);
-    D_80197018 = 5;
-    D_8019702E = 0;
-    D_80197034 = 0;
+    taskSleep(1);
+    titleWork = 5;
+    g_titleTileBrightness = 0;
+    g_titleFadeFrames = 0;
 }

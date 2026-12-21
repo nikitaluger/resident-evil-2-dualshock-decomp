@@ -10,13 +10,13 @@ typedef struct {
 } S_func_80191E64;
 
 void setFadeMode(s32, s32, s32, s32);
-void func_8002C2B0(s32, s16, s32, s32);
-s32 func_8002C350(s32);
+void setFadeEntry(s32, s16, s32, s32);
+s32 isFadeDone(s32);
 void stageSoundEffect(s32, s32);
-void func_801952D8(void);
+void submitTitlePrims(void);
 
 extern u16 gKeyPressed[];
-extern S_func_80191E64 gTitleWork;
+extern S_func_80191E64 gTitleMainRoutine;
 extern u16 gTitleKido;
 extern u16 gTitleAdd;
 extern s16 gTitleFadeValue;
@@ -31,15 +31,15 @@ extern s16 gTitleFadeValue2;
 void updateTitleStart(void) {
     S_func_80191E64 *p;
 
-    p = &gTitleWork;
+    p = &gTitleMainRoutine;
     gTitleKido += gTitleAdd;
     setFadeMode(0x200, 0, 7, 1);
-    func_8002C2B0(0, (s16)gTitleKido, 0, 0);
-    if (func_8002C350(0) != 0) {
+    setFadeEntry(0, (s16)gTitleKido, 0, 0);
+    if (isFadeDone(0) != 0) {
         gTitleAdd = 0;
         { s32 t; t = -1; gTitleKido = t; }
     }
-    if (((gKeyPressed[0] & 0x9FF) != 0) || (func_8002C350(0) != 0)) {
+    if (((gKeyPressed[0] & 0x9FF) != 0) || (isFadeDone(0) != 0)) {
         if ((gKeyPressed[0] & 0x9FF) != 0) {
             gTitleFadeValue2 = 0x80;
             gTitleFadeValue = 0x80;
@@ -54,5 +54,5 @@ void updateTitleStart(void) {
         p->f02 = 0;
         p->f03 = 0;
     }
-    func_801952D8();
+    submitTitlePrims();
 }

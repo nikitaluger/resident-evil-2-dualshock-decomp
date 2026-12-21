@@ -1,6 +1,6 @@
 extern u8 gGame[];
 extern s32 gSystemFlg;
-extern s32 gStatusFlags;
+extern s32 gGameStatusFlags;
 extern s32 gSlideWork;
 extern u8 gFadeWork[];
 extern u8 D_800DFD55[];
@@ -49,7 +49,7 @@ void updateFadePrimitives(void) {
         remaining--;
     } while (remaining > 0);
 
-    if (gStatusFlags & 0x10) {
+    if (gGameStatusFlags & 0x10) {
         if (D_800DFD55[0] < 0xF0) {
             D_800DFD55[0] += 0x10;
         }

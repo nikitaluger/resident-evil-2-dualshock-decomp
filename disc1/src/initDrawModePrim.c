@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -19,8 +18,22 @@ extern f32 m2c_fbits;
 s32 get_mode(M2C_UNK, M2C_UNK, s32);           /* extern */
 s32 makeTexWindow(s32);                             /* extern */
 
-void initDrawModePrim(void *arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4) {
-    M2C_FIELD(arg0, s8 *, 3) = 2;
-    M2C_FIELD(arg0, s32 *, 4) = get_mode(arg1, arg2, arg3 & 0xFFFF);
-    M2C_FIELD(arg0, s32 *, 8) = makeTexWindow(arg4);
+/* GPU draw-mode primitive: a 4-byte primitive tag (24-bit link address + length
+ * byte) followed by the draw-mode and texture-window command words. */
+typedef struct DrawModePrim {
+    /* 0x0 */ u8 tagAddr[3];
+    /* 0x3 */ u8 tagLen;
+    /* 0x4 */ u32 mode;
+    /* 0x8 */ u32 texWindow;
+} DrawModePrim;
+
+/**
+ * Initialises a GPU draw-mode primitive: sets the tag length to two words, builds the draw-mode word
+ * from the dither flags and texture page (get_mode), and the texture-window word from the RECT
+ * (makeTexWindow).
+ */
+void initDrawModePrim(DrawModePrim *p, s32 dfe, s32 dtd, s32 tpage, s32 tw) {
+    p->tagLen = 2;
+    p->mode = get_mode(dfe, dtd, tpage & 0xFFFF);
+    p->texWindow = makeTexWindow(tw);
 }

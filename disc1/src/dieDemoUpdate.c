@@ -74,7 +74,7 @@ typedef struct {
 
 typedef struct {
     UCHAR pad0[0x213C];
-    ROOM_WORK_MIN *pRoom;
+    ROOM_WORK_MIN *gCurrentRoom;
     UCHAR pad1[0x398C - 0x2140];
     ULONG System_flg;
     UCHAR pad2[0x39F0 - 0x3990];
@@ -124,17 +124,17 @@ extern UCHAR gIdentityMatrix[];
 #define FADE_ATTR(slot, blend) (((blend) << 8) | (slot))
 #define FadeSet(slot, blend, add, mask, pri) setFadeMode(FADE_ATTR((slot), (blend)), (add), (mask), (pri))
 #define RGB(r, g, b) (((r) << 16) | ((g) << 8) | (b))
-#define FadeAdjust(slot, level, r, g, b, rect) func_8002C2B0((slot), (level), RGB((r), (g), (b)), (rect))
+#define FadeAdjust(slot, level, r, g, b, rect) setFadeEntry((slot), (level), RGB((r), (g), (b)), (rect))
 #define BgSetMode(mode, r, g, b) bgSetMode((mode), RGB((r), (g), (b)))
 #define BG_MODE_CLEAR 2
 
 void readDieDemoFile(void);
 void initDieDemoBloodCamera(void);
-void func_801909C4(void);
-void func_8001D07C(void);
-void func_8001CFFC(void);
+void initDieDemoCamera(void);
+void initEspWorkEntries(void);
+void clearEspWorksExceptPersistent(void);
 void setFadeMode(s32, s32, s32, s32);
-s32 func_8002C2B0(s32, s32, s32, void *);
+s32 setFadeEntry(s32, s32, s32, void *);
 void bgSetMode(s32, s32);
 void TaskSleep(s32);
 s32 padVibSet1(s32, s32, s32);
@@ -210,15 +210,15 @@ VOID dieDemoUpdate(VOID)
         BgSetMode(BG_MODE_CLEAR, 0, 0, 0);
         if (SysFlag(SYS_TIMER_EXPIRED))
         {
-            func_8001D07C();
+            initEspWorkEntries();
         }
         else
         {
-            func_8001CFFC();
+            clearEspWorksExceptPersistent();
         }
 
         G.Player.Be_flg |= SC_AT;
-        Ctr = G.pRoom->nOmodel;
+        Ctr = G.gCurrentRoom->nOmodel;
         Ctr2 = 0;
         while (Ctr2 < Ctr)
         {
@@ -237,7 +237,7 @@ VOID dieDemoUpdate(VOID)
         }
         else
         {
-            func_801909C4();
+            initDieDemoCamera();
         }
 
         TaskSleep(1);

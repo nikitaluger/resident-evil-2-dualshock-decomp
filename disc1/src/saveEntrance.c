@@ -7,7 +7,7 @@ extern s32 gSystemFlg;
 extern s32 gStopFlags;
 extern s8 gDoorDemoFlg;
 extern s32 gStopFlagsBak;
-extern u8 gMessFlags;
+extern u8 gMessageFlags;
 
 /**
  * Frame callback for the save-point (typewriter) entrance, installed in gBackFunc.
@@ -36,8 +36,8 @@ void saveEntrance(void) {
         gBackFuncRtn = 0;
         return;
     case 1:
-        if ((gMessFlags & 0x80) == 0) {
-            if ((gMessFlags & 1) == 0) {
+        if ((gMessageFlags & 0x80) == 0) {
+            if ((gMessageFlags & 1) == 0) {
                 gDoorDemoFlg = 1;
                 gSystemFlg |= 0x40000;
             } else {

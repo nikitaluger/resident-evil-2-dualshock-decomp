@@ -53,7 +53,7 @@ typedef struct {
 } SHead;
 
 extern u8 gGame[];
-extern void *pRoom;
+extern void *gCurrentRoom;
 extern u8 gRoomObjects[];
 extern u8 *gRoomObjectsEnd;
 extern s16 D_800C3B7C;
@@ -65,17 +65,17 @@ extern s32 D_800EA198;
 s32 scaGetAreaQuadrant(s32 X, s32 Z, s32 Sx, s32 Sz);
 void Oma_set_at(SOm *pOm);
 s32 Omd_in_check(Vec16 *pPos, SOm *pOm, s32 R, s32 flg);
-u32 func_8004CFC8(Vec16 *pPos, s32 R, SData *pT_xz);
-u32 func_8004D484(Vec16 *pPos, s32 R, SData *pT_xz);
-u32 func_8004D940(Vec16 *pPos, s32 R, SData *pT_xz);
-u32 func_8004DDE8(Vec16 *pPos, s32 R, SData *pT_xz);
+u32 scaCheckDiagonalRectHit(Vec16 *pPos, s32 R, SData *pT_xz);
+u32 scaCheckDiagonalPoint(Vec16 *pPos, s32 R, SData *pT_xz);
+u32 scaCheckDiagonal(Vec16 *pPos, s32 R, SData *pT_xz);
+u32 scaCheckDiagonalFalling(Vec16 *pPos, s32 R, SData *pT_xz);
 u32 scaCheckOctagon(Vec16 *pPos, s32 R, SData *pT_xz);
 u32 scaCheckCircle(Vec16 *pPos, s32 R, SData *pT_xz);
 u32 scaCheckCapsuleX(Vec16 *pPos, s32 R, SData *pT_xz);
 u32 scaCheckCapsuleZHit(Vec16 *pPos, s32 R, SData *pT_xz);
 s32 scaGetFloorHeight(s32 vx, s32 vz, s32 R, SData *pT_xz);
 s32 scaGetRampHeight(Vec16 *pPos, s32 Low_y, s32 High_y, SData *pT_xz);
-s32 func_8004FB38(Vec16 *pPos, s32 Low_y, s32 High_y, SData *pT_xz);
+s32 scaGetRoundHeight(Vec16 *pPos, s32 Low_y, s32 High_y, SData *pT_xz);
 
 #define FLOOR_LEVEL 0x708
 
@@ -98,7 +98,7 @@ s32 scaCheckFloor(Vec16 *pPos, s32 R, u32 Att, u32 Flg) {
 
     Pos_x = pPos->vx;
     Pos_z = pPos->vz;
-    pT_xz = *(SData **)((u8 *)pRoom + 0x20);
+    pT_xz = *(SData **)((u8 *)gCurrentRoom + 0x20);
     pEnd = pT_xz + ((SHead *)pT_xz)->Num;
     Area = scaGetAreaQuadrant(Pos_x, Pos_z, ((SHead *)pT_xz)->Cx, ((SHead *)pT_xz)->Cz);
     Pos_x += R;
@@ -171,22 +171,22 @@ loop2:
 
         switch (pT_xz->Id & 0xF) {
         case 1:
-            if (func_8004CFC8(pPos, R, pT_xz) != 0) {
+            if (scaCheckDiagonalRectHit(pPos, R, pT_xz) != 0) {
                 goto normal;
             }
             goto next;
         case 2:
-            if (func_8004D484(pPos, R, pT_xz) != 0) {
+            if (scaCheckDiagonalPoint(pPos, R, pT_xz) != 0) {
                 goto normal;
             }
             goto next;
         case 3:
-            if (func_8004D940(pPos, R, pT_xz) != 0) {
+            if (scaCheckDiagonal(pPos, R, pT_xz) != 0) {
                 goto normal;
             }
             goto next;
         case 4:
-            if (func_8004DDE8(pPos, R, pT_xz) != 0) {
+            if (scaCheckDiagonalFalling(pPos, R, pT_xz) != 0) {
                 goto normal;
             }
             goto next;
@@ -219,7 +219,7 @@ loop2:
             High_y += scaGetRampHeight(pPos, Low_y, High_y, pT_xz);
             goto ground;
         case 13:
-            High_y = func_8004FB38(pPos, Low_y, High_y, pT_xz);
+            High_y = scaGetRoundHeight(pPos, Low_y, High_y, pT_xz);
             goto ground;
         case 0:
         default:

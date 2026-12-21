@@ -4,7 +4,7 @@ struct SWalkMot {
     s16 c;
 };
 extern struct SWalkMot walk_mot;
-extern s32 gStatusFlags[];
+extern s32 gGameStatusFlags[];
 void moveByFacingXZ(u8 *arg0, s32 arg1);
 void updateMotionVelocity(u8 *arg0, u8 *arg1, u8 *arg2, u32 arg3);
 void updateMotionSequence(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -38,9 +38,9 @@ void plMoveWalkCommon(u8 *arg0) {
     motSpeed = ((s16 *)(&walkMot))[*(s8 *)(arg0 + 0x151)];
     arg0[6] = 1;
     *(s32 *)(arg0 + 0x14C) = motSpeed + 0x70000;
-    statusTmp = gStatusFlags[0] & ~0x80;
+    statusTmp = gGameStatusFlags[0] & ~0x80;
     statusTmp &= ~0x40;
-    gStatusFlags[0] = statusTmp;
+    gGameStatusFlags[0] = statusTmp;
     {
         extern u16 D_800CFBF4[];
         u16 f_tmp;

@@ -1,7 +1,7 @@
 void SsVabClose(s16 vabId);
 s16 SsVabOpenHeadSticky(s32 vhAddr, s16 bank, s32 size);
 s16 SsVabTransBody(s32 vbAddr, s16 vabId);
-s16 SsVabTransCompleted(s16 immediate);
+s16 vabWaitTransferComplete(s16 immediate);
 extern s8 Vab_id[];
 extern s32 pVh_tbl;
 extern s32 pEdt_adr;
@@ -50,5 +50,5 @@ void loadDoorSeVab(void) {
         Vab_id[0] = vabId;
     } while (vabId == -1);
     SsVabTransBody(0x80193658, Vab_id[0]);
-    SsVabTransCompleted(1);
+    vabWaitTransferComplete(1);
 }

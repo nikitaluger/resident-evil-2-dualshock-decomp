@@ -1,11 +1,11 @@
-extern u8 D_800CE598[];
-extern s32 D_800CC1E0;
-extern s32 D_800CFB2C;
-s16 func_80085D88(s16 arg0);
-s32 func_8005BA00(s32 arg0, s32 arg1);
-s32 func_8008CD48(s32 arg0);
-void func_8008F8D0(s32 *arg0, s32 *arg1);
-void func_8008F984(void *arg0, s32 arg1);
+extern u8 gDrawBufferId[];
+extern s32 g_pOt0;
+extern s32 gSysFlag;
+s16 ssVabTransCompleted(s16 arg0);
+s32 soundEffect(s32 arg0, s32 arg1);
+s32 cosQ12(s32 arg0);
+void addPrimitive(s32 *arg0, s32 *arg1);
+void setSemiTrans(void *arg0, s32 arg1);
 
 typedef struct {
     s16 x;
@@ -33,8 +33,8 @@ typedef struct {
     u16 f06;
 } WorkA00;
 
-extern s32 func_801936D4;
-#define WP_A00 (*(WorkA00 **)((u8 *)&func_801936D4 + 0x1f0))
+extern s32 titleSpecialStartTask;
+#define WP_A00 (*(WorkA00 **)((u8 *)&titleSpecialStartTask + 0x1f0))
 
 void func_80192A00(void) {
     SVecA00 v[4];
@@ -53,17 +53,17 @@ void func_80192A00(void) {
 
     temp = 100 - WP_A00->f06;
     var30 = (u16)temp;
-    if (func_80085D88(0) != 0) {
+    if (ssVabTransCompleted(0) != 0) {
         if ((s16)temp == 100) {
-            func_8005BA00(0x04000000, 0);
+            soundEffect(0x04000000, 0);
         }
     }
-    if ((D_800CFB2C & 0x800) == 0) {
+    if ((gSysFlag & 0x800) == 0) {
         if ((s16)var30 < 0) {
             return;
         }
         for (i = 0; (s16)i < 3; i++) {
-            pPoly = (PolyA00 *)((u8 *)WP_A00 + 0x7354 + (s16)i * 0x2800 + D_800CE598[0] * 0x1400);
+            pPoly = (PolyA00 *)((u8 *)WP_A00 + 0x7354 + (s16)i * 0x2800 + gDrawBufferId[0] * 0x1400);
             for (j = 0; (s16)j < 16; j++) {
                 for (t = 0; (s16)t < 16; t += 2) {
                     v[0] = *(SVecA00 *)((u8 *)WP_A00 + 0x6808 + (s16)t * 136 + (s16)j * 8);
@@ -138,7 +138,7 @@ void func_80192A00(void) {
                         v[2].z = (s16)(v[2].z * 2);
                         v[3].z = (s16)(v[3].z * 2);
                         if (*(s16 *)&WP_A00->f06 >= 0x15) {
-                            adjust = func_8008CD48(((s16)i << 16) + ((s16)t << 6)) + (temp2 = func_8008CD48((((s16)i * 7) + (s16)t) << 8) + 0x1000);
+                            adjust = cosQ12(((s16)i << 16) + ((s16)t << 6)) + (temp2 = cosQ12((((s16)i * 7) + (s16)t) << 8) + 0x1000);
                             adjust /= 320;
                             adjust *= (*(s16 *)&WP_A00->f06 - 20);
                             if ((((s16)t >> 1) & 3) == 1) {
@@ -192,7 +192,7 @@ void func_80192A00(void) {
                         gte_ldv0(&v[3]);
                         gte_rtps();
                         if ((s16)var30 < 0x29) {
-                            func_8008F984(pPoly, 1);
+                            setSemiTrans(pPoly, 1);
                             pPoly->c0 = (u8)((s16)var30 * 6);
                             if ((s16)var30 < 0x14) {
                                 *(u16 *)((u8 *)WP_A00 + 0xEB56) = 1;
@@ -201,7 +201,7 @@ void func_80192A00(void) {
                             }
                         }
                         gte_stsxy2((u8 *)pPoly + 0x20);
-                        func_8008F8D0((s32 *)(D_800CC1E0 + 0x18), (s32 *)pPoly);
+                        addPrimitive((s32 *)(g_pOt0 + 0x18), (s32 *)pPoly);
                     }
                     pPoly++;
                 }

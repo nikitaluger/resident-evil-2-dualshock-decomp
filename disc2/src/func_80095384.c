@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_800953FC();                            /* extern */
-M2C_UNK func_8009575C();                            /* extern */
-M2C_UNK func_8009576C();                            /* extern */
-M2C_UNK func_800957EC(M2C_UNK);                     /* extern */
+M2C_UNK EnterCriticalSection();                            /* extern */
+M2C_UNK ExitCriticalSection();                            /* extern */
+M2C_UNK syscallB0(M2C_UNK);                     /* extern */
 
 void func_80095384(void) {
-    func_8009575C();
+    EnterCriticalSection();
     func_800953FC();
-    func_800957EC(0);
-    func_8009576C();
+    syscallB0(0);
+    ExitCriticalSection();
 }

@@ -3,7 +3,7 @@ extern u16 gPadHeld;
 extern s32 gKeyTrigger[];
 extern s32 gSystemFlg;
 extern s32 D_80196F98;
-extern u8 gTitleWork[];
+extern u8 gTitleMainRoutine[];
 extern s8 gTitleNextSubRoutine;
 extern u8 gTitleSubPhase;
 extern s8 gTitleSubRoutine3;
@@ -28,7 +28,7 @@ void updateTitleMenuBlink(void);
  * selection or starts the game with the chosen mode.
  */
 void updateTitleGameModeSelect(void) {
-    u8 *pSel = gTitleWork;
+    u8 *pSel = gTitleMainRoutine;
     u8 animStep;
     u8 animStepDown;
 

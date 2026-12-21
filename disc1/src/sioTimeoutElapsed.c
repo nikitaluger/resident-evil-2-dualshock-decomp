@@ -1,20 +1,31 @@
+/* The SIO baud-rate/tick timing runs on Timer 2. */
+#define SIO_T2_COUNTER (*(volatile u16 *)0x1F801120)
+#define SIO_T2_MODE    (*(volatile u16 *)0x1F801124)
+#define SIO_T2_TARGET  (*(volatile u16 *)0x1F801128)
+
 extern u32 gSioTimerStart;
 extern u32 gSioTimeout;
 
+/**
+ * Returns whether gSioTimeout ticks have elapsed since gSioTimerStart was
+ * latched, measured on the SIO Timer 2 counter: wraps the counter by the timer
+ * target value (or a full 16 bits), scales by 8 when the timer runs from the /8
+ * clock, then compares the elapsed count against the timeout.
+ */
 s32 sioTimeoutElapsed(void) {
-    u32 var_a0;
+    u32 counter;
 
-    var_a0 = *(volatile u16 *)0x1F801120 & 0xFFFF;
-    if (var_a0 < gSioTimerStart) {
-        if (*(volatile u16 *)0x1F801128 != 0) {
-            var_a0 += *(volatile u16 *)0x1F801128;
+    counter = SIO_T2_COUNTER & 0xFFFF;
+    if (counter < gSioTimerStart) {
+        if (SIO_T2_TARGET != 0) {
+            counter += SIO_T2_TARGET;
         } else {
-            var_a0 += 0x10000;
+            counter += 0x10000;
         }
     }
-    if ((*(volatile u16 *)0x1F801124 & 0x200) != 0) {
-        return (var_a0 - gSioTimerStart) >= gSioTimeout;
+    if ((SIO_T2_MODE & 0x200) != 0) {
+        return (counter - gSioTimerStart) >= gSioTimeout;
     } else {
-        return ((var_a0 - gSioTimerStart) >> 3) >= gSioTimeout;
+        return ((counter - gSioTimerStart) >> 3) >= gSioTimeout;
     }
 }

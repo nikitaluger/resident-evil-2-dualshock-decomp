@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8005485C(u16); /* matched callee */
-extern s32 D_800CFB90[];
+void changeCameraView(u16); /* matched callee */
+extern s32 gStatusFlag[];
 extern u8 D_800D8C81;
 
 s32 func_800547F4(void *arg0) {
-    func_8005485C((u16) D_800D8C81);
-    D_800CFB90[0] = (D_800CFB90[0] | 0x100000) & ~0x100;
+    changeCameraView((u16) D_800D8C81);
+    gStatusFlag[0] = (gStatusFlag[0] | 0x100000) & ~0x100;
     M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) + 1);
     return 1;
 }

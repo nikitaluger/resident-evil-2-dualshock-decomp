@@ -19,7 +19,7 @@ s32 startCdXaPlayback();
 s32 padVibSet0();
 s32 padVibFadeSet();
 extern s32 gSystemFlg;
-extern s32 gStatusFlags;
+extern s32 gGameStatusFlags;
 extern s32 gStopFlags[];
 extern s8 gNextCutNo;
 extern void *pPlayerEnemy;
@@ -95,17 +95,17 @@ void initDieDemo(void) {
     }
 
     (*(s32 *)((0 << 2) + (u8 *)gStopFlags)) |= 0x02000000;
-    gStatusFlags |= 0x140;
+    gGameStatusFlags |= 0x140;
     gNextCutNo = (s8)gCutNo;
     if ((gSystemFlg & 4) != 0) {
         startCdXaPlayback(1, 0);
-        gStatusFlags |= 0x20;
+        gGameStatusFlags |= 0x20;
         padVibSet0(5, 5);
         padVibSet0(5, 0xF);
         padVibSet0(0xA, 0x19);
         padVibFadeSet(40, 200, 250, 5);
     } else {
-        gStatusFlags &= ~0x8000000;
+        gGameStatusFlags &= ~0x8000000;
     }
 
     systemFlags = gSystemFlg;

@@ -1,7 +1,7 @@
-s32 Check_event_flg(s32 arg0, u32 arg1);
+s32 isEventFlagSet(s32 arg0, u32 arg1);
 s32 RotMatrix();
-extern u8 gStatusFlags[];
-extern u16 D_800D4B84;
+extern u8 gGameStatusFlags[];
+extern u16 gEnemy1Life;
 
 /* One 0xAC-byte part of an enemy's parts array (PARTS_W); only the fields used here. */
 typedef struct {
@@ -78,13 +78,13 @@ typedef struct {
 void initEnemyPartsWork(EnemyWorkView *pEm) {
     EnemyPartsView *pParts;
 
-    if (*(s32 *)gStatusFlags & 0x10000000) {
-        pEm->pEnemyNeck = (void *)(gStatusFlags + 0x20);
+    if (*(s32 *)gGameStatusFlags & 0x10000000) {
+        pEm->pEnemyNeck = (void *)(gGameStatusFlags + 0x20);
         pEm->neckFlg = 0;
         pEm->routine0 = 1;
         pEm->routine1 = 0;
         pEm->maxLife = 0xC8;
-        pEm->life = D_800D4B84;
+        pEm->life = gEnemy1Life;
     }
     pParts = pEm->pParts;
     pEm->flags21C = 0;
@@ -106,7 +106,7 @@ void initEnemyPartsWork(EnemyWorkView *pEm) {
     pParts[15].free0 = 0;
     pParts[15].free1 = 0;
     pParts[15].flags |= 0x40;
-    if (Check_event_flg((s32)(gStatusFlags + 0x4C7C), 0xFF) != 0) {
+    if (isEventFlagSet((s32)(gGameStatusFlags + 0x4C7C), 0xFF) != 0) {
         pParts[15].flags |= 1;
     }
 }

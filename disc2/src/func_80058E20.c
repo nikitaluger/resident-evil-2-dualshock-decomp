@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800CFB90[];
+extern s32 gStatusFlag[];
 
 s32 func_80058E20(void *arg0) {
     void *temp_a1;
@@ -27,7 +27,7 @@ s32 func_80058E20(void *arg0) {
     M2C_FIELD(temp_a1, u8 *, 0x1C0) = 0x92;
     M2C_FIELD(temp_a1, s32 **, 0x1B8) = temp_a1;
     M2C_FIELD(temp_a1, u16 *, 0x10E) = (u16) ((M2C_FIELD(temp_a1, u16 *, 0x10E) | 0x5000) & 0xFBFF);
-    D_800CFB90[0] &= 0xEFFFFFFF;
+    gStatusFlag[0] &= 0xEFFFFFFF;
     M2C_FIELD(temp_a1, s16 *, 0x156) = -1;
     M2C_FIELD(temp_a1, s16 *, 0x162) = -1;
     M2C_FIELD(arg0, s32 *, 0x1C) += 1;

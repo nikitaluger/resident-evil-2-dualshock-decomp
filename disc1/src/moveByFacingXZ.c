@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -19,18 +18,18 @@ extern f32 m2c_fbits;
 M2C_UNK ApplyMatrixSV(M2C_UNK *, void *, s16 *);    /* extern */
 M2C_UNK RotMatrix(s16 *, M2C_UNK *);            /* extern */
 
-void moveByFacingXZ(void *arg0, s32 arg1) {
-    s16 sp10[4];
-    s16 sp18[16];
+/* Moves an actor in the XZ plane: builds a Y-axis rotation from its facing
+ * angle plus angle, rotates the local speed vector by it and adds the result to
+ * the world position. */
+void moveByFacingXZ(ActorMoveWork *work, s32 angle) {
+    s16 vec[4];
+    s16 matrix[16];
 
-    sp10[0] = 0;
-    sp10[1] = M2C_FIELD(arg0, u16 *, 0x76) + arg1;
-    sp10[2] = 0;
-    RotMatrix(sp10, &sp18);
-    ApplyMatrixSV(&sp18, arg0 + 0x144, sp10);
-    M2C_FIELD(arg0, s32 *, 0x38) = (s32) (M2C_FIELD(arg0, s32 *, 0x38) + sp10[0]);
-    M2C_FIELD(arg0, s32 *, 0x40) = (s32) (M2C_FIELD(arg0, s32 *, 0x40) + sp10[2]);
+    vec[0] = 0;
+    vec[1] = work->cdirY + angle;
+    vec[2] = 0;
+    RotMatrix(vec, matrix);
+    ApplyMatrixSV(matrix, work->spd, vec);
+    work->posX = (s32) (work->posX + vec[0]);
+    work->posZ = (s32) (work->posZ + vec[2]);
 }
-
-
-

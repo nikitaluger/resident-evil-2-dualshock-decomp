@@ -23,7 +23,7 @@ s32 updateMotionSequence(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 findNearestEnemy(void *arg0, s32 arg1, s32 arg2);
 void playFootstepSE(s32 arg0, s32 arg1, void *arg2);
 extern u8 D_80010EEC[];
-extern s32 gStatusFlags[];
+extern s32 gGameStatusFlags[];
 
 /**
  * Handles the player's backward-walk movement: selects backwalk animation, adjusts motion when
@@ -46,7 +46,7 @@ void plMoveBackwardWalk(void *arg0, s32 arg1, s32 arg2) {
         mot_no = backwalk_mot[M2C_FIELD(arg0, s8 *, 0x151)];
         M2C_FIELD(arg0, u8 *, 6) = 1;
         M2C_FIELD(arg0, s32 *, 0x14C) = mot_no + 0x70000;
-        pStatusFlags = &gStatusFlags;
+        pStatusFlags = &gGameStatusFlags;
         *pStatusFlags &= ~0x80;
         *pStatusFlags &= ~0x40;
         M2C_FIELD(arg0, u8 *, 0x16A) = 0;

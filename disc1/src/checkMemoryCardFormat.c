@@ -1,20 +1,20 @@
-void func_801C35D8(void);
-s32 func_801C3C1C(void);
-s32 func_801C3DB4(s32);
+void testSpuEvents(void);
+s32 waitSpuTransferComplete(void);
+s32 memCardBiosSyscall(s32);
 
-s32 checkMemoryCardFormat(s32 arg0) {
-    s32 i;
-    s32 result;
+/* Checks a memory card's format: runs three attempts of a BIOS memory-card read, waiting for SPU transfer completion between attempts, and returns success if any succeeds. */ s32 checkMemoryCardFormat(s32 cardSlot) {
+    s32 attempt;
+    s32 ok;
 
-    i = 3;
-    func_801C35D8();
+    attempt = 3;
+    testSpuEvents();
     do {
-        if (func_801C3DB4(arg0 * 0x10) != 0) {
-            result = func_801C3C1C();
-            if (result == 0) {
+        if (memCardBiosSyscall(cardSlot * 0x10) != 0) {
+            ok = waitSpuTransferComplete();
+            if (ok == 0) {
                 return 0;
             }
         }
-    } while (--i != 0);
-    return result;
+    } while (--attempt != 0);
+    return ok;
 }

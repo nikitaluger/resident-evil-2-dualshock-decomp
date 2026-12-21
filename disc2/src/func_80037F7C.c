@@ -128,11 +128,11 @@ typedef struct GLOBAL
     OBJ_MODEL_WORK* pObj_work_end;
 } GLOBAL;
 
-extern GLOBAL D_800CC1A0;
-#define G D_800CC1A0
+extern GLOBAL gGpuWork;
+#define G gGpuWork
 
-extern OBJ_MODEL_WORK* func_80038758(ENEMY_WORK* pEm, AT_DATA* pEat);
-#define Oma_get_on_om func_80038758
+extern OBJ_MODEL_WORK* findObjectUnderEnemy(ENEMY_WORK* pEm, AT_DATA* pEat);
+#define Oma_get_on_om findObjectUnderEnemy
 extern VOID func_80038680(ENEMY_WORK* pEm, AT_DATA* pOat, LONG X2, LONG W);
 #define Oma_pull_hosei_x func_80038680
 extern VOID func_800386EC(ENEMY_WORK* pEm, AT_DATA* pOat, LONG Z2, LONG D);

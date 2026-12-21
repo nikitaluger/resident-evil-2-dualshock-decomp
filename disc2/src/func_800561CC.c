@@ -6,16 +6,16 @@ typedef struct {
     void *pWork;
 } SCE_TASK;
 
-extern short D_800D47A4[];
+extern short gSceWorkVar[];
 
-short *func_8005623C(void *, unsigned int);
-void func_8005460C(int, short *, int);
+short *getObjFieldPtr(void *, unsigned int);
+void execArithOp(int, short *, int);
 
 int func_800561CC(SCE_TASK *pSce) {
     short *Ans;
 
-    Ans = func_8005623C(pSce->pWork, (unsigned int) pSce->Data[2]);
-    func_8005460C((unsigned int) pSce->Data[1], Ans, (int) D_800D47A4[pSce->Data[3]]);
+    Ans = getObjFieldPtr(pSce->pWork, (unsigned int) pSce->Data[2]);
+    execArithOp((unsigned int) pSce->Data[1], Ans, (int) gSceWorkVar[pSce->Data[3]]);
     pSce->Data += 4;
     return 1;
 }

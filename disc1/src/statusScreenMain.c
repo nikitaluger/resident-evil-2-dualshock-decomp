@@ -47,7 +47,7 @@ typedef struct
 typedef struct
 {
     UCHAR pad0[0x213C];
-    ROOM_WORK* pRoom;
+    ROOM_WORK* gCurrentRoom;
     UCHAR pad1[0x3A0A-0x2140];
     UCHAR Next_cut_no;
     UCHAR pad2[0x8400-0x3A0B];
@@ -104,22 +104,22 @@ extern CODE_PTR D_800A936C[5][3];
 extern LIGHT_CUT_DATA D_800A93A8;
 extern UCHAR D_800A9E26;
 
-void func_800320E0();
+void setCdAsyncSlotFlag();
 void bgSetMode();
-void func_80039464();
+void setPadRepeat();
 void setGeomScreen();
 s32 CdRead();
 void statusLoadItemIcon();
-s32 Check_event_flg();
+s32 isEventFlagSet();
 void initStatusSprites();
-void func_80072C1C();
-void func_80074E80();
+void initStatusItemSprtBlock();
+void initStatusScreenSprites();
 void initEcgPrims();
 void setupStatusSprites();
 void initStatusSprtPrims();
 void initStatusConditionSprtPrims();
 void initStatusListSprtPrims();
-void func_800751EC();
+void initStatusSprtBlock();
 void initStatusIconPrims();
 void statusLoadScreenImage();
 void removeInventoryItem();
@@ -140,9 +140,9 @@ VOID statusScreenMain(VOID)
     pSt = &St;
     pG = &G;
 
-    func_800320E0(0);
+    setCdAsyncSlotFlag(0);
     bgSetMode(2, 0x200808);
-    func_80039464(0xF01C, 0x60A);
+    setPadRepeat(0xF01C, 0x60A);
     setGeomScreen(0xD0);
     gMainVloop = 0;
 
@@ -165,12 +165,12 @@ VOID statusScreenMain(VOID)
         pSt->Pl_chenge_flg = 0;
     }
 
-    if (Check_event_flg(G.SaveData.Item_flg, 0x3F) != 0)
+    if (isEventFlagSet(G.SaveData.Item_flg, 0x3F) != 0)
     {
         G.SaveData.Max_item_num = 10;
     }
 
-    if (Check_event_flg(G.SaveData.Scenario_flg, 0xA2) != 0)
+    if (isEventFlagSet(G.SaveData.Scenario_flg, 0xA2) != 0)
     {
         G.SaveData.Item_work[10].Id = 47;
     }
@@ -179,7 +179,7 @@ VOID statusScreenMain(VOID)
     weaponEntry = &D_800A9E26;
     do
     {
-        if (Check_event_flg(&G.SaveData.Weapon_mugen, i) != 0)
+        if (isEventFlagSet(&G.SaveData.Weapon_mugen, i) != 0)
         {
             *weaponEntry |= 0x10;
         }
@@ -191,21 +191,21 @@ VOID statusScreenMain(VOID)
         weaponEntry += 8;
     } while (i < 0x14);
 
-    D_800DCBCC = (G.pRoom)->pLight;
+    D_800DCBCC = (G.gCurrentRoom)->pLight;
     D_800D4E00 = (UCHAR)G.SaveData.gCutNo;
     G.SaveData.gCutNo = 0;
     G.Next_cut_no = 0;
-    (G.pRoom)->pLight = &D_800A93A8;
+    (G.gCurrentRoom)->pLight = &D_800A93A8;
 
     initStatusSprites();
-    func_80072C1C();
-    func_80074E80();
+    initStatusItemSprtBlock();
+    initStatusScreenSprites();
     initEcgPrims();
     setupStatusSprites();
     initStatusSprtPrims();
     initStatusConditionSprtPrims();
     initStatusListSprtPrims();
-    func_800751EC();
+    initStatusSprtBlock();
     initStatusIconPrims();
 
     pSt->Main_rtn = 0;

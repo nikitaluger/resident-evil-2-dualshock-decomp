@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800AB1D8;
+extern s32 gSpuRegisters;
 
 void func_80082338(s32 arg0, u16 *arg1) {
-    *arg1 = M2C_FIELD(((arg0 * 0x10) + D_800AB1D8), u16 *, 0xC);
+    *arg1 = M2C_FIELD(((arg0 * 0x10) + gSpuRegisters), u16 *, 0xC);
 }

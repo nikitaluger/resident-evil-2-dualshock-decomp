@@ -10,6 +10,10 @@ typedef struct {
 
 extern COM_WORK *gRodemWorkBuf;
 
+/**
+ * Clears the RODEM terminal console: blanks all 12x30 character cells and zeroes their colour
+ * attributes, then resets the cursor position (Cx, Cy) and current colour (Ccol) to 0.
+ */
 void clearRodemConsole(void) {
     COM_WORK *pCom;
     unsigned char *pCon;

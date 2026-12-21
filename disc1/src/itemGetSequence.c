@@ -146,8 +146,8 @@ extern GLOBAL gGame;
 #define G gGame
 extern STATUS gStatus;
 #define St gStatus
-extern UCHAR gMessFlags;
-#define MessageFlag(mask) (gMessFlags & (mask))
+extern UCHAR gMessageFlags;
+#define MessageFlag(mask) (gMessageFlags & (mask))
 extern SHORT Item_icon_x;
 extern SHORT Item_icon_y;
 extern LONG D_800C4408;
@@ -211,16 +211,16 @@ extern UCHAR D_800CBC28;
 extern void stageSoundEffect(ULONG arg0, void* arg1);
 extern LONG getEmptyItemSlot(ULONG arg0);
 extern void setItemWork(ULONG arg0, ULONG arg1, ULONG arg2, ULONG arg3);
-extern void func_80069ADC(ULONG arg0, ULONG arg1, ULONG* arg2);
+extern void addInventoryItem(ULONG arg0, ULONG arg1, ULONG* arg2);
 extern void setFlagBit(ULONG* arg0, ULONG arg1);
-extern UCHAR func_8001CEFC(UCHAR arg0, UCHAR arg1, MATRIX* arg2);
+extern UCHAR espKill(UCHAR arg0, UCHAR arg1, MATRIX* arg2);
 extern LONG mojiSetMessage(ULONG arg0, ULONG arg1, ULONG arg2, ULONG arg3);
 
 #define Search_item getEmptyItemSlot
 #define Set_iwork setItemWork
-#define Set_item func_80069ADC
+#define Set_item addInventoryItem
 #define Flg_on setFlagBit
-#define Esp_kill func_8001CEFC
+#define Esp_kill espKill
 
 /**
  * Runs the item-pickup sequence on the status screen, stepping through St.Sub_rtn1: show the message,

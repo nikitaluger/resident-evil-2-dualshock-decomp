@@ -108,11 +108,11 @@ void stageSoundEffect(ULONG, VECTOR *);
 ULONG checkEnemyWeaponHit(VECTOR *, SHORT, ATTACK_WORK *, ULONG);
 LONG SquareRoot0(LONG);
 LONG Snd_se_dir_ck(LONG, LONG, LONG, LONG);
-UCHAR espSpawn(ULONG, SHORT, void *, SVECTOR *);
+UCHAR spawnEspEffect(ULONG, SHORT, void *, SVECTOR *);
 LONG Rnd(VOID);
 VOID setFadeMode(ULONG, ULONG, ULONG, ULONG);
-VOID func_8002C324(ULONG);
-VOID func_8002C2B0(ULONG, ULONG, ULONG, void *);
+VOID clearFadeSlot(ULONG);
+VOID setFadeEntry(ULONG, ULONG, ULONG, void *);
 
 int abs(int);
 
@@ -187,7 +187,7 @@ VOID updateEspGunSpark(VOID)
         do
         {
             sparkCount--;
-            spawnSlot = espSpawn(0x06012600, (SHORT)dirToHit, pESP->m, &spawnPos);
+            spawnSlot = spawnEspEffect(0x06012600, (SHORT)dirToHit, pESP->m, &spawnPos);
             if (spawnSlot < 0xFF)
             {
                 pSpark = &Esp[spawnSlot];
@@ -204,26 +204,26 @@ VOID updateEspGunSpark(VOID)
             spawnPos.vx -= (SHORT)stepY;
         } while (sparkCount != 0);
         setFadeMode(0x100, 0, 7, 1);
-        func_8002C2B0(0, 0x2000, 0x00808080, 0);
+        setFadeEntry(0, 0x2000, 0x00808080, 0);
         break;
     case ESP_FLASH_STEP1:
-        func_8002C2B0(0, 0x1800, 0x00808080, 0);
+        setFadeEntry(0, 0x1800, 0x00808080, 0);
         break;
     case ESP_FLASH_STEP2:
-        func_8002C2B0(0, 0x1600, 0x00808080, 0);
+        setFadeEntry(0, 0x1600, 0x00808080, 0);
         break;
     case ESP_FLASH_OFF:
-        func_8002C324(0);
+        clearFadeSlot(0);
         goto next;
     case ESP_FLASH_RESTART:
         setFadeMode(0x100, 0, 7, 1);
-        func_8002C2B0(0, 0x1400, 0x00808080, 0);
+        setFadeEntry(0, 0x1400, 0x00808080, 0);
         break;
     case ESP_FLASH_STEP5:
-        func_8002C2B0(0, 0x1200, 0x00808080, 0);
+        setFadeEntry(0, 0x1200, 0x00808080, 0);
         break;
     case ESP_FLASH_END:
-        func_8002C324(0);
+        clearFadeSlot(0);
         pDone = pESP;
         pDone->Routine1 = 0;
         pDone->Routine0 = 0;

@@ -23,8 +23,14 @@ extern ESP_WORK *gEspCurrent;
 extern unsigned char gIdentityMatrix;
 
 void stageSoundEffect(int, int *);
-int espSpawn(int, int, void *, void *);
+int spawnEspEffect(int, int, void *, void *);
 
+/**
+ * Spawns the water-splash effect at the current ESP work position: stages the splash sound effect
+ * there, sets the animation timer/counter, spawns the effect with the identity matrix at that
+ * position, then clears the additive offset and speed and re-arms the effect (Be_flg 0xB001, routine
+ * word 0).
+ */
 void espSpawnWaterSplash(void) {
     int tvec[3];
 
@@ -34,7 +40,7 @@ void espSpawnWaterSplash(void) {
     stageSoundEffect(0x03040001, tvec);
     gEspCurrent->Anm_cnt = 0x0D;
     gEspCurrent->Anm_time = 2;
-    espSpawn(0x030F2800, 0, (void *) &gIdentityMatrix, (void *) &gEspCurrent->Pos_x);
+    spawnEspEffect(0x030F2800, 0, (void *) &gIdentityMatrix, (void *) &gEspCurrent->Pos_x);
     {
         ESP_WORK *pEsp;
         pEsp = gEspCurrent;

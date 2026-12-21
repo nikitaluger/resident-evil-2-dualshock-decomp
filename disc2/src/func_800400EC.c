@@ -6,16 +6,16 @@ typedef struct {
     s32 flags;
 } Work;
 
-extern Work D_800CE2B8;
+extern Work padTrigger;
 
 void func_8004006C(void *arg0) {
-    D_800CE2B8.flags |= 0x40;
+    padTrigger.flags |= 0x40;
     *(s32 *)arg0 &= ~4;
-    D_800CE2B8.tbl[((u8 *)(*(void **)((u8 *)arg0 + 0x1B4)))[8]](arg0, *(s32 *)((u8 *)arg0 + 0x188), *(s32 *)((u8 *)arg0 + 0x18C));
+    padTrigger.tbl[((u8 *)(*(void **)((u8 *)arg0 + 0x1B4)))[8]](arg0, *(s32 *)((u8 *)arg0 + 0x188), *(s32 *)((u8 *)arg0 + 0x18C));
 }
 
 void func_800400EC(void *arg0) {
-    D_800CE2B8.flags |= 0x40;
+    padTrigger.flags |= 0x40;
     *(s32 *)arg0 &= ~4;
-    D_800CE2B8.tbl[0x40 + ((u8 *)(*(void **)((u8 *)arg0 + 0x1B4)))[8]](arg0, *(s32 *)((u8 *)arg0 + 0x188), *(s32 *)((u8 *)arg0 + 0x18C));
+    padTrigger.tbl[0x40 + ((u8 *)(*(void **)((u8 *)arg0 + 0x1B4)))[8]](arg0, *(s32 *)((u8 *)arg0 + 0x188), *(s32 *)((u8 *)arg0 + 0x18C));
 }

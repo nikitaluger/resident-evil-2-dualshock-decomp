@@ -98,14 +98,14 @@ typedef struct {
     OBJ_MODEL_WORK *pOm;
 } OM_LOCK;
 
-void func_80035710(s32 arg0, s32 arg1);
+void setupRoomObjectModel(s32 arg0, s32 arg1);
 void Oma_set_at(OBJ_MODEL_WORK *pOm);
 void RotMatrix(void *arg0, void *arg1);
 void CompM(void *arg0, void *arg1, void *arg2);
 extern GAME gGame[];
 extern OBJ_MODEL_WORK *gRoomObjectsEnd[];
 extern u8 gIdentityMatrix[];
-extern u8 D_800D7532[];
+extern u8 gCcPartsNum[];
 
 /**
  * Initializes a room object model slot from SCE script data, copying transform/attribute fields,
@@ -193,7 +193,7 @@ s32 setupSceObjectModel(SCE *pSce) {
     pTmd = pG->f213C;
     loaded = *(s32 *)((u8 *)(*(s32 *)((u8 *)pTmd + 0x30)) + Om_no * 8 + 4);
     if (loaded != (s32)pTmd) {
-        func_80035710(Om_no, loaded);
+        setupRoomObjectModel(Om_no, loaded);
     } else {
         pOm->Be_flg = 0;
     }
@@ -203,13 +203,13 @@ s32 setupSceObjectModel(SCE *pSce) {
     Work_b = pData->Cc_wait;
     Work_d = pData->Cc_num;
     if (Work_a & 0xC0) {
-        pCc = (OM_LOCK *)((D_800D7532) - 0x8EA + (D_800D7532)[0] * 0x4C);
+        pCc = (OM_LOCK *)((gCcPartsNum) - 0x8EA + (gCcPartsNum)[0] * 0x4C);
         pCc->f0 = Work_a;
         pCc->f2 = Work_b;
         pCc->f3 = Work_d;
         pCc->f1 = 0;
         pCc->pOm = pOm;
-        (D_800D7532)[0] += 1;
+        (gCcPartsNum)[0] += 1;
     }
     Oma_set_at(pOm);
     pSce->Data = (OBJ_MODEL_SET *)((u8 *)pData + 0x26);

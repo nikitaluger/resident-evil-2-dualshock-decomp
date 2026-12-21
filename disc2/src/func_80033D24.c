@@ -17,16 +17,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80031FB0(M2C_UNK);                     /* extern */
-M2C_UNK func_80034BC4(M2C_UNK *);                   /* extern */
-extern s32 D_800CFB90;
+M2C_UNK taskSleep(M2C_UNK);                     /* extern */
+M2C_UNK doorExFt4Trans(M2C_UNK *);                   /* extern */
+extern s32 gStatusFlag;
 extern M2C_UNK D_800DCC30;
 
 void func_80033D24(void) {
-    if (D_800CFB90 & 0x20) {
+    if (gStatusFlag & 0x20) {
         do {
-            func_80034BC4(&D_800DCC30);
-            func_80031FB0(1);
-        } while (D_800CFB90 & 0x20);
+            doorExFt4Trans(&D_800DCC30);
+            taskSleep(1);
+        } while (gStatusFlag & 0x20);
     }
 }

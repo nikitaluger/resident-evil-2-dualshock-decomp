@@ -2,16 +2,20 @@ struct U32S {
     s32 w;
 } __attribute__((packed));
 
-void *func_8008B144(void);
+void *getCdPosition(void);
 
-u32 *dsGetPosition(u32 *arg0) {
-    u32 *ret;
+/**
+ * Reads the current CD position: with a NULL output pointer it just returns the position pointer,
+ * otherwise it copies the 4-byte position into *outPos and returns outPos.
+ */
+u32 *dsGetPosition(u32 *outPos) {
+    u32 *result;
 
-    if (arg0 == NULL) {
-        ret = func_8008B144();
+    if (outPos == NULL) {
+        result = getCdPosition();
     } else {
-        *(struct U32S *)arg0 = *(struct U32S *)func_8008B144();
-        ret = arg0;
+        *(struct U32S *)outPos = *(struct U32S *)getCdPosition();
+        result = outPos;
     }
-    return ret;
+    return result;
 }

@@ -17,15 +17,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8005F01C(void);               /* extern */
+M2C_UNK textureMoveUpdate(void);               /* extern */
 
 typedef struct { s32 w[8]; } Blk8005D1D0;
 
-M2C_UNK func_8005F01C(void *);
+M2C_UNK textureMoveUpdate(void *);
 
 void func_8005D1A8(void *arg0) {
     u8 *p = *(u8 **)((u8 *)arg0 + 0x198);
 
     *(Blk8005D1D0 *)(p + 0xA2C) = *(Blk8005D1D0 *)(p + 0x18);
-    func_8005F01C(arg0);
+    textureMoveUpdate(arg0);
 }

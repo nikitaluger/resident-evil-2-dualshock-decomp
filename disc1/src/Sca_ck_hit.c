@@ -56,7 +56,7 @@ typedef struct {
 } SHead;
 
 extern u8 gGame[];
-extern void *pRoom;
+extern void *gCurrentRoom;
 extern u8 gPlayerEm[];
 extern s32 D_800A737C[];
 extern s16 D_800C3B68;
@@ -69,10 +69,10 @@ s32 scaGetAreaQuadrant(s32 X, s32 Z, s32 Sx, s32 Sz);
 s32 rsin(s32 a0);
 s32 rcos(s16 a0);
 s32 ratan2(s32 a0, s32 a1);
-u32 func_8004CFC8(Vec16 *pPos, s32 R, SData *pT_xz);
-u32 func_8004D484(Vec16 *pPos, s32 R, SData *pT_xz);
-u32 func_8004D940(Vec16 *pPos, s32 R, SData *pT_xz);
-u32 func_8004DDE8(Vec16 *pPos, s32 R, SData *pT_xz);
+u32 scaCheckDiagonalRectHit(Vec16 *pPos, s32 R, SData *pT_xz);
+u32 scaCheckDiagonalPoint(Vec16 *pPos, s32 R, SData *pT_xz);
+u32 scaCheckDiagonal(Vec16 *pPos, s32 R, SData *pT_xz);
+u32 scaCheckDiagonalFalling(Vec16 *pPos, s32 R, SData *pT_xz);
 u32 scaCheckOctagon(Vec16 *pPos, s32 R, SData *pT_xz);
 u32 scaCheckCircle(Vec16 *pPos, s32 R, SData *pT_xz);
 
@@ -101,7 +101,7 @@ u32 Sca_ck_hit(Vec16 *pPos, s32 R, u32 Floor, u32 Flg) {
     }
     Id_mask = Flg & 0xFFFF;
     Flg >>= 16;
-    pT_xz = *(SData **)((u8 *)pRoom + 0x20);
+    pT_xz = *(SData **)((u8 *)gCurrentRoom + 0x20);
     pEnd = pT_xz + ((SHead *)pT_xz)->Num;
     Pos_x = pPos->vx;
     Pos_z = pPos->vz;
@@ -202,7 +202,7 @@ loop2:
                 D_800C3B68 |= 1;
                 break;
             case 1:
-                new_flags = func_8004CFC8((Vec16 *)pEm->Atd, R, pT_xz);
+                new_flags = scaCheckDiagonalRectHit((Vec16 *)pEm->Atd, R, pT_xz);
                 cur_flags = (u16)D_800C3B68;
             ck_update:
                 if (R) {
@@ -214,15 +214,15 @@ loop2:
                 }
                 break;
             case 2:
-                new_flags = func_8004D484((Vec16 *)pEm->Atd, R, pT_xz);
+                new_flags = scaCheckDiagonalPoint((Vec16 *)pEm->Atd, R, pT_xz);
                 cur_flags = (u16)D_800C3B68;
                 goto ck_update;
             case 3:
-                new_flags = func_8004D940((Vec16 *)pEm->Atd, R, pT_xz);
+                new_flags = scaCheckDiagonal((Vec16 *)pEm->Atd, R, pT_xz);
                 cur_flags = (u16)D_800C3B68;
                 goto ck_update;
             case 4:
-                new_flags = func_8004DDE8((Vec16 *)pEm->Atd, R, pT_xz);
+                new_flags = scaCheckDiagonalFalling((Vec16 *)pEm->Atd, R, pT_xz);
                 cur_flags = (u16)D_800C3B68;
                 goto ck_update;
             case 5:

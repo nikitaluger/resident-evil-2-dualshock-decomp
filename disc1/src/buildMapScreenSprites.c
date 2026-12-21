@@ -7,7 +7,7 @@ typedef struct {
     s16 w, h;
 } SPRT;
 
-extern u8 gMapSprtTbl[];
+extern u8 gMapDownFloorTable[];
 extern char D_800D6BC0[];
 
 u16 getClut(s32 a, s32 b);
@@ -34,7 +34,7 @@ void buildMapScreenSprites(void) {
     primCode = 0x64;
     greyLevel = 0x80;
     texV = 0xF8;
-    pMapBits = (u8 *)(gMapSprtTbl + 0x8A);
+    pMapBits = (u8 *)(gMapDownFloorTable + 0x8A);
     tblOfs = 112;
     do {
         pMapBits -= 8;
@@ -46,7 +46,7 @@ void buildMapScreenSprites(void) {
             pSprt->r0 = greyLevel;
             pSprt->g0 = greyLevel;
             pSprt->b0 = greyLevel;
-            if (gMapSprtTbl[tblOfs + 0x1B] != 0) {
+            if (gMapDownFloorTable[tblOfs + 0x1B] != 0) {
                 do { mapBits = *pMapBits; } while (0);
                 do { pSprt->v0 = texV; } while (0);
                 pSprt->u0 = (mapBits & 3) << 3;
@@ -55,8 +55,8 @@ void buildMapScreenSprites(void) {
                 pSprt->v0 = texV;
                 pSprt->u0 = (mapBits & 3) * 8 + 0x20;
             }
-            pSprt->x0 = *(u16 *)(gMapSprtTbl + tblOfs + 0x1C);
-            pSprt->y0 = *(u16 *)(gMapSprtTbl + tblOfs + 0x1E);
+            pSprt->x0 = *(u16 *)(gMapDownFloorTable + tblOfs + 0x1C);
+            pSprt->y0 = *(u16 *)(gMapDownFloorTable + tblOfs + 0x1E);
             size = 8;
             pSprt->w = size;
             pSprt->h = size;
@@ -65,7 +65,7 @@ void buildMapScreenSprites(void) {
             pSprt++;
             colCount--;
         } while (colCount != 0);
-    } while (pMapBits != (u8 *)(gMapSprtTbl + 0x1A));
+    } while (pMapBits != (u8 *)(gMapDownFloorTable + 0x1A));
     initDrawModePrim(D_800D6BC0, 0, 0, 0x17, 0);
     initDrawModePrim(D_800D6BC0 + 0xC, 0, 0, 0x17, 0);
 }

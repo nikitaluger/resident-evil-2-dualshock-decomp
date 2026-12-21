@@ -40,8 +40,8 @@ struct SsFCALLt
 
 extern struct SsFCALLt gSsFCALL;
 #define SsFCALL gSsFCALL
-extern struct SeqStruct* gSeqChannels[32];
-#define _ss_score gSeqChannels
+extern struct SeqStruct* gSeqChannelTable[32];
+#define _ss_score gSeqChannelTable
 
 void handleSeqMetaEvent(short, short, unsigned char);
 

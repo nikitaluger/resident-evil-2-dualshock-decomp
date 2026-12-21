@@ -6,7 +6,7 @@ extern u8 gTitleSubPhase;
 extern u8 gTitleBlinkCounter;
 extern u8 gTitleBlinkStep;
 extern u8 gTitleSlideCounter;
-extern TitleWork gTitleWork;
+extern TitleWork gTitleMainRoutine;
 void padVibSet0(s32 arg0, s32 arg1);
 void padVibSet1(s32 arg0, s32 arg1, s32 arg2);
 void padVibFadeSet(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -24,7 +24,7 @@ void updateTitleMainMenu(void) {
     s32 menuRow;
     s32 nextSub;
 
-    p = &gTitleWork;
+    p = &gTitleMainRoutine;
     if (gTitleSubPhase != 0) {
         if (gTitleSubPhase != 1) {
             return;

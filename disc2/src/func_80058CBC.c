@@ -9,13 +9,13 @@ typedef struct {
     unsigned short *pFloor;
 } ROOM;
 
-extern ROOM *D_800CE2DC;
+extern ROOM *gRoomWork;
 
 int func_80058CBC(SCE_TASK *pSce) {
     unsigned short *A0;
     unsigned int D0;
 
-    A0 = D_800CE2DC->pFloor;
+    A0 = gRoomWork->pFloor;
     D0 = pSce->Data[1];
     if (D0 < *A0) {
         A0 = (unsigned short *) (-(-((unsigned int) A0 + D0 * 12) - 12));

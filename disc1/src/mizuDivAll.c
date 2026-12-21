@@ -5,10 +5,10 @@ typedef struct {
 } Ent;
 
 extern void mizuDivMain(s32 pOwork, s32 sizeX, s32 sizeZ, Ent *pEntity);
-extern u8 *pRoom;
+extern u8 *gCurrentRoom;
 extern Ent **ppEnemyEnd;
 extern Ent pEnemy[];
-extern Ent *pEnemy1;
+extern Ent *gEnemy1Ptr;
 extern Ent *pEnemy2[];
 
 /**
@@ -25,11 +25,11 @@ void mizuDivAll(s32 pOwork, s32 sizeX, s32 sizeZ) {
     Ent *pModelEnd;
 
     mizuDivMain(pOwork, sizeX, sizeZ, *(Ent **)pEnemyBase);
-    if (pEnemy1->flags & 1) {
-        mizuDivMain(pOwork, sizeX, sizeZ, pEnemy1);
+    if (gEnemy1Ptr->flags & 1) {
+        mizuDivMain(pOwork, sizeX, sizeZ, gEnemy1Ptr);
     }
     pEntity = (Ent *)((u8 *)pEnemyBase + 0x510);
-    pModelEnd = (Ent *)((u8 *)pEntity + ((u32)pRoom[2] * 0x1F8));
+    pModelEnd = (Ent *)((u8 *)pEntity + ((u32)gCurrentRoom[2] * 0x1F8));
     if (pEntity < pModelEnd) {
         do {
             if ((pEntity->flags & 1) && (pEntity->id == 2)) {

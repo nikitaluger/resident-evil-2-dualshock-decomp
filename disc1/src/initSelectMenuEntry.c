@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_801C07F0(void *);
+void initSelectPlayerPartsWork(void *);
 M2C_UNK initSelectPlayerParts();
 extern M2C_UNK func_801C2B90;
 extern M2C_UNK buildSaveSlotIndex;
@@ -52,7 +52,7 @@ void initSelectMenuEntry(void *pWork, u32 entryNo) {
         initSelectPlayerParts();
     }
     if (M2C_FIELD(pWork, u8 *, 8) == 0xE) {
-        func_801C07F0(pWork);
+        initSelectPlayerPartsWork(pWork);
     }
     tmp = entryNo * 4;
     tblOfs = (tmp + entryNo) * 4;

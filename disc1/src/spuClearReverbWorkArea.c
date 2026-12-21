@@ -21,8 +21,8 @@ s32 spuCheckAddressInUse(s32);                             /* extern */
 M2C_UNK func_80095704(s32);                         /* extern */
 extern s32 spuTransferLock;
 extern s32 gSpuAddrShift;
-extern volatile s32 spuTransferSaved;
-extern s32 D_800AB280;
+extern volatile s32 gSpuTransferCallback;
+extern s32 gSpuTransferEvent;
 extern M2C_UNK spuZeroBlock;
 extern M2C_UNK revWorkAreaStartTbl;
 
@@ -59,9 +59,9 @@ s32 spuClearReverbWorkArea(u32 reverbMode) {
         lockHeld = 1;
     }
     moreBlocks = 1;
-    if (spuTransferSaved != 0) {
-        savedTransfer = spuTransferSaved;
-        spuTransferSaved = 0;
+    if (gSpuTransferCallback != 0) {
+        savedTransfer = gSpuTransferCallback;
+        gSpuTransferCallback = 0;
     }
     sizeBelowBlock = transferSize < 0x401U;
     do {
@@ -74,7 +74,7 @@ s32 spuClearReverbWorkArea(u32 reverbMode) {
         spuTransferControl(2, (M2C_UNK *) spuAddr);
         spuTransferControl(1);
         spuTransferControl(3, &spuZeroBlock, blockSize);
-        func_80095704(D_800AB280);
+        func_80095704(gSpuTransferEvent);
         transferSize -= 0x400;
         spuAddr += 0x400;
         sizeBelowBlock = transferSize < 0x401U;
@@ -83,7 +83,7 @@ s32 spuClearReverbWorkArea(u32 reverbMode) {
         spuTransferLock = savedLock;
     }
     if (savedTransfer != 0) {
-        spuTransferSaved = savedTransfer;
+        gSpuTransferCallback = savedTransfer;
     }
     return 0;
 }

@@ -16,9 +16,9 @@ typedef struct {
 extern ESP_WORK *gEspCurrent;
 extern void (*gEspRoutines[])();
 extern u8 gPlayerHitFlags[];
-extern s16 D_800CFE10;
-extern s8 D_800CFE12;
-extern u8 D_800D4B83[];
+extern s16 gPlayerPoison;
+extern s8 gPlayerPoisonDown;
+extern u8 gEnemy1Flag[];
 
 s32 findHitEntity(s32 *arg0, s32 arg1, s32 arg2);
 void padVibSet0(s32 arg0, s32 arg1);
@@ -45,14 +45,14 @@ void updateEspEffect(void) {
     if (hitEnt != NULL) {
         if (hitEnt[8] < 0x10) {
             if (gEspCurrent->Type & 8) {
-                D_800CFE10 = 0x1518;
-                D_800CFE12 = 0x1E;
+                gPlayerPoison = 0x1518;
+                gPlayerPoisonDown = 0x1E;
                 gPlayerHitFlags[0] |= 0x80;
             }
             padVibSet0(8, 0);
             padVibFadeSet(0xE, 0xB4, 0x3C, 0);
         } else if (gEspCurrent->Type & 8) {
-            D_800D4B83[0] |= 1;
+            gEnemy1Flag[0] |= 1;
         }
         gEspRoutines[gEspCurrent->Free0]();
         return;

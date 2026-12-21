@@ -11,7 +11,7 @@ struct G_OT {
 };
 extern u8 *gPlayerEm;
 extern struct G_OT G_pOt1;
-void buildSpritePrim(s32 *arg0, struct RECT *arg1, u32 arg2, u32 arg3);
+void buildMoveImagePrim(s32 *arg0, struct RECT *arg1, u32 arg2, u32 arg3);
 
 /**
  * Draws one frame of an animation sequence: when the frame timer expires it advances the sequence
@@ -47,7 +47,7 @@ void updateFrameSequence(u8 *frameData, u8 *seqTable, s32 *prim, u8 *frameTimer,
         rect.w = frameDesc[2];
         rect.h = frameDesc[3];
         tpage += frameDesc[5] * 0x40;
-        buildSpritePrim(prim, &rect, tpage + frameDesc[6], frameDesc[7] | yOffset);
+        buildMoveImagePrim(prim, &rect, tpage + frameDesc[6], frameDesc[7] | yOffset);
         {
             u8 *pCbufId = G_pOt1.Ot2 + 0x3B0;
             u8 *otBase = G_pOt1.Ot2;

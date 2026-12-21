@@ -54,9 +54,9 @@ struct SeqStruct {
     s32 unkA8;
     s32 unkAC;
 };
-extern struct SeqStruct* gSeqChannels[32];
+extern struct SeqStruct* gSeqChannelTable[32];
 extern s32 gSeqTempo;
-#define _ss_score gSeqChannels
+#define _ss_score gSeqChannelTable
 #define VBLANK_MINUS gSeqTempo
 /**
  * Per-frame volume ramp for one sequence channel: counts down the channel timer, moves the current

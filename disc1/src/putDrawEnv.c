@@ -20,7 +20,7 @@ extern u_char gGpuScreenInfo;
 #define info (*(struct Debug913 *)&gGpuScreenInfo)
 extern s32 makeClipStart(s16, s16);
 extern s32 makeClipEnd(s16, s16);
-extern s32 makeOffset(s32, s32);
+extern s32 makeDrawOffset(s32, s32);
 extern s32 get_mode(s32, s32, s32);
 extern s32 makeTexWindow(u8 *);
 /**
@@ -39,7 +39,7 @@ void putDrawEnv(DR_ENV* dr_env, DRAWENV* env) {
     PUSH_CODE = makeClipStart(env->clip.x, env->clip.y);
     PUSH_CODE =
         makeClipEnd(env->clip.w + env->clip.x - 1, env->clip.y + env->clip.h - 1);
-    PUSH_CODE = makeOffset(env->ofs[0], env->ofs[1]);
+    PUSH_CODE = makeDrawOffset(env->ofs[0], env->ofs[1]);
     PUSH_CODE = get_mode(env->dfe, env->dtd, env->tpage);
     PUSH_CODE = makeTexWindow((u8 *)&env->tw);
     PUSH_CODE = 0xE6000000;

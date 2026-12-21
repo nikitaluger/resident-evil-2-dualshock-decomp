@@ -10,7 +10,7 @@ typedef struct {
     OB_MODEL Ob_model[1];
 } GLOBAL_T;
 
-s32 Check_event_flg(u8 *pFlg, u32 No);
+s32 isEventFlagSet(u8 *pFlg, u32 No);
 void setFlagBit(s32 *pFlg, u32 No);
 s32 Rnd(void);
 u32 getRoomId(s16 Stage_no, s16 Room_no);
@@ -59,7 +59,7 @@ s32 setupSceObjectFromData(void *sce) {
         flagsB = D_800A7958;
     }
 
-    if (!Check_event_flg((u8 *)game + 0x8724, getRoomId(*(s16 *)((u8 *)game + 0x8634), *(s16 *)((u8 *)game + 0x8636)))) {
+    if (!isEventFlagSet((u8 *)game + 0x8724, getRoomId(*(s16 *)((u8 *)game + 0x8634), *(s16 *)((u8 *)game + 0x8636)))) {
         rate = cmd[0x16];
         if ((u32)((Rnd() * 100) / 256) < rate) {
             setFlagBit(flagsB, flagNo);
@@ -68,7 +68,7 @@ s32 setupSceObjectFromData(void *sce) {
         }
     }
 
-    if (Check_event_flg((u8 *)flagsA, flagNo)) {
+    if (isEventFlagSet((u8 *)flagsA, flagNo)) {
         *(u8 *)(*(void **)((u8 *)game + 0x2370 + scratch * 4)) = 0;
         if (modelNo < 0x20) {
             game->Ob_model[modelNo].Be_flg = 0x80000000;

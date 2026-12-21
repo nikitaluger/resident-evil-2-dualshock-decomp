@@ -18,6 +18,10 @@ extern f32 m2c_fbits;
 
 M2C_UNK setSeqChannelMode(s16, M2C_UNK, s32, s16);      /* extern */
 
-void SsSeqPlay(s16 arg0, s32 arg1, s16 arg2) {
-    setSeqChannelMode(arg0, 0, arg1 & 0xFF, arg2);
+/**
+ * Starts or stops a sound sequence: sets sequence seqIdx's channel 0 play mode (1 = play, 0 = stop)
+ * with a repeat count.
+ */
+void SsSeqPlay(s16 seqIdx, s32 modeArg, s16 repeatArg) {
+    setSeqChannelMode(seqIdx, 0, modeArg & 0xFF, repeatArg);
 }

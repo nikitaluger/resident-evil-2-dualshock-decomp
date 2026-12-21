@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002C1A0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_8002C2B0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-extern s32 D_800CFB90;
+M2C_UNK fadeSet(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK fadeAdjust(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+extern s32 gStatusFlag;
 
 void func_80053448(void) {
-    if (D_800CFB90 & 0x80000) {
-        func_8002C1A0(0x102, -0x8000, 2, 7);
-        func_8002C2B0(2, 0x800, 0, 0);
+    if (gStatusFlag & 0x80000) {
+        fadeSet(0x102, -0x8000, 2, 7);
+        fadeAdjust(2, 0x800, 0, 0);
     }
 }

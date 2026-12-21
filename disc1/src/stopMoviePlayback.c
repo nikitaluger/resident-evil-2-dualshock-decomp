@@ -86,8 +86,8 @@ typedef struct VM_DISP
     USHORT Isrgb24;
 } VM_DISP;
 
-extern MAIN D_800DFAE0;
-#define Main D_800DFAE0
+extern MAIN gBgWork;
+#define Main gBgWork
 extern GLOBAL gGame;
 #define G gGame
 extern VM_WORK gVmWork;

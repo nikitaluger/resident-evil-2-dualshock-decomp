@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80013B4C(M2C_UNK);                     /* extern */
-M2C_UNK func_8007CE28(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-extern s8 D_800D52B9;
+M2C_UNK setSpuCdExtReverbMix(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+extern s8 gCdXaRtnNo;
 
 void func_80012C2C(void) {
-    func_8007CE28(0, 0, 0);
+    setSpuCdExtReverbMix(0, 0, 0);
     func_80013B4C(0);
-    D_800D52B9 = 3;
+    gCdXaRtnNo = 3;
 }

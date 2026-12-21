@@ -4,7 +4,7 @@ typedef struct { s32 v[8]; } S30;
 s32 ratan2(s32, s32);
 void func_8008D53C(void *, void *);
 s32 func_8008D624(s32);
-void func_8008DA44(void *, void *);
+void copyMatrixToRotMat(void *, void *);
 void ApplyMatrix(void *, u16 *, s32 *);
 void TransposeMatrix(void *, void *);
 void RotMatrix(void *, void *);
@@ -29,7 +29,7 @@ void calcRotationAngles(s32 *srcPos, s16 *outAngles, s16 *targetMat, void *srcMa
     workMat.v[1] = srcPos[1];
     workMat.v[2] = srcPos[2];
     RotMatrix(srcMat, workMat.m);
-    func_8008DA44(workMat.m, targetMat);
+    copyMatrixToRotMat(workMat.m, targetMat);
     func_8008D53C(targetMat, targetMat);
     m02 = targetMat[2];
     m12 = targetMat[5];

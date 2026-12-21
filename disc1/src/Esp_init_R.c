@@ -1,10 +1,10 @@
-void func_8001BCA0(s32 *arg0, s32 *arg1, s32 *arg2, s32 arg3);
+void registerEspEffects(s32 *arg0, s32 *arg1, s32 *arg2, s32 arg3);
 void espLoadTextures(s32 *arg0, s32 *arg1);
 extern s32 *pEspdt[];
 extern s32 *pEspmv[];
 extern u8 espEffectIds[];
 extern char gEspSlots[];
-extern void *pRoom;
+extern void *gCurrentRoom;
 
 /**
  * Resets room ESP slot state and dynamic effect tables, then loads the room's ESP effect data and
@@ -39,9 +39,9 @@ u8 Esp_init_R(void) {
         hasMore = idx < 0x10;
     } while (hasMore);
 
-    roomEspData = *(s32 **)((s8 *)pRoom + 0x50);
+    roomEspData = *(s32 **)((s8 *)gCurrentRoom + 0x50);
     if ((roomEspData != NULL) && (*roomEspData != -1)) {
-        func_8001BCA0(roomEspData, *(s32 **)((s8 *)pRoom + 0x54), roomEspData, 8);
-        espLoadTextures(*(s32 **)((s8 *)pRoom + 0x5C), *(s32 **)((s8 *)pRoom + 0x58));
+        registerEspEffects(roomEspData, *(s32 **)((s8 *)gCurrentRoom + 0x54), roomEspData, 8);
+        espLoadTextures(*(s32 **)((s8 *)gCurrentRoom + 0x5C), *(s32 **)((s8 *)gCurrentRoom + 0x58));
     }
 }

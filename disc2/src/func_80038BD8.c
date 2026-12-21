@@ -44,12 +44,12 @@ typedef struct GLOBAL {
     SAVE_DATA_FAKE SaveData;
 } GLOBAL;
 
-extern GLOBAL D_800CC1A0;
-#define G D_800CC1A0
+extern GLOBAL gGpuWork;
+#define G gGpuWork
 extern MAIN2 D_800DFBCC;
 #define Main D_800DFBCC
-extern MOJI2 D_800E86F4;
-#define Moji D_800E86F4
+extern MOJI2 gItemUseFlags;
+#define Moji gItemUseFlags
 extern PDEMO2 D_800DF37C;
 #define demo_tbl0 D_800DF37C
 
@@ -69,8 +69,8 @@ extern UCHAR D_8009DB60[6];
 #define Pad_act_align D_8009DB60
 extern PAD_VIBRATION D_800EAA90[33];
 #define Vib_stack0 D_800EAA90
-extern PAD_VIBRATION D_800EABE0[33];
-#define Vib_stack1 D_800EABE0
+extern PAD_VIBRATION gPadVibSlots[33];
+#define Vib_stack1 gPadVibSlots
 extern USHORT D_800A265C[3][16];
 #define Key_type D_800A265C
 extern CHAR D_800D7814;
@@ -80,16 +80,16 @@ extern INT D_800A26BC;
 extern UCHAR D_800A26C0;
 #define Key_wait D_800A26C0
 
-extern int func_80095CE8(int);
-#define PadGetState func_80095CE8
-extern int func_80095DA8(int, int, int);
-#define PadInfoMode func_80095DA8
+extern int PadGetState(int);
+#define PadGetState PadGetState
+extern int padInfoMode(int, int, int);
+#define PadInfoMode padInfoMode
 extern int func_8009609C(int, UCHAR*, int);
 #define PadSetAct func_8009609C
 extern int func_8009601C(int, UCHAR*);
 #define PadSetActAlign func_8009601C
-extern UCHAR func_80039718(PAD_VIBRATION*);
-#define SetPadActData func_80039718
+extern UCHAR updatePadVibration(PAD_VIBRATION*);
+#define SetPadActData updatePadVibration
 
 VOID func_80038BD8(VOID)
 {

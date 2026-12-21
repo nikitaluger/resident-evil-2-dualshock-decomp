@@ -6,17 +6,21 @@ typedef struct {
 } TASK;
 
 extern void *gCurCdAsyncSlot;
-extern s32 D_800C3AB8;
+extern s32 gTaskSavedPc;
 
-void func_80095764(s32 arg0);
+void changeThread(s32 arg0);
 
-void TaskSleep(u32 Sleep_counter) {
-    TASK *pCt;
+/**
+ * Suspends the current task: records the requested sleep count and a sleeping status in its control
+ * block, saves the return address as the task's resume PC, and yields the CPU to another thread.
+ */
+void TaskSleep(u32 sleepCounter) {
+    TASK *pTcb;
 
-    pCt = (TASK *)gCurCdAsyncSlot;
-    pCt->Tcb_sleep_ctr = (s16)Sleep_counter;
-    pCt->Tcb_status = 1;
-    task_store_ra(&D_800C3AB8);
-    pCt->pPc = D_800C3AB8;
-    func_80095764(0xFF000000);
+    pTcb = (TASK *)gCurCdAsyncSlot;
+    pTcb->Tcb_sleep_ctr = (s16)sleepCounter;
+    pTcb->Tcb_status = 1;
+    task_store_ra(&gTaskSavedPc);
+    pTcb->pPc = gTaskSavedPc;
+    changeThread(0xFF000000);
 }

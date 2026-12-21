@@ -55,10 +55,10 @@ extern u32 *gPartsWork;
 
 void mem_cpy(void *dst, void *src, s32 size);
 u32 linkPartsWork(ENEMY_WORK *pEm, u32 Mem, u32 *kan, s32 flg);
-void func_8002E1B4(void *tmd_top);
-void func_8002E240(void *tmd_top);
-void func_8002E1FC(void *tmd_top, void *p_top);
-void func_8002E288(void *tmd_top, void *p_top);
+void tmdSwapVectorXY(void *tmd_top);
+void tmdSwapVectorXYZW(void *tmd_top);
+void swapGt3UvPairs(void *tmd_top, void *p_top);
+void swapGt4UvPairs(void *tmd_top, void *p_top);
 
 /**
  * Enemy spawn helper: copies the enemy's parts work array and TMD model data into the allocated work
@@ -110,8 +110,8 @@ u32 setupPartsWork(ENEMY_WORK *pEm, u32 Mem) {
         pDst->pTmd2 = pSrc->pTmd2 + (chunkSize >> 2);
         *(s32 *)&((TMD_MEM *)pDst->pTmd)->prim_top += primDelta;
         *(s32 *)&((TMD_MEM *)pDst->pTmd2)->prim_top += primDelta;
-        func_8002E1B4(pDst->pTmd);
-        func_8002E240(pDst->pTmd2);
+        tmdSwapVectorXY(pDst->pTmd);
+        tmdSwapVectorXYZW(pDst->pTmd2);
         pSrc++;
         pDst++;
     } while (--partCount);
@@ -129,8 +129,8 @@ u32 setupPartsWork(ENEMY_WORK *pEm, u32 Mem) {
     pEm->pTmd = pSrc->pTmd;
 
     do {
-        func_8002E1FC(pDst->pTmd, (void *)pDst->pPacket);
-        func_8002E288(pDst->pTmd2, (void *)pDst->pPacket2);
+        swapGt3UvPairs(pDst->pTmd, (void *)pDst->pPacket);
+        swapGt4UvPairs(pDst->pTmd2, (void *)pDst->pPacket2);
         pDst->Poly_rgb = 0x807878;
         pDst++;
     } while (--i);

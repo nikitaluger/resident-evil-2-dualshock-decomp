@@ -1,15 +1,18 @@
 /* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
-void mem_cpy(u8 *arg0, u8 *arg1, s32 arg2) {
-    u32 temp_v1;
-    u8 *var_a0;
-    u8 *var_a1;
+/**
+ * Copies size bytes from src to dst in ascending order.
+ */
+void mem_cpy(u8 *dst, u8 *src, s32 size) {
+    u32 end;
+    u8 *dstPtr;
+    u8 *srcPtr;
 
-    var_a0 = arg0;
-    var_a1 = arg1;
-    temp_v1 = var_a0 + arg2;
+    dstPtr = dst;
+    srcPtr = src;
+    end = dstPtr + size;
     do {
-        *var_a0 = *var_a1;
-        var_a0 += 1;
-        var_a1 += 1;
-    } while ((u32) var_a0 < temp_v1);
+        *dstPtr = *srcPtr;
+        dstPtr += 1;
+        srcPtr += 1;
+    } while ((u32) dstPtr < end);
 }

@@ -16,7 +16,7 @@ typedef struct {
 
 extern u8 gIdentityMatrix[];
 extern u8 *pEnemy;
-extern u8 *pEnemy1;
+extern u8 *gEnemy1Ptr;
 extern u8 *pEnemy2[];
 extern u8 D_800D0378[];
 
@@ -36,7 +36,7 @@ MATRIX *sceGetWorkMatrix(s8 Work_kind, s8 Work_no) {
         case 1:
             return (MATRIX *)(pEnemy + 0x24);
         case 2:
-            return (MATRIX *)(pEnemy1 + 0x24);
+            return (MATRIX *)(gEnemy1Ptr + 0x24);
         case 3:
             return (MATRIX *)(pEnemy2[Work_no] + 0x24);
         case 4:
@@ -48,7 +48,7 @@ MATRIX *sceGetWorkMatrix(s8 Work_kind, s8 Work_no) {
             pEm = (SEm *)pEnemy;
             break;
         case 1:
-            pEm = (SEm *)pEnemy1;
+            pEm = (SEm *)gEnemy1Ptr;
             break;
         case 2:
             pEm = (SEm *)pEnemy2[Work_no];

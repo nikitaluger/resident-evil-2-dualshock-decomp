@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800395D4(u16, u8, u8, u16);            /* extern */
+M2C_UNK padVibFadeSet(u16, u8, u8, u16);            /* extern */
 
 typedef struct {
     char pad0[0x1C];
@@ -35,7 +35,7 @@ s32 func_800593BC(void *arg0) {
     void *temp_v0;
 
     temp_v0 = (((Rec_func_800593E4_arg0 *) arg0)->m1C);
-    func_800395D4((((Rec_func_800593E4_temp_v0 *) temp_v0)->m4), (((Rec_func_800593E4_temp_v0 *) temp_v0)->m2), (((Rec_func_800593E4_temp_v0 *) temp_v0)->m3), (((Rec_func_800593E4_temp_v0 *) temp_v0)->m6));
+    padVibFadeSet((((Rec_func_800593E4_temp_v0 *) temp_v0)->m4), (((Rec_func_800593E4_temp_v0 *) temp_v0)->m2), (((Rec_func_800593E4_temp_v0 *) temp_v0)->m3), (((Rec_func_800593E4_temp_v0 *) temp_v0)->m6));
     (((Rec_func_800593E4_arg0 *) arg0)->m1C) = (void *) ((((Rec_func_800593E4_arg0 *) arg0)->m1C) + 8);
     return 1;
 }

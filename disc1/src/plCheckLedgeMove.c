@@ -85,9 +85,9 @@ extern LONG D_800DCC2C;
 #define PL_R2_CLIMB_UP 0
 #define PL_R2_CLIMB_DOWN 2
 #define RNO_INIT 0
-OBJ_MODEL_WORK* func_80037EAC(ENEMY_WORK* pEm);
+OBJ_MODEL_WORK* findAttackTarget(ENEMY_WORK* pEm);
 ULONG Omd_in_check(VECTOR* pVec, OBJ_MODEL_WORK* pOm, LONG R, ULONG Flg);
-ULONG func_800389E8(VECTOR* pPos, ENEMY_WORK* pEm);
+ULONG checkEnemyOverlap(VECTOR* pPos, ENEMY_WORK* pEm);
 ULONG Sca_ck_hit(VECTOR* pPos, LONG R, ULONG Floor, ULONG Flg);
 LONG scaCheckFloor(VECTOR* pPos, LONG R, ULONG Att, ULONG Mode);
 void Rot_vector(SHORT ang, SVECTOR* p0, SVECTOR* p1);
@@ -120,11 +120,11 @@ ULONG plCheckLedgeMove(ULONG Id)
         Add_pos.vy = pPl->Pos_y - SCA_FLOOR_HEIGHT;
         Add_pos.vz = Sv.vz + pPl->Pos_z;
         Hit = Sca_ck_hit(&Add_pos, 0, 1 << pPl->nFloor, SCA_PL);
-        pOn_om = func_80037EAC(pPl);
+        pOn_om = findAttackTarget(pPl);
         Hit &= SCA_HIT_CLIMB_BIT;
         // needs a hit or a climbable object in front, Sca_get_ground <= Add_pos.vy, GROUND_IN_SOLID
         // clear and no other character in the way
-        if (((Hit != 0) || (pOn_om != NULL)) && ((SHORT)scaCheckFloor(&Add_pos, pPl->Atd[0].At_w, SCA_PL, SCA_GROUND_OM) <= Add_pos.vy) && ((Ground_in_flg & GROUND_IN_SOLID) == 0) && (func_800389E8(&Add_pos, pPl) == 0))
+        if (((Hit != 0) || (pOn_om != NULL)) && ((SHORT)scaCheckFloor(&Add_pos, pPl->Atd[0].At_w, SCA_PL, SCA_GROUND_OM) <= Add_pos.vy) && ((Ground_in_flg & GROUND_IN_SOLID) == 0) && (checkEnemyOverlap(&Add_pos, pPl) == 0))
         {
             if (pOn_om != NULL)
             {
@@ -184,7 +184,7 @@ ULONG plCheckLedgeMove(ULONG Id)
                     }
                 }
             }
-            if (func_800389E8(&Add_pos, pPl) == 0)
+            if (checkEnemyOverlap(&Add_pos, pPl) == 0)
             {
                 if (pPl->pOn_om != NULL)
                 {

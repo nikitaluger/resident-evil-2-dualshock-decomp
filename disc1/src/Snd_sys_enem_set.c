@@ -1,6 +1,6 @@
 void Snd_vab_close();
 s16 SsVabOpenHeadSticky();
-s16 SsVabTransCompleted();
+s16 vabWaitTransferComplete();
 s32 CdRead();
 s32 Cd_read_s();
 s32 Pl_set_packet();
@@ -17,10 +17,10 @@ extern char D_800A7B22[];
 extern char D_800A7B23[];
 extern u8 Enemy_vab_id;
 extern s8 Vab_id_enemy[];
-extern s32 D_800D5308;
-extern s32 D_800D5314;
+extern s32 Cd_Fsize;
+extern s32 Cd_Fsector;
 extern s16 D_800D531C;
-extern u8 D_800D531E;
+extern u8 Cd_Fsum;
 extern s32 pVh_tbl_enemy;
 extern s32 pEdt_adr_enemy;
 extern s32 Snd_cd_on;
@@ -54,14 +54,14 @@ loop_1:
     if (enemy_vab_kind != 0xFF) {
         entry_offset = enemy_vab_kind * 0x10;
         pEdt_adr_enemy = 0x801F8E10;
-        D_800D5308 = *(s32 *)(D_800A7B1C + entry_offset);
+        Cd_Fsize = *(s32 *)(D_800A7B1C + entry_offset);
         D_800D531C = 0x161;
-        D_800D5314 = D_800993B0 + (D_800993B2 << 0x10) + (*(u16 *)(D_800A7B20 + entry_offset) + (*(D_800A7B22 + entry_offset) << 0x10));
-        D_800D531E = *(D_800A7B23 + entry_offset);
+        Cd_Fsector = D_800993B0 + (D_800993B2 << 0x10) + (*(u16 *)(D_800A7B20 + entry_offset) + (*(D_800A7B22 + entry_offset) << 0x10));
+        Cd_Fsum = *(D_800A7B23 + entry_offset);
         pVh_tbl_enemy = *(s32 *)(CdRead(0x161, 0x801F8E10, 3, Snd_enemy_edt_name) + 0x801F8E08) + 0x801F8E10;
         do {
             TaskSleep(1);
-        } while ((SsVabTransCompleted(0) << 0x10) == 0);
+        } while ((vabWaitTransferComplete(0) << 0x10) == 0);
         vab_id = SsVabOpenHeadSticky(pVh_tbl_enemy, 3, vab_body_addr);
         Vab_id_enemy[0] = vab_id;
         if (vab_id == -1) {
@@ -75,10 +75,10 @@ loop_1:
         }
         retry_count = 0;
         entry_offset2 = (enemy_vab_kind * 0x10) | 8;
-        D_800D5308 = *(s32 *)(D_800A7B1C + entry_offset2);
+        Cd_Fsize = *(s32 *)(D_800A7B1C + entry_offset2);
         D_800D531C = 0x161;
-        D_800D5314 = D_800993B0 + (D_800993B2 << 0x10) + (*(u16 *)(D_800A7B20 + entry_offset2) + (*(D_800A7B22 + entry_offset2) << 0x10));
-        D_800D531E = *(D_800A7B23 + entry_offset2);
+        Cd_Fsector = D_800993B0 + (D_800993B2 << 0x10) + (*(u16 *)(D_800A7B20 + entry_offset2) + (*(D_800A7B22 + entry_offset2) << 0x10));
+        Cd_Fsum = *(D_800A7B23 + entry_offset2);
         if (Cd_read_s(0x161, 1, 0x801BFA14, vab_id, Snd_enemy_vbd_name) != -1) {
             Pl_set_packet();
             TaskSleep(1);

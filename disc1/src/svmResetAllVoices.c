@@ -6,7 +6,7 @@ extern char gSvmVoiceSeqSepNo[];
 extern char D_800CBCE2[];
 extern char gSvmVoiceProg[];
 extern char gSvmVoiceTone[];
-extern s16 gSvCurVoice;
+extern s16 gCurrentSvmVoice;
 extern u8 gSvMaxVoice;
 
 /**
@@ -50,7 +50,7 @@ void svmResetAllVoices(s32 arg0) {
             *(s16 *)(gSvmVoiceTone + voiceOffset) = 0xFF;
             sp.sp10 = 1 << voice;
             spuSetVoiceAttr(&sp.sp10, voice);
-            gSvCurVoice = voice;
+            gCurrentSvmVoice = voice;
             svmSetVoiceKeyOff(1);
             voice++;
         } while (voice < (s32)gSvMaxVoice);

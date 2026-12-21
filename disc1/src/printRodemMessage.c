@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern void *gRodemWorkBuf;
-void func_8003A5A4(void);
+void scrollRodemMessageBuffer(void);
 s32 stageSoundEffect(u32 arg0, u32 arg1);
 
 /**
@@ -76,7 +76,7 @@ u32 printRodemMessage(u32 arg0, u8 *arg1, u32 *arg2) {
         }
         if (M2C_FIELD(work, u8 *, 1) > 0xB) {
             M2C_FIELD(work, u8 *, 1)--;
-            func_8003A5A4();
+            scrollRodemMessageBuffer();
         }
         stageSoundEffect(0x02100000, 0);
         M2C_FIELD(work, u8 **, 0x2FC)++;

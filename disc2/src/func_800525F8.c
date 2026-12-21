@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #endif
 
 extern s8 D_800CFB34;
-extern s8 D_800DF300;
+extern s8 gDoorDemoFlag;
 
 s32 func_800525F8(void *arg0) {
     s32 b2;
     s32 b0;
     b2 = M2C_FIELD(arg0, u8 *, 2);
     b0 = M2C_FIELD(arg0, u8 *, 0);
-    D_800DF300 = 7;
+    gDoorDemoFlag = 7;
     D_800CFB34 = (b2 * 0x10) + b0;
     return 0;
 }

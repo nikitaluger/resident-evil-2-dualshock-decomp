@@ -16,7 +16,7 @@ typedef struct {
     u8 unkE;
 } D80197000_t;
 
-extern D80197000_t gTitleWork;
+extern D80197000_t gTitleMainRoutine;
 extern s32 gPadTrigger;
 extern u16 gPadHeld;
 extern u16 gKeyPressed;
@@ -40,7 +40,7 @@ extern void updateTitleMenuBlink(void);
  * opening, active and closing phases.
  */
 void updateTitleSelect(void) {
-    D80197000_t *pSel = &gTitleWork;
+    D80197000_t *pSel = &gTitleMainRoutine;
     s32 sysFlg;
     u8 animStep;
     u8 animStepDown;

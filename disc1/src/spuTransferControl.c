@@ -6,16 +6,16 @@ typedef char *va_list;
 typedef struct { u8 pad[0x1A6]; u16 trans_addr; u8 pad1[2]; u16 spucnt; } SPU_RXX;
 union SpuUnion { volatile SPU_RXX rxx; };
 extern union SpuUnion *spuRegs;
-extern volatile s32 *D_800AB220;
-extern volatile s32 *D_800AB224;
-extern volatile s32 *D_800AB228;
+extern volatile s32 *pDma4Madr;
+extern volatile s32 *pDma4Bcr;
+extern volatile s32 *pDma4Chcr;
 extern u16 spuTransferAddr;
 extern s32 gSpuAddrShift;
-extern s32 D_800AB26C;
+extern s32 gSpuDmaBusy;
 extern s32 D_800AB270;
 extern s32 D_800AB274;
-extern void func_80079134(void);
-extern void func_80079160(void);
+extern void spuSetDmaWriteAccessDelay(void);
+extern void spuSetAccessDelay(void);
 
 #define SPU_CTRL_MASK_SRAM_TRANSFER_MODE ((1 << 4) | (1 << 5))
 #define SPU_CTRL_MASK_TRANSFER_DMA_WRITE (2 << 4)
@@ -42,7 +42,7 @@ s32 spuTransferControl(s32 command, ...) {
         spuRegs->rxx.trans_addr = spuTransferAddr;
         break;
     case 1:
-        D_800AB26C = 0;
+        gSpuDmaBusy = 0;
         i = 0;
         while (spuRegs->rxx.trans_addr != spuTransferAddr) {
             if (++i > 0xF00) {
@@ -55,7 +55,7 @@ s32 spuTransferControl(s32 command, ...) {
         spuRegs->rxx.spucnt = cnt;
         break;
     case 0:
-        D_800AB26C = 1;
+        gSpuDmaBusy = 1;
         i = 0;
         while (spuRegs->rxx.trans_addr != spuTransferAddr) {
             if (++i > 0xF00) {
@@ -68,7 +68,7 @@ s32 spuTransferControl(s32 command, ...) {
         spuRegs->rxx.spucnt = cnt;
         break;
     case 3:
-        if (D_800AB26C == 1) {
+        if (gSpuDmaBusy == 1) {
             mode = SPU_CTRL_MASK_TRANSFER_DMA_READ;
         } else {
             mode = SPU_CTRL_MASK_TRANSFER_DMA_WRITE;
@@ -80,24 +80,24 @@ s32 spuTransferControl(s32 command, ...) {
                 return -2;
             }
         }
-        if (D_800AB26C == 1) {
-            func_80079160();
+        if (gSpuDmaBusy == 1) {
+            spuSetAccessDelay();
         } else {
-            func_80079134();
+            spuSetDmaWriteAccessDelay();
         }
         arg = va_arg(args, unsigned);
         D_800AB270 = arg;
         arg = va_arg(args, unsigned);
         D_800AB274 = arg / 0x40;
         D_800AB274 += (arg % 0x40) ? 1 : 0;
-        *D_800AB220 = D_800AB270;
-        *D_800AB224 = (D_800AB274 << 0x10) | 0x10;
-        if (D_800AB26C == 1) {
+        *pDma4Madr = D_800AB270;
+        *pDma4Bcr = (D_800AB274 << 0x10) | 0x10;
+        if (gSpuDmaBusy == 1) {
             channelControl = 0x01000200;
         } else {
             channelControl = 0x01000201;
         }
-        *D_800AB228 = channelControl;
+        *pDma4Chcr = channelControl;
         break;
     }
     return 0;

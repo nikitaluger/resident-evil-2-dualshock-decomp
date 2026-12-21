@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u32 D_800CE2C8;
+extern u32 keyTrigger;
 
 s32 func_80057DBC(void *pSce) {
     u8 *pData;
@@ -29,7 +29,7 @@ s32 func_80057DBC(void *pSce) {
     Res = pData[1];
     Mask = M2C_FIELD(pData, u16 *, 2);
     M2C_FIELD(pSce, u8 **, 0x1C) = pData + 4;
-    if ((D_800CE2C8 & Mask) != 0) {
+    if ((keyTrigger & Mask) != 0) {
         Ret = Res;
     } else {
         Ret = Res ^ 1;

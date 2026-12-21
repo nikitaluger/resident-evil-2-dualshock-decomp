@@ -1,11 +1,15 @@
 extern s8 *gCdReg0;
 extern s8 *gCdReg2;
 extern u8 *gCdReg3;
-extern volatile s32 *D_800AD0C4;
+extern volatile s32 *gComDelay;
 extern volatile s8 gCdIntrSyncStatus[];
 extern volatile u8 gCdIntrReadyStatus;
 extern u8 gCdIntrCommandStatus;
 
+/**
+ * Resets the CDROM drive controller: acknowledges any pending drive interrupts, clears the interrupt
+ * status mirrors, and restores the default COM_DELAY bus timing.
+ */
 void cdReset(void) {
     *gCdReg0 = 1;
     if (*gCdReg3 & 7) {
@@ -20,5 +24,5 @@ void cdReset(void) {
     gCdIntrSyncStatus[0] = 2;
     *gCdReg0 = 0;
     *gCdReg3 = 0;
-    *D_800AD0C4 = 0x1325;
+    *gComDelay = 0x1325;
 }

@@ -41,7 +41,7 @@ typedef struct {
     UCHAR pad1[0x2044 - 0x44];
     ULONG *pOt1;
     UCHAR pad2[0x213C - 0x2048];
-    ROOM_WORK *pRoom;
+    ROOM_WORK *gCurrentRoom;
     UCHAR *pFree_work_head;
     UCHAR *pFree_work;
     UCHAR pad3[0x23F8 - 0x2148];
@@ -53,13 +53,13 @@ typedef struct {
 } GLOBAL_MIN;
 
 extern GLOBAL_MIN gGame;
-extern TitleWork gTitleWork;
+extern TitleWork gTitleMainRoutine;
 extern ROOM_WORK D_80196F0C;
 extern void (*gTitleRoutines[])(void);
 extern UCHAR D_80190034[];
 
 #define G gGame
-#define Ti gTitleWork
+#define Ti gTitleMainRoutine
 #define Ex_room_work D_80196F0C
 #define TitlePrim (Ti.prim)
 #define TI_RTN_LOGO 0
@@ -73,8 +73,8 @@ extern UCHAR D_80190034[];
 #define PAD_DOWN 0x4000
 #define PAD_LEFT 0x8000
 
-void func_80039464(ULONG, SHORT);
-void func_80191AA8(void);
+void setPadRepeat(ULONG, SHORT);
+void loadTitleMojiBackground(void);
 ULONG CdRead(ULONG, ULONG*, ULONG, UCHAR*);
 void TaskSleep(SHORT);
 void loadCoreSoundVab(UCHAR, UCHAR);
@@ -92,7 +92,7 @@ VOID titleMain(VOID)
 {
     ULONG read_size;
 
-    func_80039464(PAD_UP | PAD_RIGHT | PAD_DOWN | PAD_LEFT, 0x60A);
+    setPadRepeat(PAD_UP | PAD_RIGHT | PAD_DOWN | PAD_LEFT, 0x60A);
     Ti.mainRoutine = TI_RTN_LOGO;
     TitlePrim = TITLE_PRIM_BUF;
     initTitleSprites();
@@ -110,9 +110,9 @@ VOID titleMain(VOID)
         Ex_room_work.pVh0 = (ULONG*)(TITLE_ROOM_SND_BUF + 0xC0);
         Ex_room_work.pVb0 = (ULONG*)(TITLE_ROOM_SND_BUF + 0xCE0);
         G.pFree_work += read_size;
-        G.pRoom = &Ex_room_work;
+        G.gCurrentRoom = &Ex_room_work;
         Snd_sys_room_set();
-        func_80191AA8();
+        loadTitleMojiBackground();
     }
     do
     {

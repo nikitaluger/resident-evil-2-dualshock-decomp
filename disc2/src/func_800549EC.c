@@ -16,14 +16,14 @@ typedef struct {
     VCUT *pVcut;
 } ROOM;
 
-extern ROOM *D_800CE2DC;
+extern ROOM *gRoomWork;
 
 int func_800549EC(SCE_TASK *pSce) {
     unsigned int D0;
     unsigned int Be_val;
     VCUT *pCcut;
 
-    pCcut = D_800CE2DC->pVcut;
+    pCcut = gRoomWork->pVcut;
     D0 = pSce->Data[1];
     while (pCcut->Fcut != D0) {
         pCcut++;

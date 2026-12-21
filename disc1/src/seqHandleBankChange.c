@@ -17,15 +17,34 @@ extern f32 m2c_fbits;
 #endif
 
 s32 readSeqDeltaTime(s16, s16);                        /* extern */
-extern M2C_UNK gSeqChannels;
 
-void seqHandleBankChange(s16 arg0, s16 arg1) {
-    u8 *temp_v1;
-    void *temp_s0;
+/* SeqChannel view with the bank byte this handler pops off the stream; the
+ * shared SeqChannel still has 0x26 inside a padding run. 0xB0 bytes per
+ * (sequence, channel) slot. */
+typedef struct SeqChannelBank {
+    /* 0x00 */ u8 *readPtr; /* next event byte in the sequence stream */
+    /* 0x04 */ u8 pad04[0x22];
+    /* 0x26 */ u8 bank;     /* bank number from the bank-change event */
+    /* 0x27 */ u8 pad27[0x69];
+    /* 0x90 */ s32 deltaTime;
+    /* 0x94 */ u8 pad94[0x1C];
+} SeqChannelBank;
 
-    temp_s0 = *(&gSeqChannels + arg0) + (arg1 * 0xB0);
-    temp_v1 = M2C_FIELD(temp_s0, u8 **, 0);
-    M2C_FIELD(temp_s0, u8 **, 0) = (u8 *) (temp_v1 + 1);
-    M2C_FIELD(temp_s0, u8 *, 0x26) = (u8) *temp_v1;
-    M2C_FIELD(temp_s0, s32 *, 0x90) = readSeqDeltaTime(arg0, arg1);
+extern SeqChannelBank *gSeqChannelTable[];
+
+/**
+ * Handles a sequence bank-change event for one channel: gSeqChannelTable[seqNo] is
+ * that sequence's channel array (0xB0 bytes per channel), the handler pops one
+ * byte off the channel's event stream (advancing readPtr), stores it as the
+ * channel's bank number and refreshes the channel's delta time.
+ */
+void seqHandleBankChange(s16 seqNo, s16 chNo) {
+    SeqChannelBank *pCh;
+    u8 *pEvent;
+
+    pCh = gSeqChannelTable[seqNo] + chNo;
+    pEvent = pCh->readPtr;
+    pCh->readPtr = pEvent + 1;
+    pCh->bank = *pEvent;
+    pCh->deltaTime = readSeqDeltaTime(seqNo, chNo);
 }

@@ -24,9 +24,9 @@ M2C_UNK updateTitleMenuBlink();                            /* extern */
 extern s32 gPadTrigger;
 extern u16 gKeyPressed;
 extern s32 gKeyTrigger[];
-extern u8 D_800CE5E1;
+extern u8 gSoundOutputMode;
 extern s32 D_80196F9C;
-extern M2C_UNK gTitleWork;
+extern M2C_UNK gTitleMainRoutine;
 extern s8 gTitleNextSubRoutine;
 extern u8 gTitleSubPhase;
 extern u8 gTitleCursor;
@@ -41,7 +41,7 @@ extern u8 gTitleSlideShade2;
  * selection, confirm/cancel input, and fade-out.
  */
 void updateTitleSoundMenu(void) {
-    M2C_UNK *held_D_80197000 = &gTitleWork;
+    M2C_UNK *held_D_80197000 = &gTitleMainRoutine;
     M2C_UNK var_a0;
     u8 temp_a0;
     u8 temp_v0;
@@ -84,12 +84,12 @@ void updateTitleSoundMenu(void) {
 block_16:
         if (M2C_FIELD(held_D_80197000, u8 *, 7) == 0) {
 block_17:
-            if ((gKeyPressed & 0x8000) && (D_800CE5E1 & 1)) {
-                D_800CE5E1 &= 0xFE;
+            if ((gKeyPressed & 0x8000) && (gSoundOutputMode & 1)) {
+                gSoundOutputMode &= 0xFE;
                 stageSoundEffect(0x04040000, 0);
             }
-            if ((gKeyPressed & 0x2000) && !(D_800CE5E1 & 1)) {
-                D_800CE5E1 |= 1;
+            if ((gKeyPressed & 0x2000) && !(gSoundOutputMode & 1)) {
+                gSoundOutputMode |= 1;
                 stageSoundEffect(0x04040000, 0);
             }
         }
@@ -97,10 +97,10 @@ block_17:
         if (gKeyTrigger[0] & 0x2000) {
             stageSoundEffect(0x04050000, 0);
             M2C_FIELD(held_D_80197000, u8 *, 3) = 3U;
-            D_800CE5E1 = M2C_FIELD(held_D_80197000, u8 *, 5);
+            gSoundOutputMode = M2C_FIELD(held_D_80197000, u8 *, 5);
         }
         if ((gKeyTrigger[0] & 0x1000) || (gPadTrigger & 0x800)) {
-            setSoundOutputMode(D_800CE5E1);
+            setSoundOutputMode(gSoundOutputMode);
             var_a0 = 0x04050000;
             if (M2C_FIELD(held_D_80197000, u8 *, 7) == 0) {
                 var_a0 = 0x04060000;

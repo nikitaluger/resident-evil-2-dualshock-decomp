@@ -78,9 +78,9 @@ extern PL_FUNC D_800A4030[];
 #define DIV_S(res, num, den) ((res) = (num) / (den))
 VOID func_8003DB38(ENEMY_WORK*, ULONG, SHORT);
 VOID updateEnemyNeckAim(ENEMY_WORK*, SHORT);
-VOID func_80046304(ENEMY_WORK*);
-VOID func_800428CC(ENEMY_WORK*);
-VOID func_800429C0(ENEMY_WORK*);
+VOID updateBowArrowHoming(ENEMY_WORK*);
+VOID gunRot(ENEMY_WORK*);
+VOID gatlingRot(ENEMY_WORK*);
 VOID magDown(ENEMY_WORK*);
 /**
  * Runs the player entity's per-frame update: clears movement stop flags, applies poison/life tint
@@ -158,10 +158,10 @@ VOID Player_move(ENEMY_WORK* pEm)
     updateEnemyNeckAim(pEm, pEm->Cdir_y);
     if (PlWeapon(pEm) == ITEM_12)
     {
-        func_80046304(pEm);
+        updateBowArrowHoming(pEm);
     }
-    func_800428CC(pEm);
-    func_800429C0(pEm);
+    gunRot(pEm);
+    gatlingRot(pEm);
     magDown(pEm);
     return;
 }

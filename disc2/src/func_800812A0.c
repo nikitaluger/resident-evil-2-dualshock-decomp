@@ -7,11 +7,11 @@ typedef struct {
     s32 f10;
 } GS;
 
-extern GS D_800D4C08;
-s32 func_800806BC(s32 *);
+extern GS gSpuReverbAttr;
+s32 spuSetReverbModeParam(s32 *);
 
 void func_800812A0(s16 arg0) {
-    D_800D4C08.f0 = 16;
-    D_800D4C08.f10 = arg0;
-    func_800806BC(&D_800D4C08);
+    gSpuReverbAttr.f0 = 16;
+    gSpuReverbAttr.f10 = arg0;
+    spuSetReverbModeParam(&gSpuReverbAttr);
 }

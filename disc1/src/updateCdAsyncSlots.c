@@ -12,10 +12,10 @@ typedef struct {
 
 extern CdAsyncSlot gCdAsyncSlots[3];
 extern u8 *gCurCdAsyncSlot;
-s32 func_80095744(s32 a, s32 b, s32 c);
-s32 func_80095764(s32 a);
-s32 func_800957A4();
-s32 func_800957B4();
+s32 openThread(s32 a, s32 b, s32 c);
+s32 changeThread(s32 a);
+s32 EnterCriticalSection();
+s32 ExitCriticalSection();
 
 /**
  * Services the three CD async slots, updating each slot's BIOS event state (open/close/timeout)
@@ -30,22 +30,22 @@ void updateCdAsyncSlots(void) {
         do { gCurCdAsyncSlot = (u8 *)slot; } while (0);
         switch (slot->state) {
         case 2:
-            func_800957A4();
-            slot->handle = func_80095744(slot->f4, slot->f10, slot->f44);
-            func_800957B4();
+            EnterCriticalSection();
+            slot->handle = openThread(slot->f4, slot->f10, slot->f44);
+            ExitCriticalSection();
             slot->state = 0x7F;
-            func_80095764(slot->handle);
+            changeThread(slot->handle);
             break;
         case 1:
             timer = --slot->timer;
             if ((s16)timer <= 0) {
                 slot->state = 0x7F;
-                func_80095764(slot->handle);
+                changeThread(slot->handle);
             }
             break;
         case 4:
             slot->state = 0x7F;
-            func_80095764(slot->handle);
+            changeThread(slot->handle);
             break;
         }
         slot++;

@@ -1,7 +1,7 @@
 extern s8 gSceneTaskMode;
-extern s32 gSceneEvtPtr;
+extern s32 gSceneEventPtr;
 extern u8 gSceneTasks[];
-extern u32 (*gSceneOpcodeTbl[])(u8 *arg0);
+extern u32 (*gSceneOpcodeTable[])(u8 *arg0);
 
 /**
  * Runs one frame of the scene/event interpreter over tasks 10-13. It switches to the high task pool,
@@ -15,14 +15,14 @@ void runSceneTasks(void) {
     u32 taskIdx;
 
     gSceneTaskMode = 1;
-    gSceneEvtPtr = 0x801A1008;
+    gSceneEventPtr = 0x801A1008;
     for (taskIdx = 10; taskIdx < 0xE; taskIdx++) {
         pSce = gSceneTasks + taskIdx * 0x174;
         if (pSce[1] == 0) {
             continue;
         }
         while (1) {
-            opResult = gSceneOpcodeTbl[*(u8 *)*(u8 **)(pSce + 0x1C)](pSce);
+            opResult = gSceneOpcodeTable[*(u8 *)*(u8 **)(pSce + 0x1C)](pSce);
             if (opResult == 1) {
                 continue;
             }

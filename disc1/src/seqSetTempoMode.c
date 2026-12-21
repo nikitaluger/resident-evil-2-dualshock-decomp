@@ -1,7 +1,7 @@
 extern s32 gSeqTickMode;
 extern s32 gSeqManualTick;
 extern s32 gSeqTempo;
-s32 func_80086B7C(void);
+s32 getVideoMode(void);
 
 /**
  * Programs the sequencer tick environment from a packed mode value (low 12 bits tick mode, 0x1000
@@ -12,7 +12,7 @@ s32 seqSetTempoMode(s32 mode) {
     s32 seqMode;
     s32 tempo;
 
-    seqMode = func_80086B7C();
+    seqMode = getVideoMode();
     if (mode & 0x1000) {
         gSeqManualTick = 1;
         gSeqTickMode = mode & 0xFFF;

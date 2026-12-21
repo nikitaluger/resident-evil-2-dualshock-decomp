@@ -10,11 +10,11 @@ typedef struct {
 } Obj62618;
 
 void func_80062650(void *arg0, s32 arg1, s32 arg2);
-void func_80016200(void *arg0, s32 arg1, s32 arg2);
+void updatePlayerFootMatrix(void *arg0, s32 arg1, s32 arg2);
 
 void func_800625F0(Obj62618 *arg0) {
     func_80062650(arg0, arg0->f180, arg0->f184);
     if ((arg0->f6 != 0) || (arg0->f14E == 0)) {
-        func_80016200(arg0, 0, 1);
+        updatePlayerFootMatrix(arg0, 0, 1);
     }
 }

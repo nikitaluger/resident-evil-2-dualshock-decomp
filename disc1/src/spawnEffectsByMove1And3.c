@@ -1,4 +1,4 @@
-extern u16 Player_Cdir_y;
+extern u16 gPlayerFacingY;
 s32 espCall(s32 arg0, s16 arg1, s32 arg2, s16 *arg3);
 
 /**
@@ -29,6 +29,6 @@ void spawnEffectsByMove1And3(u8 *actor) {
         pos[2] = -0xF;
         espCall(0x03080900, 0, __repair_branch_temp_s0_1, pos);
         espCall(0x03080900, 0, __repair_branch_temp_s0_1, pos);
-        espCall(0x02000700, (s16)(Player_Cdir_y + 0x514), __repair_branch_temp_s0_1, pos);
+        espCall(0x02000700, (s16)(gPlayerFacingY + 0x514), __repair_branch_temp_s0_1, pos);
     }
 }

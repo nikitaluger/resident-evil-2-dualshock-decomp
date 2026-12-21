@@ -1,18 +1,23 @@
 /* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
-extern s8 D_800D5337;
-extern char D_800D5338[];
+extern s8 gCdCommandStatus;
+extern char gCdResult[];
 
-void CdSyncCallback(s32 arg0, s32 arg1) {
-    s32 i;
+/**
+ * CD sync callback for read commands: copies the 8-byte CD response into gCdResult and records
+ * completion in gCdCommandStatus (1 when the low byte of status is 2, the command-complete code,
+ * otherwise 0).
+ */
+void CdSyncCallback(s32 status, s32 response) {
+    s32 index;
 
-    i = 7;
+    index = 7;
     do {
-        *(D_800D5338 + i) = *(u8 *) (arg1 + i);
-    } while (i-- != 0);
-    if ((arg0 & 0xFF) == 2) {
-        D_800D5337 = 1;
+        *(gCdResult + index) = *(u8 *) (response + index);
+    } while (index-- != 0);
+    if ((status & 0xFF) == 2) {
+        gCdCommandStatus = 1;
         return;
     }
-    D_800D5337 = 0;
+    gCdCommandStatus = 0;
 }
 

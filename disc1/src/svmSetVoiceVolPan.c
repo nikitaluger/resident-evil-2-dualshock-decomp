@@ -117,23 +117,23 @@ struct struct_svm {
     short voiceOffset;
     short field_0x1e;
 };
-extern struct SeqStruct* gSeqChannels[32];
+extern struct SeqStruct* gSeqChannelTable[32];
 extern struct SpuVoice gSpuVoices[];
 extern struct struct_svm gSvCurrent;
 extern VabHdr* gSvVabHdr;
 extern ProgAtr* gSvProgAtr;
 extern VagAtr* gSvVagAtr;
-extern short gSvStereoMono;
+extern short svStereoMono;
 extern short gSregBuffer[];
 extern u8 gSvSregDirty[];
-#define _ss_score gSeqChannels
+#define _ss_score gSeqChannelTable
 #define _svm_voice gSpuVoices
 #define _svm_cur gSvCurrent
 #define _svm_vh gSvVabHdr
 #define _svm_pg gSvProgAtr
 #define _svm_tn gSvVagAtr
 #define _SsVmMaxVoice gSvMaxVoice
-#define _svm_stereo_mono gSvStereoMono
+#define _svm_stereo_mono svStereoMono
 #define _svm_sreg_buf gSregBuffer
 #define _svm_sreg_dirty gSvSregDirty
 #define _SsVmVSetUp svmVSetUp

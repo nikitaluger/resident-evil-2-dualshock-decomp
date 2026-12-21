@@ -1,6 +1,6 @@
 typedef struct Vec4S16_8003E31C { s16 x; s16 y; s16 z; s16 pad; } Vec4S16_8003E31C;
 extern Vec4S16_8003E31C gZeroVec4;
-extern s32 gStatusFlags[];
+extern s32 gGameStatusFlags[];
 extern s32 gAnchorPosX;
 extern s32 gAnchorPosY;
 extern s32 gAnchorPosZ;
@@ -43,7 +43,7 @@ s32 plTurnStepAction(void *pBase) {
     case 0:
         FLD(pEm, s32 *, 0x14C) = 0x70000;
         FLD(pEm, u8 *, 6) = 1;
-        gStatusFlags[0] |= 0x40;
+        gGameStatusFlags[0] |= 0x40;
         FLD(pEm, u8 *, 0x1D3) |= 0x80;
         FLD(pEm, s32 *, 0) |= 4;
         /* fallthrough */
@@ -157,7 +157,7 @@ s32 plTurnStepAction(void *pBase) {
             if (FLD(pEm, u8 *, 0x14D) >= 10) {
                 FLD(pEm, s32 *, 4) = 1;
                 FLD(pEm, s32 *, 0) &= ~8;
-                gStatusFlags[0] &= ~0x40;
+                gGameStatusFlags[0] &= ~0x40;
                 FLD(pEm, u8 *, 0x1D3) &= 0x7F;
                 FLD(pEm, s32 *, 0) &= ~4;
                 FLD(FLD(pEm, u8 **, 0x16C), s32 *, 0x14) = (s32)((u8 *)FLD(pEm, u8 **, 0x198) + 0x5C);

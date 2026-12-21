@@ -21,9 +21,9 @@ typedef struct {
     /* 0x0E */ u16 radius;
 } ENTRY;
 
-extern u8 D_801C4320[];
+extern u8 gAttenuatedMarkerTable[];
 
-void func_801C1968(s32 arg0, s32 arg1, u8 *arg2);
+void setupAttenuatedMarkerDraw(s32 arg0, s32 arg1, u8 *arg2);
 s32 SquareRoot0(s32 arg0);
 void Set_back_color(s32 arg0, s32 arg1, s32 arg2);
 
@@ -33,7 +33,7 @@ void Set_back_color(s32 arg0, s32 arg1, s32 arg2);
  * Looks up the marker entry for arg->idx, computes the 2D offset of pos from
  * the entry's world position and its planar distance, then fades the entry's
  * colour by how much of the entry's radius is left. The offset and colour are
- * passed to func_801C1968 and the background is set to mid grey.
+ * passed to setupAttenuatedMarkerDraw and the background is set to mid grey.
  */
 void drawAttenuatedMarker(VEC *pos, ARG *arg) {
     ENTRY *entry;
@@ -45,7 +45,7 @@ void drawAttenuatedMarker(VEC *pos, ARG *arg) {
     s32 remain;
     u16 unused;
 
-    entry = (ENTRY *)(D_801C4320 + arg->idx * 0x10);
+    entry = (ENTRY *)(gAttenuatedMarkerTable + arg->idx * 0x10);
     dx = (pos->x - entry->x) >> 4;
     delta[0] = dx;
     dy = (pos->y - entry->y) >> 4;
@@ -63,6 +63,6 @@ void drawAttenuatedMarker(VEC *pos, ARG *arg) {
     } else {
         *(s32 *)color = 0;
     }
-    func_801C1968(arg->idx, (s32)delta, (u8 *)color);
+    setupAttenuatedMarkerDraw(arg->idx, (s32)delta, (u8 *)color);
     Set_back_color(0x40, 0x40, 0x40);
 }

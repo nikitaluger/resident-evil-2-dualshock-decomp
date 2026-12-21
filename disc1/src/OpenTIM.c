@@ -1,7 +1,7 @@
 /* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
-extern s32 D_800C4060;
+extern s32 gTimReadPtr;
 
-s32 OpenTIM(s32 arg0) {
-    D_800C4060 = arg0;
+/* Sets the TIM read pointer to timAddr (gTimReadPtr) and returns 0, preparing a TIM texture read. */ s32 OpenTIM(s32 timAddr) {
+    gTimReadPtr = timAddr;
     return 0;
 }

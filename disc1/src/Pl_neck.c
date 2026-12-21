@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #endif
 
 s32 getTurnDirection(void *, s32, s32, s16);           /* extern */
-s32 Sca_ck_line(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
+s32 scaCheckLine(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
 extern u8 D_800A4004;
 extern s32 ppEnemyEnd;
-extern s32 gStatusFlags;
+extern s32 gGameStatusFlags;
 extern u8 gEnemyNum;
-extern void *pEnemy1;
+extern void *gEnemy1Ptr;
 
 /**
  * Searches the actor pointer list for the nearest eligible actor the player's neck should turn toward:
@@ -47,13 +47,13 @@ void Pl_neck(void *pPlayer, u32 startDist, s16 turnLimit) {
     if (!(M2C_FIELD(pPlayer, u8 *, 0x1C0) & 1) && (oldTimer = D_800A4004, D_800A4004 = oldTimer + 0xFF, (oldTimer == 0))) {
         D_800A4004 = 0x2D;
         bestDist = startDist;
-        if ((gEnemyNum != 0) || (gStatusFlags & 0x10000000)) {
-            pSlot = &pEnemy1;
+        if ((gEnemyNum != 0) || (gGameStatusFlags & 0x10000000)) {
+            pSlot = &gEnemy1Ptr;
             do {
                 pActor = *pSlot;
                 if ((M2C_FIELD(pActor, s32 *, 0) & 1) && !(M2C_FIELD(pActor, u16 *, 0x10E) & 0xC000)) {
                     actorDist = M2C_FIELD(pActor, u32 *, 0x1F0);
-                    if ((Sca_ck_line(M2C_FIELD(pPlayer, s32 *, 0x198) + (M2C_FIELD(pPlayer, u8 *, 0x1C1) * 0xAC) + 0x5C, M2C_FIELD(pActor, s32 *, 0x198) + (M2C_FIELD(pActor, u8 *, 0x1C1) * 0xAC) + 0x5C, 0x2080, 1) == 0) && (getTurnDirection(pPlayer, M2C_FIELD(pActor, s32 *, 0x38), M2C_FIELD(pActor, s32 *, 0x40), turnLimit) == 0)) {
+                    if ((scaCheckLine(M2C_FIELD(pPlayer, s32 *, 0x198) + (M2C_FIELD(pPlayer, u8 *, 0x1C1) * 0xAC) + 0x5C, M2C_FIELD(pActor, s32 *, 0x198) + (M2C_FIELD(pActor, u8 *, 0x1C1) * 0xAC) + 0x5C, 0x2080, 1) == 0) && (getTurnDirection(pPlayer, M2C_FIELD(pActor, s32 *, 0x38), M2C_FIELD(pActor, s32 *, 0x40), turnLimit) == 0)) {
                         if (!(M2C_FIELD(pActor, u16 *, 0x10E) & 0x2000)) {
                             if (actorDist < bestDist) {
                                 bestDist = actorDist;

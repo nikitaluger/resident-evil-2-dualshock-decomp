@@ -11,10 +11,10 @@ typedef struct {
     u16 prevFrame;
 } VmFrameCursor;
 
-extern s32 func_80088D80(s32 *arg0, VmFrameInfo **arg1);
-extern void func_8003317C(void);
+extern s32 StGetNext(s32 *arg0, VmFrameInfo **arg1);
+extern void setupVmDecodeFrame(void);
 extern void func_80095004(s32 arg0, s32 arg1);
-extern s32 func_80088C8C(s32 arg0);
+extern s32 freeStreamRing(s32 arg0);
 
 extern u8 gVmWork[];
 extern VmFrameCursor *gVmFramePtr;
@@ -41,7 +41,7 @@ s32 updateVmFrame(void) {
     pVmWork = gVmWork;
     pVmDisp = gVmDisp;
     one = 1;
-    while (func_80088D80(&frameId, &pFrame) != 0) {
+    while (StGetNext(&frameId, &pFrame) != 0) {
         vsyncService(0);
         waitCount++;
         if (waitCount >= 0xB4U) {
@@ -57,11 +57,11 @@ s32 updateVmFrame(void) {
         outOfRange = 0;
     }
     gVmFramePtr->prevFrame = gVmFramePtr->curFrame;
-    func_8003317C();
+    setupVmDecodeFrame();
     *(u8 *)(pVmWork + 0x11) ^= 1;
     pVmDisp[0x26] = -(pFrame->unk10 != 0x140) & 0x30;
     pVmDisp[0x2C] = (u32)(pFrame->unk10 + 8) >> 4;
     func_80095004(frameId, *(s32 *)(pVmWork + (*(u8 *)(pVmWork + 0x11) * 4)));
-    func_80088C8C(frameId);
+    freeStreamRing(frameId);
     return outOfRange;
 }

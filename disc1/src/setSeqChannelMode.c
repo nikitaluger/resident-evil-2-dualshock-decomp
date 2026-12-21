@@ -1,5 +1,5 @@
 s32 SsVmSetSeqVol();
-extern char gSeqChannels[];
+extern char gSeqChannelTable[];
 
 /**
  * Sets a sequence channel's play mode: rewinds its read/next/loop pointers to the sequence start,
@@ -20,7 +20,7 @@ void setSeqChannelMode(s32 seqIdx, s16 chIdx, s32 modeArg, s8 repeatArg) {
     void *pWorkD;
 
     seqShift = seqIdx << 0x10;
-    pChanTbl = gSeqChannels;
+    pChanTbl = gSeqChannelTable;
     ppChan = (s32 *)((seqShift >> 0xE) + pChanTbl);
     chanOfs = chIdx * 0xB0;
     pWork = (void *)(*ppChan + chanOfs);

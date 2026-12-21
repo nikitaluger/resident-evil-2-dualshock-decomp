@@ -5,15 +5,15 @@ typedef struct {
     s32 data[21];
 } CdlCmd8009245C;
 
-void func_800860E4(s32 arg0, s32 arg1);
+void spuInstallDmaCallback(s32 arg0, s32 arg1);
 s32 setIntMask(s32 arg0);
 s32 processCdCommandQueue(void);
 void gpuResetTimeout(void);
 s32 gpuCheckTimeout(void);
 
-extern u8 D_800B2701;
+extern u8 gGrapQue;
 extern s32 D_800B2708;
-extern s32 D_800B270C;
+extern s32 gDrawSyncCallback;
 extern volatile s32 *gGpuStatusReg;
 extern volatile s32 *gDma2ChcrReg;
 extern volatile s32 D_800B27F4[];
@@ -41,7 +41,7 @@ s32 enqueueCdCommand(void (*callback)(s32 *arg1, s32 arg3), s32 *args, s32 argSi
     }
     D_800B280C.value = setIntMask(0);
     D_800B2708 = 1;
-    if ((D_800B2701 == 0) || ((gGpuTimeoutQueueA == gGpuTimeoutQueueB) && !(*gDma2ChcrReg & 0x01000000) && (D_800B270C == 0))) {
+    if ((gGrapQue == 0) || ((gGpuTimeoutQueueA == gGpuTimeoutQueueB) && !(*gDma2ChcrReg & 0x01000000) && (gDrawSyncCallback == 0))) {
         while (!(*gGpuStatusReg & 0x04000000)) {
         }
         callback(args, param);
@@ -51,7 +51,7 @@ s32 enqueueCdCommand(void (*callback)(s32 *arg1, s32 arg3), s32 *args, s32 argSi
         setIntMask(D_800B280C.value);
         return 0;
     }
-    func_800860E4(2, (s32)processCdCommandQueue);
+    spuInstallDmaCallback(2, (s32)processCdCommandQueue);
     if (argSize != 0) {
         for (i = 0; i < argSize / 4; i++) {
             D_800E8998[gGpuTimeoutQueueA].data[i] = args[i];

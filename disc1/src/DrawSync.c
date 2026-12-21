@@ -16,14 +16,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_8001257C;
+extern M2C_UNK drawSyncFormat;
 extern void *pGpuJumpTable;
 extern M2C_UNK (*gGpuPrintf)(M2C_UNK *, s32);
 extern u8 gDebugPrintLevel;
 
-void DrawSync(s32 arg0) {
+/**
+ * DrawSync wrapper: when debug printing is enabled it logs the DrawSync(mode) call through gGpuPrintf,
+ * then forwards mode to the GPU driver's draw-sync handler taken from the GPU jump table. mode selects
+ * what to wait for (0: drawing finished, 1: command queue empty).
+ */
+void DrawSync(s32 mode) {
     if ((u8) gDebugPrintLevel >= 2U) {
-        gGpuPrintf(&D_8001257C, arg0);
+        gGpuPrintf(&drawSyncFormat, mode);
     }
-    M2C_FIELD(pGpuJumpTable, M2C_UNK (**)(s32), 0x3C)(arg0);
+    M2C_FIELD(pGpuJumpTable, M2C_UNK (**)(s32), 0x3C)(mode);
 }

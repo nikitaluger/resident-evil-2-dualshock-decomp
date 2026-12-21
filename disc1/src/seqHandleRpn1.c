@@ -17,13 +17,18 @@ extern f32 m2c_fbits;
 #endif
 
 s32 readSeqDeltaTime(s16, s16);                        /* extern */
-extern M2C_UNK gSeqChannels;
+extern SeqChannel *gSeqChannelTable[];
 
-void seqHandleRpn1(s16 arg0, s16 arg1, s8 arg2) {
-    void *temp_s0;
+/**
+ * Handles the first RPN data-entry byte for one sequencer channel: stores the
+ * value in the channel's RPN latch, counts the byte toward the RPN and advances
+ * the channel's event time.
+ */
+void seqHandleRpn1(s16 seqId, s16 channelId, s8 value) {
+    SeqChannel *pChannel;
 
-    temp_s0 = *(&gSeqChannels + arg0) + (arg1 * 0xB0);
-    M2C_FIELD(temp_s0, s8 *, 0x18) = arg2;
-    M2C_FIELD(temp_s0, u8 *, 0x1E) = (u8) (M2C_FIELD(temp_s0, u8 *, 0x1E) + 1);
-    M2C_FIELD(temp_s0, s32 *, 0x90) = readSeqDeltaTime(arg0, arg1);
+    pChannel = (SeqChannel *)((u8 *)gSeqChannelTable[seqId] + channelId * 0xB0);
+    *(s8 *)((u8 *)pChannel + 0x18) = value;
+    pChannel->rpnByteCount = pChannel->rpnByteCount + 1;
+    pChannel->deltaTime = readSeqDeltaTime(seqId, channelId);
 }

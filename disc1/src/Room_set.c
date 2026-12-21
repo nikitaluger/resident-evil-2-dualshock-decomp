@@ -116,7 +116,7 @@ typedef struct SAVE_DATA
 typedef struct GLOBAL
 {
     UCHAR pad0[0x213C];
-    ROOM_WORK* pRoom;
+    ROOM_WORK* gCurrentRoom;
     UCHAR* pFree_work_head;
     UCHAR* pFree_work;
     ENEMY_WORK* pEm;
@@ -171,7 +171,7 @@ extern SHORT* Rdt_tbl[7];
 #define ZAPPING_EVENT_6 6
 #define ZAPPING_EVENT_15 15
 VOID setRoomBgm(VOID);
-ULONG Check_event_flg(ULONG* p, ULONG x);
+ULONG isEventFlagSet(ULONG* p, ULONG x);
 VOID St_chenge_pl(ULONG pl_id);
 VOID Player_set(ENEMY_WORK* pEm);
 VOID loadCoreSoundVab(UCHAR a, UCHAR b);
@@ -215,7 +215,7 @@ VOID Room_set(VOID)
     pG->Status_flg &= STAT_MASK_KEEP;
     pG->Player.Status_flg &= ~((STATUS_FLG_BIT9 | STATUS_FLG_BIT10));
     pG->pFree_work = pG->pFree_work_head;
-    pG->pRoom = (ROOM_WORK*)pG->pFree_work_head;
+    pG->gCurrentRoom = (ROOM_WORK*)pG->pFree_work_head;
     setRoomBgm();
     pG->ppEnemy_end = &pG->pEnemy[2];
     pG->Enemy_num = 0;
@@ -240,18 +240,18 @@ VOID Room_set(VOID)
         {
             if ((pG->SaveData.Change_player & 1U) != 0)
             {
-                if (Check_event_flg(pG->SaveData.Zapping_flg, ZAPPING_EVENT_6) != 0)
+                if (isEventFlagSet(pG->SaveData.Zapping_flg, ZAPPING_EVENT_6) != 0)
                 {
                     pG->SaveData.Change_player = 9;
                 }
             }
             else
             {
-                if (Check_event_flg(pG->SaveData.Zapping_flg, ZAPPING_EVENT_5) != 0)
+                if (isEventFlagSet(pG->SaveData.Zapping_flg, ZAPPING_EVENT_5) != 0)
                 {
                     pG->SaveData.Change_player = 8;
                 }
-                if (Check_event_flg(pG->SaveData.Zapping_flg, ZAPPING_EVENT_15) != 0)
+                if (isEventFlagSet(pG->SaveData.Zapping_flg, ZAPPING_EVENT_15) != 0)
                 {
                     pG->SaveData.Change_player = 10;
                 }
@@ -303,36 +303,36 @@ VOID Room_set(VOID)
     } while (0);
     if (pG->Font_type != 0)
     {
-        Size = CdRead((ULONG)(USHORT)RoomFile(pG->SaveData.Stage_no, pG->SaveData.Room_no) + RDT_ALT_OFS, (ULONG*)pG->pRoom, CD_READ_TASK, (UCHAR*)"RDT");
+        Size = CdRead((ULONG)(USHORT)RoomFile(pG->SaveData.Stage_no, pG->SaveData.Room_no) + RDT_ALT_OFS, (ULONG*)pG->gCurrentRoom, CD_READ_TASK, (UCHAR*)"RDT");
     }
     else
     {
-        Size = CdRead((ULONG)(USHORT)RoomFile(pG->SaveData.Stage_no, pG->SaveData.Room_no), (ULONG*)pG->pRoom, CD_READ_TASK, (UCHAR*)"RDT");
+        Size = CdRead((ULONG)(USHORT)RoomFile(pG->SaveData.Stage_no, pG->SaveData.Room_no), (ULONG*)pG->gCurrentRoom, CD_READ_TASK, (UCHAR*)"RDT");
     }
 
     // header offsets become addresses; null stays
-    pRcut = &(pG->pRoom)->pEdt0;
+    pRcut = &(pG->gCurrentRoom)->pEdt0;
     do
     {
         if (*pRcut != NULL)
         {
-            *pRcut = (ULONG*)((INT)*pRcut + (INT)pG->pRoom);
+            *pRcut = (ULONG*)((INT)*pRcut + (INT)pG->gCurrentRoom);
         }
         pRcut++;
-    } while (pRcut < (ULONG**)(pG->pRoom)->Cut);
+    } while (pRcut < (ULONG**)(pG->gCurrentRoom)->Cut);
 
     // each cut's pSp offset becomes an address
-    for (i = 0; i < (pG->pRoom)->nCut; i++)
+    for (i = 0; i < (pG->gCurrentRoom)->nCut; i++)
     {
-        (pG->pRoom)->pRcut[i].pSp = (ULONG*)((INT)(pG->pRoom)->pRcut[i].pSp + (INT)pG->pRoom);
+        (pG->gCurrentRoom)->pRcut[i].pSp = (ULONG*)((INT)(pG->gCurrentRoom)->pRcut[i].pSp + (INT)pG->gCurrentRoom);
     }
 
     pG->pFree_work += Size;
 
-    for (i = 0; i < (pG->pRoom)->nOmodel; i++)
+    for (i = 0; i < (pG->gCurrentRoom)->nOmodel; i++)
     {
-        (pG->pRoom)->pOmodel[i].Tim_adr = (ULONG*)((INT)(pG->pRoom)->pOmodel[i].Tim_adr + (INT)pG->pRoom);
-        (pG->pRoom)->pOmodel[i].Tmd_adr = (ULONG*)((INT)(pG->pRoom)->pOmodel[i].Tmd_adr + (INT)pG->pRoom);
+        (pG->gCurrentRoom)->pOmodel[i].Tim_adr = (ULONG*)((INT)(pG->gCurrentRoom)->pOmodel[i].Tim_adr + (INT)pG->gCurrentRoom);
+        (pG->gCurrentRoom)->pOmodel[i].Tmd_adr = (ULONG*)((INT)(pG->gCurrentRoom)->pOmodel[i].Tmd_adr + (INT)pG->gCurrentRoom);
     }
 
     cutChange((INT)pG->SaveData.gCutNo);
@@ -341,9 +341,9 @@ VOID Room_set(VOID)
     initRoomModels();
     Snd_bgm_play_ck();
 
-    if ((pG->pRoom)->pVb0 != NULL)
+    if ((pG->gCurrentRoom)->pVb0 != NULL)
     {
-        pG->pFree_work = (UCHAR*)(pG->pRoom)->pVb0;
+        pG->pFree_work = (UCHAR*)(pG->gCurrentRoom)->pVb0;
     }
 
     pG->pEm = (ENEMY_WORK*)&pG->Player;

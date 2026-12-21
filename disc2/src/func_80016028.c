@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8005BD44(u32, void *);                 /* extern */
+M2C_UNK enemySeRequest(u32, void *);                 /* extern */
 
 void func_80016028(void *arg0) {
     u32 temp_a0;
 
     temp_a0 = *M2C_FIELD(arg0, u32 **, 0x178);
     if (temp_a0 & 0x08000000) {
-        func_8005BD44(temp_a0 >> 0x1C, arg0);
+        enemySeRequest(temp_a0 >> 0x1C, arg0);
     }
 }

@@ -1,5 +1,5 @@
 extern s32 D_80010EF8[]; /* jump table */
-extern s32 gStatusFlags[];
+extern s32 gGameStatusFlags[];
 extern s32 gStopFlags;
 extern s8 St_type;
 extern s8 gDoorDemoFlg;
@@ -19,7 +19,7 @@ void itemGetMotionRoutine(u8 *pWork, s32 pKan, s32 pSeq) {
         *(s32 *)(pWork + 0x14C) = 0x70006;
         pWork[6] = 1;
         *(s32 *)(pWork + 0x144) = 0;
-        gStatusFlags[0] |= 0xC0;
+        gGameStatusFlags[0] |= 0xC0;
         /* fallthrough */
     case 1:
         pWork[6] += updateMotionSequence(pWork, pKan, pSeq, 0x200);
@@ -27,7 +27,7 @@ void itemGetMotionRoutine(u8 *pWork, s32 pKan, s32 pSeq) {
     case 2:
         St_type = 2;
         gDoorDemoFlg = 1;
-        gStatusFlags[0] |= 0x8000;
+        gGameStatusFlags[0] |= 0x8000;
         gStopFlagsBak = gStopFlags;
         pWork[6] = 3;
         break;
@@ -42,8 +42,8 @@ void itemGetMotionRoutine(u8 *pWork, s32 pKan, s32 pSeq) {
         break;
     case 6:
         *(s32 *)(pWork + 4) = 1;
-        gStatusFlags[0] &= ~0x80;
-        gStatusFlags[0] &= ~0x40;
+        gGameStatusFlags[0] &= ~0x80;
+        gGameStatusFlags[0] &= ~0x40;
         break;
     }
 }

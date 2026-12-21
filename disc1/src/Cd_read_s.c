@@ -61,8 +61,8 @@ typedef struct CD
     USHORT Ring_size[12];
 } CD;
 
-extern CD D_800D5300;
-#define Cd D_800D5300
+extern CD gCdWork;
+#define Cd gCdWork
 extern fpos D_800988A4[];
 #define floc D_800988A4
 extern ULONG D_800D7668;
@@ -91,20 +91,20 @@ extern ULONG D_800D7668;
 #define EvSpCOMP 0x20
 #define DiscLBA0(f) (((f).sec_high << 16) + (f).sector)
 
-VOID func_8008AB74(VOID);
+VOID dsCQInit(VOID);
 VOID framesToTimecode(ULONG sector, DslLOC* pLoc);
 VOID setDsCommandHook(VOID (*cb)(UCHAR, UCHAR*));
 VOID setDsEventHook(VOID (*cb)(UCHAR, UCHAR*));
 LONG dsCQEnqueue(LONG cmd, VOID* arg1, VOID* arg2, LONG arg3);
-LONG func_8008AC04(VOID);
-ULONG func_8008AC64(VOID);
+LONG cdGetReadStatus(VOID);
+ULONG getCdDriveStatus(VOID);
 VOID CdSyncCallback(UCHAR intr, UCHAR* result);
 VOID cdReadCallback(UCHAR intr, UCHAR* result);
-SHORT SsVabTransCompleted(LONG immediate);
+SHORT vabWaitTransferComplete(LONG immediate);
 SHORT SsVabTransBodyPartly(UCHAR* p, USHORT size, SHORT vab_id);
-VOID func_800957A4(VOID);
-VOID func_800956D4(ULONG a, LONG b);
-VOID func_800957B4(VOID);
+VOID EnterCriticalSection(VOID);
+VOID deliverEvent(ULONG a, LONG b);
+VOID ExitCriticalSection(VOID);
 VOID TaskSleep(LONG t);
 
 /**
@@ -157,7 +157,7 @@ retry:
         pCd->Current_sector = pCd->Fsector;
         pCd->Fsize_now = pCd->Fsize;
 
-        func_8008AB74();
+        dsCQInit();
         framesToTimecode(pCd->Current_sector, &Cd.Fpos);
         setDsCommandHook(CdSyncCallback);
 
@@ -171,9 +171,9 @@ retry:
 
         while (1)
         {
-            if (func_8008AC04() == DslReady)
+            if (cdGetReadStatus() == DslReady)
             {
-                if ((func_8008AC64() & DslStatRead) == 0)
+                if ((getCdDriveStatus() & DslStatRead) == 0)
                 {
                     pCd->Cd_rtn_no = CD_RTN_ERR_STOPPED;
                 }
@@ -199,17 +199,17 @@ retry:
                 if (pCd->First_flg != 0)
                 {
 #ifdef LOCALE_JA_JP
-                    while (SsVabTransCompleted(SS_IMEDIATE) == 0);
+                    while (vabWaitTransferComplete(SS_IMEDIATE) == 0);
 #else
                     Cd_wait_busy = 0;
 
-                    while (SsVabTransCompleted(SS_IMEDIATE) == 0)
+                    while (vabWaitTransferComplete(SS_IMEDIATE) == 0)
                     {
                         if (Cd_wait_busy++ > 3000)
                         {
-                            func_800957A4();
-                            func_800956D4(HwSPU, EvSpCOMP);
-                            func_800957B4();
+                            EnterCriticalSection();
+                            deliverEvent(HwSPU, EvSpCOMP);
+                            ExitCriticalSection();
                         }
                     }
 #endif
@@ -224,17 +224,17 @@ retry:
                 if (i == (LONG)Vab_id)
                 {
 #ifdef LOCALE_JA_JP
-                    while (SsVabTransCompleted(SS_IMEDIATE) == 0);
+                    while (vabWaitTransferComplete(SS_IMEDIATE) == 0);
 #else
                     Cd_wait_busy = 0;
 
-                    while (SsVabTransCompleted(SS_IMEDIATE) == 0)
+                    while (vabWaitTransferComplete(SS_IMEDIATE) == 0)
                     {
                         if (Cd_wait_busy++ > 3000)
                         {
-                            func_800957A4();
-                            func_800956D4(HwSPU, EvSpCOMP);
-                            func_800957B4();
+                            EnterCriticalSection();
+                            deliverEvent(HwSPU, EvSpCOMP);
+                            ExitCriticalSection();
                         }
                     }
 #endif
@@ -272,7 +272,7 @@ spu_error:
     setDsCommandHook(NULL);
     setDsEventHook(NULL);
 
-    while (SsVabTransCompleted(SS_IMEDIATE) == 0);
+    while (vabWaitTransferComplete(SS_IMEDIATE) == 0);
 
     TaskSleep(30);
 

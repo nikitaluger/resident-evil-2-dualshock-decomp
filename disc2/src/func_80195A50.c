@@ -1,5 +1,5 @@
 /* identical to func_80195A38 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
-s32 func_80085E58(s32 arg0);
+s32 vblankTimer(s32 arg0);
 #define VOID void
 typedef unsigned char UCHAR;
 typedef unsigned short USHORT;
@@ -158,25 +158,25 @@ typedef struct ST_MIN
     UCHAR Equip_item_id;
 } ST_MIN;
 
-extern GLOBAL D_800CC1A0;
+extern GLOBAL gGpuWork;
 extern PDEMO D_800DF348;
-extern GAME_MIN D_800DF300;
-extern MAIN_MIN D_800DFBD2;
-extern ST_MIN D_800D5BB0;
+extern GAME_MIN gDoorDemoFlag;
+extern MAIN_MIN gStatusScreenBgFlag;
+extern ST_MIN gEquipItemNo;
 extern UCHAR D_800D760C;
 extern UCHAR D_800DFD13;
 extern UCHAR D_800DFA8E;
-extern UCHAR D_800E86F4;
+extern UCHAR gItemUseFlags;
 extern UCHAR D_8019705B;
 extern UCHAR D_80196AA4[];
 extern UCHAR D_801967AC[];
 extern USHORT D_80196A88[6];
 
-#define G D_800CC1A0
+#define G gGpuWork
 #define Demo D_800DF348
-#define Game D_800DF300
-#define Main D_800DFBD2
-#define St D_800D5BB0
+#define Game gDoorDemoFlag
+#define Main gStatusScreenBgFlag
+#define St gEquipItemNo
 #define Ex_demo_skip D_800D760C
 #define SkipState D_800DFD13
 #define Key_idx_last_2 D_800DFA8E
@@ -241,45 +241,45 @@ extern USHORT D_80196A88[6];
 
 #define SysFlag(mask) (G.System_flg & (mask))
 #define StatFlag(mask) (G.Status_flg & (mask))
-#define MessageFlag(mask) (D_800E86F4 & (mask))
-#define MessageSet(x, y, attr, no, stop) func_8002FE54(((x) | ((y) << 16)), (attr), (ULONG)(no), (stop))
+#define MessageFlag(mask) (gItemUseFlags & (mask))
+#define MessageSet(x, y, attr, no, stop) startMessage(((x) | ((y) << 16)), (attr), (ULONG)(no), (stop))
 #define OpeningMessage(i) (D_801967AC + D_80196A88[(i)])
-#define BgSetMode(mode, r, g, b) func_8002BDA8((mode), (((r) << 16) | ((g) << 8) | (b)))
-#define Fade_off(slot) func_8002C324((slot))
+#define BgSetMode(mode, r, g, b) bgSetMode((mode), (((r) << 16) | ((g) << 8) | (b)))
+#define Fade_off(slot) stopFade((slot))
 #define Task_lexecute(a, b) func_80031E9C((a), (b))
-#define Task_sleep(n) func_80031FB0((n))
-#define Memcpy(d, s, n) func_800769B8((d), (s), (n))
-#define VSync(x) func_80085E58((x))
-#define Snd_sys_core_set(a, b) func_800599D8((a), (b))
-#define Cut_change(no) func_8002C7C8((no))
-#define Cut_check(no) func_8002C6D0((no))
+#define Task_sleep(n) taskSleep((n))
+#define Memcpy(d, s, n) memCopyBytes((d), (s), (n))
+#define VSync(x) vblankTimer((x))
+#define Snd_sys_core_set(a, b) loadSeCoreVab((a), (b))
+#define Cut_change(no) setupCutAndRoomWork((no))
+#define Cut_check(no) vcutTriggerCheck((no))
 
-void func_8002BDA8(s32, s32);
-void func_8002C324(s32);
-void func_8002C6D0(s32);
-void func_8002C7C8(s32);
+void bgSetMode(s32, s32);
+void stopFade(s32);
+void vcutTriggerCheck(s32);
+void setupCutAndRoomWork(s32);
 void func_80031E9C(s32, s32);
-void func_80031FB0(s32);
-void func_8002FE54(s32, s32, ULONG, s32);
+void taskSleep(s32);
+void startMessage(s32, s32, ULONG, s32);
 void func_80059880(void);
-void func_800599D8(s32, s32);
-void func_8001BABC(void);
-void func_8001B274(void);
+void loadSeCoreVab(s32, s32);
+void espResourceInit(void);
+void initEnemyOverlayTable(void);
 void func_8004A398(void);
-void func_80077654(void);
-void func_8003BB0C(void *);
-void func_80077690(void);
-void func_8005E3F4(void);
-void func_8001633C(void);
+void setStackToSpad(void);
+void loadPlayerModel(void *);
+void resetStackFromSpad(void);
+void initEnemyMoveHandlers(void);
+void initShadowPolyFt4s(void);
 void func_8001645C(void);
 void func_8005298C(void);
-void func_80049E20(void);
-void func_80068040(void);
-void func_8006845C(void);
-void func_800769B8(void *, void *, s32);
-s32 func_80085E58(s32);
-void func_800529D4(void);
-void func_80193FCC(void);
+void setupRoom(void);
+void initNewGameInventory(void);
+void initStatusScreen(void);
+void memCopyBytes(void *, void *, s32);
+s32 vblankTimer(s32);
+void initExBattleRandomMask(void);
+void loadNewGameStageSlot(void);
 
 VOID func_80195A50(VOID)
 {
@@ -366,7 +366,7 @@ VOID func_80195A50(VOID)
         {
             G.Status_flg |= STAT_EASY_MODE;
         }
-        func_80193FCC();
+        loadNewGameStageSlot();
         if (SysFlag(SYS_4TH_SURVIVOR))
         {
             g->SaveData.Stage_no = STAGE_3;
@@ -404,7 +404,7 @@ VOID func_80195A50(VOID)
             g->Player.Pos_y = 0;
             g->Player.nFloor = 0;
             g->Player.Life = 200;
-            func_800529D4();
+            initExBattleRandomMask();
         }
         else
         {
@@ -446,7 +446,7 @@ VOID func_80195A50(VOID)
         g->Player.Old_z = g->Player.Sca_old_x = (SHORT)g->Player.Pos_z;
         g->Player.Ground = (SHORT)g->Player.Pos_y;
         g->SaveData.Key_idx = Main.Key_idx;
-        func_80068040();
+        initNewGameInventory();
     }
     else
     {
@@ -491,7 +491,7 @@ VOID func_80195A50(VOID)
         }
         g->SaveData.Room_no_old = 255;
     }
-    func_8006845C();
+    initStatusScreen();
     if ((g->Sound_mode & SOUND_MODE_CHEAT) != 0)
     {
         g->SaveData.Weapon_mugen |= MUGEN_CHEAT;
@@ -504,65 +504,65 @@ VOID func_80195A50(VOID)
     {
     case SAV_DATA_LEON_A:
     case SAV_DATA_LEON_B:
-        func_800599D8(PLD_00, CORE_VB_READ);
+        loadSeCoreVab(PLD_00, CORE_VB_READ);
         break;
     case SAV_DATA_CLAIRE_A:
     case SAV_DATA_CLAIRE_B:
-        func_800599D8(PLD_01, CORE_VB_READ);
+        loadSeCoreVab(PLD_01, CORE_VB_READ);
         break;
     case SAV_DATA_4TH_SURVIVOR:
         if (SysFlag(SYS_TOFU_SURVIVOR))
         {
-            func_800599D8(PLD_0D, CORE_VB_READ);
+            loadSeCoreVab(PLD_0D, CORE_VB_READ);
         }
         else
         {
-            func_800599D8(PLD_0C, CORE_VB_READ);
+            loadSeCoreVab(PLD_0C, CORE_VB_READ);
         }
         break;
     case SAV_DATA_EX_BATTLE:
         switch (Ex_battle_life[g->Player.Id])
         {
         case EX_PL_LEON:
-            func_800599D8(PLD_00, CORE_VB_READ);
+            loadSeCoreVab(PLD_00, CORE_VB_READ);
             break;
         case EX_PL_CLAIRE:
-            func_800599D8(PLD_01, CORE_VB_READ);
+            loadSeCoreVab(PLD_01, CORE_VB_READ);
             break;
         case EX_PL_ADA:
-            func_800599D8(PLD_0E, CORE_VB_READ);
+            loadSeCoreVab(PLD_0E, CORE_VB_READ);
             break;
         case EX_PL_CHRIS:
-            func_800599D8(PLD_0B, CORE_VB_READ);
+            loadSeCoreVab(PLD_0B, CORE_VB_READ);
             break;
         }
         break;
     }
     func_80059880();
-    func_8001BABC();
-    func_8001B274();
+    espResourceInit();
+    initEnemyOverlayTable();
     func_8004A398();
     g->pEnemy[0] = (ENEMY_WORK*)&g->Player;
     g->Player.Be_flg = EM_BE_ENABLED;
     g->pFree_work = g->pFree_work_head;
-    func_80077654();
-    func_8003BB0C(&g->Player);
-    func_80077690();
-    func_8005E3F4();
-    func_8001633C();
+    setStackToSpad();
+    loadPlayerModel(&g->Player);
+    resetStackFromSpad();
+    initEnemyMoveHandlers();
+    initShadowPolyFt4s();
     func_8001645C();
     func_8005298C();
-    func_80049E20();
+    setupRoom();
     while (MessageFlag(MESS_ON))
     {
-        func_80031FB0(1);
+        taskSleep(1);
     }
     G.System_flg |= SYS_IN_GAME;
-    g->Game_time_offset = func_80085E58(-1);
+    g->Game_time_offset = vblankTimer(-1);
     Main.Vloop = 2;
     BgSetMode(BG_MODE_ROOM, 0, 0, 0);
     Main.Bg_chg_flg = BG_CHG_NEW_CUT;
-    func_8002C7C8((LONG)g->SaveData.Cut_no);
-    func_8002C6D0(1);
+    setupCutAndRoomWork((LONG)g->SaveData.Cut_no);
+    vcutTriggerCheck(1);
     Ex_demo_skip = 0;
 }

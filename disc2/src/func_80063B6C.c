@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80015558();
-s32 func_80015614();
+s32 turnTowardPoint();
+s32 getTurnDirection();
 
 void func_80063B6C(void *arg0) {
-    if (func_80015614(arg0, M2C_FIELD(arg0, s16 *, 0x218), M2C_FIELD(arg0, s16 *, 0x21A), 0x50) == 0) {
+    if (getTurnDirection(arg0, M2C_FIELD(arg0, s16 *, 0x218), M2C_FIELD(arg0, s16 *, 0x21A), 0x50) == 0) {
         M2C_FIELD(arg0, s32 *, 4) = 0x101;
         return;
     }
-    func_80015558(arg0, M2C_FIELD(arg0, s16 *, 0x218), M2C_FIELD(arg0, s16 *, 0x21A), 0xA0);
+    turnTowardPoint(arg0, M2C_FIELD(arg0, s16 *, 0x218), M2C_FIELD(arg0, s16 *, 0x21A), 0xA0);
 }

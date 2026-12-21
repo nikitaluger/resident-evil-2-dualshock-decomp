@@ -7,9 +7,13 @@ typedef struct {
 
 extern COM_WORK *gRodemWorkBuf;
 
-void putRodemConsoleChar(unsigned char Moji) {
-    COM_WORK *pCom;
+/**
+ * Writes one character into the Rodem terminal console buffer at the cursor cell (row Cy, column Cx).
+ * Called by updateRodemInput.
+ */
+void putRodemConsoleChar(unsigned char moji) {
+    COM_WORK *pConsole;
 
-    pCom = gRodemWorkBuf;
-    pCom->Con_buf[pCom->Cy][pCom->Cx] = Moji;
+    pConsole = gRodemWorkBuf;
+    pConsole->Con_buf[pConsole->Cy][pConsole->Cx] = moji;
 }

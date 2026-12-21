@@ -70,11 +70,11 @@ extern ULONG gSystemFlg;
 
 s32 rcos(s32);
 SHORT SquareRoot0(s32);
-void func_8008FAA8(POLY_GT4 *);
+void initGt4Prim(POLY_GT4 *);
 
 #define rcos(x) rcos((x))
 #define SquareRoot0(x) SquareRoot0((x))
-#define SetPolyGT4(p) func_8008FAA8((p))
+#define SetPolyGT4(p) initGt4Prim((p))
 
 /**
  * Initializes the death-screen mesh: builds two 17x17 grids of textured GT4 polys with position

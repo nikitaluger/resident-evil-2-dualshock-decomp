@@ -124,8 +124,8 @@ typedef struct ENEMY_WORK
 } ENEMY_WORK;
 extern OBJ_MODEL_WORK gRoomObjects[32];
 extern OBJ_MODEL_WORK* gRoomObjectsEnd;
-extern ULONG gStatusFlags;
-extern ENEMY_WORK* pEnemy1;
+extern ULONG gGameStatusFlags;
+extern ENEMY_WORK* gEnemy1Ptr;
 extern USHORT D_800A262C[32];
 extern SHORT D_800A258C[4];
 extern USHORT D_800A266C[16];
@@ -158,9 +158,9 @@ extern LONG gScaCollisionFlags;
 #define STAT_SUB_PLAYER 0x10000000UL
 #define IS_SHERRY_ID(id) (((id) == 0x0F) || ((id) == 0x45) || ((id) == 0x4F))
 #define SplClimbDir(p) ((p)->Free[0])
-OBJ_MODEL_WORK* func_80037EAC(ENEMY_WORK* pEm);
+OBJ_MODEL_WORK* findAttackTarget(ENEMY_WORK* pEm);
 ULONG Omd_in_check(VECTOR* pVec, OBJ_MODEL_WORK* pOm, LONG R, ULONG Flg);
-ULONG func_800389E8(VECTOR* pPos, ENEMY_WORK* pEm);
+ULONG checkEnemyOverlap(VECTOR* pPos, ENEMY_WORK* pEm);
 ULONG Sca_ck_hit(VECTOR* pPos, LONG R, ULONG Floor, ULONG Flg);
 LONG scaCheckFloor(VECTOR* pPos, LONG R, ULONG Att, ULONG Mode);
 void Rot_vector(SHORT ang, SVECTOR* p0, SVECTOR* p1);
@@ -205,9 +205,9 @@ ULONG playerClimbCheck(ENEMY_WORK* pEm)
         Hit = Sca_ck_hit(&Add_pos, 0, 1 << pEm->nFloor, SCA_SPL);
     }
 
-    if (((Hit & SCA_HIT_CLIMB_BIT) != 0) && (pEm->nFloor < 0x1F) && (Add_pos.vy >= (SHORT)scaCheckFloor(&Add_pos, pEm->Atd[0].At_w, SCA_GROUND(pEm->Sc_id), SCA_GROUND_OM)) && ((Ground_in_flg & GROUND_IN_SOLID) == 0) && (func_800389E8(&Add_pos, pEm) == 0))
+    if (((Hit & SCA_HIT_CLIMB_BIT) != 0) && (pEm->nFloor < 0x1F) && (Add_pos.vy >= (SHORT)scaCheckFloor(&Add_pos, pEm->Atd[0].At_w, SCA_GROUND(pEm->Sc_id), SCA_GROUND_OM)) && ((Ground_in_flg & GROUND_IN_SOLID) == 0) && (checkEnemyOverlap(&Add_pos, pEm) == 0))
     {
-        if ((gStatusFlags & STAT_SUB_PLAYER) && (pEm == pEnemy1))
+        if ((gGameStatusFlags & STAT_SUB_PLAYER) && (pEm == gEnemy1Ptr))
         {
             pEm->Routine_1 = PL_R1_MV_CLIMB;
         }
@@ -281,12 +281,12 @@ ULONG playerClimbCheck(ENEMY_WORK* pEm)
                 }
             }
         }
-        if (func_800389E8(&Add_pos, pEm) != 0)
+        if (checkEnemyOverlap(&Add_pos, pEm) != 0)
         {
             goto Fail;
         }
 
-        if ((gStatusFlags & STAT_SUB_PLAYER) && (pEm == pEnemy1))
+        if ((gGameStatusFlags & STAT_SUB_PLAYER) && (pEm == gEnemy1Ptr))
         {
             pEm->Routine_1 = PL_R1_MV_CLIMB;
         }

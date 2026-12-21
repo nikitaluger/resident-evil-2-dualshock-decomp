@@ -1,9 +1,9 @@
-extern void *pRoom;
+extern void *gCurrentRoom;
 extern s16 gCutNo;
 
 void setFadeMode(s32 slot, s32 add, s32 mask, s32 pri);
 void updateDieDemoCamera(void);
-void func_8019162C(void);
+void renderDieDemoFrame(void);
 
 /* Partial view of the room work area (D_800CE324): +0x2C is the per-cut table. */
 typedef struct {
@@ -19,7 +19,7 @@ typedef struct {
 } DieDemoState;
 extern DieDemoState dieDemo;
 
-/* One per-cut entry, 0x28 bytes apart in the table at pRoom->cutEntries. Only the
+/* One per-cut entry, 0x28 bytes apart in the table at gCurrentRoom->cutEntries. Only the
    members this update touches are named: three saturating countdowns and a
    counter that wraps at 100. */
 typedef struct {
@@ -44,8 +44,8 @@ void updateDieDemoCut(void) {
     u8 next;
     u16 old22;
 
-    cut = (DieCutEntry *)(((RoomCutView *)pRoom)->cutEntries + gCutNo * 0x28);
-    func_8019162C();
+    cut = (DieCutEntry *)(((RoomCutView *)gCurrentRoom)->cutEntries + gCutNo * 0x28);
+    renderDieDemoFrame();
     updateDieDemoCamera();
 
     value = dieDemo.ctr + 1;

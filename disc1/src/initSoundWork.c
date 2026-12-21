@@ -1,25 +1,25 @@
 /* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
 extern s8 Vab_id;
 extern s8 D_800D4C49;
-extern s8 D_800D4C4A;
+extern s8 gRoomVabId;
 extern s8 Vab_id_enemy;
-extern s8 D_800D4C4C;
+extern s8 gVabId;
 extern s8 D_800D4C4D;
 extern s8 D_800D4C4E;
-extern s32 D_800D4C78;
+extern s32 gSerialVolumeL;
 extern s16 D_800D4CD0;
 extern char gSpuVoiceTable[];
-extern s32 D_800D765C;
+extern s32 gReverbDepthL;
 extern s16 D_800D783C;
 extern s32 D_800D8CE4;
-extern s8 D_800DBB70;
+extern s8 gBgmFadeActive;
 extern s32 pEdt_adr;
 extern s32 D_800DBB7C;
-extern s32 D_800DBB80;
+extern s32 gRoomVabHeadPtrAlt;
 extern s32 pEdt_adr_enemy;
-extern s32 D_800DBB8C;
-extern s32 D_800DCB9C;
-extern s8 D_800DFADF;
+extern s32 gRoomVabHeadPtr;
+extern s32 gMasterVolumeL;
+extern s8 gBgmFadeFrames;
 extern s32 Snd_cd_on;
 
 /**
@@ -57,22 +57,22 @@ void initSoundWork(void) {
     clear0 = work + 0x300;
     volume = (char *)&D_800D4CD0;
     {
-        D_800DBB70 = 0;
-        D_800DFADF = 0;
+        gBgmFadeActive = 0;
+        gBgmFadeFrames = 0;
         D_800D783C = 0;
         Snd_cd_on = 0;
-        D_800DCB9C = maxVolume;
-        D_800D765C = halfVolume;
+        gMasterVolumeL = maxVolume;
+        gReverbDepthL = halfVolume;
     }
     D_800D8CE4 = halfVolume;
-    D_800D4C78 = maxVolume;
+    gSerialVolumeL = maxVolume;
     Vab_id_enemy = -1;
-    D_800D4C4A = -1;
+    gRoomVabId = -1;
     D_800D4C49 = -1;
     Vab_id = -1;
     D_800D4C4E = -1;
     D_800D4C4D = -1;
-    D_800D4C4C = -1;
+    gVabId = -1;
     do {
         clear7 -= 0x20;
         clear6 -= 0x20;
@@ -96,7 +96,7 @@ void initSoundWork(void) {
     } while (count != 0);
     pEdt_adr = 0x801FB700;
     D_800DBB7C = 0x801FAA00;
-    D_800DBB8C = 0;
+    gRoomVabHeadPtr = 0;
     pEdt_adr_enemy = 0;
-    D_800DBB80 = 0;
+    gRoomVabHeadPtrAlt = 0;
 }

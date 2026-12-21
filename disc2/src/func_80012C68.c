@@ -20,8 +20,8 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK D_8009A3D4;
-extern u8 D_800D52B9;
+extern u8 gCdXaRtnNo;
 
 void func_80012C68(void) {
-    ((void (*)()) *(&D_8009A3D4 + D_800D52B9))();
+    ((void (*)()) *(&D_8009A3D4 + gCdXaRtnNo))();
 }

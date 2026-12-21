@@ -1,22 +1,27 @@
-extern s32 D_80011F14;
-s32 biosB0Printf(s32 *arg0, s32 arg1);
+extern char vsyncTimeoutMsg[];
+s32 biosB0Printf(char *fmt, s32 arg);
 s32 changeClearPad(s32 arg0);
 s32 changeClearRCnt(s32 arg0, s32 arg1);
 
-s32 waitForVsync(s32 arg0, s32 arg1) {
-    volatile s32 sp10;
+/**
+ * Waits until vsyncCount reaches `target`. `timeout` is scaled by 0x8000 and
+ * counted down once per vsync; if it runs out first, prints the VSync timeout
+ * message and clears the pad and RCnt(3) callbacks. Called from vsyncService.
+ */
+s32 waitForVsync(s32 target, s32 timeout) {
+    volatile s32 timeoutCount;
 
-    arg1 <<= 0xF;
-    sp10 = arg1;
-    if (vsyncCount < arg0) {
+    timeout <<= 0xF;
+    timeoutCount = timeout;
+    if (vsyncCount < target) {
         do {
-            sp10 -= 1;
-            if (sp10 == -1) {
-                biosB0Printf(&D_80011F14, arg1);
+            timeoutCount -= 1;
+            if (timeoutCount == -1) {
+                biosB0Printf(vsyncTimeoutMsg, timeout);
                 changeClearPad(0);
                 changeClearRCnt(3, 0);
                 return;
             }
-        } while (vsyncCount < arg0);
+        } while (vsyncCount < target);
     }
 }

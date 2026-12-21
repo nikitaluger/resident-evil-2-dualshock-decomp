@@ -33,7 +33,7 @@ typedef struct {
     s16 Mode;
 } GLOBAL_FLAGS;
 
-extern ROOM_WORK_HEAD *pRoom;
+extern ROOM_WORK_HEAD *gCurrentRoom;
 extern GLOBAL_FLAGS gSystemFlg;
 
 /**
@@ -56,7 +56,7 @@ void Rbj_set(void) {
     GLOBAL_FLAGS *g;
     HIT_SLOT **pSlots;
 
-    pRbj = pRoom->pRbj;
+    pRbj = gCurrentRoom->pRbj;
     idx = 0;
     if (pRbj != NULL) {
         g = &gSystemFlg;

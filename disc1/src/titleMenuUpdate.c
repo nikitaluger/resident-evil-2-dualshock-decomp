@@ -1,12 +1,12 @@
-void func_80076A28(s32 *, s32);
-void func_80191B10(void);
+void clearWords(s32 *, s32);
+void copyTitleDataToWork(void);
 void loadCoreSoundVab(s32, s32);
 s32 titleMojiDisp(u8, s32, s32, s32);
 s32 titleFadeWait(s32);
 extern s32 gSystemFlg;
-extern s32 gStatusFlags[];
+extern s32 gGameStatusFlags[];
 extern s32 D_800D46B8;
-extern u8 gTitleWork[];
+extern u8 gTitleMainRoutine[];
 extern u8 gTitleSubRoutine0;
 extern u8 gTitleSubPhase;
 extern u8 gTitleCursor;
@@ -23,7 +23,7 @@ void titleMenuUpdate(void) {
     s32 var_a0;
     s32 *pf;
 
-    titleWork = gTitleWork;
+    titleWork = gTitleMainRoutine;
     subPhase = gTitleSubPhase & 0xFF;
     switch (subPhase) {
     case 0:
@@ -45,7 +45,7 @@ void titleMenuUpdate(void) {
         case 1:
             titleWork[0] = 2;
             gTitleSubRoutine0 = 3;
-            gStatusFlags[-25] |= 0x20000;
+            gGameStatusFlags[-25] |= 0x20000;
             break;
         case 0:
             titleWork[0] = 2;
@@ -56,11 +56,11 @@ void titleMenuUpdate(void) {
             break;
         case 3:
             D_800D46B8 = 0;
-            gStatusFlags[0] = 0;
-            func_80076A28(&gStatusFlags[0], 0x1419);
+            gGameStatusFlags[0] = 0;
+            clearWords(&gGameStatusFlags[0], 0x1419);
             gSystemFlg &= 0xFEFFFFFF;
             loadCoreSoundVab(0x11, 0);
-            func_80191B10();
+            copyTitleDataToWork();
             titleWork[0] = 1;
             break;
         }

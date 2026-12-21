@@ -31,23 +31,23 @@ u8 *cdIntToBcdPos(s32 arg0, u8 *arg1);
 /* readSeqDeltaTime matched byte-identically; it reads a packed byte stream and returns a scaled value. */
 s32 readSeqDeltaTime(s32 arg0, s16 arg1);
 
-/* func_80086A90 matched byte-identically: table base dmaChannelHandlers, flags pointer pDmaIrqControl.
+/* dmaSetChannelHandler matched byte-identically: table base dmaChannelHandlers, flags pointer pDmaIrqControl.
  * pDmaIrqControl must point to volatile s32, or reorg moves the flags store into the jump delay slot. */
 extern volatile s32 *pDmaIrqControl;
 extern s32 dmaChannelHandlers[];
 
 /* Same reorg rule as pDmaIrqControl: the store stays before jr $ra only through a
- * volatile pointer (func_80079160 matched byte-identically this way). */
-extern volatile s32 *D_800AB230;
+ * volatile pointer (spuSetAccessDelay matched byte-identically this way). */
+extern volatile s32 *pSpuAccessDelay;
 
 /* Same reorg rule: stores stay before branch/jr delay slots only through a volatile pointer. */
-extern volatile s32 *D_800AB22C;
+extern volatile s32 *gSpuDmaCtrl;
 
-/* func_80084E90 verified by a byte-identical match: parameter is u8 (target starts with
+/* setMaxVoice verified by a byte-identical match: parameter is u8 (target starts with
  * andi $v1,$a0,0xFF, a zero-extension). gSvMaxVoice is a byte global the game addresses
  * absolutely (lui/sb), so it stays `extern` here rather than $gp-relative. */
 extern u8 gSvMaxVoice;
-u32 func_80084E90(u8 arg0);
+u32 setMaxVoice(u8 arg0);
 
 extern u16 Room_player_flg[];
 
@@ -87,7 +87,7 @@ s32 scaGetFloorLowY(void *arg0);
 int scaGetTypeHeight(void *pSca_dat);
 u32 getMatrixAxis(s32 *pM);
 u32 getMatrixAxisYaw(s32 *arg0);
-s32 func_800503BC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+s32 getRectRegionCode(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 
 /* openRodemTerminal matched: arg0 is s32 (plain addu copy, no andi), though only stored to a byte. */
 void openRodemTerminal(s32 arg0, s32 arg1);
@@ -197,7 +197,7 @@ s32 get_mode(s32 arg0, s32 arg1, s32 arg2);
 
 #define gte_getflg_v1(v) ({ register s32 _t asm("$3"); __asm__ volatile ("cfc2 %0, $31" : "=r" (_t)); (v) = _t; })
 
-/* Sqr0/Sqr12 libgte bodies (func_8008DF0C/func_8008DEE4): target stores via
+/* Sqr0/Sqr12 libgte bodies (gteLightSqr0/gteLightSqr12): target stores via
  * $a1 (swc2 $25-$27,0/4/8($a1)) and returns arg1 with `addu $v0,$a1,$zero` in
  * the jr $ra delay slot. Prelude gte_stlvnl(arg1) lets gcc allocate arg1 to
  * $v0 (return-copy preference) and hoist the copy to the entry block. The
@@ -207,10 +207,10 @@ s32 get_mode(s32 arg0, s32 arg1, s32 arg2);
 #define gte_stlvnl_tied(r) __asm__ volatile ("swc2 $25, 0(%0)\n\tswc2 $26, 4(%0)\n\tswc2 $27, 8(%0)" : "=r" (r) : "0" (r))
 /* $a1-pinned variant of the above (same register-asm statement-expression
  * mechanism as gte_ldarg_t0/gte_getflg_t0): the store base must be $a1 in
- * func_8008DF0C/func_8008DEE4; the assignment back to r is a coalesced copy. */
+ * gteLightSqr0/gteLightSqr12; the assignment back to r is a coalesced copy. */
 #define gte_stlvnl_a1(r) ({ register s32 *_t asm("$5"); _t = (r); __asm__ volatile ("swc2 $25, 0(%0)\n\tswc2 $26, 4(%0)\n\tswc2 $27, 8(%0)" : "=r" (_t) : "0" (_t)); (r) = _t; })
-/* Hazard nop between gte_ldlvl loads and sqr in func_8008DF0C (sqr 0) and
- * func_8008DEE4 (sqr 1): prelude gte_sqr0_b/gte_sqr12_b emit sqr with no nop,
+/* Hazard nop between gte_ldlvl loads and sqr in gteLightSqr0 (sqr 0) and
+ * gteLightSqr12 (sqr 1): prelude gte_sqr0_b/gte_sqr12_b emit sqr with no nop,
  * leaving the target's `nop` after the third lwc2 missing (score 120). */
 #define gte_sqr0_bn() __asm__ volatile ("nop\n\tsqr 0")
 #define gte_sqr12_bn() __asm__ volatile ("nop\n\tsqr 1")
@@ -311,7 +311,7 @@ s32 get_mode(s32 arg0, s32 arg1, s32 arg2);
 /* sortTmdGt3Flat second index temporary pinned to $v1 (target lh $v1,...; sll $v1) */
 #define gte_decl_i1_v1(p) register s32 p asm("$3")
 
-/* func_8006C6E4: force &D_800D5CCC materialisation into a temp register before +0xD38;
+/* updateFileScreen: force &D_800D5CCC materialisation into a temp register before +0xD38;
    a plain base+0xD38 folds to a single symbol+offset relocation (lui/addiu in $s6),
    but the target is lui/addiu $t0,%hi/%lo(D_800D5CCC) then addiu $s6,$t0,0xD38. */
 #define s6c6_addiu_d38(dst, src) __asm__ volatile ("addiu %0, %1, 0xd38" : "=r" (dst) : "r" (src))
@@ -600,11 +600,11 @@ s32 get_mode(s32 arg0, s32 arg1, s32 arg2);
 "sh $t6, 0xC(%2)" \
 : "=r" (_ret) : "r" (_a0), "r" (_a1) : "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory"); (ret) = _ret; })
 
-/* func_80195A38: pinned saved-register locals (target: base ptr $s1, flag ptr $s2) */
+/* initGameScenario: pinned saved-register locals (target: base ptr $s1, flag ptr $s2) */
 #define decl_s1p(p) register char *p asm("$17")
 #define decl_s2p(p) register s32 *p asm("$18")
 
-/* func_80195A38: main work struct at gGame (field offsets verified from target accesses) */
+/* initGameScenario: main work struct at gGame (field offsets verified from target accesses) */
 typedef struct S_80195A38 {
     u8 pad0[0x2140];
     s32 f2140;
@@ -701,8 +701,8 @@ typedef struct S_80195A38 {
    statement verbatim, so the function stays recoverable. Target: addu $t0,$a1,$zero; sw $ra,0($t0). */
 #define task_store_ra(p) __asm__ volatile ("addu $8, %0, $0\n\tsw $31, 0($8)" :: "r" (p) : "$8", "memory")
 
-/* Spad-stack trampolines, SUB.C (func_8007769C SetSpadStack, func_800776D8 ResetSpadStack,
-   func_80077708 SetSpadStack2, func_8007774C ResetSpadStack2). The oracle's C for all four is
+/* Spad-stack trampolines, SUB.C (spadSetStack SetSpadStack, switchToSpadStack ResetSpadStack,
+   setSpadStack2 SetSpadStack2, restoreSavedStack ResetSpadStack2). The oracle's C for all four is
    inline asm that saves/restores $29 through a $8-pinned pointer:
        __asm__ volatile ("move $8, %0\n\tsw $29, 0($8)" : : "r"(&pStack_bak) : "$8", "memory");
        __asm__ volatile ("move $29, %0" : : "r"(SPAD_STACK_TOP));
@@ -760,7 +760,7 @@ typedef struct S_80195A38 {
 
 /* GTE matrix multiply (Psy-Q gte_MulMatrix0(a, b, c)): load a's rotation+translation, then rotate
    each of b's three columns into c. Only the library-function form is in the project, so this macro
-   supplies the inline one used by ko_joint_trans2 (func_80027434). */
+   supplies the inline one used by ko_joint_trans2 (updatePartsTransform). */
 #define gte_MulMatrix0_c(m0, m1, m2) \
     __asm__ volatile ( \
         "lw $t4, 0(%0)\n\tlw $t5, 4(%0)\n\tctc2 $t4, $0\n\tctc2 $t5, $1\n\tlw $t4, 8(%0)\n\tlw $t5, 12(%0)\n\tlw $t6, 16(%0)\n\tctc2 $t4, $2\n\tctc2 $t5, $3\n\tctc2 $t6, $4\n\tlw $t4, 20(%0)\n\tlw $t5, 24(%0)\n\tctc2 $t4, $5\n\tlw $t6, 28(%0)\n\tctc2 $t5, $6\n\tctc2 $t6, $7\n" \
@@ -769,44 +769,44 @@ typedef struct S_80195A38 {
         "lhu $t4, 4(%1)\n\tlhu $t5, 10(%1)\n\tlhu $t6, 16(%1)\n\tmtc2 $t4, $9\n\tmtc2 $t5, $10\n\tmtc2 $t6, $11\n\tnop\n\tnop\n\t.word 0x4A49E012\n\tmfc2 $t4, $9\n\tmfc2 $t5, $10\n\tmfc2 $t6, $11\n\tsh $t4, 4(%2)\n\tsh $t5, 10(%2)\n\tsh $t6, 16(%2)" \
         : : "r" (m0), "r" (m1), "r" (m2) : "$12", "$13", "$14", "memory")
 
-/* SetSpadStack2 (func_80077708): the oracle's own C for this trampoline is inline assembly, so the
+/* SetSpadStack2 (setSpadStack2): the oracle's own C for this trampoline is inline assembly, so the
    body lives here verbatim - same mechanism as gte_ldlv0_c and task_store_ra. Clears
    SYS_SPAD_STACK (0x10000000 in G.System_flg at gSystemFlg), saves $sp into G.Sp_bak
-   (D_800CE554) and reloads it from pStack_bak (D_800C3C28). gcc emits the trailing jr $ra. */
+   (gSpadReturnStack) and reloads it from pStack_bak (gSpadSavedStack). gcc emits the trailing jr $ra. */
 #define spad_set_stack2_body() \
     __asm__ volatile ( \
         "lui $a0, 0xEFFF\n\t" \
         "lui $v1, %%hi(gSystemFlg)\n\taddiu $v1, $v1, %%lo(gSystemFlg)\n\t" \
         "ori $a0, $a0, 0xFFFF\n\t" \
         "lw $v0, 0($v1)\n\t" \
-        "lui $a1, %%hi(D_800CE554)\n\taddiu $a1, $a1, %%lo(D_800CE554)\n\t" \
+        "lui $a1, %%hi(gSpadReturnStack)\n\taddiu $a1, $a1, %%lo(gSpadReturnStack)\n\t" \
         "and $v0, $v0, $a0\n\t" \
         "sw $v0, 0($v1)\n\t" \
         "addu $t0, $a1, $zero\n\t" \
         "sw $sp, 0($t0)\n\t" \
-        "lui $a1, %%hi(D_800C3C28)\n\taddiu $a1, $a1, %%lo(D_800C3C28)\n\t" \
+        "lui $a1, %%hi(gSpadSavedStack)\n\taddiu $a1, $a1, %%lo(gSpadSavedStack)\n\t" \
         "addu $t0, $a1, $zero\n\t" \
         "lw $sp, 0($t0)" \
         : : : "$3", "$4", "$2", "$5", "$8", "memory")
 
-/* ResetSpadStack2 (func_8007774C): trampoline body verbatim, sibling of spad_set_stack2_body.
+/* ResetSpadStack2 (restoreSavedStack): trampoline body verbatim, sibling of spad_set_stack2_body.
    Sets SYS_SPAD_STACK (0x10000000) in G.System_flg at gSystemFlg, then restores $sp from G.Sp_bak
-   (D_800CE554). gcc emits the trailing jr $ra. */
+   (gSpadReturnStack). gcc emits the trailing jr $ra. */
 #define spad_reset_stack2_body() \
     __asm__ volatile ( \
         "lui $v0, %%hi(gSystemFlg)\n\taddiu $v0, $v0, %%lo(gSystemFlg)\n\t" \
         "lui $a0, 0x1000\n\t" \
         "lw $v1, 0($v0)\n\t" \
-        "lui $a1, %%hi(D_800CE554)\n\taddiu $a1, $a1, %%lo(D_800CE554)\n\t" \
+        "lui $a1, %%hi(gSpadReturnStack)\n\taddiu $a1, $a1, %%lo(gSpadReturnStack)\n\t" \
         "or $v1, $v1, $a0\n\t" \
         "sw $v1, 0($v0)\n\t" \
         "addu $t0, $a1, $zero\n\t" \
         "lw $sp, 0($t0)" \
         : : : "$2", "$3", "$4", "$5", "$8", "memory")
 
-/* ResetSpadStack (func_800776D8): trampoline body verbatim, sibling of spad_set_stack2_body.
+/* ResetSpadStack (switchToSpadStack): trampoline body verbatim, sibling of spad_set_stack2_body.
    Clears SYS_SPAD_STACK (0x10000000) in G.System_flg at gSystemFlg, then moves the POINTER variable
-   pStack_bak (D_800C3C28) into $sp with addu - note this one is lw of the pointer, not lw of a
+   pStack_bak (gSpadSavedStack) into $sp with addu - note this one is lw of the pointer, not lw of a
    stack value like ResetSpadStack2. gcc emits the trailing jr $ra. */
 #define spad_reset_stack_body() \
     __asm__ volatile ( \
@@ -814,22 +814,22 @@ typedef struct S_80195A38 {
         "lui $v1, %%hi(gSystemFlg)\n\taddiu $v1, $v1, %%lo(gSystemFlg)\n\t" \
         "ori $a0, $a0, 0xFFFF\n\t" \
         "lw $v0, 0($v1)\n\t" \
-        "lui $a1, %%hi(D_800C3C28)\n\tlw $a1, %%lo(D_800C3C28)($a1)\n\t" \
+        "lui $a1, %%hi(gSpadSavedStack)\n\tlw $a1, %%lo(gSpadSavedStack)($a1)\n\t" \
         "and $v0, $v0, $a0\n\t" \
         "sw $v0, 0($v1)\n\t" \
         "addu $sp, $a1, $zero" \
         : : : "$3", "$4", "$2", "$5", "memory")
 
-/* SetSpadStack (func_8007769C): trampoline body verbatim, the complement of spad_reset_stack_body.
+/* SetSpadStack (spadSetStack): trampoline body verbatim, the complement of spad_reset_stack_body.
    Sets SYS_SPAD_STACK (0x10000000) in G.System_flg at gSystemFlg, stores $sp into the pointer
-   variable pStack_bak (D_800C3C28), then loads SPAD_STACK_TOP (0x1F8003FC) into $sp via lui/ori.
+   variable pStack_bak (gSpadSavedStack), then loads SPAD_STACK_TOP (0x1F8003FC) into $sp via lui/ori.
    gcc emits the trailing jr $ra. */
 #define spad_set_stack_body() \
     __asm__ volatile ( \
         "lui $v0, %%hi(gSystemFlg)\n\taddiu $v0, $v0, %%lo(gSystemFlg)\n\t" \
         "lui $a0, 0x1000\n\t" \
         "lw $v1, 0($v0)\n\t" \
-        "lui $a1, %%hi(D_800C3C28)\n\taddiu $a1, $a1, %%lo(D_800C3C28)\n\t" \
+        "lui $a1, %%hi(gSpadSavedStack)\n\taddiu $a1, $a1, %%lo(gSpadSavedStack)\n\t" \
         "or $v1, $v1, $a0\n\t" \
         "sw $v1, 0($v0)\n\t" \
         "addu $t0, $a1, $zero\n\t" \
@@ -891,9 +891,9 @@ typedef struct S_80195A38 {
 #define gte_SetColorMatrix_c(m) __asm__ volatile ("lw $12, 0(%0)\n\tlw $13, 4(%0)\n\tctc2 $12, $16\n\tctc2 $13, $17\n\tlw $12, 8(%0)\n\tlw $13, 12(%0)\n\tlw $14, 16(%0)\n\tctc2 $12, $18\n\tctc2 $13, $19\n\tctc2 $14, $20" :: "r" (m) : "$12", "$13", "$14")
 #define gte_SetRotTransMatrix(m) do { gte_SetRotMatrix(m); gte_SetTransMatrix(m); } while (0)
 
-/* func_80095968: original ASPSX expands the indexed D_800C397C load through $v0;
+/* StopRCnt: original ASPSX expands the indexed rcntMask load through $v0;
    maspsx expands the compiler pseudo lw through $at. */
-#define stack_95968_mask(v, p, idx) ({ register s32 *_p asm("$5"); register s32 _i asm("$4"); register s32 _t asm("$3"); _p = (p); _i = (idx); __asm__ volatile ("lui $2, %%hi(D_800C397C)\n\taddu $2, $2, $4\n\tlw $2, %%lo(D_800C397C)($2)\n\tlw $3, 4($5)\n\tnor $2, $0, $2\n\tand $3, $3, $2" : "=r" (_t) : "r" (_p), "r" (_i) : "$2", "memory"); (v) = _t; })
+#define stack_95968_mask(v, p, idx) ({ register s32 *_p asm("$5"); register s32 _i asm("$4"); register s32 _t asm("$3"); _p = (p); _i = (idx); __asm__ volatile ("lui $2, %%hi(rcntMask)\n\taddu $2, $2, $4\n\tlw $2, %%lo(rcntMask)($2)\n\tlw $3, 4($5)\n\tnor $2, $0, $2\n\tand $3, $3, $2" : "=r" (_t) : "r" (_p), "r" (_i) : "$2", "memory"); (v) = _t; })
 
 /* checkRect checkRECT tail: emit the 4 rect field loads into a1/a2/a3/v0,
    load GPU_printf through v1, and store the 5th argument in the jalr delay slot. */
@@ -907,7 +907,7 @@ typedef struct S_80195A38 {
 #define gva_decl_voll(p) register u16 p asm("$5")
 #define gva_decl_ctr(p) register u16 p asm("$5")
 
-/* func_80097494 (_padSetMainMode): register-pinned locals from target: rtmp in $s3 ($19), res in $v1 ($3). */
+/* padSetMainMode (_padSetMainMode): register-pinned locals from target: rtmp in $s3 ($19), res in $v1 ($3). */
 #define pad97494_decl_s3(p) register s32 p asm("$19")
 #define pad97494_decl_v1(p) register s32 p asm("$3")
 

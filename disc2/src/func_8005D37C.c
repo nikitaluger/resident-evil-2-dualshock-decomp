@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001844C();                            /* extern */
+M2C_UNK updateAimPose();                            /* extern */
 
 void func_8005D37C(void) {
-    func_8001844C();
+    updateAimPose();
 }

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK setFadeMode(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_8002C2B0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK setFadeEntry(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK addPrimToList(s32, void *);                 /* extern */
 extern s32 gOtWork;
 extern s16 D_800DCCA0[];
@@ -36,7 +36,7 @@ void DoorExFt4Trans(void *arg0) {
         D_800DCCA0[0] = fade;
         D_800DCCA2 = (u16) ((s32) (fade << 0x10) >> 0x12);
         setFadeMode(0x200, 0, 6, 1);
-        func_8002C2B0(0, 0x400, 0xFFFFFF, 0);
+        setFadeEntry(0, 0x400, 0xFFFFFF, 0);
         M2C_FIELD(arg0, s16 *, 8) = (s16) (0x36 - (u16) D_800DCCA0[0]);
         M2C_FIELD(arg0, s16 *, 0xA) = (s16) (0x30 - D_800DCCA2);
         M2C_FIELD(arg0, s16 *, 0x10) = (s16) ((u16) D_800DCCA0[0] + 0x109);
@@ -47,7 +47,7 @@ void DoorExFt4Trans(void *arg0) {
         M2C_FIELD(arg0, s16 *, 0x22) = (s16) (D_800DCCA2 + 0x57);
     } else {
         setFadeMode(0x200, 0, 7, 1);
-        func_8002C2B0(0, 0x400, 0xFFFFFF, 0);
+        setFadeEntry(0, 0x400, 0xFFFFFF, 0);
         M2C_FIELD(arg0, s32 *, 4) = 0x2C808080;
     }
     addPrimToList(gOtWork + 0x14, arg0);

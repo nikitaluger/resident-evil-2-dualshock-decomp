@@ -17,35 +17,35 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK setSoundOutputMode(u8);                          /* extern */
-extern u8 D_800CE5E1;
+extern u8 gSoundOutputMode;
 extern s32 gSystemFlg;
-extern s32 gStatusFlags;
+extern s32 gGameStatusFlags;
 extern s8 gNextCutNo;
 extern u16 gPlayerLife;
-extern u16 D_800CFE10;
-extern u8 D_800CFE12;
+extern u16 gPlayerPoison;
+extern u8 gPlayerPoisonDown;
 extern u8 D_800D46AD;
 extern M2C_UNK D_800D46AF;
 extern u8 D_800D46B1;
-extern u8 D_800D46B2;
+extern u8 gKeyConfigIdx;
 extern M2C_UNK D_800D46B3;
 extern u8 D_800D46BD;
 extern u16 D_800D46BE;
 extern u16 gCutNo;
 extern u8 gEquipNo;
-extern u8 D_800D5BFA;
-extern u8 D_800DFD56;
-extern u8 D_800E8768;
+extern u8 gEquipItemId;
+extern u8 gKeyConfigPending;
+extern u8 Volume_Se;
 extern u8 gVolumeBgm;
 
 /**
- * Applies the saved system-option block: it stores the option status word in gStatusFlags, maps its
+ * Applies the saved system-option block: it stores the option status word in gGameStatusFlags, maps its
  * bits into gSystemFlg, forwards the sound output mode to setSoundOutputMode, and copies the remaining
  * option bytes (cut/equip numbers, BGM volume and assorted flags) into the globals the rest of the
  * game reads.
  */
 void applySystemOptions(void) {
-    gStatusFlags = M2C_FIELD(&D_800D46B3, s32 *, 5);
+    gGameStatusFlags = M2C_FIELD(&D_800D46B3, s32 *, 5);
     if (M2C_FIELD(&D_800D46B3, s32 *, 5) & 0x04000000) {
         gSystemFlg |= 0x20;
     }
@@ -57,13 +57,13 @@ void applySystemOptions(void) {
     }
     gNextCutNo = (s8) gCutNo;
     setSoundOutputMode(D_800D46AD);
-    D_800D5BFA = M2C_FIELD(&D_800D46B3, u8 *, 9);
+    gEquipItemId = M2C_FIELD(&D_800D46B3, u8 *, 9);
     gEquipNo = D_800D46BD;
     gPlayerLife = D_800D46BE;
-    D_800CFE12 = M2C_FIELD(&D_800D46B3, u8 *, 0);
-    D_800CFE10 = M2C_FIELD(&D_800D46B3, u16 *, 1);
-    D_800E8768 = M2C_FIELD(&D_800D46AF, u8 *, 1);
+    gPlayerPoisonDown = M2C_FIELD(&D_800D46B3, u8 *, 0);
+    gPlayerPoison = M2C_FIELD(&D_800D46B3, u16 *, 1);
+    Volume_Se = M2C_FIELD(&D_800D46AF, u8 *, 1);
     gVolumeBgm = D_800D46B1;
-    D_800CE5E1 = D_800D46AD;
-    D_800DFD56 = D_800D46B2;
+    gSoundOutputMode = D_800D46AD;
+    gKeyConfigPending = gKeyConfigIdx;
 }

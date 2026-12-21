@@ -1,5 +1,5 @@
 s32 espCall(s32, s16, s32, s16 *);    /* extern */
-extern u16 Player_Cdir_y;
+extern u16 gPlayerFacingY;
 
 /**
  * Spawns ESP spark effects on an actor's part matrix for move-count states 1 and 4.
@@ -29,6 +29,6 @@ void spawnEffectsByMove1And4(u8 *actor) {
         pos[2] = 0;
         espCall(0x03080900, 0, __repair_branch_temp_s0_1, pos);
         espCall(0x03080900, 0, __repair_branch_temp_s0_1, pos);
-        espCall(0x02000900, (s16)(Player_Cdir_y + 0x694), __repair_branch_temp_s0_1, pos);
+        espCall(0x02000900, (s16)(gPlayerFacingY + 0x694), __repair_branch_temp_s0_1, pos);
     }
 }

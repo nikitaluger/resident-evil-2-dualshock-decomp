@@ -40,8 +40,8 @@ extern USHORT D_800A81E8[64];
 #define Sub_bgm D_800A81E8
 extern BGMCTR* pBgm;
 #define pBgm pBgm
-extern ULONG D_800EADE4;
-#define MainVbSize D_800EADE4
+extern ULONG gBgmVabId;
+#define MainVbSize gBgmVabId
 extern ULONG Snd_cd_on;
 #define Snd_cd_on Snd_cd_on
 extern UCHAR gVolumeBgm;
@@ -68,16 +68,16 @@ extern SHORT SsIsEos(SHORT, SHORT);
 #define SsIsEos SsIsEos
 extern VOID SsSeqStop(SHORT);
 #define SsSeqStop SsSeqStop
-extern VOID SsSeqClose(SHORT);
-#define SsSeqClose SsSeqClose
+extern VOID sndSeqClose(SHORT);
+#define sndSeqClose sndSeqClose
 extern VOID SsVabClose(SHORT);
 #define SsVabClose SsVabClose
 extern ULONG CdRead(ULONG, ULONG*, ULONG, UCHAR*);
 #define CdRead CdRead
 extern VOID mem_cpy(VOID*, VOID*, LONG);
 #define Memcpy mem_cpy
-extern SHORT SsVabTransCompleted(SHORT);
-#define SsVabTransCompleted SsVabTransCompleted
+extern SHORT vabWaitTransferComplete(SHORT);
+#define vabWaitTransferComplete vabWaitTransferComplete
 extern SHORT SsVabOpenHeadSticky(UCHAR*, SHORT, ULONG);
 #define SsVabOpenHeadSticky SsVabOpenHeadSticky
 extern VOID Snd_vab_close(INT, INT);
@@ -136,7 +136,7 @@ sub_bgm_retry:
                 }
                 Seq_ctr[1].Flg = 0;
             }
-            SsSeqClose((SHORT)(SCHAR)Seq_ctr[1].Seq_no);
+            sndSeqClose((SHORT)(SCHAR)Seq_ctr[1].Seq_no);
             Seq_ctr[1].Seq_no = -1;
         }
         if (-1 < (SCHAR)Seq_ctr[2].Seq_no)
@@ -149,7 +149,7 @@ sub_bgm_retry:
                 }
                 Seq_ctr[2].Flg = 0;
             }
-            SsSeqClose((SHORT)(SCHAR)Seq_ctr[2].Seq_no);
+            sndSeqClose((SHORT)(SCHAR)Seq_ctr[2].Seq_no);
             Seq_ctr[2].Seq_no = -1;
         }
         if ((SCHAR)Vab_id[VAB_BGM_SUB] != -1)
@@ -193,7 +193,7 @@ sub_bgm_retry:
         do
         {
             Task_sleep(1);
-        } while (SsVabTransCompleted(SS_IMEDIATE) == 0);
+        } while (vabWaitTransferComplete(SS_IMEDIATE) == 0);
         Vab_id[VAB_BGM_SUB] = (CHAR)SsVabOpenHeadSticky(vabHeader, VAB_BGM_SUB, vabWork);
         if ((SCHAR)Vab_id[VAB_BGM_SUB] == -1)
         {
@@ -215,7 +215,7 @@ sub_bgm_giveup:
 #ifndef LOCALE_JA_JP
         Cd_watchdog_cnt = 0;
 #endif
-        while (SsVabTransCompleted(SS_IMEDIATE) == 0)
+        while (vabWaitTransferComplete(SS_IMEDIATE) == 0)
         {
 #ifndef LOCALE_JA_JP
             Snd_cd_watchdog();

@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001F128();                            /* extern */
-extern void *D_800DCB88;
+M2C_UNK espSnapToFloor();                            /* extern */
+extern void *gEspWork;
 
 void func_80021CE4(void) {
-    func_8001F128();
-    M2C_FIELD(D_800DCB88, s8 *, 1) = 0x38;
-    M2C_FIELD(D_800DCB88, u16 *, 0x46) = (u16) M2C_FIELD(D_800DCB88, u16 *, 0x12);
+    espSnapToFloor();
+    M2C_FIELD(gEspWork, s8 *, 1) = 0x38;
+    M2C_FIELD(gEspWork, u16 *, 0x46) = (u16) M2C_FIELD(gEspWork, u16 *, 0x12);
 }

@@ -1,20 +1,20 @@
 extern s32 spuTransferLock;
-extern s32 D_800AB288;
+extern s32 gSpuTransferMode;
 
-void SpuSetTransferMode(s32 arg0) {
-    s32 var_v0;
+/* Sets the SPU transfer mode (0 or 1) into gSpuTransferMode and updates spuTransferLock from the same mode value; any other mode sets both to 0. */ void SpuSetTransferMode(s32 mode) {
+    s32 lockValue;
 
-    switch (arg0) {
+    switch (mode) {
     case 0:
-        var_v0 = 0;
+        lockValue = 0;
         break;
     case 1:
-        var_v0 = 1;
+        lockValue = 1;
         break;
     default:
-        var_v0 = 0;
+        lockValue = 0;
         break;
     }
-    D_800AB288 = arg0;
-    spuTransferLock = var_v0;
+    gSpuTransferMode = mode;
+    spuTransferLock = lockValue;
 }

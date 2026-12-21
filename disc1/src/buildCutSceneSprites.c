@@ -1,11 +1,11 @@
-s32 Check_event_flg(s32 arg0, u32 arg1);
-void initSpritePrim(void *arg0);
+s32 isEventFlagSet(s32 arg0, u32 arg1);
+void initSprtTexPrim(void *arg0);
 s32 concatPrim(void *arg0, void *arg1);
 void setGeomOffset(s32 arg0, s32 arg1);
 void addPrimToList(s32 arg0, void *arg1);
 void initDrawModePrim(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-extern u8 *pRoom[];
+extern u8 *gCurrentRoom[];
 extern s16 gCutNo[];
 extern u32 gCutSprtPrims[];
 extern u8 *gCutSpriteState[];
@@ -30,7 +30,7 @@ void buildCutSceneSprites(void) {
 
     setGeomOffset(0xA0, 0x78);
     cutNoPtr = gCutNo;
-    roomData = pRoom[0];
+    roomData = gCurrentRoom[0];
     spriteState = gCutSpriteState[0];
     spriteNo = *roomData;
     cutNo = *cutNoPtr;
@@ -45,10 +45,10 @@ void buildCutSceneSprites(void) {
         do {
             spriteState -= 4;
             statePtr -= 4;
-            if ((*spriteState & 1) && (Check_event_flg(eventParam, *(u8 *)(statePtr - 1)) != 0)) {
+            if ((*spriteState & 1) && (isEventFlagSet(eventParam, *(u8 *)(statePtr - 1)) != 0)) {
                 prim = (u8 *)sprtPrims[((u8 *)cutEntry)[0]] + (spriteNo << 5);
                 primSub = prim + 0xC;
-                initSpritePrim(primSub);
+                initSprtTexPrim(primSub);
                 initDrawModePrim(prim, 1, 0, 0x95, 0);
                 concatPrim(prim, primSub);
                 addPrimToList(*(s32 *)((u8 *)cutEntry - 0x3B4) + (*(u16 *)statePtr * 4), prim);

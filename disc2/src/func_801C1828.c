@@ -84,39 +84,39 @@ typedef struct MWORK
 } MWORK;
 
 typedef struct GMIN { UCHAR pad[0x40]; s32 *pOt0; } GMIN;
-extern GMIN D_800CC1A0;
-#define G D_800CC1A0
+extern GMIN gGpuWork;
+#define G gGpuWork
 #define OT_CARD_MASK 1
 
 typedef struct DRAW_MIN { UCHAR pad[8]; SHORT ofs[2]; } DRAW_MIN;
 typedef struct DBUF_MIN { DRAW_MIN Draw; } DBUF_MIN;
 
-extern MWORK *D_801C4320;
-extern UCHAR D_801C3E20[];
-extern USHORT D_801C4264[];
+extern MWORK *gSaveDirTable;
+extern UCHAR gCardMesData[];
+extern USHORT gCardMesOfs[];
 extern UCHAR D_801C4590[];
 extern UCHAR D_801C45A0;
 extern UCHAR D_801BFAD8[];
-extern DBUF_MIN *D_800DFBC8;
-extern s32 *D_800CC1E0;
+extern DBUF_MIN *gStatusScreenWork;
+extern s32 *g_pOt0;
 
-#define pMwork D_801C4320
-#define card_mes_data D_801C3E20
-#define card_mes_ofs D_801C4264
+#define pMwork gSaveDirTable
+#define card_mes_data gCardMesData
+#define card_mes_ofs gCardMesOfs
 #define Mc_slot_ofs D_801C4590
 #define Cursor_x_old D_801C45A0
-#define G_pOt0 D_800CC1E0
+#define G_pOt0 g_pOt0
 #define MemCardMessage(Msg) (&card_mes_data[card_mes_ofs[Msg]])
-#define Memcpy(d, s, n) func_800769B8((UCHAR*)(d), (UCHAR*)(s), (n))
-#define Mess_print(x, y, mes, attr) func_800313C0((x), (y), (UCHAR*)(mes), (attr))
-#define Mess_center_x(msg, mode) func_801BFD9C((msg), (mode))
-#define Mess_width(msg) func_801BFE5C((msg))
+#define Memcpy(d, s, n) memCopyBytes((UCHAR*)(d), (UCHAR*)(s), (n))
+#define Mess_print(x, y, mes, attr) drawMessageText((x), (y), (UCHAR*)(mes), (attr))
+#define Mess_center_x(msg, mode) getMessageCenterX((msg), (mode))
+#define Mess_width(msg) getMessageWidth((msg))
 #define Cursor_disp(x, y) func_801C2AC8((x), (y))
-#define Card_blink_head(mode) func_801C2CE0((mode))
+#define Card_blink_head(mode) drawMemoryCardBlinkPrompt((mode))
 #define Print14 func_8002FA44
-#define AddPrim(ot, p) func_8008F8D0((void*)(ot), (void*)(p))
-#define SoundEffect(bank, no, mode, pVec) func_8005BA00((((bank) << 24) | ((no) << 16) | ((mode) << 8)), (s32)(pVec))
-#define FadeAdjust(slot, level, r, g, b, rect) func_8002C2B0((slot), (level), ((r) | ((g) << 8) | ((b) << 16)), (void*)(rect))
+#define AddPrim(ot, p) addPrimitive((void*)(ot), (void*)(p))
+#define SoundEffect(bank, no, mode, pVec) soundEffect((((bank) << 24) | ((no) << 16) | ((mode) << 8)), (s32)(pVec))
+#define FadeAdjust(slot, level, r, g, b, rect) fadeAdjust((slot), (level), ((r) | ((g) << 8) | ((b) << 16)), (void*)(rect))
 
 #define MOJI_PRI_FRONT 0
 #define MOJI_PRI_TEXT 2
@@ -175,16 +175,16 @@ enum
     OVERWRITE, SCRL_UP, SCRL_DOWN, PAGE_CHANGE, OTHER_SLOT, EXIT_CHECK, IDENT_SEL
 };
 
-s32 func_801BFD9C(s32, s32);
-s32 func_801BFE5C(s32);
-void func_800313C0(ULONG, ULONG, UCHAR*, ULONG);
-void func_800769B8(UCHAR*, UCHAR*, s32);
+s32 getMessageCenterX(s32, s32);
+s32 getMessageWidth(s32);
+void drawMessageText(ULONG, ULONG, UCHAR*, ULONG);
+void memCopyBytes(UCHAR*, UCHAR*, s32);
 void func_801C2AC8(s32, s32);
-void func_801C2CE0(s32);
+void drawMemoryCardBlinkPrompt(s32);
 LONG func_8002FA44(ULONG, ULONG, ULONG, ULONG, UCHAR*, ...);
-void func_8002C2B0(s32, s32, s32, void*);
-void func_8008F8D0(void*, void*);
-void func_8005BA00(s32, s32);
+void fadeAdjust(s32, s32, s32, void*);
+void addPrimitive(void*, void*);
+void soundEffect(s32, s32);
 
 VOID func_801C1828(INT Rno, INT Mode, UINT Cursor, INT Err_code)
 {
@@ -451,7 +451,7 @@ VOID func_801C1828(INT Rno, INT Mode, UINT Cursor, INT Err_code)
         {
             if (p->Scrl_cnt != 0)
             {
-                if (D_800DFBC8->Draw.ofs[1] == SCREEN_Y)
+                if (gStatusScreenWork->Draw.ofs[1] == SCREEN_Y)
                 {
                     AddPrim(G.pOt0 + OT_CARD_MASK, &p->Scrl_mask[0][1]);
                     AddPrim(G.pOt0 + OT_CARD_MASK, &p->Scrl_mask[1][1]);

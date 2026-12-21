@@ -36,21 +36,21 @@ typedef struct SEENTRY
 typedef struct { ULONG dummy[0x10]; } SpuVoiceAttr;
 
 extern REQUEST gSpuVoiceTable[24];
-extern SEENTRY D_800D4CA0[24];
+extern SEENTRY gSePriorityTable[24];
 extern SndVolume gSePanVol;
-extern UCHAR D_800E8768;
+extern UCHAR Volume_Se;
 #define Entory gSpuVoiceTable
-#define Se_pri D_800D4CA0
+#define Se_pri gSePriorityTable
 #define Pan_vol gSePanVol
-#define Volume_Se D_800E8768
+#define Volume_Se Volume_Se
 
 void updateBgmFadeState(VOID);
 void Snd_se_3D(VECTOR*, INT);
 INT spuGetVoiceState(INT);
 void svmKeyOn(SHORT, SHORT, SHORT, SHORT, SHORT, SHORT, SHORT);
 void svmKeyOnVoice(UCHAR, SHORT, SHORT, SHORT, SHORT, SHORT, SHORT, SHORT);
-void func_80081530(UCHAR, SHORT*, SHORT*);
-void func_8008156C(UCHAR, SHORT, SHORT);
+void spuCheckVoice(UCHAR, SHORT*, SHORT*);
+void svmSetVoiceVolumeReg(UCHAR, SHORT, SHORT);
 
 /**
  * Services the 24 sound-effect request slots each frame: applies 3D panning and master volume, starts
@@ -107,10 +107,10 @@ VOID updateSeRequests(VOID)
                 }
                 else if (pReq->Vid == 2 && pReq->SENo == 0)
                 {
-                    func_80081530(Se_pri[cnt].Vch, &Vol_l, &Vol_r);
+                    spuCheckVoice(Se_pri[cnt].Vch, &Vol_l, &Vol_r);
                     Vol_l = Vol_l * 90 / 100;
                     Vol_r = Vol_r * 90 / 100;
-                    func_8008156C(Se_pri[cnt].Vch, Vol_l, Vol_r);
+                    svmSetVoiceVolumeReg(Se_pri[cnt].Vch, Vol_l, Vol_r);
                     if (++pReq->Be_flg == 16)
                     {
                         pReq->Be_flg = 0;

@@ -19,7 +19,7 @@ extern void seqHandleDamper();
 extern void seqHandleNrpn1();
 extern void seqHandleNrpn2();
 extern void seqHandleRpn1();
-extern void seqHandleRpn2();
+extern void seqHandleRpnLsb();
 extern void seqHandleResetAll();
 extern void seqHandleDePriority();
 extern void seqHandleDeMode();
@@ -120,7 +120,7 @@ s16 SsSeqOpen(u_long* addr, short vab_id) {
     SSFCALL.control[CC_NRPN1] = (sCb)seqHandleNrpn1;
     SSFCALL.control[CC_NRPN2] = (sCb)seqHandleNrpn2;
     SSFCALL.control[CC_RPN1] = (sCb)seqHandleRpn1;
-    SSFCALL.control[CC_RPN2] = (sCb)seqHandleRpn2;
+    SSFCALL.control[CC_RPN2] = (sCb)seqHandleRpnLsb;
     SSFCALL.control[CC_EXTERNAL] = (sCb)seqHandleExternal;
     SSFCALL.control[CC_RESETALL] = (sCb)seqHandleResetAll;
     SSFCALL.control[CC_DATAENTRY] = (sCb)SsSeqUpdateToneParam;

@@ -4,27 +4,31 @@ extern s32 *gRodemWorkBuf;
 void initDrawModePrim(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void addPrimToList(void *arg0, void *arg1);
 
+/**
+ * Initializes eight Rodem terminal draw-mode primitives for the current GPU buffer and links each into
+ * its ordering-table slot. Called after flushing terminal text packets to reset the draw-mode chain.
+ */
 void rodemInitDrawPrims(void) {
-    s32 com;
-    s32 count;
-    u8 *bytep;
-    u8 *desc;
-    s32 offset;
-    s32 t;
-    s32 t2;
+    s32 workBase;
+    s32 remaining;
+    u8 *bufIdPtr;
+    u8 *otEntry;
+    s32 primOffset;
+    s32 primBase;
+    s32 primBase2;
 
-    com = (s32) gRodemWorkBuf;
-    count = 8;
-    bytep = gCbufId;
-    desc = bytep - 0x2394;
-    offset = 0x60;
+    workBase = (s32) gRodemWorkBuf;
+    remaining = 8;
+    bufIdPtr = gCbufId;
+    otEntry = bufIdPtr - 0x2394;
+    primOffset = 0x60;
     do {
-        desc -= 4;
-        offset -= 0xC;
-        t = (*bytep * 0x60) + 0x19C0;
-        initDrawModePrim((void *) (com + t + offset), 0, 0, 0x85, 0);
-        count--;
-        t2 = (*bytep * 0x60) + 0x19C0;
-        addPrimToList((void *) ((*bytep << 12) + (s32) desc), (void *) (com + t2 + offset));
-    } while (count != 0);
+        otEntry -= 4;
+        primOffset -= 0xC;
+        primBase = (*bufIdPtr * 0x60) + 0x19C0;
+        initDrawModePrim((void *) (workBase + primBase + primOffset), 0, 0, 0x85, 0);
+        remaining--;
+        primBase2 = (*bufIdPtr * 0x60) + 0x19C0;
+        addPrimToList((void *) ((*bufIdPtr << 12) + (s32) otEntry), (void *) (workBase + primBase2 + primOffset));
+    } while (remaining != 0);
 }

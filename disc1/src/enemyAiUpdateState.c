@@ -1,6 +1,6 @@
-extern u8 D_800A8904[];
+extern u8 enemyRoutineIndex[];
 extern void (*D_800A8950[])(u8 *, s32);
-extern u8 D_800D4B83;
+extern u8 gEnemy1Flag;
 extern u8 *gNearEnemies;
 
 s32 getTurnDirection(u8 *pEm, s32 Vec_x, s32 Vec_z, s16 Add_dir);
@@ -8,7 +8,7 @@ s32 getTurnDirection(u8 *pEm, s32 Vec_x, s32 Vec_z, s16 Add_dir);
 /**
  * One AI tick for an enemy. It first updates the AI level byte at 0x151 (1 or 2) from the enemy's
  * distance ratio when Routine_2 is 0, then dispatches to the enemy type's AI handler from the
- * D_800A8904/D_800A8950 tables when a nearby enemy exists, and finally turns toward the target
+ * enemyRoutineIndex/D_800A8950 tables when a nearby enemy exists, and finally turns toward the target
  * position and picks the next routine (turn or chase variants 0x101/0x201/0xC01/0xD01) from the
  * distance to it.
  */
@@ -23,7 +23,7 @@ void enemyAiUpdateState(u8 *pEnemy) {
     if (pEnemy[6] == 0) {
         *(s8 *)(pEnemy + 0x151) = 0;
         distRatio = (*(s16 *)(pEnemy + 0x156) << 0xC) / *(s16 *)(pEnemy + 0x162);
-        if (D_800D4B83 & 1) {
+        if (gEnemy1Flag & 1) {
             *(s8 *)(pEnemy + 0x151) = 1;
         }
         if (distRatio < 0x7D0) {
@@ -34,7 +34,7 @@ void enemyAiUpdateState(u8 *pEnemy) {
         }
     }
     if (pNear != NULL) {
-        D_800A8950[D_800A8904[pNear[8]]](pEnemy, *(u16 *)(pEnemy + 0x10E));
+        D_800A8950[enemyRoutineIndex[pNear[8]]](pEnemy, *(u16 *)(pEnemy + 0x10E));
     }
     turnDir = getTurnDirection(pEnemy, *(s16 *)(pEnemy + 0x218), *(s16 *)(pEnemy + 0x21A), 0x400);
     dist = *(u16 *)(pEnemy + 0x21E);

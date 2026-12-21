@@ -54,7 +54,7 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x213C];
-    ROOM_WORK *pRoom;
+    ROOM_WORK *gCurrentRoom;
     u8 pad2140[8];
     ENEMY_WORK *pEm;
     u8 pad214C[0x3A10 - 0x214C];
@@ -66,7 +66,7 @@ extern GLOBAL_WORK gGame;
 
 UCHAR findAreaNo(SHORT, SHORT);
 VOID setEnemyRoute(UCHAR, UCHAR, SHORT, SHORT);
-ULONG Sca_ck_line(VECTOR *, VECTOR *, ULONG, ULONG);
+ULONG scaCheckLine(VECTOR *, VECTOR *, ULONG, ULONG);
 
 #define STATUS_FLG_ROOT_CK 0x800
 #define EM_TYPE_ROOTCK_OFF 0x1000
@@ -101,7 +101,7 @@ UCHAR updateEnemyRoot(ENEMY_WORK* pEm, VECTOR* Dest, UCHAR Dest_area, UCHAR Mode
     if ((cnt & 0x80) == 0)
     {
         pEm->Status_flg &= ~STATUS_FLG_ROOT_CK;
-        line_hit = Sca_ck_line((VECTOR*)((INT)pEm->pSin_parts_ptr[pEm->Neck_no].Workm.t), (VECTOR*)((INT)G.Player.pSin_parts_ptr[G.Player.Neck_no].Workm.t), SCA_ESP, SCA_LINE_3D);
+        line_hit = scaCheckLine((VECTOR*)((INT)pEm->pSin_parts_ptr[pEm->Neck_no].Workm.t), (VECTOR*)((INT)G.Player.pSin_parts_ptr[G.Player.Neck_no].Workm.t), SCA_ESP, SCA_LINE_3D);
         if (line_hit == 0)
         {
             pEm->Status_flg |= STATUS_FLG_ROOT_CK;
@@ -128,7 +128,7 @@ UCHAR updateEnemyRoot(ENEMY_WORK* pEm, VECTOR* Dest, UCHAR Dest_area, UCHAR Mode
         if (Mode != 0)
         {
             area = Dest_area;
-            pBlock = (G.pRoom)->pBlock + area * 6;
+            pBlock = (G.gCurrentRoom)->pBlock + area * 6;
             target_x = (pBlock[2] + pBlock[4]) >> 1;
             target_z = (pBlock[3] + pBlock[5]) >> 1;
         }

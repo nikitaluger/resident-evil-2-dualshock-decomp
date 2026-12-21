@@ -1,12 +1,17 @@
 extern u8 gSvVabUsed[];
-extern u16 D_800EADE8;
+extern u16 gSvVabCount;
 extern s32 gSvVabStartAddr[];
-void func_80084F44(s32 arg0);
+void SpuFree(s32 addr);
 
-void SsVabClose(s16 arg0) {
-    if ((arg0 >= 0 && arg0 < 0x10) && (gSvVabUsed[arg0] == 1)) {
-        func_80084F44(gSvVabStartAddr[arg0]);
-        gSvVabUsed[arg0] = 0;
-        D_800EADE8 -= 1;
+/**
+ * Closes a VAB sound bank: when the id is valid and this is the bank's last
+ * user, frees its SPU memory, marks the slot unused and decrements the
+ * loaded-VAB count.
+ */
+void SsVabClose(s16 vabId) {
+    if ((vabId >= 0 && vabId < 0x10) && (gSvVabUsed[vabId] == 1)) {
+        SpuFree(gSvVabStartAddr[vabId]);
+        gSvVabUsed[vabId] = 0;
+        gSvVabCount -= 1;
     }
 }

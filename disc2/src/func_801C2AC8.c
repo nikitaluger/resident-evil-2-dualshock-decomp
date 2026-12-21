@@ -19,10 +19,10 @@ extern f32 m2c_fbits;
 
 void func_8002FA44();
 extern char D_801BFAD8[];
-extern void *D_801C4320;
+extern void *gSaveDirTable;
 
 void func_801C2AC8(s32 arg0, s32 arg1) {
-    if (M2C_FIELD(D_801C4320, u8 *, 1) == 0) {
+    if (M2C_FIELD(gSaveDirTable, u8 *, 1) == 0) {
         func_8002FA44(arg0, arg1, 0, 0, (s32) &D_801BFAD8, /* extra? */ 0);
     }
 }

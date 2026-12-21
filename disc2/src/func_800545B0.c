@@ -4,9 +4,9 @@ typedef struct {
     unsigned char *Data;
 } SCE_TASK;
 
-extern short D_800D47A4[];
+extern short gSceWorkVar[];
 
-void func_8005460C(int, short *, int);
+void execArithOp(int, short *, int);
 
 int func_800545B0(SCE_TASK *pSce) {
     int Op_no;
@@ -17,8 +17,8 @@ int func_800545B0(SCE_TASK *pSce) {
     pData = pSce->Data;
     Op_no = pData[1];
     Dst_no = pData[2];
-    Src_val = D_800D47A4[pData[3]];
+    Src_val = gSceWorkVar[pData[3]];
     pSce->Data = pData + 4;
-    func_8005460C(Op_no, &D_800D47A4[Dst_no], Src_val);
+    execArithOp(Op_no, &gSceWorkVar[Dst_no], Src_val);
     return 1;
 }

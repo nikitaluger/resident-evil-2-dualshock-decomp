@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800530C4();
+s32 initSceneTaskEvent();
 
 s32 func_80053850(void *arg0) {
-    func_800530C4(arg0, M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x1C), u8 *, 3));
+    initSceneTaskEvent(arg0, M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x1C), u8 *, 3));
     return 1;
 }

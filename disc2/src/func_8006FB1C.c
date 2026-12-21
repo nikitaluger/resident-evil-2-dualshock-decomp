@@ -18,20 +18,20 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80071094();                            /* extern */
-M2C_UNK func_80072C24();                            /* extern */
-M2C_UNK func_80073E88();                            /* extern */
-M2C_UNK func_80074B68();                            /* extern */
-M2C_UNK func_80074F04();                            /* extern */
+M2C_UNK drawStatusItemQuantities();                            /* extern */
+M2C_UNK drawStatusScreenQuad();                            /* extern */
+M2C_UNK drawItemList();                            /* extern */
+M2C_UNK drawEquipSelectionSprites();                            /* extern */
 extern M2C_UNK D_800A9B70;
-extern u8 D_800D5BA9;
+extern u8 gItemGetSequenceStep;
 extern s8 D_800D5BBE;
 
 void func_8006FB1C(void) {
     D_800D5BBE = 1;
-    ((void (*)()) *((M2C_UNK *)((s8 *)&D_800A9B70 + (D_800D5BA9 * 4))))();
+    ((void (*)()) *((M2C_UNK *)((s8 *)&D_800A9B70 + (gItemGetSequenceStep * 4))))();
     func_80071094();
-    func_80074B68();
-    func_80072C24();
-    func_80074F04();
-    func_80073E88();
+    drawItemList();
+    drawStatusItemQuantities();
+    drawEquipSelectionSprites();
+    drawStatusScreenQuad();
 }

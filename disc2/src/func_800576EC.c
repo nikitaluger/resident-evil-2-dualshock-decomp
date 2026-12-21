@@ -180,10 +180,10 @@ typedef struct GLOBAL {
     SAVE_DATA SaveData;
 } GLOBAL;
 
-extern GLOBAL D_800CC1A0;
-#define G D_800CC1A0
-extern SCENARIO D_800D8C74;
-#define Sce D_800D8C74
+extern GLOBAL gGpuWork;
+#define G gGpuWork
+extern SCENARIO gSceneCurrentTaskPtr;
+#define Sce gSceneCurrentTaskPtr
 extern SCE_EM_SET* D_800D5BA0;
 #define pSce_em D_800D5BA0
 
@@ -206,30 +206,30 @@ extern SCE_EM_SET* D_800D5BA0;
 #define SCE_RET_NEXT 1
 #define StatFlag(mask) (G.Status_flg & (mask))
 
-extern ULONG func_80077318(ULONG* p, ULONG x);
-#define Flg_ck func_80077318
-extern VOID func_8001B710(ULONG Id);
-#define Em_bin_load func_8001B710
+extern ULONG checkBitFlag(ULONG* p, ULONG x);
+#define Flg_ck checkBitFlag
+extern VOID loadEnemyOverlay(ULONG Id);
+#define Em_bin_load loadEnemyOverlay
 extern ULONG func_80052ACC(ULONG Id);
 #define Em_kind_search func_80052ACC
-extern ULONG func_8001AAA8(ULONG Id, ENEMY_WORK* pEm, ULONG Mem_top);
-#define Emd_load func_8001AAA8
-extern ULONG func_80028324(ENEMY_WORK* pEm, ULONG Mem_top);
-#define PartsWork_set func_80028324
-extern ULONG func_80028368(ENEMY_WORK* pEm, ULONG Mem_top, ULONG* pKan_t_ptr, ULONG Flg);
-#define PartsWork_link func_80028368
-extern VOID func_8004B390(ENEMY_WORK* pEm, ULONG* pSa_dat);
-#define Sa_dat_set func_8004B390
-extern ULONG func_8002E2F4(ENEMY_WORK* pEm, ULONG Mem);
-#define Mirror_model_cp func_8002E2F4
+extern ULONG initEnemyModel(ULONG Id, ENEMY_WORK* pEm, ULONG Mem_top);
+#define Emd_load initEnemyModel
+extern ULONG setupEnemyPartsWork(ENEMY_WORK* pEm, ULONG Mem_top);
+#define PartsWork_set setupEnemyPartsWork
+extern ULONG linkEnemyPartsWork(ENEMY_WORK* pEm, ULONG Mem_top, ULONG* pKan_t_ptr, ULONG Flg);
+#define PartsWork_link linkEnemyPartsWork
+extern VOID setEnemySaData(ENEMY_WORK* pEm, ULONG* pSa_dat);
+#define Sa_dat_set setEnemySaData
+extern ULONG copyEnemyPartsWork(ENEMY_WORK* pEm, ULONG Mem);
+#define Mirror_model_cp copyEnemyPartsWork
 
 
-extern INT func_8005349C(INT Stage_no, INT Room_no);
-#define Stage_room_to_mapno func_8005349C
-extern VOID func_800772C4(ULONG* p, ULONG x);
-#define Flg_on func_800772C4
-extern INT func_80015FE8(VOID);
-#define Rnd func_80015FE8
+extern INT stageRoomToIndex(INT Stage_no, INT Room_no);
+#define Stage_room_to_mapno stageRoomToIndex
+extern VOID setBitFlag(ULONG* p, ULONG x);
+#define Flg_on setBitFlag
+extern INT randByte(VOID);
+#define Rnd randByte
 
 ULONG func_800576EC(SCE_TASK* pSce)
 {

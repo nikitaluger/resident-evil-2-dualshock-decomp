@@ -42,41 +42,41 @@ typedef struct {
     u16 field_48;
 } STATUS;
 
-extern GLOBAL D_800CC1A0;
-extern STATUS D_800D5BA8;
-extern s32 D_800CFB2C;
-extern s32 D_800CE2C8;
+extern GLOBAL gGpuWork;
+extern STATUS g_statusScreenWork;
+extern s32 gSysFlag;
+extern s32 keyTrigger;
 extern u8 D_800D5BBE;
-extern u8 D_800D5BA9;
-extern u8 D_800C3B88;
+extern u8 gItemGetSequenceStep;
+extern u8 g_fileExtraRow;
 extern u8 D_800D480C;
 
-void func_8005BA00(s32 arg0, s32 arg1);
-void func_800693D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_800745C8(s32 arg0, s32 arg1);
-void func_80074840(s32 arg0);
-void func_80073308(s32 arg0);
-void func_800772C4(void *arg0, s32 arg1);
-void func_800772EC(void *arg0, s32 arg1);
-s32 func_80077318(void *arg0, s32 arg1);
+void soundEffect(s32 arg0, s32 arg1);
+void drawItemName(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void buildFileScreenRows(s32 arg0, s32 arg1);
+void drawItemListSlots(s32 arg0);
+void drawItemCursor(s32 arg0);
+void setBitFlag(void *arg0, s32 arg1);
+void clearBitFlag(void *arg0, s32 arg1);
+s32 checkBitFlag(void *arg0, s32 arg1);
 void func_8006B310(void);
-void func_8006C268(void);
-void func_8006AFB4(void);
+void inventoryExamineFile(void);
+void useSelectedInventoryItem(void);
 
 void func_8006A94C(void) {
     STATUS *pSt;
     GLOBAL *pG;
     u32 c_old;
 
-    pSt = &D_800D5BA8;
-    pG = &D_800CC1A0;
+    pSt = &g_statusScreenWork;
+    pG = &gGpuWork;
 
     switch (pSt->Sub_rtn1) {
     case 0: {
         u32 cur;
         c_old = pSt->Icursol_main;
         pSt->Exit_flg = 1;
-        if (D_800CFB2C < 0) {
+        if (gSysFlag < 0) {
             if ((pG->Padd1 & 0x2000) != 0) {
                 cur = pSt->Icursol_main;
                 if ((u8)cur < pG->Max_item_num - 1) {
@@ -112,7 +112,7 @@ void func_8006A94C(void) {
                 cur = pSt->Icursol_main;
                 if ((u8)cur == 10) {
                     pSt->Sub_rtn0 = 2;
-                    func_8005BA00(0x04050000, 0);
+                    soundEffect(0x04050000, 0);
                     goto fin;
                 } else if ((u8)cur < 2) {
                     pSt->Icursol_main = 10;
@@ -121,27 +121,27 @@ void func_8006A94C(void) {
                 }
             }
             if (c_old != pSt->Icursol_main) {
-                func_8005BA00(0x04040000, 0);
+                soundEffect(0x04040000, 0);
             }
         }
         if ((pG->Key_trg & 0x1000) != 0) {
             if (pG->Item_work[pSt->Icursol_main].Id != 0) {
-                D_800C3B88 = 0;
+                g_fileExtraRow = 0;
                 if (pG->Item_work[pSt->Icursol_main].Id < 0x14) {
                     if (pG->Item_work[pSt->Icursol_main].Id == 4) {
 u32 __repair_branch_cur_0;
 
-                        __repair_branch_cur_0 = func_80077318(&D_800D480C, 0x7E);
+                        __repair_branch_cur_0 = checkBitFlag(&D_800D480C, 0x7E);
                         __repair_branch_cur_0 = (__repair_branch_cur_0 != 0);
-                        func_800745C8((__repair_branch_cur_0 << 1) | 1, 1);
-                        D_800C3B88 = 1;
+                        buildFileScreenRows((__repair_branch_cur_0 << 1) | 1, 1);
+                        g_fileExtraRow = 1;
                     } else {
-                        func_800745C8(1, 0);
+                        buildFileScreenRows(1, 0);
                     }
                 } else {
-                    func_800745C8(0, 0);
+                    buildFileScreenRows(0, 0);
                 }
-                func_8005BA00(0x04060000, 0);
+                soundEffect(0x04060000, 0);
                 pSt->Sub_rtn1 = 3;
                 pSt->Sub_rtn2 = 0;
                 pSt->field_48 += 0x41;
@@ -149,22 +149,22 @@ u32 __repair_branch_cur_0;
             }
         }
         if ((pG->Key_trg & 0x2000) != 0) {
-            func_8005BA00(0x04050000, 0);
+            soundEffect(0x04050000, 0);
             pSt->Sub_rtn0 = 2;
             goto fin;
         }
-        if (((D_800CE2C8 & 0x4000) != 0) && (D_800D5BBE == 1)) {
-            func_8005BA00(0x04050000, 0);
-            D_800D5BA9 = 0;
+        if (((keyTrigger & 0x4000) != 0) && (D_800D5BBE == 1)) {
+            soundEffect(0x04050000, 0);
+            gItemGetSequenceStep = 0;
         }
     fin:
-        func_800693D0(0x10, 0xAF, 2, pG->Item_work[pSt->Icursol_main].Id);
+        drawItemName(0x10, 0xAF, 2, pG->Item_work[pSt->Icursol_main].Id);
         break;
     }
     case 1: {
         pSt->Exit_flg = 1;
-        if (D_800CFB2C < 0) {
-            if (D_800C3B88 != 0) {
+        if (gSysFlag < 0) {
+            if (g_fileExtraRow != 0) {
                 if ((pG->Padd1 & 0x4000) != 0) {
                     if (pSt->Mcursol1 != 0) {
                         pSt->Mcursol1--;
@@ -196,7 +196,7 @@ u32 __repair_branch_cur_0;
                 }
             }
             if ((pG->Padd1 & 0x5000) != 0) {
-                func_8005BA00(0x04040000, 0);
+                soundEffect(0x04040000, 0);
             }
         }
         if ((pG->Key_trg & 0x1000) != 0) {
@@ -204,30 +204,30 @@ u32 __repair_branch_cur_0;
             pSt->Sub_rtn3 = 0;
             pSt->Sub_rtn2 = pSt->Mcursol1;
             pSt->field_D = pSt->Icursol_main;
-            func_8005BA00(0x04060000, 0);
+            soundEffect(0x04060000, 0);
         } else if ((pG->Key_trg & 0x2000) != 0) {
             pSt->Sub_rtn1 = 4;
             pSt->Sub_rtn2 = 0;
-            func_8005BA00(0x04050000, 0);
+            soundEffect(0x04050000, 0);
         }
-        func_80074840(D_800C3B88);
+        drawItemListSlots(g_fileExtraRow);
         break;
     }
     case 2: {
-        func_80074840(D_800C3B88);
+        drawItemListSlots(g_fileExtraRow);
         switch (pSt->Sub_rtn2) {
         case 0: {
             u8 *p;
             s32 t;
             p = &D_800D480C;
-            if (func_80077318(p, 0x7E) != 0) {
-                func_800772EC(p, 0x7E);
+            if (checkBitFlag(p, 0x7E) != 0) {
+                clearBitFlag(p, 0x7E);
                 t = 0;
             } else {
-                func_800772C4(p, 0x7E);
+                setBitFlag(p, 0x7E);
                 t = 2;
             }
-            func_800745C8(t | 1, 1);
+            buildFileScreenRows(t | 1, 1);
             pSt->Mcursol1 = 0;
             pSt->Sub_rtn1 = 1;
             pSt->Sub_rtn2 = 0;
@@ -237,10 +237,10 @@ u32 __repair_branch_cur_0;
             func_8006B310();
             break;
         case 2:
-            func_8006C268();
+            inventoryExamineFile();
             break;
         case 3:
-            func_8006AFB4();
+            useSelectedInventoryItem();
             break;
         }
         break;
@@ -254,7 +254,7 @@ u32 __repair_branch_cur_0;
             pSt->Sub_rtn2 = 0;
         }
         pSt->field_48 -= 0xD;
-        func_80074840(D_800C3B88);
+        drawItemListSlots(g_fileExtraRow);
         }
         break;
     case 4: {
@@ -266,9 +266,9 @@ u32 __repair_branch_cur_0;
             pSt->Sub_rtn2 = 0;
         }
         pSt->field_48 += 0xD;
-        func_80074840(D_800C3B88);
+        drawItemListSlots(g_fileExtraRow);
         }
         break;
     }
-    func_80073308(pG->Item_work[pSt->Icursol_main].Size);
+    drawItemCursor(pG->Item_work[pSt->Icursol_main].Size);
 }

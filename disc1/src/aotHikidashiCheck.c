@@ -69,14 +69,14 @@ typedef struct GAME_PART
 } GAME_PART;
 extern GLOBAL gGame;
 #define G gGame
-extern MOJI_PART gMessFlags;
-#define Moji gMessFlags
+extern MOJI_PART gMessageFlags;
+#define Moji gMessageFlags
 extern STATUS_PART gStatus;
 #define St gStatus
 extern GAME_PART gDoorDemoFlg;
 #define Game gDoorDemoFlg
-extern SCE_AOT* D_800EAD94;
-#define pCAot D_800EAD94
+extern SCE_AOT* pCAot;
+#define pCAot pCAot
 #define SCE_RET_NONE 0
 #define SCE_HIKIDASHI_ASK 1
 #define SCE_HIKIDASHI_CLOSEUP 35
@@ -100,7 +100,7 @@ extern SCE_AOT* D_800EAD94;
 #define pInventory(i) (pG->SaveData.Item_work[(i)])
 VOID sceAotHikidashi(VOID);
 LONG findItemSlotById(ULONG id);
-LONG Check_event_flg(ULONG* p, ULONG x);
+LONG isEventFlagSet(ULONG* p, ULONG x);
 VOID stageSoundEffect(ULONG code, VOID* pVec);
 VOID mojiSetMessage(ULONG pos, ULONG attr, ULONG no, ULONG stop);
 VOID cutChange(USHORT cut);
@@ -129,9 +129,9 @@ ULONG aotHikidashiCheck(VOID* pAot)
 
         // taken-flag index of the item AOT
         pItem = (SCE_ITEM_DATA*)&pG->Sce_aot[pDat[1]]->Data;
-        if (!Check_event_flg(Flg_addr, (USHORT)pItem->Item_flg))
+        if (!isEventFlagSet(Flg_addr, (USHORT)pItem->Item_flg))
         {
-            if (!Check_event_flg(pG->SaveData.Key_flg, pDat[0]))
+            if (!isEventFlagSet(pG->SaveData.Key_flg, pDat[0]))
             {
                 if (findItemSlotById(ITEM_31) >= 0 || pInventory(ITEM_SLOT_PERSONAL).Id == ITEM_48)
                 {

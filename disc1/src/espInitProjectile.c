@@ -17,7 +17,7 @@ typedef struct {
 } ESP_WORK;
 
 extern ESP_WORK *gEspCurrent;
-extern u16 D_800CFD06[];
+extern u16 gEquipWeapon[];
 
 s32 Rnd(void);
 void espProjectileUpdate(void);
@@ -32,7 +32,7 @@ void espInitProjectile(void) {
     s32 sp10[3];
     s8 sp20[3];
 
-    gEspCurrent->f1B = D_800CFD06[0] - 9;
+    gEspCurrent->f1B = gEquipWeapon[0] - 9;
     gEspCurrent->f0 = 0x16;
     gEspCurrent->f1 = 0xF;
     work = gEspCurrent;
@@ -44,7 +44,7 @@ void espInitProjectile(void) {
         animEntry += gEspCurrent->f21 * 8;
         gEspCurrent->f20 = animEntry[2];
     }
-    if ((D_800CFD06[0] & 0x1F) == 9) {
+    if ((gEquipWeapon[0] & 0x1F) == 9) {
         gEspCurrent->fB = Rnd() % 3 + 0xA;
     } else {
         gEspCurrent->fB = 0xF;

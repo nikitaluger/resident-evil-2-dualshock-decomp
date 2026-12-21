@@ -2,7 +2,7 @@
  * Applies one script parameter to an enemy's work block: paramId selects the
  * field (0x00-0x2B) and value is stored there. The ids reach the AI state
  * bytes, position/facing, animation and collision data, the SCE flags and
- * free words. Called by the SCE command handlers func_80055C00/func_80055C50.
+ * free words. Called by the SCE command handlers sceWorkSetParamCmd/sceWorkSetVar.
  */
 void sceWorkSetParam(SceWorkView *work, u32 paramId, s32 value) {
     if (paramId < 0x2C) {

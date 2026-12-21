@@ -17,12 +17,17 @@ extern f32 m2c_fbits;
 #endif
 
 s32 readSeqDeltaTime(s16, s16);                        /* extern */
-extern M2C_UNK gSeqChannels;
+extern SeqChannel *gSeqChannelTable[];
 
-void seqHandleProgramChange(s16 arg0, s16 arg1, s8 arg2) {
-    void *temp_s0;
+/**
+ * Handles a MIDI program-change event for one sequencer channel: writes the
+ * program number into the channel's program slot and advances the channel's
+ * event time.
+ */
+void seqHandleProgramChange(s16 seqId, s16 channelId, s8 program) {
+    void *pChannel;
 
-    temp_s0 = *(&gSeqChannels + arg0) + (arg1 * 0xB0);
-    M2C_FIELD((temp_s0 + M2C_FIELD(temp_s0, u8 *, 0x17)), s8 *, 0x37) = arg2;
-    M2C_FIELD(temp_s0, s32 *, 0x90) = readSeqDeltaTime(arg0, arg1);
+    pChannel = (void *)((u8 *)gSeqChannelTable[seqId] + channelId * 0xB0);
+    M2C_FIELD((pChannel + M2C_FIELD(pChannel, u8 *, 0x17)), s8 *, 0x37) = program;
+    M2C_FIELD(pChannel, s32 *, 0x90) = readSeqDeltaTime(seqId, channelId);
 }

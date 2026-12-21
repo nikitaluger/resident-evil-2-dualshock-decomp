@@ -17,32 +17,36 @@ extern f32 m2c_fbits;
 #endif
 
 s32 checkMirrorCutPlane();
-extern void *pRoom;
+extern void *gCurrentRoom;
 extern u8 gMirrorFlag;
 extern s16 gCutNo;
 
-void cullMirrorParts(void *arg0) {
-    char *var_s0;
-    s32 temp_s2;
-    s32 temp_v1;
-    u8 temp_s3;
-    u32 var_s1;
+/**
+ * Tests each active mirrored entity part against the current mirror cut plane and toggles its hidden
+ * flag accordingly.
+ */
+void cullMirrorParts(void *work) {
+    char *part;
+    s32 cutPlane;
+    s32 flags;
+    u8 mirrorFlag;
+    u32 partCount;
 
-    var_s0 = M2C_FIELD(arg0, s32 **, 0x1A4);
-    var_s1 = M2C_FIELD(arg0, u8 *, 0x107);
-    temp_s3 = gMirrorFlag;
-    temp_s2 = M2C_FIELD(pRoom, s32 *, 0x24) + (gCutNo << 5);
+    part = M2C_FIELD(work, s32 **, 0x1A4);
+    partCount = M2C_FIELD(work, u8 *, 0x107);
+    mirrorFlag = gMirrorFlag;
+    cutPlane = M2C_FIELD(gCurrentRoom, s32 *, 0x24) + (gCutNo << 5);
     do {
-        temp_v1 = *(s32 *)var_s0;
-        if (temp_v1 & 0x8000) {
-            *(s32 *)var_s0 = temp_v1 & ~0x4000;
-            if (!(checkMirrorCutPlane(temp_s2, temp_s3 & 0xFF, var_s0 + 0x5C) & 0xFF)) {
-                *(s32 *)var_s0 |= 0x4000;
+        flags = *(s32 *)part;
+        if (flags & 0x8000) {
+            *(s32 *)part = flags & ~0x4000;
+            if (!(checkMirrorCutPlane(cutPlane, mirrorFlag & 0xFF, part + 0x5C) & 0xFF)) {
+                *(s32 *)part |= 0x4000;
             }
         }
-        var_s1 -= 1;
-        var_s0 += 0xAC;
-    } while (var_s1 != 0);
+        partCount -= 1;
+        part += 0xAC;
+    } while (partCount != 0);
 }
 
 

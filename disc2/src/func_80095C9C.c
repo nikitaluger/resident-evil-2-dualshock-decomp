@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800C398C;
-extern s32 D_800C39A4;
+extern s32 gPadPortTable;
+extern s32 gPadDirectActiveFlag;
 
 s32 func_80095C9C(s32 arg0) {
-    if (D_800C39A4 != 0) {
-    return M2C_FIELD((((arg0 >> 4) * 0xF0) + D_800C398C), u8 *, 0xE8) == 8;
+    if (gPadDirectActiveFlag != 0) {
+    return M2C_FIELD((((arg0 >> 4) * 0xF0) + gPadPortTable), u8 *, 0xE8) == 8;
     }
     return 0;
 }

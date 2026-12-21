@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800ACC88;
+extern void *g_pIntrHandlerTable;
 
 void func_80086160(void) {
-    M2C_FIELD(D_800ACC88, M2C_UNK (**)(), 24)();
+    M2C_FIELD(g_pIntrHandlerTable, M2C_UNK (**)(), 24)();
 }

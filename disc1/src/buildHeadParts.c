@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,18 +16,25 @@ extern f32 m2c_fbits;
 #endif
 
 s32 buildVertexArrays(); /* extern */
-extern M2C_UNK gAidaJhHead01;
-extern M2C_UNK gAidaJhHead12;
-extern M2C_UNK gAidaJhHead15;
-extern M2C_UNK gAidaJhHead09;
-extern M2C_UNK gAidaJhHead0C;
 
-void buildHeadParts(M2C_UNK *arg0, M2C_UNK *arg1) {
-    M2C_UNK var;
+extern S19628Arg2Ctx gAidaJhHead01;
+extern S19628Arg2Ctx gAidaJhHead12;
+extern S19628Arg2Ctx gAidaJhHead15;
+extern S19628Arg2Ctx gAidaJhHead09;
+extern S19628Arg2Ctx gAidaJhHead0C;
 
-    var = buildVertexArrays(arg0, M2C_FIELD(arg0, M2C_UNK **, 0x198), &gAidaJhHead01, arg1);
-    var = buildVertexArrays(arg0, M2C_FIELD(arg0, M2C_UNK **, 0x198), &gAidaJhHead12, var);
-    var = buildVertexArrays(arg0, M2C_FIELD(arg0, M2C_UNK **, 0x198), &gAidaJhHead15, var);
-    var = buildVertexArrays(arg0, M2C_FIELD(arg0, M2C_UNK **, 0x198), &gAidaJhHead09, var);
-    var = buildVertexArrays(arg0, M2C_FIELD(arg0, M2C_UNK **, 0x198), &gAidaJhHead0C, var);
+/**
+ * Builds the five head-part vertex arrays (parts 01, 12, 15, 09 and 0C) of the
+ * Aida head model into the vertex buffer: each buildVertexArrays call takes the
+ * part header for counts and offsets and the work's part array at 0x198 as the
+ * vertex source, and carves its arrays starting where the previous call ended.
+ */
+void buildHeadParts(SceWorkView *work, u8 *buffer) {
+    u8 *end;
+
+    end = buildVertexArrays(work, work->pSinParts, &gAidaJhHead01, buffer);
+    end = buildVertexArrays(work, work->pSinParts, &gAidaJhHead12, end);
+    end = buildVertexArrays(work, work->pSinParts, &gAidaJhHead15, end);
+    end = buildVertexArrays(work, work->pSinParts, &gAidaJhHead09, end);
+    end = buildVertexArrays(work, work->pSinParts, &gAidaJhHead0C, end);
 }

@@ -1,22 +1,27 @@
-extern s16 D_800ABB48[];
-extern s16 D_800ACB48[];
-extern s16 D_800AD348[];
+/* 12-bit (4096 steps per turn) signed sine table: 0x400 entries for 0..90 degrees;
+ * the other quadrants are read with negated indices and signs. */
+extern s16 gSinTable[];
 
-s32 rcos(s32 arg0) {
-    s32 a = arg0;
+/**
+ * Cosine of a 12-bit angle (4096 steps per turn): folds the angle to its
+ * magnitude in 0..0xFFF, then reads the quarter sine table with the index and
+ * sign of the matching quadrant (cos a = sin(0x400 - a)).
+ */
+s32 rcos(s32 angle) {
+    s32 phase = angle;
 
-    if (a < 0) {
-        a = -a;
+    if (phase < 0) {
+        phase = -phase;
     }
-    a &= 0xFFF;
-    if (a < 0x801) {
-        if (a < 0x401) {
-            return D_800AD348[0x400 - a];
+    phase &= 0xFFF;
+    if (phase < 0x801) {
+        if (phase < 0x401) {
+            return gSinTable[0x400 - phase];
         }
-        return -D_800ACB48[a];
+        return -gSinTable[phase - 0x400];
     }
-    if (a < 0xC01) {
-        return -D_800AD348[0xC00 - a];
+    if (phase < 0xC01) {
+        return -gSinTable[0xC00 - phase];
     }
-    return D_800ABB48[a];
+    return gSinTable[phase - 0xC00];
 }

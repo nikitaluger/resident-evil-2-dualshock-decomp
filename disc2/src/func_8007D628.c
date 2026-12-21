@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8007D3A0(M2C_UNK);                     /* extern */
+M2C_UNK setupSeqTickTimer(M2C_UNK);                     /* extern */
 
 void func_8007D628(void) {
-    func_8007D3A0(0);
+    setupSeqTickTimer(0);
 }

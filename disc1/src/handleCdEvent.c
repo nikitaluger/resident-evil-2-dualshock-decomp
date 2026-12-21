@@ -4,7 +4,7 @@ extern s32 gCdDataResult[];
 extern s8 gCdDataResultCode;
 extern void (*gDsEventHook)(s32 event, u8 *data);
 void dsCQFlush(s32 arg0);
-void func_8008C8D8(void);
+void dsRestoreEventHook(void);
 void cdResultCopy(u8 *dst, u8 *src);
 
 /**
@@ -22,7 +22,7 @@ void handleCdEvent(s32 cdEvent, u8 *eventData) {
     if ((code & 0xFF) == 5) {
         if (*eventData & 0x10) {
             dsCQFlush(5);
-            func_8008C8D8();
+            dsRestoreEventHook();
         }
     }
     if ((code & 0xFF) != 4) {

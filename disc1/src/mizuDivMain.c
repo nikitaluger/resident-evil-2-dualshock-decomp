@@ -88,7 +88,7 @@ typedef struct { ULONG addr : 24; ULONG len : 8; } P_TAG;
 VOID RotMatrix(SVECTOR* v, MATRIX* m);
 VOID RotMatrixY(LONG ang, MATRIX* m);
 VOID ApplyMatrix(MATRIX* m, SVECTOR* v, VECTOR* out);
-ULONG Hit_ck_box(VECTOR* p, BOX* q);
+ULONG isPointInBoxXZ(VECTOR* p, BOX* q);
 VOID CompM(MATRIX* m0, MATRIX* m1, MATRIX* m2);
 VOID SetRotMatrix(MATRIX* m);
 VOID SetTransMatrix(MATRIX* m);
@@ -131,7 +131,7 @@ VOID mizuDivMain(OBJ_MODEL_WORK* pOwork, ULONG Size_x, ULONG Size_z, ENEMY_WORK*
     RotMatrixY(-pOwork->Cdir_y, &m);
     ApplyMatrix(&m, &Svec[0], &Vec1);
 
-    if (Hit_ck_box(&Vec1, &Box) == 0)
+    if (isPointInBoxXZ(&Vec1, &Box) == 0)
     {
         return;
     }

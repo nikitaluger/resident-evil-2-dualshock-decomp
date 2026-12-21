@@ -16,19 +16,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800956D4(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_800957A4();                            /* extern */
-M2C_UNK func_800957B4();                            /* extern */
+M2C_UNK deliverEvent(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK EnterCriticalSection();                            /* extern */
+M2C_UNK ExitCriticalSection();                            /* extern */
 extern u32 Cd_watchdog_cnt;
 
+/**
+ * CD watchdog tick: increments the CD watchdog counter and, on every 100th call, delivers the pending
+ * CD event inside a critical section.
+ */
 void Snd_cd_watchdog(void) {
-    u32 temp_v0;
+    u32 count;
 
-    temp_v0 = Cd_watchdog_cnt + 1;
-    Cd_watchdog_cnt = temp_v0;
-    if (temp_v0 >= 0x65U) {
-        func_800957A4();
-        func_800956D4(0xF0000009, 0x20);
-        func_800957B4();
+    count = Cd_watchdog_cnt + 1;
+    Cd_watchdog_cnt = count;
+    if (count >= 0x65U) {
+        EnterCriticalSection();
+        deliverEvent(0xF0000009, 0x20);
+        ExitCriticalSection();
     }
 }

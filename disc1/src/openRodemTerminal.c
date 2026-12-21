@@ -3,17 +3,17 @@ typedef s32 M2C_UNK;
 extern u32 m2c_bits;
 extern f32 m2c_fbits;
 
-void func_8003A8CC(void *, void *);
+void copyRodemTerminalEntry(void *, void *);
 M2C_UNK TaskSleep(M2C_UNK);
 s32 rodemWindowAnimate(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK clearRodemConsole();
 M2C_UNK flushRodemText(M2C_UNK);
 M2C_UNK stageSoundEffect(M2C_UNK, M2C_UNK);
-extern M2C_UNK D_800A2708;
+extern M2C_UNK gRodemEntryTable;
 extern u8 gNextCutNo[];
 extern s8 gRodemWindowClosing;
 extern s8 gMainVloop;
-extern s8 D_800DFC1B;
+extern s8 gBgChangeFlag;
 extern void *gRodemWorkBuf;
 
 /**
@@ -32,10 +32,10 @@ void openRodemTerminal(s32 mode, s32 animate) {
     gMainVloop = 0;
     clearRodemConsole();
     i = 0;
-    tableEntry = &D_800A2708;
+    tableEntry = &gRodemEntryTable;
     workOfs = 0x300;
     do {
-        func_8003A8CC(workBuf + workOfs, tableEntry);
+        copyRodemTerminalEntry(workBuf + workOfs, tableEntry);
         tableEntry += 4;
         i += 1;
         workOfs += 0x10;
@@ -49,7 +49,7 @@ void openRodemTerminal(s32 mode, s32 animate) {
     M2C_FIELD(workBuf, s8 *, 0x2DC) = 0;
     M2C_FIELD(workBuf, u8 *, 0x2DD) = (u8) gNextCutNo[0];
     gNextCutNo[0] = mode;
-    D_800DFC1B = 1;
+    gBgChangeFlag = 1;
     TaskSleep(1);
     if (animate != 0) {
         stageSoundEffect(0x02060000, 0);

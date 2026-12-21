@@ -1,12 +1,12 @@
-extern s32 D_800AD238;
+extern s32 gCdReadyCallbackEnabled;
 extern u8 cdStatus;
 extern u8 cdStatusDetail;
-extern u8 D_800AD266;
+extern u8 gCdPosition;
 extern s32 cdMode;
 extern s32 cdPhase;
 extern u8 cdPrevStatusDetail;
-extern u8 D_800AD26A;
-extern u8 D_800AD26B;
+extern u8 gCdStatusByte;
+extern u8 gCdQueuedCommand;
 extern s32 cdWaitTimer;
 extern s32 (*volatile cdCommandCallback)(s32 arg0, u8 *arg1);
 typedef struct { u8 b[4]; } S4copy;
@@ -43,24 +43,24 @@ s32 handleCdCommand(s32 arg0, u8 *arg1) {
         } else if (statusCode == 3) {
             cdMode = 2;
             cdPhase = 0x10;
-            D_800AD26B = status;
+            gCdQueuedCommand = status;
         } else if ((statusCode == 6) || (statusCode == 0x1B)) {
             cdMode = 2;
             cdPhase = 0x11;
-            D_800AD26B = status;
+            gCdQueuedCommand = status;
         } else {
             switch (statusCode) {
             case 2:
-                *(S4copy *)&D_800AD266 = *(S4copy *)&cdStatusDetail;
+                *(S4copy *)&gCdPosition = *(S4copy *)&cdStatusDetail;
                 break;
             case 21:
             case 22:
-                D_800AD26A = cdStatus;
+                gCdStatusByte = cdStatus;
                 break;
             case 3:
             case 6:
             case 27:
-                D_800AD26B = cdStatus;
+                gCdQueuedCommand = cdStatus;
                 break;
             default:
                 break;
@@ -77,7 +77,7 @@ s32 handleCdCommand(s32 arg0, u8 *arg1) {
     }
     result = (s32)cdCommandCallback;
     if (result != 0) {
-        result = D_800AD238;
+        result = gCdReadyCallbackEnabled;
         if (result != 0) {
             result = cdCommandCallback(commandCopy & 0xFF, buf);
         }

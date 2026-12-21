@@ -30,9 +30,9 @@ typedef struct {
 } MOJIDISP;
 
 extern u8 gCbufId;
-extern MOJIDISP gMojiDisp;
+extern MOJIDISP gMojiDispPtr;
 extern s8 D_8009DE34[];
-extern s8 D_8009DE35[];
+extern s8 gMessGlyphWidths[];
 
 /**
  * Renders one line of the proportional moji string as SPRT font primitives: looks up each glyph's cell
@@ -55,8 +55,8 @@ u8 *buildMojiSprites(u8 *pStr, u32 penX, MOJIDISP *pMoji) {
     SPRT *pPrim;
     SPRT *pPrimLimit;
 
-    pPrim = gMojiDisp.pSprt_keep;
-    pPrimLimit = gMojiDisp.Prim_sprt[gCbufId] + 256;
+    pPrim = gMojiDispPtr.pSprt_keep;
+    pPrimLimit = gMojiDispPtr.Prim_sprt[gCbufId] + 256;
 
     if (pPrim == pPrimLimit) {
         return pMoji->pBuff_ptr;
@@ -84,7 +84,7 @@ u8 *buildMojiSprites(u8 *pStr, u32 penX, MOJIDISP *pMoji) {
                     propOfs = glyphIndex << 1;
                     propOfs |= propOfs & 3;
                     penX -= (s8)D_8009DE34[propOfs];
-                    advance = (s8)D_8009DE35[propOfs] + (s8)D_8009DE34[propOfs];
+                    advance = (s8)gMessGlyphWidths[propOfs] + (s8)D_8009DE34[propOfs];
                 }
             }
             *(u32 *)&pPrim->col = spriteCode;
@@ -109,6 +109,6 @@ u8 *buildMojiSprites(u8 *pStr, u32 penX, MOJIDISP *pMoji) {
     } while (*pStr);
 
     *pLink = (*pLink & 0xFF000000) | (keepTag & 0xFFFFFF);
-    gMojiDisp.pSprt_keep = pPrim;
+    gMojiDispPtr.pSprt_keep = pPrim;
     return (u8 *)(((u32)pStr + 2) >> 1 << 1);
 }

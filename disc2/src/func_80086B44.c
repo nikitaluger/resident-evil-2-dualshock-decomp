@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80086B74();                            /* extern */
-extern s32 D_800EAD54;
-extern s32 D_800EAE54;
+extern s32 gMovieSlotStatus;
+extern s32 gMovieFrameBaseSlot;
 
 void func_80086B44(s32 arg0, s32 arg1) {
-    D_800EAD54 = arg0;
-    D_800EAE54 = arg1;
+    gMovieSlotStatus = arg0;
+    gMovieFrameBaseSlot = arg1;
     func_80086B74();
 }

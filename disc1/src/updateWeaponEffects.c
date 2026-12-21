@@ -75,11 +75,11 @@ typedef struct ENEMY_WORK
 #define EspCall(id, move, clut, mag, dir_y, pmat, svec) espCall(ESP_BIT(id, ESP_TYPE(move, clut), mag), dir_y, pmat, svec)
 #define EspCall3D(id, move, clut, mag, dir_y, pmat, svec, dsv) espSpawnEffectDirY(ESP_BIT(id, ESP_TYPE(move, clut), mag), dir_y, pmat, svec, dsv)
 
-extern SHORT Player_Cdir_y;
+extern SHORT gPlayerFacingY;
 int Rnd(void);
 UCHAR espCall(ULONG, LONG, MATRIX*, SVECTOR*);
 UCHAR espSpawnEffectDirY(ULONG, LONG, MATRIX*, SVECTOR*, SVECTOR*);
-VOID Pl_weapon_vib(ENEMY_WORK*);
+VOID setPlayerWeaponVibration(ENEMY_WORK*);
 
 /**
  * Per-frame move handler for a player weapon: at fixed animation frames (Move_cnt % 3 and % 6) it
@@ -109,7 +109,7 @@ VOID updateWeaponEffects(ENEMY_WORK* pEm)
         effectPos.vx = -150;
         effectPos.vy = 1490;
         EspCall3D(0x01, 7, 0, 0x5000, 0, pWeaponMtx, &effectPos, &effectRot);
-        Pl_weapon_vib(pEm);
+        setPlayerWeaponVibration(pEm);
     }
     if ((ULONG)pEm->Move_cnt % 6 == 1)
     {
@@ -125,7 +125,7 @@ VOID updateWeaponEffects(ENEMY_WORK* pEm)
             effectPos.vx = -200;
             effectPos.vz = 20;
             spread = Rnd();
-            EspCall(0x02, 1, 0, 0xA00, (SHORT)(Player_Cdir_y + (ANGLE_180 + ANGLE_45) + (spread % 10) * 20), &pParts[0xB].Workm, &effectPos);
+            EspCall(0x02, 1, 0, 0xA00, (SHORT)(gPlayerFacingY + (ANGLE_180 + ANGLE_45) + (spread % 10) * 20), &pParts[0xB].Workm, &effectPos);
         }
     }
     return;

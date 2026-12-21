@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800CE2E8;
+extern void *gEnemyList;
 
 s32 func_80051A04(u16 *arg0) {
-    M2C_FIELD(D_800CE2E8, u16 *, 0x10C) = (u16) *arg0;
+    M2C_FIELD(gEnemyList, u16 *, 0x10C) = (u16) *arg0;
     return 0;
 }

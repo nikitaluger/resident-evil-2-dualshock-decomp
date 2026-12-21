@@ -17,15 +17,20 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK cdResultCopy(s8 *, u8 *);                  /* extern */
-extern s8 D_800AD26C[];
-extern s8 D_800AD26D;
-extern s8 D_800AD26E;
+extern s8 gCdPlayingFlag[];
+extern s8 gCdSeekingFlag;
+extern s8 gCdReadingFlag;
 extern s8 cdMotorOn;
 
-void cdDecodeStatus(u8 *arg0) {
-    D_800AD26C[0] = (s8) ((u8) *arg0 >> 7);
-    D_800AD26D = ((u8) *arg0 >> 6) & 1;
-    D_800AD26E = ((u8) *arg0 >> 5) & 1;
-    cdMotorOn = ((u8) *arg0 >> 1) & 1;
-    cdResultCopy(&D_800AD26C[0] - 0x24, arg0);
+/**
+ * Decodes a CD-ROM status byte into the individual status flags: playing (bit 7), seeking (bit 6),
+ * reading (bit 5) and motor on (bit 1). It then copies the 8-byte status data into the CD result
+ * buffer that precedes the flag block.
+ */
+void cdDecodeStatus(u8 *status) {
+    gCdPlayingFlag[0] = (s8) ((u8) *status >> 7);
+    gCdSeekingFlag = ((u8) *status >> 6) & 1;
+    gCdReadingFlag = ((u8) *status >> 5) & 1;
+    cdMotorOn = ((u8) *status >> 1) & 1;
+    cdResultCopy(&gCdPlayingFlag[0] - 0x24, status);
 }

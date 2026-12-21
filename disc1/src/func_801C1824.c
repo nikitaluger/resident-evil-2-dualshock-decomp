@@ -91,31 +91,31 @@ typedef struct DRAW_MIN { UCHAR pad[8]; SHORT ofs[2]; } DRAW_MIN;
 typedef struct DBUF_MIN { DRAW_MIN Draw; } DBUF_MIN;
 
 extern MWORK *gSelectMenuWork;
-extern UCHAR D_801C3E1C[];
-extern USHORT D_801C4260[];
+extern UCHAR gMemCardText[];
+extern USHORT gMemCardTextOffsets[];
 extern UCHAR D_801C458C[];
 extern UCHAR D_801C45A0;
-extern UCHAR D_801BFAD8[];
+extern UCHAR gCursorMark[];
 extern DBUF_MIN *gSlideWork;
 extern s32 *gOtWork;
 
 #define pMwork gSelectMenuWork
-#define card_mes_data D_801C3E1C
-#define card_mes_ofs D_801C4260
+#define card_mes_data gMemCardText
+#define card_mes_ofs gMemCardTextOffsets
 #define Mc_slot_ofs D_801C458C
 #define Cursor_x_old D_801C45A0
 #define G_pOt0 gOtWork
 #define MemCardMessage(Msg) (&card_mes_data[card_mes_ofs[Msg]])
 #define Memcpy(d, s, n) mem_cpy((UCHAR*)(d), (UCHAR*)(s), (n))
 #define Mess_print(x, y, mes, attr) MessPrint((x), (y), (UCHAR*)(mes), (attr))
-#define Mess_center_x(msg, mode) func_801BFD9C((msg), (mode))
-#define Mess_width(msg) func_801BFE5C((msg))
-#define Cursor_disp(x, y) func_801C2AC4((x), (y))
-#define Card_blink_head(mode) func_801C2CDC((mode))
+#define Mess_center_x(msg, mode) getMemCardTextCenterX((msg), (mode))
+#define Mess_width(msg) getMemCardTextWidth((msg))
+#define Cursor_disp(x, y) drawSelectMenuCursor((x), (y))
+#define Card_blink_head(mode) updateSelectMenuCursor((mode))
 #define Print14 printText
 #define AddPrim(ot, p) addPrimToList((void*)(ot), (void*)(p))
 #define SoundEffect(bank, no, mode, pVec) stageSoundEffect((((bank) << 24) | ((no) << 16) | ((mode) << 8)), (s32)(pVec))
-#define FadeAdjust(slot, level, r, g, b, rect) func_8002C2B0((slot), (level), ((r) | ((g) << 8) | ((b) << 16)), (void*)(rect))
+#define FadeAdjust(slot, level, r, g, b, rect) setFadeEntry((slot), (level), ((r) | ((g) << 8) | ((b) << 16)), (void*)(rect))
 
 #define MOJI_PRI_FRONT 0
 #define MOJI_PRI_TEXT 2
@@ -174,14 +174,14 @@ enum
     OVERWRITE, SCRL_UP, SCRL_DOWN, PAGE_CHANGE, OTHER_SLOT, EXIT_CHECK, IDENT_SEL
 };
 
-s32 func_801BFD9C(s32, s32);
-s32 func_801BFE5C(s32);
+s32 getMemCardTextCenterX(s32, s32);
+s32 getMemCardTextWidth(s32);
 void MessPrint(ULONG, ULONG, UCHAR*, ULONG);
 void mem_cpy(UCHAR*, UCHAR*, s32);
-void func_801C2AC4(s32, s32);
-void func_801C2CDC(s32);
+void drawSelectMenuCursor(s32, s32);
+void updateSelectMenuCursor(s32);
 LONG printText(ULONG, ULONG, ULONG, ULONG, UCHAR*, ...);
-void func_8002C2B0(s32, s32, s32, void*);
+void setFadeEntry(s32, s32, s32, void*);
 void addPrimToList(void*, void*);
 void stageSoundEffect(s32, s32);
 
@@ -235,11 +235,11 @@ VOID func_801C1824(INT Rno, INT Mode, UINT Cursor, INT Err_code)
         {
             if (Cursor != 0)
             {
-                printText((SHORT)Mess_center_x(MC_IDENT_MESS, 1) + MC_IDENT_CURSOR_X, 0x78, PRINT_GREY, MOJI_PRI_FRONT, (UCHAR*)D_801BFAD8, 0);
+                printText((SHORT)Mess_center_x(MC_IDENT_MESS, 1) + MC_IDENT_CURSOR_X, 0x78, PRINT_GREY, MOJI_PRI_FRONT, (UCHAR*)gCursorMark, 0);
             }
             else
             {
-                printText((SHORT)Mess_center_x(MC_IDENT_MESS, 1) + MC_IDENT_CURSOR_X, 0x2C, PRINT_GREY, MOJI_PRI_FRONT, (UCHAR*)D_801BFAD8, 0);
+                printText((SHORT)Mess_center_x(MC_IDENT_MESS, 1) + MC_IDENT_CURSOR_X, 0x2C, PRINT_GREY, MOJI_PRI_FRONT, (UCHAR*)gCursorMark, 0);
             }
         }
         break;
@@ -248,7 +248,7 @@ VOID func_801C1824(INT Rno, INT Mode, UINT Cursor, INT Err_code)
         Mess_print(MC_YESNO_X, 196, MemCardMessage(CMOJI_09), MC_PROP_ATTR | MOJI_PRI_TEXT);
         Mess_print(MC_YESNO_X, 214, MemCardMessage(CMOJI_10), MC_PROP_ATTR | MOJI_PRI_TEXT);
         Cursor_disp(MC_YESNO_CURSOR_X, Cursor * 0x12 + 0xC4);
-        printText(MC_MARK_X, p->Cursor_old * 0x14 + 0x38, PRINT_DARK_GREY, MOJI_PRI_FRONT, (UCHAR*)D_801BFAD8, 0);
+        printText(MC_MARK_X, p->Cursor_old * 0x14 + 0x38, PRINT_DARK_GREY, MOJI_PRI_FRONT, (UCHAR*)gCursorMark, 0);
     case FILE_SEL:
     case READY:
     case SAVE_MESS:
@@ -443,7 +443,7 @@ VOID func_801C1824(INT Rno, INT Mode, UINT Cursor, INT Err_code)
         }
         if ((Rno == ERR_MESS2) && ((Err_code == EMESS_2) || (Err_code == EMESS_3) || (Err_code == EMESS_7) || (Err_code == EMESS_8)))
         {
-            printText(MC_MARK_X, p->Cursor_old * 0x14 + 0x38, PRINT_DARK_GREY, MOJI_PRI_FRONT, (UCHAR*)D_801BFAD8, 0);
+            printText(MC_MARK_X, p->Cursor_old * 0x14 + 0x38, PRINT_DARK_GREY, MOJI_PRI_FRONT, (UCHAR*)gCursorMark, 0);
         }
         Kido_flg = 1;
         if (Rno != SAVE_DEMO)

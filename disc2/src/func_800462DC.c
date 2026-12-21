@@ -258,16 +258,16 @@ typedef struct GLOBAL
     UCHAR pad0[0x8400];
     SAVE_DATA_PART SaveData;
 } GLOBAL;
-extern GLOBAL D_800CC1A0;
-#define G D_800CC1A0
-extern MATRIX D_8009DB00;
-#define GsIDMATRIX D_8009DB00
+extern GLOBAL gGpuWork;
+#define G gGpuWork
+extern MATRIX gIdentityMatrix;
+#define GsIDMATRIX gIdentityMatrix
 extern BOW_HIT_PARTS D_800A6B44[48];
 #define Pl_bow_hit_parts D_800A6B44
 extern SHORT D_800A701C[4];
 #define Bow_Room509 D_800A701C
-extern LONG D_800DCB80;
-#define Ground_in_flg D_800DCB80
+extern LONG gScaCollisionFlg;
+#define Ground_in_flg gScaCollisionFlg
 extern LONG D_800D5B9C;
 #define Ceiling D_800D5B9C
 #define PARTS_BE_PRESENT (1UL << 0)
@@ -287,7 +287,7 @@ extern LONG D_800D5B9C;
 #define SE_BANK(bank) ((bank) << SE_BANK_SFT)
 #define SE_NO(no) ((no) << SE_NO_SFT)
 #define SE_STAD(bank, no, mode) (SE_BANK(bank) | SE_NO(no) | (mode))
-#define SoundEffect(bank, no, mode, pVec) func_8005BA00(SE_STAD(bank, no, mode), pVec)
+#define SoundEffect(bank, no, mode, pVec) soundEffect(SE_STAD(bank, no, mode), pVec)
 #define STAGE_5 4
 #define ROOM_509 9
 #define GetStageRoom(stage, room) (((room) << 16) | (stage))
@@ -305,27 +305,27 @@ extern LONG D_800D5B9C;
 #define ESP_TYPE_CLUT_SHIFT 3
 #define ESP_BIT(id, type, mag) (((id) << ESP_ID_SHIFT) | ((type) << ESP_TYPE_SHIFT) | (mag))
 #define ESP_TYPE(move, clut) (((clut) << ESP_TYPE_CLUT_SHIFT) + (move))
-#define EspCall(id, move, clut, mag, dir_y, pmat, svec) func_8001BF10(ESP_BIT(id, ESP_TYPE(move, clut), mag), dir_y, pmat, svec)
-#define EspCallT(id, type, mag, dir_y, pmat, svec) func_8001BF10(ESP_BIT(id, type, mag), dir_y, pmat, svec)
+#define EspCall(id, move, clut, mag, dir_y, pmat, svec) espCall(ESP_BIT(id, ESP_TYPE(move, clut), mag), dir_y, pmat, svec)
+#define EspCallT(id, type, mag, dir_y, pmat, svec) espCall(ESP_BIT(id, type, mag), dir_y, pmat, svec)
 #define BowParts PartsBow(pP_ptr)
 #define PartsBow(pParts) ((PARTS_BOW_FREE_WORK*)(pParts)->Free)
-INT func_80015FE8(VOID);
-LONG func_8004FB78(VECTOR* pPos, LONG R, ULONG Att, ULONG Mode);
-MATRIX* func_8008E1AC(SVECTOR* v, MATRIX* m);
+INT randByte(VOID);
+LONG scaCheckCollision(VECTOR* pPos, LONG R, ULONG Att, ULONG Mode);
+MATRIX* RotMatrix(SVECTOR* v, MATRIX* m);
 VOID func_8008D8EC(MATRIX* a, MATRIX* b);
-VOID func_8008D67C(MATRIX* a, MATRIX* b, MATRIX* c);
-VOID func_8008DB5C(MATRIX* a, SVECTOR* b, SVECTOR* c);
-ULONG func_8008D2AC(LONG x);
-ENEMY_WORK* func_80046164(VECTOR* pV, SHORT Cdir_y, ULONG Lim, SHORT Dir);
-ULONG func_80047830(ENEMY_WORK* pTa, MATRIX* pM, BOW_HIT_PARTS* pBow_t);
-VOID func_80046F70(SVECTOR* pTs, SVECTOR* pRot);
-LONG func_80046F1C(LONG Tdir, LONG Pdir, LONG Add_dir, SHORT* pDir);
-ENEMY_WORK* func_80047098(VECTOR* pP, SHORT Cdir_y, ATTACK_WORK* pAtw, ULONG W_no);
-LONG func_8005278C(LONG Pos_x, LONG Pos_z);
-ULONG func_8001BF10(ULONG bit, LONG dir_y, MATRIX* pmat, SVECTOR* svec);
+VOID mulMatrix(MATRIX* a, MATRIX* b, MATRIX* c);
+VOID ApplyMatrix(MATRIX* a, SVECTOR* b, SVECTOR* c);
+ULONG isqrt(LONG x);
+ENEMY_WORK* findNearestActorInCone(VECTOR* pV, SHORT Cdir_y, ULONG Lim, SHORT Dir);
+ULONG findBowHitPart(ENEMY_WORK* pTa, MATRIX* pM, BOW_HIT_PARTS* pBow_t);
+VOID dirToRotation(SVECTOR* pTs, SVECTOR* pRot);
+LONG checkAngleDiff(LONG Tdir, LONG Pdir, LONG Add_dir, SHORT* pDir);
+ENEMY_WORK* CheckEnemyWeaponHit(VECTOR* pP, SHORT Cdir_y, ATTACK_WORK* pAtw, ULONG W_no);
+LONG getGroundHeight(LONG Pos_x, LONG Pos_z);
+ULONG espCall(ULONG bit, LONG dir_y, MATRIX* pmat, SVECTOR* svec);
 ULONG func_80015280(VECTOR* pV, SHORT* pPxzhw);
-VOID func_8002D04C(MATRIX* a, MATRIX* b, MATRIX* c);
-VOID func_8005BA00(ULONG bits, VECTOR* pVec);
+VOID calcRelativeMatrix(MATRIX* a, MATRIX* b, MATRIX* c);
+VOID soundEffect(ULONG bits, VECTOR* pVec);
 VOID func_800462DC(ENEMY_WORK* pEm)
 {
     register PARTS_W* pP_ptr;       // arrow part being updated
@@ -379,23 +379,23 @@ VOID func_800462DC(ENEMY_WORK* pEm)
                 pP_ptr->Timer2 = 0;
 
                 spd_vec.vx = 0;
-                spd_vec.vz = 20 - (func_80015FE8() & 1) * 40;
+                spd_vec.vz = 20 - (randByte() & 1) * 40;
                 if (pP_ptr->Pos_z == -100)
                 {
                     spd_vec.vx = 100;
-                    spd_vec.vz = 30 - (func_80015FE8() & 1) * 60;
+                    spd_vec.vz = 30 - (randByte() & 1) * 60;
                 }
                 if (pP_ptr->Pos_z == 100)
                 {
                     spd_vec.vx = -100;
-                    spd_vec.vz = 30 - (func_80015FE8() & 1) * 60;
+                    spd_vec.vz = 30 - (randByte() & 1) * 60;
                 }
 
                 spd_vec.vy = 0;
-                func_8008E1AC(&spd_vec, &mtx_rot);
+                RotMatrix(&spd_vec, &mtx_rot);
                 func_8008D8EC(&pP_ptr->Workm, &mtx_rot);
 
-                func_8004FB78((VECTOR*)pP_ptr->Workm.t, 200, SCA_ESP, SCA_GROUND_OM);
+                scaCheckCollision((VECTOR*)pP_ptr->Workm.t, 200, SCA_ESP, SCA_GROUND_OM);
 
                 if (Ground_in_flg)
                 {
@@ -409,7 +409,7 @@ VOID func_800462DC(ENEMY_WORK* pEm)
                 spd_vec.vx = 0;
                 spd_vec.vy = 800;
                 spd_vec.vz = 0;
-                func_8008DB5C(&pP_ptr->Workm, &spd_vec, &dpos_vec);
+                ApplyMatrix(&pP_ptr->Workm, &spd_vec, &dpos_vec);
                 pP_ptr->Workm.t[0] += dpos_vec.vx;
                 pP_ptr->Workm.t[1] += dpos_vec.vy;
                 pP_ptr->Workm.t[2] += dpos_vec.vz;
@@ -421,39 +421,39 @@ VOID func_800462DC(ENEMY_WORK* pEm)
                     pP_ptr->Workm.t[2] -= dpos_vec.vz;
                 }
 
-                func_80046F70(&dpos_vec, &ang_cur);
+                dirToRotation(&dpos_vec, &ang_cur);
 
                 BowParts->Dir_y = ang_cur.vy;
 
                 if (!pP_ptr->Pos_z)
                 {
-                    pTgt = func_80046164((VECTOR*)pP_ptr->Workm.t, ang_cur.vy, 10000, 800);
+                    pTgt = findNearestActorInCone((VECTOR*)pP_ptr->Workm.t, ang_cur.vy, 10000, 800);
                 }
                 else
                 {
-                    pTgt = func_80046164((VECTOR*)pP_ptr->Workm.t, ang_cur.vy, 5000, 800);
+                    pTgt = findNearestActorInCone((VECTOR*)pP_ptr->Workm.t, ang_cur.vy, 5000, 800);
                 }
 
-                rng_no = (USHORT)func_80047830(pTgt, &pP_ptr->Workm, Pl_bow_hit_parts);
+                rng_no = (USHORT)findBowHitPart(pTgt, &pP_ptr->Workm, Pl_bow_hit_parts);
 
                 pP_tgt = pTgt->pSin_parts_ptr + rng_no;
                 dir_vec.vx = (pP_tgt->Workm.t[0] - pP_ptr->Workm.t[0]) >> 3;
                 dir_vec.vy = (pP_tgt->Workm.t[1] - pP_ptr->Workm.t[1]) >> 3;
                 dir_vec.vz = (pP_tgt->Workm.t[2] - pP_ptr->Workm.t[2]) >> 3;
-                func_80046F70(&dir_vec, &ang_tgt);
+                dirToRotation(&dir_vec, &ang_tgt);
 
                 if (pTgt != pEm && pP_ptr->Timer0)
                 {
-                    func_80046F1C(ang_tgt.vy, ang_cur.vy, 32, &goto_out);
+                    checkAngleDiff(ang_tgt.vy, ang_cur.vy, 32, &goto_out);
                     ang_cur.vy = goto_out;
-                    func_80046F1C(ang_tgt.vz, ang_cur.vz, 88, &goto_out);
+                    checkAngleDiff(ang_tgt.vz, ang_cur.vz, 88, &goto_out);
                     ang_cur.vz = goto_out;
-                    func_8008E1AC(&ang_cur, &pP_ptr->Workm);
+                    RotMatrix(&ang_cur, &pP_ptr->Workm);
 
                     pP_ptr->Timer0 -= 1;
                 }
 
-                func_8004FB78((VECTOR*)pP_ptr->Workm.t, 100, SCA_ESP, SCA_GROUND_OM);
+                scaCheckCollision((VECTOR*)pP_ptr->Workm.t, 100, SCA_ESP, SCA_GROUND_OM);
 
                 if (Ground_in_flg)
                 {
@@ -481,31 +481,31 @@ VOID func_800462DC(ENEMY_WORK* pEm)
                     pP_ptr->Timer1 = 1;
                 }
 
-                BowParts->pAe = (ENEMY_WORK*)func_80047098((VECTOR*)pP_ptr->Workm.t, pP_ptr->Rot_y, &atk_wk, ITEM_12);
+                BowParts->pAe = (ENEMY_WORK*)CheckEnemyWeaponHit((VECTOR*)pP_ptr->Workm.t, pP_ptr->Rot_y, &atk_wk, ITEM_12);
 
                 if (BowParts->pAe)
                 {
-                    rng_no = func_80047830(BowParts->pAe, &pP_ptr->Workm, Pl_bow_hit_parts);
+                    rng_no = findBowHitPart(BowParts->pAe, &pP_ptr->Workm, Pl_bow_hit_parts);
                     rng_no &= 0xFFFF;
                 }
 
-                water_h = func_8005278C(pP_ptr->Workm.t[0], pP_ptr->Workm.t[2]);
+                water_h = getGroundHeight(pP_ptr->Workm.t[0], pP_ptr->Workm.t[2]);
                 if (water_h)
                 {
                     if (water_h < pP_ptr->Workm.t[1])
                     {
                         // ang_cur.vy is re-read and narrowed as (SHORT)((USHORT)ang_cur.vy + 0x800) for each call;
-                        // func_80015FE8() is declared int in this object, so its result is not masked
-                        EspCall(0x1A, 0, 0, func_80015FE8() * 2 + 0x418, (SHORT)((USHORT)ang_cur.vy + ANGLE_180), &pP_ptr->Workm, 0);
+                        // randByte() is declared int in this object, so its result is not masked
+                        EspCall(0x1A, 0, 0, randByte() * 2 + 0x418, (SHORT)((USHORT)ang_cur.vy + ANGLE_180), &pP_ptr->Workm, 0);
 
                         spd_vec.vy = 200;
-                        EspCall(0x1A, 0, 0, func_80015FE8() * 2 + 0x418, (SHORT)((USHORT)ang_cur.vy + ANGLE_180), &pP_ptr->Workm, &spd_vec);
+                        EspCall(0x1A, 0, 0, randByte() * 2 + 0x418, (SHORT)((USHORT)ang_cur.vy + ANGLE_180), &pP_ptr->Workm, &spd_vec);
 
                         spd_vec.vy = 400;
-                        EspCall(0x1A, 0, 0, func_80015FE8() * 2 + 0x418, (SHORT)((USHORT)ang_cur.vy + ANGLE_180), &pP_ptr->Workm, &spd_vec);
+                        EspCall(0x1A, 0, 0, randByte() * 2 + 0x418, (SHORT)((USHORT)ang_cur.vy + ANGLE_180), &pP_ptr->Workm, &spd_vec);
 
                         spd_vec.vy = 600;
-                        EspCall(0x1A, 0, 0, func_80015FE8() * 2 + 0x418, (SHORT)((USHORT)ang_cur.vy + ANGLE_180), &pP_ptr->Workm, &spd_vec);
+                        EspCall(0x1A, 0, 0, randByte() * 2 + 0x418, (SHORT)((USHORT)ang_cur.vy + ANGLE_180), &pP_ptr->Workm, &spd_vec);
                     }
 
                     // PARTS_W.Timer2 is plain CHAR (unsigned), so a signed read needs the SCHAR lvalue form
@@ -515,7 +515,7 @@ VOID func_800462DC(ENEMY_WORK* pEm)
                         spd_vec.vx = pP_ptr->Workm.t[0];
                         spd_vec.vy = water_h;
                         spd_vec.vz = pP_ptr->Workm.t[2];
-                        EspCall(0x1A, 5, 0, func_80015FE8() * 2 + 0x418, 0, &GsIDMATRIX, &spd_vec);
+                        EspCall(0x1A, 5, 0, randByte() * 2 + 0x418, 0, &GsIDMATRIX, &spd_vec);
                     }
                 }
 
@@ -557,7 +557,7 @@ VOID func_800462DC(ENEMY_WORK* pEm)
                 spd_vec.vx = 0;
                 spd_vec.vy = 400;
                 spd_vec.vz = 0;
-                func_8008DB5C(&pP_ptr->Workm, &spd_vec, &dpos_vec);
+                ApplyMatrix(&pP_ptr->Workm, &spd_vec, &dpos_vec);
                 spd_vec.vx = pP_ptr->Workm.t[0] += dpos_vec.vx;
                 spd_vec.vy = pP_ptr->Workm.t[1] += dpos_vec.vy;
                 spd_vec.vz = pP_ptr->Workm.t[2] += dpos_vec.vz;
@@ -566,8 +566,8 @@ VOID func_800462DC(ENEMY_WORK* pEm)
                 spd_vec.vx = 0;
                 spd_vec.vy = pP_ptr->Timer0 * (pP_ptr->Timer1 << 3);
                 spd_vec.vz = pP_ptr->Timer0 * (pP_ptr->Timer1 << 3);
-                func_8008E1AC(&spd_vec, &mtx_rot);
-                func_8008D67C(&pP_ptr->Workm, &mtx_rot, &pP_ptr->Workm);
+                RotMatrix(&spd_vec, &mtx_rot);
+                mulMatrix(&pP_ptr->Workm, &mtx_rot, &pP_ptr->Workm);
                 pP_ptr->Timer1 *= -1;
 
                 if ((USHORT)pP_ptr->Timer0-- == 0)
@@ -621,16 +621,16 @@ VOID func_800462DC(ENEMY_WORK* pEm)
                 dir_vec.vx = pP_tgt->Workm.t[0] - pP_ptr->Workm.t[0];
                 dir_vec.vy = pP_tgt->Workm.t[1] - pP_ptr->Workm.t[1];
                 dir_vec.vz = pP_tgt->Workm.t[2] - pP_ptr->Workm.t[2];
-                func_80046F70(&dir_vec, &ang_tgt);
-                func_8008E1AC(&ang_tgt, &pP_ptr->Workm);
+                dirToRotation(&dir_vec, &ang_tgt);
+                RotMatrix(&ang_tgt, &pP_ptr->Workm);
 
-                rng_no = func_8008D2AC(dir_vec.vx * dir_vec.vx + dir_vec.vz * dir_vec.vz);
-                rng_no = func_8008D2AC(rng_no * rng_no + dir_vec.vy * dir_vec.vy);
+                rng_no = isqrt(dir_vec.vx * dir_vec.vx + dir_vec.vz * dir_vec.vz);
+                rng_no = isqrt(rng_no * rng_no + dir_vec.vy * dir_vec.vy);
 
                 spd_vec.vx = 0;
                 spd_vec.vy = (rng_no >> 2) * 3;
                 spd_vec.vz = 0;
-                func_8008DB5C(&pP_ptr->Workm, &spd_vec, &dpos_vec);
+                ApplyMatrix(&pP_ptr->Workm, &spd_vec, &dpos_vec);
                 pP_ptr->Workm.t[0] += dpos_vec.vx;
                 pP_ptr->Workm.t[1] += dpos_vec.vy;
                 pP_ptr->Workm.t[2] += dpos_vec.vz;
@@ -638,7 +638,7 @@ VOID func_800462DC(ENEMY_WORK* pEm)
                 SoundEffect(SE_BANK_ARMS, 0x0F, SE_3D, (VECTOR*)pP_ptr->Workm.t);
 
                 pO = BowParts->pAe->pSin_parts_ptr + BowParts->Hit_no;
-                func_8002D04C(&pO->Workm, &pP_ptr->Workm, (MATRIX*)pP_ptr->M);
+                calcRelativeMatrix(&pO->Workm, &pP_ptr->Workm, (MATRIX*)pP_ptr->M);
                 pP_ptr->pSuper = (ULONG*)&pO->Workm;
                 pP_ptr->pOya_parts = (ULONG*)pO;
                 pP_ptr->Be_flg &= ~PARTS_BE_KEEP_WORKM;
@@ -664,8 +664,8 @@ VOID func_800462DC(ENEMY_WORK* pEm)
                     spd_vec.vx = pP_ptr->Pos_x;
                     spd_vec.vy = pP_ptr->Pos_y;
                     spd_vec.vz = pP_ptr->Pos_z;
-                    // direction narrowed as in case 5; func_80015FE8() is int and not masked
-                    EspCallT(0x00, (BowParts->pAe->Be_flg >> EM_BE_EFF_CLUT_SHIFT) & ESP_TYPE(0, 3), (func_80015FE8() + 0x200) * 2, (SHORT)((USHORT)BowParts->Dir_y - ANGLE_180), &pO->Workm, &spd_vec);
+                    // direction narrowed as in case 5; randByte() is int and not masked
+                    EspCallT(0x00, (BowParts->pAe->Be_flg >> EM_BE_EFF_CLUT_SHIFT) & ESP_TYPE(0, 3), (randByte() + 0x200) * 2, (SHORT)((USHORT)BowParts->Dir_y - ANGLE_180), &pO->Workm, &spd_vec);
                 }
             }
         }

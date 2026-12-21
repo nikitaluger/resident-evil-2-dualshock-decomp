@@ -158,7 +158,7 @@ typedef struct SAVE_DATA {
 
 typedef struct GLOBAL {
     UCHAR pad0[0x213C];
-    ROOM_WORK* pRoom;
+    ROOM_WORK* gCurrentRoom;
     UCHAR pad1[0x2144 - 0x2140];
     UCHAR* pFree_work;
     UCHAR pad2[0x214C - 0x2148];
@@ -175,10 +175,10 @@ typedef struct GLOBAL {
 
 extern GLOBAL gGame;
 #define G gGame
-extern SCENARIO gSceneEvtPtr;
-#define Sce gSceneEvtPtr
-extern SCE_EM_SET* D_800D5BE8;
-#define pSce_em D_800D5BE8
+extern SCENARIO gSceneEventPtr;
+#define Sce gSceneEventPtr
+extern SCE_EM_SET* gSceEmSetPtr;
+#define pSce_em gSceEmSetPtr
 
 #define STAGE_4 3
 #define STAT_4TH_SURVIVOR (1UL << 25)
@@ -199,20 +199,20 @@ extern SCE_EM_SET* D_800D5BE8;
 #define SCE_RET_NEXT 1
 #define StatFlag(mask) (G.Status_flg & (mask))
 
-extern ULONG Check_event_flg(ULONG* p, ULONG x);
-#define Flg_ck Check_event_flg
+extern ULONG isEventFlagSet(ULONG* p, ULONG x);
+#define Flg_ck isEventFlagSet
 extern VOID loadEnemyOverlay(ULONG Id);
 #define Em_bin_load loadEnemyOverlay
-extern ULONG func_80052AF4(ULONG Id);
-#define Em_kind_search func_80052AF4
+extern ULONG getEnemyType(ULONG Id);
+#define Em_kind_search getEnemyType
 extern ULONG loadEnemyModel(ULONG Id, ENEMY_WORK* pEm, ULONG Mem_top);
 #define Emd_load loadEnemyModel
 extern ULONG setPartsWork(ENEMY_WORK* pEm, ULONG Mem_top);
 #define PartsWork_set setPartsWork
 extern ULONG linkPartsWork(ENEMY_WORK* pEm, ULONG Mem_top, ULONG* pKan_t_ptr, ULONG Flg);
 #define PartsWork_link linkPartsWork
-extern VOID setSaDat(ENEMY_WORK* pEm, ULONG* pSa_dat);
-#define Sa_dat_set setSaDat
+extern VOID setSaPartsData(ENEMY_WORK* pEm, ULONG* pSa_dat);
+#define Sa_dat_set setSaPartsData
 extern ULONG setupPartsWork(ENEMY_WORK* pEm, ULONG Mem);
 #define Mirror_model_cp setupPartsWork
 

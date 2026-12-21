@@ -1,5 +1,5 @@
 extern u8 D_800CFD46;
-s32 func_8001598C(void);
+s32 isStruggleInputTriggered(void);
 void moveByFacingXZ(void *arg0, s32 arg1);
 s32 updateMotionSequence(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void stageSoundEffect(s32 arg0, void *arg1);
@@ -57,7 +57,7 @@ void plMoveKnockdown(void *arg0) {
         }
     case 3:
         updateMotionSequence(pEm, *(s32 *)((s8 *)pEm + 0x188), *(s32 *)((s8 *)pEm + 0x18C), 0x10400);
-        rnd = func_8001598C();
+        rnd = isStruggleInputTriggered();
         *(s16 *)((s8 *)pEm + 0x158) = *(u16 *)((s8 *)pEm + 0x158) - 1 - rnd * 3;
         if (*(s16 *)((s8 *)pEm + 0x158) < 0) {
             *(u8 *)((s8 *)pEm + 6) = 4;

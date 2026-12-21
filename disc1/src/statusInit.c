@@ -115,8 +115,8 @@ extern GLOBAL gGame;
 #define G gGame
 extern STATUS gStatus;
 #define St gStatus
-extern MAP_STAGE_INFO D_800AAA38[];
-#define Map(no) D_800AAA38[(no)]
+extern MAP_STAGE_INFO gMapStageInfo[];
+#define Map(no) gMapStageInfo[(no)]
 
 extern UCHAR cdMsgSt0[];
 extern UCHAR cdMsgSt1[];

@@ -4,7 +4,7 @@ extern s32 gSlideLineStep;
 extern s32 gSlideFrameStep;
 extern u8 *gSlideWork;
 extern u8 gLineScreen[];
-void endLineScreenOt(void);
+void mergeSlideOtValue(void);
 s32 buildSlideLine(s32 lineNo, s32 slideOfs, s32 copyOfs, s32 drawOfs);
 s32 beginLineScreenOt(s32 otNo, s32 prio);
 
@@ -30,5 +30,5 @@ void drawSlideWave(s32 slideOfs, s32 copyOfs) {
         buildSlideLine(line, -slideOfs, (gSlideSineTable[sineIdx] / gSlideAmpDiv) + copyOfs, drawY);
         line += 1;
     } while (line != 0xF0);
-    endLineScreenOt();
+    mergeSlideOtValue();
 }

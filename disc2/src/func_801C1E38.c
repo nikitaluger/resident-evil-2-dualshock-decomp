@@ -17,15 +17,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002C1A0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_8002C2B0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-s32 func_8002C350(M2C_UNK);                         /* extern */
-extern M2C_UNK D_801C3B50;
+M2C_UNK fadeSet(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK fadeAdjust(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+s32 fadeGetStatus(M2C_UNK);                         /* extern */
+extern M2C_UNK gSelectCameraData;
 
 void func_801C1E38(void) {
-    if (func_8002C350(0) != 0) {
-        func_8002C1A0(0x200, 0, 7, 1);
-        func_8002C2B0(0, 0x7FFF, 0xFFFFFF, 0);
-        M2C_FIELD(&D_801C3B50, s8 *, 0x40) = 5;
+    if (fadeGetStatus(0) != 0) {
+        fadeSet(0x200, 0, 7, 1);
+        fadeAdjust(0, 0x7FFF, 0xFFFFFF, 0);
+        M2C_FIELD(&gSelectCameraData, s8 *, 0x40) = 5;
     }
 }

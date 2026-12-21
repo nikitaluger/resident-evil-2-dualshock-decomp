@@ -17,18 +17,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004FB78(s32 *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-extern s32 D_800DCB80;
-extern void *D_800DCB88;
+M2C_UNK scaCheckCollision(s32 *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+extern s32 gScaCollisionFlg;
+extern void *gEspWork;
 
 void func_800226AC(void) {
     s32 sp10[3];
 
-    sp10[0] = (s32) M2C_FIELD(D_800DCB88, s16 *, 0x34);
-    sp10[1] = (s32) M2C_FIELD(D_800DCB88, s16 *, 0x36);
-    sp10[2] = (s32) M2C_FIELD(D_800DCB88, s16 *, 0x38);
-    func_8004FB78(sp10, 2, 0x80, 1);
-    if (D_800DCB80 != 0) {
-        M2C_FIELD(D_800DCB88, u16 *, 0x18) = (u16) (M2C_FIELD(D_800DCB88, u16 *, 0x18) & 0xDFFF);
+    sp10[0] = (s32) M2C_FIELD(gEspWork, s16 *, 0x34);
+    sp10[1] = (s32) M2C_FIELD(gEspWork, s16 *, 0x36);
+    sp10[2] = (s32) M2C_FIELD(gEspWork, s16 *, 0x38);
+    scaCheckCollision(sp10, 2, 0x80, 1);
+    if (gScaCollisionFlg != 0) {
+        M2C_FIELD(gEspWork, u16 *, 0x18) = (u16) (M2C_FIELD(gEspWork, u16 *, 0x18) & 0xDFFF);
     }
 }

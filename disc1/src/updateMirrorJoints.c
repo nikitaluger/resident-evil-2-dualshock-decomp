@@ -11,11 +11,11 @@ typedef struct JointWork {
     u8 pad19C[0x1A4 - 0x19C];
     void *mirrorJoints;
 } JointWork;
-extern RoomData *pRoom;
-extern s32 gStatusFlags;
+extern RoomData *gCurrentRoom;
+extern s32 gGameStatusFlags;
 extern u8 gMirrorFlag;
 extern s16 gCutNo;
-extern u8 D_8009ADBC[];
+extern u8 gVertexWork[];
 extern Blk32 GsWSMATRIX;
 extern Blk32 gMirrorWsMatrix;
 
@@ -35,13 +35,13 @@ void updateMirrorJoints(JointWork *arg0) {
     void *savedJoints;
 
     joints = arg0->joints;
-    jointsTrans(arg0, joints, D_8009ADBC);
+    jointsTrans(arg0, joints, gVertexWork);
     sortJointPart(arg0, joints);
-    if ((gStatusFlags & 0x10000) && ((gMirrorFlag == 2) || (checkMirrorCutPlane(pRoom->cutData + (gCutNo << 5), gMirrorFlag, (u8 *)arg0 + 0x38) != 0))) {
+    if ((gGameStatusFlags & 0x10000) && ((gMirrorFlag == 2) || (checkMirrorCutPlane(gCurrentRoom->cutData + (gCutNo << 5), gMirrorFlag, (u8 *)arg0 + 0x38) != 0))) {
         copyAidaMirrorParts(arg0);
         savedJoints = arg0->joints;
         arg0->joints = arg0->mirrorJoints;
-        jointsTrans(arg0, joints, D_8009ADBC);
+        jointsTrans(arg0, joints, gVertexWork);
         saved = GsWSMATRIX;
         GsWSMATRIX = gMirrorWsMatrix;
         sortJointPart(arg0, arg0->joints);

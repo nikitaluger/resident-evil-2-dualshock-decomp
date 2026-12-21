@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80091998(M2C_UNK);                         /* extern */
+s32 makeTextureWindow(M2C_UNK);                         /* extern */
 
 void func_80091134(void *arg0, M2C_UNK arg1) {
     M2C_FIELD(arg0, s8 *, 3) = 2;
-    M2C_FIELD(arg0, s32 *, 4) = func_80091998(arg1);
+    M2C_FIELD(arg0, s32 *, 4) = makeTextureWindow(arg1);
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }

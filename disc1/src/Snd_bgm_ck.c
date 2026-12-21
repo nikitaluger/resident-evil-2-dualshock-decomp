@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 
 void Snd_bgm_fade();
 s32 TaskSleep();
-s32 SsSeqFadeOutWrapper();
+s32 fadeOutSeqChannelVol();
 s32 SsIsEos();
 extern char Stage_bgm_ofs[];
 extern u8 gSystemFlg[];
@@ -59,12 +59,12 @@ void Snd_bgm_ck(void) {
         if ((M2C_FIELD(pRoomBgm, u8 *, 1) & 0x3F) != (Cur_sub_bgm_no & 0x3F)) {
             pSeq1 = Seq1_flg;
             if ((*pSeq1 == 1) && ((SsIsEos(Seq1_no, 0) << 0x10) != 0)) {
-                SsSeqFadeOutWrapper(Seq1_no, 0x7F, 0x5A);
+                fadeOutSeqChannelVol(Seq1_no, 0x7F, 0x5A);
                 *pSeq1 = 0x32;
             }
             pSeq2 = Seq2_flg;
             if ((*pSeq2 == 1) && ((SsIsEos(Seq2_no, 0) << 0x10) != 0)) {
-                SsSeqFadeOutWrapper(Seq2_no, 0x7F, 0x5A);
+                fadeOutSeqChannelVol(Seq2_no, 0x7F, 0x5A);
                 *pSeq2 = 0x32;
             }
         }

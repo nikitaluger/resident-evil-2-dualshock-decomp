@@ -17,17 +17,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800769B8(u8 *, u8 *, s32); /* matched callee */
-extern void *D_800CE2DC;
-extern s16 D_800D47D8;
-extern s8 D_800DF301;
+void memCopyBytes(u8 *, u8 *, s32); /* matched callee */
+extern void *gRoomWork;
+extern s16 gViewIndex;
+extern s8 gEspActiveFlag;
 extern u8 D_800DF302;
 extern u8 D_800DF308;
 
 void func_800270EC(void) {
-    func_800769B8(M2C_FIELD(D_800CE2DC, s32 *, 0x2C) + (D_800D47D8 * 0x28), &D_800DF308, 0x28);
+    memCopyBytes(M2C_FIELD(gRoomWork, s32 *, 0x2C) + (gViewIndex * 0x28), &D_800DF308, 0x28);
     if ((u8) D_800DF302 >= 2U) {
-        D_800DF301 = 0;
+        gEspActiveFlag = 0;
         D_800DF302 = 0;
     }
 }

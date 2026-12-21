@@ -1,4 +1,4 @@
-extern s32 *gSeqChannels[];
+extern s32 *gSeqChannelTable[];
 s32 readSeqDeltaTime(s32, s16);
 /**
  * Handles controller events for one sequencer channel. Controller 0x14 latches a
@@ -12,7 +12,7 @@ void seqHandleNrpn2(s16 seqIndex, s16 channelIndex, u8 controller) {
     u8 remaining;
     u32 count;
 
-    chan = (SeqChannel *)((u8 *)gSeqChannels[seqIndex] + (channelIndex * 0xB0));
+    chan = (SeqChannel *)((u8 *)gSeqChannelTable[seqIndex] + (channelIndex * 0xB0));
     switch (controller) {
         case 0x14:
             chan->lastController = controller;

@@ -6,17 +6,21 @@ typedef struct {
 } ITEM_WORK;
 
 extern ITEM_WORK Inventory[];
-extern unsigned char D_800D46AC[];
+extern unsigned char gInventorySlotCount[];
 
-int findItemSlotById(unsigned int id) {
-    unsigned int ctr;
+/**
+ * Searches the player inventory for the first slot holding itemId and returns its slot index, or -1
+ * when the item is not carried. gInventorySlotCount[0] bounds the scan.
+ */
+int findItemSlotById(unsigned int itemId) {
+    unsigned int slotIndex;
 
-    ctr = 0;
+    slotIndex = 0;
     do {
-        if (Inventory[ctr].Id == id) {
-            return (int) ctr;
+        if (Inventory[slotIndex].Id == itemId) {
+            return (int) slotIndex;
         }
-        ctr++;
-    } while (ctr < D_800D46AC[0]);
+        slotIndex++;
+    } while (slotIndex < gInventorySlotCount[0]);
     return -1;
 }

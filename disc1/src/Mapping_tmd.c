@@ -1,4 +1,4 @@
-void func_8002CFD8(u32 *p);
+void relocateTmdObjectTable(u32 *p);
 void copyMem16(void *dst, void *src, u32 size);
 
 /**
@@ -19,7 +19,7 @@ u32 Mapping_tmd(u32 mode, u32 *pTmd, u32 texPage, u32 colorCode) {
     u32 tmdId;
 
     tmdId = pTmd[0];
-    func_8002CFD8(pTmd + 1);
+    relocateTmdObjectTable(pTmd + 1);
     nObj = pTmd[2];
     pTmd += 3;
     pObjTbl = pTmd;

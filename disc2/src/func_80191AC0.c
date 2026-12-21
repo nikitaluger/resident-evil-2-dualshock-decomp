@@ -17,14 +17,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80012FB8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
-M2C_UNK func_800769F8(M2C_UNK);                     /* extern */
-extern s16 D_800CFBA8;
+M2C_UNK cdReadSectors(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
+M2C_UNK loadTimImage(M2C_UNK);                     /* extern */
+extern s16 gSpriteTexPage;
 extern M2C_UNK D_80190044;
 
 void func_80191AC0(void) {
-    func_80012FB8(0xE5, 0x80132420, 0, &D_80190044);
-    func_80012FB8(0xE6, 0x8011A000, 0, "Tmoji BG");
-    D_800CFBA8 = 0x1E08;
-    func_800769F8(0x8011A000);
+    cdReadSectors(0xE5, 0x80132420, 0, &D_80190044);
+    cdReadSectors(0xE6, 0x8011A000, 0, "Tmoji BG");
+    gSpriteTexPage = 0x1E08;
+    loadTimImage(0x8011A000);
 }

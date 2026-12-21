@@ -18,24 +18,24 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80053448(void); /* matched callee */
-M2C_UNK func_80010778(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK copyWords16(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK func_80052C78();                            /* extern */
-M2C_UNK func_80053110(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_8005369C();                            /* extern */
-extern M2C_UNK D_800A7484;
-extern void *D_800CE2DC;
-extern s32 D_800CFB94;
-extern s32 D_800D8C74;
-extern s8 D_800D8C80;
+M2C_UNK initSceneTask(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK runSceneTasks();                            /* extern */
+extern M2C_UNK gSceneRoutineTable;
+extern void *gRoomWork;
+extern s32 gSystemFlags;
+extern s32 gSceneCurrentTaskPtr;
+extern s8 gSceneUpdateActive;
 
 void func_8005361C(void) {
     func_80053448();
-    if (!(D_800CFB94 & 0x02000000)) {
-        func_80010778(0x1F800000, &D_800A7484, 0x400);
+    if (!(gSystemFlags & 0x02000000)) {
+        copyWords16(0x1F800000, &gSceneRoutineTable, 0x400);
         func_80052C78();
-        D_800D8C80 = 0;
-        D_800D8C74 = M2C_FIELD(D_800CE2DC, s32 *, 0x4C);
-        func_80053110(0, 1);
-        func_8005369C();
+        gSceneUpdateActive = 0;
+        gSceneCurrentTaskPtr = M2C_FIELD(gRoomWork, s32 *, 0x4C);
+        initSceneTask(0, 1);
+        runSceneTasks();
     }
 }

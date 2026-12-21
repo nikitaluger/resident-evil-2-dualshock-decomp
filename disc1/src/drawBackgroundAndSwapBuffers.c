@@ -74,7 +74,7 @@ typedef struct GLOBAL
     ULONG Ot2[2][16];
     ULONG* pOt2;
     UCHAR pad20CC[0x213C - 0x20CC];
-    ROOM_WORK_PART* pRoom;
+    ROOM_WORK_PART* gCurrentRoom;
     UCHAR pad2140[0x23F8 - 0x2140];
     UCHAR Cbuf_id;
     UCHAR pad23F9[0x398C - 0x23F9];
@@ -89,8 +89,8 @@ typedef struct GLOBAL
     UCHAR pad82B0[0x8400 - 0x82B0];
     SAVE_DATA_PART SaveData;
 } GLOBAL;
-extern MAIN D_800DFAE0;
-#define Main D_800DFAE0
+extern MAIN gBgWork;
+#define Main gBgWork
 extern GLOBAL gGame;
 #define G gGame
 extern LONG D_8009DC0C;
@@ -128,11 +128,11 @@ VOID sendDrawEnvPacket(DRAWENV* env);
 VOID PutDispEnv(DISPENV* env);
 VOID updateMoviePlayback(VOID);
 VOID loadRoomBackgroundCut(VOID);
-VOID* func_8008F6F8(DRAWENV* env, SHORT x, SHORT y, SHORT w, SHORT h);
-VOID* func_8008F7B0(DISPENV* env, SHORT x, SHORT y, SHORT w, SHORT h);
+VOID* setDefDrawEnv(DRAWENV* env, SHORT x, SHORT y, SHORT w, SHORT h);
+VOID* setDispEnv(DISPENV* env, SHORT x, SHORT y, SHORT w, SHORT h);
 LONG LoadImage(RECT* rect, ULONG* p);
-VOID func_800909A0(ULONG* ot);
-VOID func_8008FB34(TILE* tile);
+VOID debugDrawOTag(ULONG* ot);
+VOID initSprtFlatPrim(TILE* tile);
 VOID addPrimToList(ULONG* ot, VOID* prim);
 /**
  * Synchronizes the frame, applies draw/display environments, handles room background cut changes and
@@ -164,17 +164,17 @@ VOID drawBackgroundAndSwapBuffers(VOID)
             G.Status_flg |= STAT_CAM_CHANGE;
             if (!pMain->Db[0].Draw.ofs[1])
             {
-                func_8008F6F8((DRAWENV*)&pMain->Db[0].Draw, 0, SCREEN_Y, SCREEN_X, SCREEN_Y);
-                func_8008F6F8((DRAWENV*)&pMain->Db[1].Draw, 0, 0, SCREEN_X, SCREEN_Y);
-                func_8008F7B0((DISPENV*)&pMain->Db[0].Disp, 0, 0, SCREEN_X, SCREEN_Y);
-                func_8008F7B0((DISPENV*)&pMain->Db[1].Disp, 0, SCREEN_Y, SCREEN_X, SCREEN_Y);
+                setDefDrawEnv((DRAWENV*)&pMain->Db[0].Draw, 0, SCREEN_Y, SCREEN_X, SCREEN_Y);
+                setDefDrawEnv((DRAWENV*)&pMain->Db[1].Draw, 0, 0, SCREEN_X, SCREEN_Y);
+                setDispEnv((DISPENV*)&pMain->Db[0].Disp, 0, 0, SCREEN_X, SCREEN_Y);
+                setDispEnv((DISPENV*)&pMain->Db[1].Disp, 0, SCREEN_Y, SCREEN_X, SCREEN_Y);
             }
             else
             {
-                func_8008F6F8((DRAWENV*)&pMain->Db[0].Draw, 0, 0, SCREEN_X, SCREEN_Y);
-                func_8008F6F8((DRAWENV*)&pMain->Db[1].Draw, 0, SCREEN_Y, SCREEN_X, SCREEN_Y);
-                func_8008F7B0((DISPENV*)&pMain->Db[0].Disp, 0, SCREEN_Y, SCREEN_X, SCREEN_Y);
-                func_8008F7B0((DISPENV*)&pMain->Db[1].Disp, 0, 0, SCREEN_X, SCREEN_Y);
+                setDefDrawEnv((DRAWENV*)&pMain->Db[0].Draw, 0, 0, SCREEN_X, SCREEN_Y);
+                setDefDrawEnv((DRAWENV*)&pMain->Db[1].Draw, 0, SCREEN_Y, SCREEN_X, SCREEN_Y);
+                setDispEnv((DISPENV*)&pMain->Db[0].Disp, 0, SCREEN_Y, SCREEN_X, SCREEN_Y);
+                setDispEnv((DISPENV*)&pMain->Db[1].Disp, 0, 0, SCREEN_X, SCREEN_Y);
             }
             pMain->Db[0].Draw.dfe = pMain->Db[1].Draw.dfe = 1;
             pMain->Db[0].Draw.dtd = pMain->Db[1].Draw.dtd = 0;
@@ -194,13 +194,13 @@ VOID drawBackgroundAndSwapBuffers(VOID)
 
             if (pG->Scrl_flg & 1)
             {
-                pAdr = pG->pRoom->pScrl;
+                pAdr = pG->gCurrentRoom->pScrl;
                 pAdr2 = SCRL_BUF;
             }
             else
             {
                 pAdr = SCRL_BUF;
-                pAdr2 = pG->pRoom->pScrl;
+                pAdr2 = pG->gCurrentRoom->pScrl;
             }
             if (pMain->Scrl_type)
             {
@@ -228,13 +228,13 @@ VOID drawBackgroundAndSwapBuffers(VOID)
     }
     if (pMain->Bg_mode == BG_MODE_CLEAR)
     {
-        func_8008FB34((TILE*)&pMain->pDb->Bg_clr);
+        initSprtFlatPrim((TILE*)&pMain->pDb->Bg_clr);
         addPrimToList(pG->pOt2 + OT2_BACK, &pMain->pDb->Bg_clr);
     }
 movie_draw:
-    func_800909A0(pG->pOt2 + OT2_BACK);
-    func_800909A0(pG->pOt1 + OT1_BACK);
-    func_800909A0(pG->pOt0 + OT0_BACK);
+    debugDrawOTag(pG->pOt2 + OT2_BACK);
+    debugDrawOTag(pG->pOt1 + OT1_BACK);
+    debugDrawOTag(pG->pOt0 + OT0_BACK);
 no_draw:
     pG->Cbuf_id ^= 1;
     if (!SysFlag(SYS_MOVIE))

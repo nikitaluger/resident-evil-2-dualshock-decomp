@@ -1,8 +1,8 @@
-void func_8002C2B0();
-void func_8002C324();
+void setFadeEntry();
+void clearFadeSlot();
 void titleMojiDisp();
 extern u16 gKeyPressed;
-extern u8 gTitleWork[];
+extern u8 gTitleMainRoutine[];
 extern u8 gTitleNextSubRoutine;
 extern s16 gTitleTimer;
 extern s16 gTitleKido;
@@ -15,8 +15,8 @@ extern s16 gTitleKido;
 void updateTitleMojiSlide(void) {
     u8 *pTitle;
 
-    pTitle = gTitleWork;
-    func_8002C2B0(3, gTitleKido << 7, 0, 0);
+    pTitle = gTitleMainRoutine;
+    setFadeEntry(3, gTitleKido << 7, 0, 0);
     if (gKeyPressed & 0x9FF) {
         gTitleTimer = 0x20;
         gTitleNextSubRoutine = 1;
@@ -33,7 +33,7 @@ void updateTitleMojiSlide(void) {
         *(s16 *)(pTitle + 0x12) = 0;
         pTitle[2] = 0;
         pTitle[1] += 1;
-        func_8002C324(3);
+        clearFadeSlot(3);
     }
     titleMojiDisp(0, pTitle[2], 0, 0);
 }

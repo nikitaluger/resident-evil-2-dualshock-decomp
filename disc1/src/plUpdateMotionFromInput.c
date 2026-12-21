@@ -15,8 +15,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u16 D_800CFE10;
-extern s32 gStatusFlags[];
+extern u16 gPlayerPoison;
+extern s32 gGameStatusFlags[];
 extern s32 D_800D7694;
 s32 plCheckLedgeMove(s32 arg0);
 void plSetupLedgeClimb(void *arg0, s32 arg1, void *arg2);
@@ -39,7 +39,7 @@ void plUpdateMotionFromInput(void *arg0, u32 arg1, u32 arg2) {
         if (life < 0x65) {
             *pMoveSel = 1;
         }
-        if (D_800CFE10 != 0) {
+        if (gPlayerPoison != 0) {
             *pMoveSel = 1;
         }
         if (life < 0x15) {
@@ -71,7 +71,7 @@ void plUpdateMotionFromInput(void *arg0, u32 arg1, u32 arg2) {
             return;
         }
         if ((arg2 & 0x80) != 0) {
-            gStatusFlags[0] |= 0x200000;
+            gGameStatusFlags[0] |= 0x200000;
         }
     }
     if (((arg1 & 0x100) != 0) && ((M2C_FIELD(arg0, u16 *, 0x10E) & 0xFFF) != 0)) {

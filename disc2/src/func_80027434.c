@@ -95,27 +95,27 @@ typedef struct {
     u32 uv2;
 } POLY_GT3;
 
-extern u8 D_800CE598[];
-extern u32 D_800CE2F0;
-extern MATRIX D_800DCB60;
-extern MATRIX D_8009DB20;
+extern u8 gDrawBufferId[];
+extern u32 pVcutArea;
+extern MATRIX gCameraMatrix;
+extern MATRIX g_lightMatrix;
 
-void func_80076F40(VECTOR *v);
-void func_8008DBBC(MATRIX *m, VECTOR *v);
-void func_8002CEB0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-void func_8008D67C(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-void func_8008DD1C(MATRIX *m);
-u32 func_8002C83C(VECTOR *v, u32 cut);
-void func_80028AD8(PARTS_W *pP_ptr, MATRIX *wm);
-void func_80028DAC(PARTS_W *pP_ptr);
-void func_80028EA4(PARTS_W *pP_ptr);
-void func_8002940C(PARTS_W *pP_ptr, u32 a, u32 b);
-void func_80027BEC(TMD_MEM *pT_head, POLY_GT3 *bp, u32 rgb, u32 Att);
-void func_80027DBC(TMD_MEM *pT_head, POLY_GT4 *bp, u32 rgb, u32 Att);
-void func_8002D3E4(TMD_MEM *pT_head, u8 *pPacket, PARTS_W *pP_ptr);
-void func_8002D734(TMD_MEM *pT_head, u8 *pPacket, PARTS_W *pP_ptr);
-void func_8002DA9C(TMD_MEM *pT_head, POLY_GT3 *bp, PARTS_W *pP_ptr, u32 D0);
-void func_8002DE0C(TMD_MEM *pT_head, POLY_GT4 *bp, PARTS_W *pP_ptr, u32 D0);
+void setUpLighting(VECTOR *v);
+void scaleMatrix(MATRIX *m, VECTOR *v);
+void ComposeMatrix(MATRIX *m0, MATRIX *m1, MATRIX *m2);
+void mulMatrix(MATRIX *m0, MATRIX *m1, MATRIX *m2);
+void SetLightMatrix(MATRIX *m);
+u32 CheckPointInVcutArea(VECTOR *v, u32 cut);
+void updateBouncingProjectilePart(PARTS_W *pP_ptr, MATRIX *wm);
+void updateRotatingPartMotion(PARTS_W *pP_ptr);
+void updateRyuPartMotion(PARTS_W *pP_ptr);
+void applyPolyColors(PARTS_W *pP_ptr, u32 a, u32 b);
+void drawTmdPolygons(TMD_MEM *pT_head, POLY_GT3 *bp, u32 rgb, u32 Att);
+void sortTmdGt4Prims(TMD_MEM *pT_head, POLY_GT4 *bp, u32 rgb, u32 Att);
+void sortBombPartsGt3(TMD_MEM *pT_head, u8 *pPacket, PARTS_W *pP_ptr);
+void sortBombPartsGt4(TMD_MEM *pT_head, u8 *pPacket, PARTS_W *pP_ptr);
+void sortTmdGt3GroundShadow(TMD_MEM *pT_head, POLY_GT3 *bp, PARTS_W *pP_ptr, u32 D0);
+void sortTmdGt4Ground(TMD_MEM *pT_head, POLY_GT4 *bp, PARTS_W *pP_ptr, u32 D0);
 
 void func_80027434(ENEMY_WORK *pEm, PARTS_W *pP_ptr, u32 be_flg, MATRIX *wm) {
     MATRIX lm;
@@ -172,14 +172,14 @@ void func_80027434(ENEMY_WORK *pEm, PARTS_W *pP_ptr, u32 be_flg, MATRIX *wm) {
         lm.t[0] = (pP_ptr->Pos_x * ((PARTS_W *)pP_ptr->pOya_parts)->Size_x) >> 12;
         lm.t[1] = (pP_ptr->Pos_y * ((PARTS_W *)pP_ptr->pOya_parts)->Size_y) >> 12;
         lm.t[2] = (pP_ptr->Pos_z * ((PARTS_W *)pP_ptr->pOya_parts)->Size_z) >> 12;
-        func_8002CEB0(pSuper, &lm, wm);
+        ComposeMatrix(pSuper, &lm, wm);
     }
 
     if ((be_flg & 0x20) != 0) {
-        func_80028AD8(pP_ptr, wm);
+        updateBouncingProjectilePart(pP_ptr, wm);
     }
 
-    gte_SetRotMatrix(&D_8009DB20);
+    gte_SetRotMatrix(&g_lightMatrix);
     gte_ldclmv(wm);
     gte_rtir();
     gte_stclmv(&lm);
@@ -192,14 +192,14 @@ void func_80027434(ENEMY_WORK *pEm, PARTS_W *pP_ptr, u32 be_flg, MATRIX *wm) {
     gte_SetLightMatrix_c(&lm);
 
     if ((be_flg & 0x1000) != 0) {
-        func_80076F40((VECTOR *)wm->t);
-        func_8008D67C(&D_8009DB20, wm, &lm);
-        func_8008DD1C(&lm);
-        func_80076F40((VECTOR *)pEm->pSin_parts_ptr->Workm.t);
+        setUpLighting((VECTOR *)wm->t);
+        mulMatrix(&g_lightMatrix, wm, &lm);
+        SetLightMatrix(&lm);
+        setUpLighting((VECTOR *)pEm->pSin_parts_ptr->Workm.t);
     }
 
-    gte_SetRotMatrix(&D_800DCB60);
-    gte_SetTransMatrix(&D_800DCB60);
+    gte_SetRotMatrix(&gCameraMatrix);
+    gte_SetTransMatrix(&gCameraMatrix);
     gte_ldclmv(wm);
     gte_rtir();
     c0 = (u8 *)wm + 2;
@@ -220,15 +220,15 @@ void func_80027434(ENEMY_WORK *pEm, PARTS_W *pP_ptr, u32 be_flg, MATRIX *wm) {
     gte_stclmv(c2);
     gte_ldlv0_c(v1);
     v1 = (VECTOR *)lm.t;
-    pPacket = (POLY_GT3 *)pP_ptr->pPacket + D_800CE598[0];
-    pPacket2 = (POLY_GT4 *)pP_ptr->pPacket2 + D_800CE598[0];
+    pPacket = (POLY_GT3 *)pP_ptr->pPacket + gDrawBufferId[0];
+    pPacket2 = (POLY_GT4 *)pP_ptr->pPacket2 + gDrawBufferId[0];
     gte_stlvnl((s32 *)v1);
 
     if ((be_flg & 0x400) != 0) {
         sv.vx = pP_ptr->Size_x;
         sv.vy = pP_ptr->Size_y;
         sv.vz = pP_ptr->Size_z;
-        func_8008DBBC(&lm, &sv);
+        scaleMatrix(&lm, &sv);
     }
 
     if ((be_flg & 0x2000) != 0) {
@@ -240,14 +240,14 @@ void func_80027434(ENEMY_WORK *pEm, PARTS_W *pP_ptr, u32 be_flg, MATRIX *wm) {
         ((MAT_ROT_W *)lm.m)->w[2] = 0x1000;
         ((MAT_ROT_W *)lm.m)->w[3] = 0;
         ((MAT_ROT_W *)lm.m)->w[4] = 0x1000;
-        func_8008DBBC(&lm, &sv);
-        func_8008D67C(&lm, wm, &lm);
+        scaleMatrix(&lm, &sv);
+        mulMatrix(&lm, wm, &lm);
         *(VECTOR *)lm.t = *(VECTOR *)wm->t;
-        func_8002CEB0(&D_800DCB60, &lm, &lm);
+        ComposeMatrix(&gCameraMatrix, &lm, &lm);
     }
 
     if ((be_flg & 0x8000) != 0) {
-        if (func_8002C83C((VECTOR *)pP_ptr->Workm.t, D_800CE2F0) == 0) {
+        if (CheckPointInVcutArea((VECTOR *)pP_ptr->Workm.t, pVcutArea) == 0) {
             be_flg |= 0x4000;
         }
     }
@@ -257,27 +257,27 @@ void func_80027434(ENEMY_WORK *pEm, PARTS_W *pP_ptr, u32 be_flg, MATRIX *wm) {
 
     if ((be_flg & 0x4000) == 0) {
         if ((be_flg & 0x18) == 0) {
-            func_80027BEC(tmd, pPacket, Poly_rgb, (Att & 2) >> 1);
-            func_80027DBC(tmd2, pPacket2, Poly_rgb, (Att & 2) >> 1);
+            drawTmdPolygons(tmd, pPacket, Poly_rgb, (Att & 2) >> 1);
+            sortTmdGt4Prims(tmd2, pPacket2, Poly_rgb, (Att & 2) >> 1);
             if ((be_flg & 0x80) != 0) {
-                func_8002940C((PARTS_W *)&pP_ptr->Attribute, *(u32 *)pP_ptr->Free, *(u32 *)&pP_ptr->Free[2]);
+                applyPolyColors((PARTS_W *)&pP_ptr->Attribute, *(u32 *)pP_ptr->Free, *(u32 *)&pP_ptr->Free[2]);
             }
             return;
         }
         if ((be_flg & 8) != 0) {
-            func_8002D3E4(tmd, (u8 *)pPacket, pP_ptr);
-            func_8002D734(tmd2, (u8 *)pPacket2, pP_ptr);
+            sortBombPartsGt3(tmd, (u8 *)pPacket, pP_ptr);
+            sortBombPartsGt4(tmd2, (u8 *)pPacket2, pP_ptr);
         }
         if ((be_flg & 0x10) != 0) {
-            func_8002DA9C(tmd, pPacket, pP_ptr, (Att & 2) >> 1);
-            func_8002DE0C(tmd2, pPacket2, pP_ptr, (Att & 2) >> 1);
+            sortTmdGt3GroundShadow(tmd, pPacket, pP_ptr, (Att & 2) >> 1);
+            sortTmdGt4Ground(tmd2, pPacket2, pP_ptr, (Att & 2) >> 1);
         }
     }
 
     if ((be_flg & 8) != 0) {
-        func_80028DAC(pP_ptr);
+        updateRotatingPartMotion(pP_ptr);
     } else if ((be_flg & 0x10) != 0) {
-        func_80028EA4(pP_ptr);
+        updateRyuPartMotion(pP_ptr);
     }
 }
 

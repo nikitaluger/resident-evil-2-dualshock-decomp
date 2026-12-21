@@ -1,14 +1,18 @@
-extern u8 *gSeqChannels[];
-void SsVmSetSeqVol(s32 arg0, u16 arg1, u16 arg2, s32 arg3);
+extern SeqChannel *gSeqChannelTable[];
+void SsVmSetSeqVol(s32 seqIndex, u16 volume, u16 pan, s32 fromVm);
 
-void SsSeqSetVol(s16 arg0, s16 arg1, s16 arg2) {
-    u8 *score;
+/**
+ * Sets a sequence's master volume and pan on its channel record, or hands them
+ * to the sequence VM when the channel is under VM control (flags == 1).
+ */
+void SsSeqSetVol(s16 seqIndex, s16 volume, s16 pan) {
+    SeqChannel *channel;
 
-    score = gSeqChannels[arg0];
-    if (*(s32 *)(score + 0x98) != 1) {
-        *(s16 *)(score + 0x58) = arg1;
-        *(s16 *)(score + 0x5A) = arg2;
+    channel = gSeqChannelTable[seqIndex];
+    if (channel->flags != 1) {
+        channel->seqVol = volume;
+        channel->seqPan = pan;
     } else {
-        SsVmSetSeqVol(arg0, arg1, arg2, 1);
+        SsVmSetSeqVol(seqIndex, volume, pan, 1);
     }
 }

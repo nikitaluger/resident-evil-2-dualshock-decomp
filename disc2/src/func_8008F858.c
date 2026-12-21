@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK D_800123D4;
-extern M2C_UNK (*D_800B26B8)(M2C_UNK *, s32, u32);
+extern M2C_UNK (*g_printf)(M2C_UNK *, s32, u32);
 
 void func_8008F858(s32 arg0) {
-    D_800B26B8(&D_800123D4, (arg0 & 0x3F) * 0x10, (u32) (arg0 & 0xFFFF) >> 6);
+    g_printf(&D_800123D4, (arg0 & 0x3F) * 0x10, (u32) (arg0 & 0xFFFF) >> 6);
 }

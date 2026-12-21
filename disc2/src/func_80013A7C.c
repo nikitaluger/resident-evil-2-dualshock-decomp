@@ -17,15 +17,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80013AC8(s32);                         /* extern */
-extern s32 D_800D5B08;
-extern s8 D_800D5B13;
+M2C_UNK setCdVolume(s32);                         /* extern */
+extern s32 gInitValue0x78;
+extern s8 gCdVolumeFlag;
 
 void func_80013A7C(s32 arg0) {
     if (arg0 == 1) {
-        D_800D5B13 = 1;
+        gCdVolumeFlag = 1;
     } else {
-        D_800D5B13 = 0;
+        gCdVolumeFlag = 0;
     }
-    func_80013AC8(D_800D5B08);
+    setCdVolume(gInitValue0x78);
 }

@@ -17,18 +17,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80013AC8(s32);                         /* extern */
-extern s32 D_800D5B08;
+M2C_UNK setCdVolume(s32);                         /* extern */
+extern s32 gInitValue0x78;
 
 void func_80013B4C(s32 arg0) {
     s32 var_s0;
     s32 var_s0_2;
 
     if (arg0 == 0) {
-        var_s0 = D_800D5B08;
+        var_s0 = gInitValue0x78;
         if (var_s0 >= 0) {
 loop_2:
-            func_80013AC8(var_s0);
+            setCdVolume(var_s0);
             var_s0 -= 1;
             if (var_s0 >= 0) {
                 goto loop_2;
@@ -37,8 +37,8 @@ loop_2:
     } else {
         var_s0_2 = 0;
         do {
-            func_80013AC8(var_s0_2);
+            setCdVolume(var_s0_2);
             var_s0_2 += 1;
-        } while ((u32) D_800D5B08 >= (u32) var_s0_2);
+        } while ((u32) gInitValue0x78 >= (u32) var_s0_2);
     }
 }

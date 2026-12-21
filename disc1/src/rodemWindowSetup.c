@@ -16,23 +16,23 @@ extern f32 m2c_fbits;
 #endif
 
 extern void *gRodemWorkBuf;
-extern u16 D_800A2708;
-extern u16 D_800A270A;
+extern u16 gRodemEntryTable;
+extern u16 gRodemYOffset;
 
-void rodemWindowSetup(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
-    s8 *pCom;
-    u16 Init_y;
+/* RODEM terminal window setup: writes the window rectangle (width/height), Y position from gRodemYOffset+0x8E, color, and flag fields into the RODEM work buffer at the given offsets. Called by updateRodemWindow during open/close animation. */ void rodemWindowSetup(u32 beFlg, u32 width, u32 height, u32 color) {
+    s8 *work;
+    u16 baseY;
 
-    pCom = (s8 *)gRodemWorkBuf;
-    M2C_FIELD(pCom, u8 *, 0x30F) = (u8)arg0;
-    M2C_FIELD(pCom, u8 *, 0x30E) = (u8)arg3;
-    M2C_FIELD(pCom, u16 *, 0x300) = D_800A2708 + 0x30;
-    Init_y = D_800A270A;
-    M2C_FIELD(pCom, u16 *, 0x304) = (u16)arg1;
-    M2C_FIELD(pCom, u16 *, 0x306) = (u16)arg2;
-    M2C_FIELD(pCom, u8 *, 0x31F) = (u8)arg0;
-    M2C_FIELD(pCom, u8 *, 2) = 1;
-    M2C_FIELD(pCom, u8 *, 3) = 0;
-    M2C_FIELD(pCom, u8 *, 0x2DE) = 0;
-    M2C_FIELD(pCom, u16 *, 0x302) = Init_y + 0x8E;
+    work = (s8 *)gRodemWorkBuf;
+    M2C_FIELD(work, u8 *, 0x30F) = (u8)beFlg;
+    M2C_FIELD(work, u8 *, 0x30E) = (u8)color;
+    M2C_FIELD(work, u16 *, 0x300) = gRodemEntryTable + 0x30;
+    baseY = gRodemYOffset;
+    M2C_FIELD(work, u16 *, 0x304) = (u16)width;
+    M2C_FIELD(work, u16 *, 0x306) = (u16)height;
+    M2C_FIELD(work, u8 *, 0x31F) = (u8)beFlg;
+    M2C_FIELD(work, u8 *, 2) = 1;
+    M2C_FIELD(work, u8 *, 3) = 0;
+    M2C_FIELD(work, u8 *, 0x2DE) = 0;
+    M2C_FIELD(work, u16 *, 0x302) = baseY + 0x8E;
 }

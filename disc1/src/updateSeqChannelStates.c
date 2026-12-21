@@ -1,14 +1,14 @@
-void func_8007E0FC(s16, s16);
+void advanceSeqChannelTimingWrapper(s16, s16);
 void SsSndCrescendo(s32, s32);
 void SsSndDecrescendo(s32, s32);
-void func_8007E060(s32, s32);
-void func_8007E914(s32, s32);
+void keyOffSeqChannel(s32, s32);
+void clearSeqChannelEvent(s32, s32);
 void resetSeqChannel(s32, s32);
 void updateSeqChannelVolume(s32, s32);
 void updateSpuVoices(void);
-extern s32 gSndEvFlag;
+extern s32 gSoundEventFlag;
 extern u32 gSsSeqOpenFlag;
-extern s32 gSeqChannels;
+extern s32 gSeqChannelTable;
 extern s16 gSeqCount;
 extern s16 gSeqChannelCount;
 
@@ -28,12 +28,12 @@ void updateSeqChannelStates(void) {
     s32 seqId;
     s32 pad[4];
 
-    if (gSndEvFlag != 1) {
-        gSndEvFlag = 1;
+    if (gSoundEventFlag != 1) {
+        gSoundEventFlag = 1;
         seqIdx = 0;
         updateSpuVoices();
         if (gSeqCount > 0) {
-            seqBase = &gSeqChannels;
+            seqBase = &gSeqChannelTable;
             do {
                 if (gSsSeqOpenFlag & (1 << seqIdx)) {
                     chanIdx = 0;
@@ -46,7 +46,7 @@ void updateSeqChannelStates(void) {
                         do {
                             if (*(s32 *) (chanOffset + *chanBase + 0x98) & 1) {
                                 voiceIdx = voiceShift >> 16;
-                                func_8007E0FC(seqId, (s16) voiceIdx);
+                                advanceSeqChannelTimingWrapper(seqId, (s16) voiceIdx);
                                 if (*(s32 *) (chanOffset + *chanBase + 0x98) & 0x10) {
                                     SsSndCrescendo(seqId, voiceIdx);
                                 }
@@ -61,10 +61,10 @@ void updateSeqChannelStates(void) {
                                 }
                             }
                             if (*(s32 *) (chanOffset + *chanBase + 0x98) & 2) {
-                                func_8007E060(seqShift >> 16, voiceShift >> 16);
+                                keyOffSeqChannel(seqShift >> 16, voiceShift >> 16);
                             }
                             if (*(s32 *) (chanOffset + *chanBase + 0x98) & 8) {
-                                func_8007E914(seqShift >> 16, voiceShift >> 16);
+                                clearSeqChannelEvent(seqShift >> 16, voiceShift >> 16);
                             }
                             if (*(s32 *) (chanOffset + *chanBase + 0x98) & 4) {
                                 resetSeqChannel(seqShift >> 16, voiceShift >> 16);
@@ -80,6 +80,6 @@ void updateSeqChannelStates(void) {
                 seqIdx += 1;
             } while (seqIdx < gSeqCount);
         }
-        gSndEvFlag = 0;
+        gSoundEventFlag = 0;
     }
 }

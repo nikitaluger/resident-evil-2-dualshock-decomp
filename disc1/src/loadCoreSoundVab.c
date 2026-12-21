@@ -21,7 +21,7 @@ void SpuSetTransferMode(s32);
 void SsVabClose(s16);
 u32 CdRead(u32, u32 *, s32, u8 *);
 s32 Cd_read_s(u32, s32, u32 *, s32, u8 *);
-s16 SsVabTransCompleted(s16);
+s16 vabWaitTransferComplete(s16);
 s16 SsVabOpenHeadSticky(u8 *, s16, s32);
 s16 SsVabTransBody(u8 *, s16);
 void Snd_vab_close(s32, s32);
@@ -57,7 +57,7 @@ retry:
     do
     {
         TaskSleep(1);
-    } while (SsVabTransCompleted(0) == 0);
+    } while (vabWaitTransferComplete(0) == 0);
     Vab_id[4] = SsVabOpenHeadSticky((u8 *)pVh_tbl[4], 4, 0x1020);
     if (Vab_id[4] == -1)
     {
@@ -80,7 +80,7 @@ give_up:
             return;
         }
         Cd_watchdog_cnt = 0;
-        while (SsVabTransCompleted(0) == 0)
+        while (vabWaitTransferComplete(0) == 0)
         {
             Snd_cd_watchdog();
             TaskSleep(1);

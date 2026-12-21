@@ -83,7 +83,7 @@ typedef struct {
 } POLY_GT3;
 
 extern u8 gCbufId[];
-extern u32 D_800CE338;
+extern u32 gDoorWorkBase;
 extern MATRIX GsWSMATRIX;
 extern MATRIX gIdentityMatrix;
 extern MATRIX gLightMatrix;
@@ -168,7 +168,7 @@ void sortJointPart(ENEMY_WORK *pEm, PARTS_W *pPart) {
             CompM(&GsWSMATRIX, &scaleM, &worldM);
         }
 
-        hit = Hit_ck_point4((VECTOR *)&pEm->Pos_x, D_800CE338);
+        hit = Hit_ck_point4((VECTOR *)&pEm->Pos_x, gDoorWorkBase);
 
         if ((hit != 0) && (pEm->Be_flg & 0x80000) == 0) {
             gte_SetRotMatrix(&worldM);

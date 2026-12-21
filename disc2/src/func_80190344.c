@@ -7,14 +7,14 @@ typedef struct {
     char pad1B8[0x34];
     u16 m1EC;
 } Rec_func_80190344_func_801936BC;
-extern Rec_func_80190344_func_801936BC D_801936BC;
+extern Rec_func_80190344_func_801936BC gDiedemoCamera;
 
 void func_80190344(void) {
     u16 temp_v0;
 
-    temp_v0 = D_801936BC.m1EC - 1;
-    D_801936BC.m1EC = temp_v0;
+    temp_v0 = gDiedemoCamera.m1EC - 1;
+    gDiedemoCamera.m1EC = temp_v0;
     if ((s16) temp_v0 < 0) {
-        D_801936BC.m1B6 = (u16) (D_801936BC.m1B6 + 1);
+        gDiedemoCamera.m1B6 = (u16) (gDiedemoCamera.m1B6 + 1);
     }
 }

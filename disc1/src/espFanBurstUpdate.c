@@ -7,7 +7,7 @@ extern s16 D_800D8CFC[];
 extern s16 D_800D8CFE[];
 extern s16 D_800D8D00[];
 
-void func_800428A0(void *);
+void espResetWeaponPartState(void *);
 s32 espCall(s32, s16, s32, s16 *);
 void padVibSet0(s32, s32);
 void padVibSet1(s32, s32, s32);
@@ -104,7 +104,7 @@ void espFanBurstUpdate(void *pWork) {
         endState = 9;
     }
     if (((u8 *)pWork)[0x14D] == endState) {
-        func_800428A0(pWork);
+        espResetWeaponPartState(pWork);
         padVibSet0(3, 0);
         padVibSet1(5, 0x96, 0x11);
     }

@@ -24,14 +24,14 @@ extern u8 D_800A6ED2[];
 extern u8 Pl_weapon_tbl[];
 extern s32 gKeyTrigger;
 
-void init_Weapon_at(void *, void *);
-void func_8004297C(void *);
+void initWeaponAttr(void *, void *);
+void setWeaponPartTimer(void *);
 void Weapon_at_ck(void *, s32, void *);
 u32 updateMotionSequence(u8 *arg0, u32 arg1, u32 arg2, u32 arg3);
 s32 stageSoundEffect(u32 arg0, void *arg1);
 void padVibFadeSet(int arg0, int arg1, int arg2, int arg3);
 s32 checkEquippedItemUsable(u32 arg0);
-s32 func_8006A23C(void);
+s32 hasMixItemInInventory(void);
 void Pl_water(void *arg0);
 
 /**
@@ -52,7 +52,7 @@ void updatePlayerWeaponMotion(PlayerWork *pEm, u32 motionParam1, u32 motionParam
         {
             s32 off = (pEm->weaponType & 0xFFF) * 24;
             u8 *p = &Pl_weapon_tbl[gunJtgIndex[jtg] * 8];
-            init_Weapon_at(pEm, (void *)(off + (s32)p));
+            initWeaponAttr(pEm, (void *)(off + (s32)p));
         }
         ((u8 *)pEm)[7] = 1;
         stageSoundEffect(0x10B0001, pEm->pos);
@@ -60,21 +60,21 @@ void updatePlayerWeaponMotion(PlayerWork *pEm, u32 motionParam1, u32 motionParam
             s32 j = (pEm->weaponType & 0xFFF) - 2;
             padVibFadeSet(0xF, 0, D_800A6ED2[j * 6], 0);
         }
-        func_8004297C(pEm);
+        setWeaponPartTimer(pEm);
         if (updateMotionSequence((u8 *)pEm, motionParam1, motionParam2, 0x200) != 0) {
             pEm->move = 0x7000B;
             ((u8 *)pEm)[7] = 2;
         }
         break;
     case 1:
-        func_8004297C(pEm);
+        setWeaponPartTimer(pEm);
         if (updateMotionSequence((u8 *)pEm, motionParam1, motionParam2, 0x200) != 0) {
             pEm->move = 0x7000B;
             ((u8 *)pEm)[7] = 2;
         }
         break;
     case 2:
-        func_8004297C(pEm);
+        setWeaponPartTimer(pEm);
         Room_player_flg[0] |= 1;
         {
             s32 off = (pEm->weaponType & 0xFFF) * 24;
@@ -110,7 +110,7 @@ void updatePlayerWeaponMotion(PlayerWork *pEm, u32 motionParam1, u32 motionParam
                 return;
             }
             if (gKeyTrigger & 0x40) {
-                if (func_8006A23C() != 0) {
+                if (hasMixItemInInventory() != 0) {
                     pEm->routine23 = 4;
                 } else {
                     stageSoundEffect(0x1010001, pEm->pos);

@@ -63,10 +63,10 @@ extern ULONG* pVh_tbl[8];
 
 void SsSeqSetVol(SHORT, SHORT, SHORT);
 void SsSeqPlay(SHORT, LONG, SHORT);
-void SsSeqReplayWrapper(SHORT);
+void seqReplayChannel(SHORT);
 void SsSeqStop(SHORT);
-void SsSeqPauseWrapper(SHORT);
-void SsSeqFadeOutWrapper(SHORT, LONG, LONG);
+void seqPauseChannel(SHORT);
+void fadeOutSeqChannelVol(SHORT, LONG, LONG);
 SHORT SsIsEos(SHORT, LONG);
 
 /**
@@ -137,16 +137,16 @@ VOID bgmControl(ULONG bgmCode)
         seqVol = (USHORT)
                 ((((INT)Seq_ctr[ch].Vol.left * (INT)Volume_Bgm) / 100) * 0x10000 >> 0x10);
         SsSeqSetVol(Seq_ctr[ch].Seq_no, seqVol, seqVol);
-        SsSeqReplayWrapper(Seq_ctr[ch].Seq_no);
+        seqReplayChannel(Seq_ctr[ch].Seq_no);
         Seq_ctr[ch].Flg = 1;
         break;
     case BGM_PAUSE:
         SsSeqSetVol(Seq_ctr[ch].Seq_no, 0, 0);
-        SsSeqPauseWrapper(Seq_ctr[ch].Seq_no);
+        seqPauseChannel(Seq_ctr[ch].Seq_no);
         Seq_ctr[ch].Flg = 4;
         break;
     case BGM_FADEOUT:
-        SsSeqFadeOutWrapper(Seq_ctr[ch].Seq_no, 127, 90);
+        fadeOutSeqChannelVol(Seq_ctr[ch].Seq_no, 127, 90);
         Seq_ctr[ch].Flg = 50;
     }
     if (vol != 0)

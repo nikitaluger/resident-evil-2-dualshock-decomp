@@ -2,7 +2,7 @@ void clearMojiBuffer(void);
 u16 getTPage(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void initDrawModePrim(void *arg0, s32 arg1, s32 arg2, u32 arg3, void *arg4);
 void initMojiMode(void);
-extern char gMojiDisp[];
+extern char gMojiDispPtr[];
 extern char gMojiPrimBuf[];
 
 /**
@@ -19,7 +19,7 @@ void initMojiDisplay(void) {
     s8 *sprtBuf;
     s8 *sprt8Buf;
 
-    drMode = (s8 *)gMojiDisp;
+    drMode = (s8 *)gMojiDispPtr;
     drModePairCount = 0x10;
     do {
         tpage = getTPage(0, 0, 0x300, 0x100);

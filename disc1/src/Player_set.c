@@ -112,8 +112,8 @@ typedef struct GLOBAL
 } GLOBAL;
 extern GLOBAL gGame;
 #define G gGame
-extern USHORT D_800A3FE4[16];
-#define Pld_no D_800A3FE4
+extern USHORT gPldFileIds[16];
+#define Pld_no gPldFileIds
 typedef struct STATUS { UCHAR pad0[8]; UCHAR Equip_item_no; UCHAR pad1[1]; UCHAR Equip_item_id; } STATUS;
 extern STATUS gStatus;
 #define St gStatus
@@ -151,16 +151,16 @@ VOID Mapping_tmd(LONG mode, ULONG* pTmd, LONG tpage, LONG clut);
 ULONG setPartsWork(ENEMY_WORK* pEm, ULONG work_top);
 ULONG linkPartsWork(ENEMY_WORK* pEm, ULONG packet_top, ULONG* pKan_t_ptr, ULONG flg);
 ULONG buildHeadParts(ENEMY_WORK* pEm, ULONG mem_top);
-ULONG func_80019440(ENEMY_WORK* pEm, ULONG mem_top);
+ULONG buildModelVertexArrays(ENEMY_WORK* pEm, ULONG mem_top);
 VOID Pl_weapon_chg(ENEMY_WORK* pEm);
-VOID func_80077708(VOID);
-VOID func_8007774C(VOID);
+VOID setSpadStack2(VOID);
+VOID restoreSavedStack(VOID);
 VOID sndSysArmsSet(INT arms_type_no);
 VOID Texture_Move(MODEL_WORK* pMw, LONG tex_page, LONG mvmu, LONG clut_plus);
-ULONG Check_event_flg(ULONG* p, ULONG x);
+ULONG isEventFlagSet(ULONG* p, ULONG x);
 ULONG checkEquippedItemUsable(ULONG id);
-VOID func_8003BED8();
-VOID func_8003BF7C();
+VOID updateAimLimb();
+VOID updateMirrorJointsIfFlag();
 /**
  * Loads and initialises a player character model from its PLD archive: reads the file, maps the TIM,
  * copies the model data into the work buffer, and sets up the sequence, TMD, parts and packet
@@ -214,7 +214,7 @@ VOID Player_set(ENEMY_WORK* pEm)
     }
     if (pEm->Id == PLD_0A)
     {
-        func_80019440(pEm, (ULONG)Jh_top);
+        buildModelVertexArrays(pEm, (ULONG)Jh_top);
     }
     G.pPl_pac_top = (ULONG*)Mem;
     G.Random = 0xD2706CA4;
@@ -244,9 +244,9 @@ VOID Player_set(ENEMY_WORK* pEm)
     G.Player.Water = 0;
     if (SysFlag(SYS_SPAD_STACK))
     {
-        func_80077708();
+        setSpadStack2();
         sndSysArmsSet(PlWeapon(pEm));
-        func_8007774C();
+        restoreSavedStack();
     }
     else
     {
@@ -261,14 +261,14 @@ VOID Player_set(ENEMY_WORK* pEm)
     pEm->Atd[0].At_d = 0x1C2;
     pEm->Atd[0].W = 0x1C2;
     pEm->Atd[0].D = 0x1C2;
-    pEm->pTbefore_func = func_8003BED8;
-    pEm->pTafter_func = func_8003BF7C;
+    pEm->pTbefore_func = updateAimLimb;
+    pEm->pTafter_func = updateMirrorJointsIfFlag;
     if ((pEm->Id == PLD_0E) || (pEm->Id == PLD_0A))
     {
         pEm->pSin_parts_ptr->Be_flg |= PARTS_BE_NO_DRAW;
     }
     D_800A4005 = 0;
-    if (((pEm->Id == PLD_00) || (pEm->Id == PLD_02)) && (ck_res = Check_event_flg(G.SaveData.Common_flg, COMMON_FLG_62), ck_res != 0))
+    if (((pEm->Id == PLD_00) || (pEm->Id == PLD_02)) && (ck_res = isEventFlagSet(G.SaveData.Common_flg, COMMON_FLG_62), ck_res != 0))
     {
         Texture_Move((MODEL_WORK*)&pEm->pSin_parts_ptr->Attribute, pEm->Tpage + 2, 0, pEm->Clut + 482);
     }

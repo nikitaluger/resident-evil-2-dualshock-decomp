@@ -19,14 +19,14 @@ extern u8 *pAot_data;
 extern ItemGetWork gItemGet;
 extern ItemInfo Item_info[];
 extern ItemSlot Inventory[];
-extern u8 gStatus_Sub_rtn0;
+extern u8 gStatusSubRoutine;
 extern u8 gStatus_Sub_rtn1;
 extern u8 gStatus_Sub_rtn2;
 extern u8 gStatus_Same_id_work_no;
 
 
 s32 getEmptyItemSlot(s32 n);
-s32 func_80069590(u32 id);
+s32 isItemBlockedOnLastSlot(u32 id);
 s32 mojiSetMessage(u32 a, u32 b, s32 c, s32 d);
 
 /**
@@ -56,7 +56,7 @@ void initItemGetSequence(void) {
 
     itemId = gItemGet.Get_item_id;
     if (itemId == 0x52) {
-        gStatus_Sub_rtn0 = 3;
+        gStatusSubRoutine = 3;
         gStatus_Sub_rtn1 = 0x13;
         gStatus_Sub_rtn2 = 0;
         return;
@@ -70,7 +70,7 @@ void initItemGetSequence(void) {
             } while (slot < gItemGet.Item_work_max);
         }
         if (emptySlotCount > 0) {
-            if (emptySlotCount != 1 || func_80069590((u32)gItemGet.Get_item_id) == 0) {
+            if (emptySlotCount != 1 || isItemBlockedOnLastSlot((u32)gItemGet.Get_item_id) == 0) {
                 goto get;
             }
             mojiSetMessage(0xAF0010, 0xE400, 4, 0);
@@ -86,5 +86,5 @@ get:
         }
     }
 done:
-    gStatus_Sub_rtn0 = 3;
+    gStatusSubRoutine = 3;
 }

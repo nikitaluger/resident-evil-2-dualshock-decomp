@@ -1,9 +1,9 @@
-s32 Check_event_flg(s32 arg0, u32 arg1);
+s32 isEventFlagSet(s32 arg0, u32 arg1);
 extern u8 D_800CFCFE;
-extern s16 D_800D4822;
+extern s16 gRoomNoOld;
 extern u8 D_800D4E00;
 typedef struct GStruct { s32 Status_flg; u8 pad04[0x4C78]; char Common_flg[0x100]; } GStruct;
-extern GStruct gStatusFlags;
+extern GStruct gGameStatusFlags;
 
 /**
  * Selects the BGM track ID for the current stage and room based on floor,
@@ -64,21 +64,21 @@ s32 getRoomBgmId(u32 stage, u32 roomNo) {
         if (roomNo < 3 || roomNo == 8) {
             return 9;
         }
-        if ((gStatusFlags.Status_flg & 0x40000000) && roomNo == 3) {
-            if (Check_event_flg((s32)gStatusFlags.Common_flg, 98)) {
+        if ((gGameStatusFlags.Status_flg & 0x40000000) && roomNo == 3) {
+            if (isEventFlagSet((s32)gGameStatusFlags.Common_flg, 98)) {
                 return 10;
             }
             return 11;
         }
         if (roomNo == 5) {
-            if (gStatusFlags.Status_flg & 0x40000000) {
-                if (Check_event_flg((s32)gStatusFlags.Common_flg, 190)) {
+            if (gGameStatusFlags.Status_flg & 0x40000000) {
+                if (isEventFlagSet((s32)gGameStatusFlags.Common_flg, 190)) {
                     return 13;
                 }
-            } else if (Check_event_flg((s32)gStatusFlags.Common_flg, 190)) {
+            } else if (isEventFlagSet((s32)gGameStatusFlags.Common_flg, 190)) {
                 return 16;
             }
-            if (Check_event_flg((s32)gStatusFlags.Common_flg, 99)) {
+            if (isEventFlagSet((s32)gGameStatusFlags.Common_flg, 99)) {
                 return 12;
             }
         }
@@ -91,7 +91,7 @@ s32 getRoomBgmId(u32 stage, u32 roomNo) {
         return 10;
     case 5:
         if (roomNo == 1) {
-            if (D_800D4822 == 0x602) {
+            if (gRoomNoOld == 0x602) {
                 return 13;
             }
             return 16;
@@ -113,7 +113,7 @@ s32 getRoomBgmId(u32 stage, u32 roomNo) {
         }
         return 17;
     case 6:
-        if (Check_event_flg((s32)gStatusFlags.Common_flg, 137)) {
+        if (isEventFlagSet((s32)gGameStatusFlags.Common_flg, 137)) {
             return 19;
         }
         return 18;

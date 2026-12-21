@@ -17,15 +17,20 @@ extern f32 m2c_fbits;
 #endif
 
 s32 readSeqDeltaTime(s16, s16);                        /* extern */
-M2C_UNK func_800810CC(s32, s32);               /* extern */
-extern M2C_UNK gSeqChannels;
+M2C_UNK setSpuReverbDepth(s32, s32);               /* extern */
+extern SeqChannel *gSeqChannelTable[];
 
-void seqHandleExternal(s16 arg0, s16 arg1, s32 arg2) {
-    s32 temp_a2;
-    void *temp_s0;
+/**
+ * Handles an external sequencer event for sequence `seqNo`, channel `chanNo`:
+ * applies the low byte of `value` as the mono SPU reverb depth and stores the
+ * channel's delta time in its SeqChannel state.
+ */
+void seqHandleExternal(s16 seqNo, s16 chanNo, s32 value) {
+    s32 depth;
+    SeqChannel *channel;
 
-    temp_a2 = arg2 & 0xFF;
-    temp_s0 = *(&gSeqChannels + arg0) + (arg1 * 0xB0);
-    func_800810CC(temp_a2, temp_a2);
-    M2C_FIELD(temp_s0, s32 *, 0x90) = readSeqDeltaTime(arg0, arg1);
+    depth = value & 0xFF;
+    channel = gSeqChannelTable[seqNo] + chanNo;
+    setSpuReverbDepth(depth, depth);
+    channel->deltaTime = readSeqDeltaTime(seqNo, chanNo);
 }

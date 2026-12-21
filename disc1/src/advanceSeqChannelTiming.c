@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 void readSeqEvent(s16 arg0, s16 arg1);
-extern s32 *gSeqChannels[];
+extern s32 *gSeqChannelTable[];
 
 /**
  * Advances a sequencer channel's delta-time/tick counters, consuming the next sequence events when the
@@ -26,7 +26,7 @@ void advanceSeqChannelTiming(s16 seq, s16 sep) {
     s8 *seqCh;
     s32 accDelta;
 
-    seqCh = (s8 *)gSeqChannels[seq] + sep * 0xB0;
+    seqCh = (s8 *)gSeqChannelTable[seq] + sep * 0xB0;
     if (M2C_FIELD(seqCh, s32 *, 0x90) - M2C_FIELD(seqCh, s16 *, 0x54) > 0) {
         if (M2C_FIELD(seqCh, s16 *, 0x52) > 0) {
             M2C_FIELD(seqCh, s16 *, 0x52) = M2C_FIELD(seqCh, s16 *, 0x52) - 1;
