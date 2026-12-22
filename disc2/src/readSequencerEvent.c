@@ -40,8 +40,8 @@ struct SsFCALLt
     void (*control)(short, short, unsigned char);
 };
 
-extern struct SsFCALLt D_800CBBF0;
-#define SsFCALL D_800CBBF0
+extern struct SsFCALLt gSsCallbackTable;
+#define SsFCALL gSsCallbackTable
 extern struct SeqStruct* gSeqTrackWork[32];
 #define _ss_score gSeqTrackWork
 

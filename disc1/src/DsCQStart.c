@@ -1,4 +1,4 @@
-extern u8 gDsQueueCurrent[];
+extern u8 gDsQueueCurrentSlot[];
 s32 CdSystemStatus(s32 arg0);
 s32 dsCQIssue(u8 arg0, s32 arg1);
 
@@ -12,8 +12,8 @@ s32 DsCQStart(void) {
     u8 *pCmdEntry;
 
     if (CdSystemStatus(0) == 1) {
-        pQueueIndex = gDsQueueCurrent;
-        pCmdEntry = (u8 *)gDsQueueCurrent - 0xC4 + *pQueueIndex * 0x18;
+        pQueueIndex = gDsQueueCurrentSlot;
+        pCmdEntry = (u8 *)gDsQueueCurrentSlot - 0xC4 + *pQueueIndex * 0x18;
         if (*(s32 *)pCmdEntry != 0) {
             return dsCQIssue(pCmdEntry[4], *(s32 *)(pCmdEntry + 0xC)) != 0;
         }

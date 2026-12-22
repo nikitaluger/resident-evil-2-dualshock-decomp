@@ -25,6 +25,10 @@ extern s16 gSpriteTexPage;
 extern s16 D_801AD006;
 extern M2C_UNK gDiedemoCamera;
 
+/**
+ * Initializes the death-demo display assets: loads the death-demo TIM, resets the death-demo sprite
+ * work state, sets up death sprites, and initializes blood sprites unless disabled by system flags.
+ */
 void initDieDemoDisplay(void) {
     gSpriteTexPage = 0x1F15;
     loadTimImage(0x80198000);

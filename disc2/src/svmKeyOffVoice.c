@@ -2,11 +2,11 @@
 extern u8 gSvmVoice[];
 extern u8 D_800CBC8C[];
 extern u8 D_800CBCA5[];
-extern u16 D_800C43C4;
-extern u16 D_800C43C6;
+extern u16 gSpuKeyOnMaskLo;
+extern u16 gSpuKeyOnMaskHi;
 extern u16 gSvmVoiceNo;
-extern u16 D_800EAE58;
-extern u16 D_800EAE5A;
+extern u16 gSvmKeyOffMaskLo;
+extern u16 gSvmKeyOffMaskHi;
 
 /**
  * Keys off the current SPU voice by clearing its voice/state fields and updating the key-off and
@@ -33,12 +33,12 @@ void svmKeyOffVoice(s32 voiceNo) {
     }
     voiceOffset = voice * 0x36;
     *(u8 *)(D_800CBCA5 + voiceOffset) = 0;
-    keyOffLo = D_800EAE58;
-    keyOffHi = D_800EAE5A;
+    keyOffLo = gSvmKeyOffMaskLo;
+    keyOffHi = gSvmKeyOffMaskHi;
     *(s16 *)(D_800CBC8C + voiceOffset) = 0;
     *(s16 *)(gSvmVoice + voiceOffset) = 0;
-    D_800EAE58 = keyOffLo | maskLo;
-    D_800EAE5A = keyOffHi | maskHi;
-    D_800C43C4 &= ~D_800EAE58;
-    D_800C43C6 &= ~D_800EAE5A;
+    gSvmKeyOffMaskLo = keyOffLo | maskLo;
+    gSvmKeyOffMaskHi = keyOffHi | maskHi;
+    gSpuKeyOnMaskLo &= ~gSvmKeyOffMaskLo;
+    gSpuKeyOnMaskHi &= ~gSvmKeyOffMaskHi;
 }

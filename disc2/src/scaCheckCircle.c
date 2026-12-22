@@ -1,17 +1,21 @@
 /* identical to func_8004ED84 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 u32 isqrt(s32 arg0);
 
-u32 scaCheckCircle(s32 *pPos, s32 R, u8 *pT_xz) {
-    s32 Half;
-    s32 Dx;
-    s32 Dz;
-    s32 Dist;
-    s32 Lim;
+/**
+ * Checks whether a circular test area overlaps a square SCA collision entry.
+ * Returns non-zero when the distance between centres is less than the combined radius.
+ */
+u32 scaCheckCircle(s32 *pos, s32 radius, ScaArea *area) {
+    s32 halfSize;
+    s32 deltaX;
+    s32 deltaZ;
+    s32 dist;
+    s32 limit;
 
-    Half = *(u16 *)(pT_xz + 4) >> 1;
-    Dx = pPos[0] - (*(s16 *)(pT_xz + 0) + Half);
-    Dz = pPos[2] - (*(s16 *)(pT_xz + 2) + Half);
-    Lim = Half + R;
-    Dist = isqrt(Dx * Dx + Dz * Dz);
-    return 0 < Lim - Dist;
+    halfSize = area->w >> 1;
+    deltaX = pos[0] - (area->x + halfSize);
+    deltaZ = pos[2] - (area->z + halfSize);
+    limit = halfSize + radius;
+    dist = isqrt(deltaX * deltaX + deltaZ * deltaZ);
+    return 0 < limit - dist;
 }

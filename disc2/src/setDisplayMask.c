@@ -2,7 +2,7 @@
 extern u8 s_setDispMaskFmt[];
 extern u8 gDebugLevel[];
 extern u8 *gGpuJumpTable;
-extern s32 (*g_printf)(u8 *, s32);
+extern s32 (*g_gpuDebugPrintf)(u8 *, s32);
 void memset(u8 *arg0, s32 arg1, s32 arg2);
 
 /**
@@ -15,7 +15,7 @@ void setDisplayMask(s32 enable) {
     s32 mode;
 
     if (*p >= 2) {
-        g_printf(s_setDispMaskFmt, enable);
+        g_gpuDebugPrintf(s_setDispMaskFmt, enable);
     }
     maskRect = p + 0x6A;
     if (enable == 0) {

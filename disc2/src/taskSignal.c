@@ -3,11 +3,14 @@
 /* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
 extern char gTaskList[];
 
-void taskSignal(s32 arg0) {
-    s32 temp_a0;
+/**
+ * Clears bit 0x40 in the specified task slot's flags word within gTaskList.
+ */
+void taskSignal(s32 taskIndex) {
+    s32 taskOffset;
 
-    temp_a0 = arg0 << 7;
-    *(u16 *) (gTaskList + temp_a0) = *(u16 *) (gTaskList + temp_a0) & 0xFFBF;
+    taskOffset = taskIndex << 7;
+    *(u16 *) (gTaskList + taskOffset) = *(u16 *) (gTaskList + taskOffset) & 0xFFBF;
 }
 
 

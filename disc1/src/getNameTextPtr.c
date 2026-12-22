@@ -1,11 +1,11 @@
 extern char gSystemFlg[];
 extern u8 gItemEventFlagTbl[];
-extern u16 D_8009ECAE[];
-extern u16 D_8009EBAC[];
-extern u16 D_8009E53A[];
-extern u16 D_8009E438[];
-extern u8 D_8009E550[];
-extern u8 D_8009DF3C[];
+extern u16 gItemNameEventOffsetW[];
+extern u16 gItemNameOffsetW[];
+extern u16 gItemNameEventOffset[];
+extern u16 gItemNameOffset[];
+extern u8 gItemNameTextAlt[];
+extern u8 gItemNameText[];
 
 s32 isEventFlagSet(void *, u32);
 
@@ -20,14 +20,14 @@ void *getNameTextPtr(s32 itemId) {
     eventFlag = gItemEventFlagTbl[(itemId & 0xFF) * 8];
     if ((*(s32 *)gSystemFlg & 0x840) == 0x40) {
         if ((eventFlag != 0) && (isEventFlagSet(gSystemFlg + 0x4D78, eventFlag) != 0)) {
-            return D_8009E550 + D_8009ECAE[eventFlag];
+            return gItemNameTextAlt + gItemNameEventOffsetW[eventFlag];
         }
-        return D_8009E550 + D_8009EBAC[itemId & 0xFF];
+        return gItemNameTextAlt + gItemNameOffsetW[itemId & 0xFF];
     }
     if ((eventFlag != 0) && (isEventFlagSet(gSystemFlg + 0x4D78, eventFlag) != 0)) {
-        textOffset = D_8009E53A[eventFlag];
+        textOffset = gItemNameEventOffset[eventFlag];
     } else {
-        textOffset = D_8009E438[itemId & 0xFF];
+        textOffset = gItemNameOffset[itemId & 0xFF];
     }
-    return D_8009DF3C + textOffset;
+    return gItemNameText + textOffset;
 }

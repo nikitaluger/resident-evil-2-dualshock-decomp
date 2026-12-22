@@ -12,7 +12,7 @@ typedef struct JointWork {
     void *partsCopy;   /* 0x1A4: shadow copy used by the mirror pass */
 } JointWork;
 extern RoomWork *gRoomWork;
-extern s32 gStatusFlag;
+extern s32 gGameStatusFlag;
 extern u8 gMirrorMode;
 extern s16 gViewIndex;
 extern u8 g_jointHead[];
@@ -36,7 +36,7 @@ void renderJointPart(JointWork *pWork) {
     parts = pWork->parts;
     blendJointVertexNormals(pWork, parts, g_jointHead);
     sortJointPart(pWork, parts);
-    if ((gStatusFlag & 0x10000) && ((gMirrorMode == 2) || (CheckMirrorVisible(gRoomWork->viewCut + (gViewIndex << 5), gMirrorMode, (u8 *)pWork + 0x38) != 0))) {
+    if ((gGameStatusFlag & 0x10000) && ((gMirrorMode == 2) || (CheckMirrorVisible(gRoomWork->viewCut + (gViewIndex << 5), gMirrorMode, (u8 *)pWork + 0x38) != 0))) {
         copyJointParts(pWork);
         savedParts = pWork->parts;
         pWork->parts = pWork->partsCopy;

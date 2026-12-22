@@ -21,8 +21,8 @@ struct POLY_EFF2_WORK {
     s16 Timer0;
     u8 pad1[4];
 };
-extern struct POLY_EFF2 D_800DCE30[];
-extern struct POLY_EFF2_WORK D_800C4348[];
+extern struct POLY_EFF2 gPolyEff2[];
+extern struct POLY_EFF2_WORK gPolyEff2Work[];
 void initGt4Prim(u8 *arg0);
 
 /**
@@ -35,8 +35,8 @@ void initPolyEff2(void) {
     struct POLY_EFF2_WORK *work;
 
     count = 32;
-    eff = D_800DCE30;
-    work = D_800C4348;
+    eff = gPolyEff2;
+    work = gPolyEff2Work;
     do {
         eff->Be_flg = 0;
         initGt4Prim(&eff->Prim[0][0]);

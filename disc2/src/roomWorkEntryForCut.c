@@ -19,12 +19,12 @@ extern f32 m2c_fbits;
 
 extern void *gRoomWork;
 
-void *roomWorkEntryForCut(s32 arg0) {
-    void *pCcut;
+/* Returns the VCUT entry for the given cut number by walking the room work's cut table until the entry's cut id matches. */ void *roomWorkEntryForCut(s32 cutNo) {
+    void *pVcut;
 
-    pCcut = M2C_FIELD(gRoomWork, M2C_UNK **, 0x28);
-    while (M2C_FIELD(pCcut, u8 *, 2) != arg0) {
-        pCcut = (void *) ((s8 *) pCcut + 0x14);
+    pVcut = M2C_FIELD(gRoomWork, M2C_UNK **, 0x28);
+    while (M2C_FIELD(pVcut, u8 *, 2) != cutNo) {
+        pVcut = (void *) ((s8 *) pVcut + 0x14);
     }
-    return pCcut;
+    return pVcut;
 }

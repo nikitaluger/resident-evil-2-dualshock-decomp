@@ -20,16 +20,16 @@ typedef struct {
 
 extern S75D8 gDrawParams;
 extern S7670 gMovieWork;
-extern u16 D_800D75DC;
-extern u16 D_800D75DE;
-extern u16 gSeqTrackIdEnd;
-extern s16 D_800DFAA2;
+extern u16 gMovieLoadXBase;
+extern u16 gMovieLoadX;
+extern u16 gMovieDrawXOffset;
+extern s16 gMoviePlayMode;
 extern u8 gDrawBufferId;
-extern u16 D_800D41F0;
+extern u16 gMovieRgbMode;
 
-void func_80094A10(s32 arg0, u16 arg1);
-s32 func_80094994(s32 arg0, u16 arg1);
-s32 func_80094A30(s32 arg0);
+void callMdecOutSetup(s32 arg0, u16 arg1);
+s32 mdecSetCtrlFlags(s32 arg0, u16 arg1);
+s32 mdecSync(s32 arg0);
 
 /**
  * Updates movie sprite/draw parameters for the current frame: latches the prior
@@ -43,8 +43,8 @@ void updateSpritePrimitive(void) {
 
     movie = &gMovieWork;
     draw = &gDrawParams;
-    D_800D75DE = D_800D75DC;
-    mode = D_800DFAA2;
+    gMovieLoadX = gMovieLoadXBase;
+    mode = gMoviePlayMode;
     if (mode == 0) {
         s32 drawBufferOffset;
         drawBufferOffset = gDrawBufferId != 0;
@@ -56,7 +56,7 @@ void updateSpritePrimitive(void) {
     }
     draw->f56 = 0;
     draw->f2 = draw->f2 + draw->f50;
-    func_80094994(movie->f0[movie->f11], D_800D41F0);
-    func_80094A10(movie->f8, draw->f54);
-    func_80094A30(0);
+    mdecSetCtrlFlags(movie->f0[movie->f11], gMovieRgbMode);
+    callMdecOutSetup(movie->f8, draw->f54);
+    mdecSync(0);
 }

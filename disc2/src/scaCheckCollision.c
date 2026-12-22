@@ -57,26 +57,26 @@ extern u8 D_800CC1E8[];
 extern void *gRoomWork;
 extern u8 gObjectModelWork[];
 extern u8 *g_objModelWorkTop;
-extern s16 D_800C3B34;
-extern s32 D_800D5B9C;
-extern s32 D_800DCBE4;
+extern s16 gScaFloorY;
+extern s32 gScaCeiling;
+extern s32 gScaGroundInY;
 extern s32 gScaCollisionFlg;
-extern s32 D_800EA150;
+extern s32 gScaCeilingBelow;
 
 s32 scaGetAreaQuadrant(s32 X, s32 Z, s32 Sx, s32 Sz);
 void omaSetAt(SOm *pOm);
 s32 checkOmAtdOverlap(Vec16 *pPos, SOm *pOm, s32 R, s32 flg);
-u32 func_8004CFA0(Vec16 *pPos, s32 R, SData *pT_xz);
+u32 scaCheckDiagonalRectLine(Vec16 *pPos, s32 R, SData *pT_xz);
 u32 scaCheckRectDiag(Vec16 *pPos, s32 R, SData *pT_xz);
-u32 func_8004D918(Vec16 *pPos, s32 R, SData *pT_xz);
-u32 func_8004DDC0(Vec16 *pPos, s32 R, SData *pT_xz);
+u32 scaCheckDiagLineXZ(Vec16 *pPos, s32 R, SData *pT_xz);
+u32 scaTestPointInArea(Vec16 *pPos, s32 R, SData *pT_xz);
 u32 scaCheckOctagon(Vec16 *pPos, s32 R, SData *pT_xz);
 u32 scaCheckCircle(Vec16 *pPos, s32 R, SData *pT_xz);
 u32 scaCheckCapsuleX(Vec16 *pPos, s32 R, SData *pT_xz);
 u32 scaCheckCapsuleZHit(Vec16 *pPos, s32 R, SData *pT_xz);
 s32 scaGetFloorHeight(s32 vx, s32 vz, s32 R, SData *pT_xz);
 s32 scaClampAxisMove(Vec16 *pPos, s32 Low_y, s32 High_y, SData *pT_xz);
-s32 func_8004FB10(Vec16 *pPos, s32 Low_y, s32 High_y, SData *pT_xz);
+s32 scaGetCylinderFloorHeight(Vec16 *pPos, s32 Low_y, s32 High_y, SData *pT_xz);
 
 #define FLOOR_LEVEL 0x708
 
@@ -102,11 +102,11 @@ s32 scaCheckCollision(Vec16 *pPos, s32 R, u32 Att, u32 Flg) {
     Area = scaGetAreaQuadrant(Pos_x, Pos_z, ((SHead *)pT_xz)->Cx, ((SHead *)pT_xz)->Cz);
     Pos_x += R;
     Pos_z += R;
-    D_800D5B9C = ((SHead *)pT_xz)->Ceiling;
-    D_800EA150 = D_800D5B9C;
+    gScaCeiling = ((SHead *)pT_xz)->Ceiling;
+    gScaCeilingBelow = gScaCeiling;
     gScaCollisionFlg = 0;
-    D_800C3B34 = 0;
-    D_800DCBE4 = 0;
+    gScaFloorY = 0;
+    gScaGroundInY = 0;
     if (pPos->vy > 0) {
         gScaCollisionFlg = 1;
     }
@@ -132,13 +132,13 @@ s32 scaCheckCollision(Vec16 *pPos, s32 R, u32 Att, u32 Flg) {
                 }
                 gScaCollisionFlg |= 1;
                 Tmp_floor = pOm->Atd[0].Y - pOm->Atd[0].At_h;
-                if (Tmp_floor < D_800DCBE4) {
-                    D_800DCBE4 = Tmp_floor;
+                if (Tmp_floor < gScaGroundInY) {
+                    gScaGroundInY = Tmp_floor;
                 }
                 Tmp_floor = pPos->vy - 1;
             }
-            if (Tmp_floor < D_800C3B34) {
-                D_800C3B34 = (s16)Tmp_floor;
+            if (Tmp_floor < gScaFloorY) {
+                gScaFloorY = (s16)Tmp_floor;
             }
         }
     }
@@ -170,7 +170,7 @@ loop2:
 
         switch (pT_xz->Id & 0xF) {
         case 1:
-            if (func_8004CFA0(pPos, R, pT_xz) != 0) {
+            if (scaCheckDiagonalRectLine(pPos, R, pT_xz) != 0) {
                 goto normal;
             }
             goto next;
@@ -180,12 +180,12 @@ loop2:
             }
             goto next;
         case 3:
-            if (func_8004D918(pPos, R, pT_xz) != 0) {
+            if (scaCheckDiagLineXZ(pPos, R, pT_xz) != 0) {
                 goto normal;
             }
             goto next;
         case 4:
-            if (func_8004DDC0(pPos, R, pT_xz) != 0) {
+            if (scaTestPointInArea(pPos, R, pT_xz) != 0) {
                 goto normal;
             }
             goto next;
@@ -218,7 +218,7 @@ loop2:
             High_y += scaClampAxisMove(pPos, Low_y, High_y, pT_xz);
             goto ground;
         case 13:
-            High_y = func_8004FB10(pPos, Low_y, High_y, pT_xz);
+            High_y = scaGetCylinderFloorHeight(pPos, Low_y, High_y, pT_xz);
             goto ground;
         case 0:
         default:
@@ -230,12 +230,12 @@ loop2:
         if (Low_y >= pPos->vy) {
             if (High_y < pPos->vy) {
                 gScaCollisionFlg |= 1;
-                if (High_y < D_800DCBE4) {
-                    D_800DCBE4 = High_y;
+                if (High_y < gScaGroundInY) {
+                    gScaGroundInY = High_y;
                 }
             } else {
-                if (High_y < D_800C3B34) {
-                    D_800C3B34 = (s16)High_y;
+                if (High_y < gScaFloorY) {
+                    gScaFloorY = (s16)High_y;
                 }
                 if (High_y > pPos->vy) {
                     goto next;
@@ -245,11 +245,11 @@ loop2:
 
         if (pPos->vy < Low_y) {
             gScaCollisionFlg |= 2;
-            if (D_800EA150 < Low_y) {
-                D_800EA150 = Low_y;
+            if (gScaCeilingBelow < Low_y) {
+                gScaCeilingBelow = Low_y;
             }
-        } else if (D_800D5B9C < Low_y) {
-            D_800D5B9C = Low_y;
+        } else if (gScaCeiling < Low_y) {
+            gScaCeiling = Low_y;
         }
     }
 next:
@@ -258,5 +258,5 @@ next:
             goto loop2;
         }
     } while (0);
-    return D_800C3B34;
+    return gScaFloorY;
 }

@@ -58,12 +58,12 @@ typedef struct {
 extern u8 gGame[];
 extern void *gCurrentRoom;
 extern u8 gPlayerEm[];
-extern s32 D_800A737C[];
-extern s16 D_800C3B68;
-extern SData **D_800C3B6C;
-extern s32 D_800C3B70;
-extern s32 D_800C3B74;
-extern SData *D_800D7694;
+extern s32 gScaHitFuncTbl[];
+extern s16 gScaHitFlags;
+extern SData **gScaHitListCursor;
+extern s32 gScaHitBoxOldX;
+extern s32 gScaHitBoxOldZ;
+extern SData *gStairDataPtr;
 
 s32 scaGetAreaQuadrant(s32 X, s32 Z, s32 Sx, s32 Sz);
 s32 rsin(s32 a0);
@@ -95,8 +95,8 @@ u32 Sca_ck_hit(Vec16 *pPos, s32 R, u32 Floor, u32 Flg) {
     {
         u8 *pG = gGame;
 
-        D_800C3B6C = (SData **)(pG + 0x3908);
-        *D_800C3B6C = 0;
+        gScaHitListCursor = (SData **)(pG + 0x3908);
+        *gScaHitListCursor = 0;
         pEm = (SEm *)(*(void **)(pG + 0x2148));
     }
     Id_mask = Flg & 0xFFFF;
@@ -108,7 +108,7 @@ u32 Sca_ck_hit(Vec16 *pPos, s32 R, u32 Floor, u32 Flg) {
     Area = scaGetAreaQuadrant(Pos_x, Pos_z, pT_xz->X, pT_xz->Z);
     Pos_x += R;
     Pos_z += R;
-    D_800C3B68 = 0;
+    gScaHitFlags = 0;
 
     goto next;
 loop2:
@@ -169,24 +169,24 @@ loop2:
             goto next;
         }
 
-        *D_800C3B6C = pT_xz;
-        D_800C3B6C++;
-        *D_800C3B6C = 0;
+        *gScaHitListCursor = pT_xz;
+        gScaHitListCursor++;
+        *gScaHitListCursor = 0;
 
         if (Flg != 0) {
             s32 Dif;
 
-            D_800C3B70 = pEm->Atd[0].X;
-            D_800C3B74 = pEm->Atd[0].Z;
-            if (((u32 (*)(SEm *, s32, SData *))D_800A737C[pT_xz->Id & 0xF])(pEm, R, pT_xz) != 0) {
-                D_800C3B68 |= 1;
+            gScaHitBoxOldX = pEm->Atd[0].X;
+            gScaHitBoxOldZ = pEm->Atd[0].Z;
+            if (((u32 (*)(SEm *, s32, SData *))gScaHitFuncTbl[pT_xz->Id & 0xF])(pEm, R, pT_xz) != 0) {
+                gScaHitFlags |= 1;
 
-                Dif = pEm->Atd[0].X - D_800C3B70;
+                Dif = pEm->Atd[0].X - gScaHitBoxOldX;
                 Pos_x += Dif;
                 pEm->Pos_x += Dif;
                 pEm->Base_pos_x += Dif;
 
-                Dif = pEm->Atd[0].Z - D_800C3B74;
+                Dif = pEm->Atd[0].Z - gScaHitBoxOldZ;
                 Pos_z += Dif;
                 pEm->Pos_z += Dif;
                 pEm->Base_pos_z += Dif;
@@ -199,52 +199,52 @@ loop2:
             case 0:
             case 7:
             case 8:
-                D_800C3B68 |= 1;
+                gScaHitFlags |= 1;
                 break;
             case 1:
                 new_flags = scaCheckDiagonalRectHit((Vec16 *)pEm->Atd, R, pT_xz);
-                cur_flags = (u16)D_800C3B68;
+                cur_flags = (u16)gScaHitFlags;
             ck_update:
                 if (R) {
                     cur_flags |= new_flags;
-                    D_800C3B68 = cur_flags;
+                    gScaHitFlags = cur_flags;
                 } else {
                     cur_flags |= new_flags;
-                    D_800C3B68 = cur_flags;
+                    gScaHitFlags = cur_flags;
                 }
                 break;
             case 2:
                 new_flags = scaCheckDiagonalPoint((Vec16 *)pEm->Atd, R, pT_xz);
-                cur_flags = (u16)D_800C3B68;
+                cur_flags = (u16)gScaHitFlags;
                 goto ck_update;
             case 3:
                 new_flags = scaCheckDiagonal((Vec16 *)pEm->Atd, R, pT_xz);
-                cur_flags = (u16)D_800C3B68;
+                cur_flags = (u16)gScaHitFlags;
                 goto ck_update;
             case 4:
                 new_flags = scaCheckDiagonalFalling((Vec16 *)pEm->Atd, R, pT_xz);
-                cur_flags = (u16)D_800C3B68;
+                cur_flags = (u16)gScaHitFlags;
                 goto ck_update;
             case 5:
                 new_flags = scaCheckOctagon((Vec16 *)pEm->Atd, R, pT_xz);
-                cur_flags = (u16)D_800C3B68;
+                cur_flags = (u16)gScaHitFlags;
                 goto ck_update;
             case 6:
                 new_flags = scaCheckCircle((Vec16 *)pEm->Atd, R, pT_xz);
-                cur_flags = (u16)D_800C3B68;
+                cur_flags = (u16)gScaHitFlags;
                 goto ck_update;
             case 9:
-                D_800C3B68 |= 3;
+                gScaHitFlags |= 3;
                 break;
             case 10:
-                D_800C3B68 |= 4;
+                gScaHitFlags |= 4;
                 break;
             case 11:
-                D_800C3B68 |= 8;
+                gScaHitFlags |= 8;
                 break;
             case 12:
-                D_800C3B68 |= 0x10;
-                D_800D7694 = pT_xz;
+                gScaHitFlags |= 0x10;
+                gStairDataPtr = pT_xz;
                 break;
             default:
                 break;
@@ -257,5 +257,5 @@ next:
             goto loop2;
         }
     } while (0);
-    return D_800C3B68;
+    return gScaHitFlags;
 }

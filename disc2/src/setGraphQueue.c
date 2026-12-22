@@ -1,10 +1,10 @@
 /* identical to func_800901DC in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 extern s32 gSetGraphQueueFmt;
 extern void *gGpuJumpTable;
-extern void (*g_printf)(s32 *arg0, s32 arg1);
+extern void (*g_gpuDebugPrintf)(s32 *arg0, s32 arg1);
 extern u8 gGraphQueueMode[];
 extern u8 gDebugLevel;
-void func_8008609C(s32 arg0, s32 arg1);
+void callDmaCallback(s32 arg0, s32 arg1);
 
 /**
  * Sets the graphics queue mode and returns the previous mode.
@@ -18,12 +18,12 @@ u8 setGraphQueue(s32 mode) {
 
     prevMode = gGraphQueueMode[0];
     if (gDebugLevel >= 2) {
-        g_printf(&gSetGraphQueueFmt, mode);
+        g_gpuDebugPrintf(&gSetGraphQueueFmt, mode);
     }
     if (mode != gGraphQueueMode[0]) {
         (*(void (**)(s32))((u8 *)gGpuJumpTable + 0x34))(1);
         gGraphQueueMode[0] = mode;
-        func_8008609C(2, 0);
+        callDmaCallback(2, 0);
     }
     return prevMode;
 }

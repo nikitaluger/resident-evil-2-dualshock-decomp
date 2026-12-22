@@ -1,6 +1,6 @@
 extern u8 gGame[];
 extern s32 gSystemFlg;
-extern u8 D_801BFB40[];
+extern u8 gResultTextTemplates[];
 extern u8 D_801BFB68[];
 extern u8 D_801BFB90[];
 extern u8 D_801BFBB8[];
@@ -12,9 +12,9 @@ extern u8 D_801BFC30[];
 extern u8 D_801BFCA8[];
 extern u8 D_801BFC80[];
 extern u8 D_801BFCD0[];
-extern u8 D_801BFCF8[];
-extern u8 D_801BFCFC[];
-extern u8 D_801BFD00[];
+extern u8 gResultTextSpace[];
+extern u8 gResultStatusGlyphs[];
+extern u8 gResultMarkerR[];
 extern u8 D_801BFD04[];
 extern u8 D_801BFD08[];
 extern u8 gAttenuatedMarkerTable[];
@@ -36,7 +36,7 @@ void buildResultTextLine(u8 *arg0, s32 arg1, s32 arg2) {
     p = gGame;
     if (gSystemFlg & 0x01000000) {
         if (p[0x84C6] & 1) {
-            mem_cpy(arg0, D_801BFB40, 0x26);
+            mem_cpy(arg0, gResultTextTemplates, 0x26);
         } else {
             mem_cpy(arg0, D_801BFB68, 0x26);
         }
@@ -81,13 +81,13 @@ block_23:
     if ((u8)temp_s2 >= 0xAU) {
         arg0[0xB] += ((u8)temp_s2 / 10);
     } else {
-        mem_cpy(arg0 + 0xA, D_801BFCF8, 2);
+        mem_cpy(arg0 + 0xA, gResultTextSpace, 2);
     }
     if (*(s32 *)(p + 0x84D0) & 0x04000000) {
-        mem_cpy(arg0 + 8, D_801BFCFC, 2);
+        mem_cpy(arg0 + 8, gResultStatusGlyphs, 2);
     }
     if (*(s32 *)(p + 0x84D0) & 0x20000000) {
-        mem_cpy(arg0 + 8, D_801BFD00, 2);
+        mem_cpy(arg0 + 8, gResultMarkerR, 2);
     }
     if (*(s32 *)(p + 0x84D0) & 2) {
         mem_cpy(arg0 + 8, D_801BFD04, 2);

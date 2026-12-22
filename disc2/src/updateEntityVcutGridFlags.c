@@ -20,8 +20,8 @@ s32 CheckPointInVcutArea(void *arg0, s32 arg1);
 s32 sortTmdPolyGt4(void *arg0, void *arg1, s32 arg2, s32 arg3);
 void subdivideMizuForAllActors(void *arg0, u32 arg1, u32 arg2);
 extern u8 D_8009DC5C[][2];
-extern u8 D_8009DC7C[];
-extern u16 D_8009DC8C[];
+extern u8 gMizuTypeRowOfs[];
+extern u16 gMizuCellMaskRows[];
 extern s32 pVcutArea;
 extern u8 gDrawBufferId;
 
@@ -77,7 +77,7 @@ void updateEntityVcutGridFlags(void *entity, s32 arg1) {
     cell += gDrawBufferId * 0x34;
     gridWidth = D_8009DC5C[M2C_FIELD(entity, u16 *, 0x10E)][0];
     gridDepth = D_8009DC5C[M2C_FIELD(entity, u16 *, 0x10E)][1];
-    maskRow = (u16 *)((u8 *)D_8009DC8C + D_8009DC7C[M2C_FIELD(entity, u16 *, 0x10E)] * 2);
+    maskRow = (u16 *)((u8 *)gMizuCellMaskRows + gMizuTypeRowOfs[M2C_FIELD(entity, u16 *, 0x10E)] * 2);
 
     switch (dirQuadrant) {
     case 0:

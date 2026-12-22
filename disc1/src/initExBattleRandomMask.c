@@ -1,12 +1,12 @@
-extern s8 D_800D48D8;
-extern s8 D_800D4BA4;
+extern s8 gExBattleRandomMask;
+extern s8 gExBattleRandomMaskInv;
 s32 vsyncService(s32 arg0);
 s32 Rnd(void);
 
 /**
  * Seeds Rnd from the vsync counter, then builds an 8-bit mask with exactly four random bits set
  * (forcing the remaining high bits after four misses) and stores the mask and its complement to
- * D_800D48D8/D_800D4BA4. Runs when an Extreme Battle game starts.
+ * gExBattleRandomMask/gExBattleRandomMaskInv. Runs when an Extreme Battle game starts.
  */
 void initExBattleRandomMask(void) {
     s32 seedCount;
@@ -37,6 +37,6 @@ void initExBattleRandomMask(void) {
             break;
         }
     } while (bitIndex < 8);
-    D_800D48D8 = mask;
-    D_800D4BA4 = ~mask;
+    gExBattleRandomMask = mask;
+    gExBattleRandomMaskInv = ~mask;
 }

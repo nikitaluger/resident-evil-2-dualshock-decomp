@@ -1,8 +1,8 @@
 /* identical to func_80084DA8 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
-extern s32 D_800D51E0[];
-extern s32 D_800D5228[];
-extern s32 D_800D5270[];
-extern s16 D_800D761C;
+extern s32 gSvmVabProgramAttrs[];
+extern s32 gVabHeaderTable[];
+extern s32 gVabToneTable[];
+extern s16 g_svmMaxPrograms;
 extern s32 g_svmPg;
 extern s32 g_svmVh;
 extern s32 g_svmTn;
@@ -25,16 +25,16 @@ extern u8 gVabLoadState[];
         if (gVabLoadState[program] != 1) {
             return -1;
         }
-        if ((s16)tone < D_800D761C) {
+        if ((s16)tone < g_svmMaxPrograms) {
             goto repair_exit;
         }
     }
     return -1;
 repair_exit:
-    vh = D_800D5228[program];
-            pg = D_800D51E0[program];
+    vh = gVabHeaderTable[program];
+            pg = gSvmVabProgramAttrs[program];
             D_800DCBE9 = savedProgram;
-            tn = D_800D5270[program];
+            tn = gVabToneTable[program];
             (&g_svmToneBase)[-1] = savedTone;
             g_svmToneBase = *(s32 *)(((s16)tone << 4) + pg + 8);
             g_svmVh = vh;

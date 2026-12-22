@@ -1,5 +1,5 @@
 /* identical to func_80045850 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
-extern s32 gStatusFlag[];
+extern s32 gGameStatusFlag[];
 s32 randByte(void);
 s32 espCall(s32 arg0, s16 arg1, void *arg2, s16 *arg3);
 s32 advanceAnimationFrame(void *arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -32,7 +32,7 @@ void triggerAnimFrameEffects(void *pObj, s32 arg1, s32 arg2, s32 effectFlags) {
         *(s16 *)((u8 *)pObj + 0x76) = (s16)((u16)*(s16 *)((u8 *)pObj + 0x76) + 0x40);
     }
     if (advanceAnimationFrame(pObj, arg1, arg2, 0x10100) != 0) {
-        s32 *p = gStatusFlag;
+        s32 *p = gGameStatusFlag;
         *(s32 *)((u8 *)pObj + 4) = 1;
         *(u8 *)((u8 *)pObj + 0x1C0) = (u8)(*(u8 *)((u8 *)pObj + 0x1C0) & 0xED);
         *p &= ~0x80;

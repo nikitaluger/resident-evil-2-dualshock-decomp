@@ -22,9 +22,9 @@ s32 scaCheckFloor(s32 *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 scaCheckWaterHeight(s16 arg0, s16 arg1);
 extern s32 D_80010900[];
 extern void *gIdentityMatrix;
-extern s32 D_800CFB88;
-extern s32 D_800CFB8C;
-extern s32 D_800CFB90;
+extern s32 gEspImpactPosX;
+extern s32 gEspImpactPosY;
+extern s32 gEspImpactPosZ;
 extern s32 gScaCollisionFlags;
 extern void *gEspCurrent;
 extern s32 gEspRoutines[];
@@ -61,9 +61,9 @@ void espProjectileUpdate(void) {
     hit += checkEnemyWeaponHit(pos, M2C_FIELD(gEspCurrent, s16 *, 0x22), (s32 *)attackSize.w, M2C_FIELD(gEspCurrent, s8 *, 0x1B) + 0x30009);
     if ((hit != 0) || (M2C_FIELD(gEspCurrent, u8 *, 0xB) == 0)) {
         M2C_FIELD(gEspCurrent, u16 *, 0x18) |= 0x80;
-        D_800CFB88 = M2C_FIELD(gEspCurrent, s16 *, 0x34);
-        D_800CFB8C = M2C_FIELD(gEspCurrent, s16 *, 0x36);
-        D_800CFB90 = M2C_FIELD(gEspCurrent, s16 *, 0x38);
+        gEspImpactPosX = M2C_FIELD(gEspCurrent, s16 *, 0x34);
+        gEspImpactPosY = M2C_FIELD(gEspCurrent, s16 *, 0x36);
+        gEspImpactPosZ = M2C_FIELD(gEspCurrent, s16 *, 0x38);
         ((void (*)(void))gEspRoutines[M2C_FIELD(gEspCurrent, u8 *, 2) + M2C_FIELD(gEspCurrent, s8 *, 0x1B)])();
         return;
     }

@@ -12,7 +12,7 @@ typedef struct MotionWork {
     void (*callbackB)(void *);   /* 0x208 */
 } MotionWork;
 
-extern void *gEnemyList;
+extern void *gCurrentActor;
 extern MotionWork *gMotionWork;
 extern u8 gDoorTransitionCnt;
 extern DoorWork g_doorWork;
@@ -35,7 +35,7 @@ void updateDoorTransition(void) {
     void (*callback)(void *);
 
     work = gMotionWork;
-    gEnemyList = work;
+    gCurrentActor = work;
     door = &g_doorWork;
     if (gDoorTransitionCnt != 0) {
         pCount = &door->cnt;

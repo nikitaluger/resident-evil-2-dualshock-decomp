@@ -49,12 +49,12 @@ typedef struct {
     s16 Dir;
 } PL_MAG_TBL;
 
-extern u8 D_800A6E33[];
-extern PL_MAG_TBL D_800A6E4C[];
+extern u8 gPartsTypeToMagRec[];
+extern PL_MAG_TBL gPartsMagTbl[];
 
 u32 randByte(void);
 void soundEffect(u32 a, void *b);
-void func_8008D9FC(void *a, void *b);
+void mulRotMatrix(void *a, void *b);
 void RotMatrix(void *a, void *b);
 
 /**
@@ -70,10 +70,10 @@ void updatePartsBounce(ENEMY_WORK *pEm) {
     if (!Type) {
         return;
     }
-    Type = D_800A6E33[Type];
+    Type = gPartsTypeToMagRec[Type];
     if (Type) {
         Type--;
-        pParts = pEm->pSin_parts_ptr + D_800A6E4C[Type].Parts_no;
+        pParts = pEm->pSin_parts_ptr + gPartsMagTbl[Type].Parts_no;
 
         if ((pEm->Id & 1) && pEm->Id < 0xA) {
             pParts += 4;
@@ -103,14 +103,14 @@ void updatePartsBounce(ENEMY_WORK *pEm) {
             if (pParts->Timer1 != 0 && (pParts->Timer3 & 1)) {
                 pParts->Cdir_x = 256;
                 RotMatrix(&pParts->Cdir_x, &pParts->M);
-                func_8008D9FC(&pParts->M, &pParts->Workm);
+                mulRotMatrix(&pParts->M, &pParts->Workm);
                 pParts->Workm.t[0] += pParts->Old_y;
                 pParts->Workm.t[2] += pParts->Old_z;
             }
             if (pParts->Timer1 == 0) {
                 pParts->Cdir_x = 256;
                 RotMatrix(&pParts->Cdir_x, &pParts->M);
-                func_8008D9FC(&pParts->M, &pParts->Workm);
+                mulRotMatrix(&pParts->M, &pParts->Workm);
                 pParts->Workm.t[0] += pParts->Old_y;
                 pParts->Workm.t[2] += pParts->Old_z;
             }

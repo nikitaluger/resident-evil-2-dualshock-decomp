@@ -15,12 +15,12 @@ s32 enableCdInterrupt();
 s32 SetDispMask();
 s32 padSetCurrentMainMode();
 extern char D_80010A08[];
-extern char D_8009DBAC[];
-extern char D_8009DBEC[];
+extern char gFadeOverlayPrimTable[];
+extern char gPauseTile[];
 extern s32 gRndSeed;
 extern s8 gSoundOutputMode;
 extern s32 gSystemFlg;
-extern s8 D_800CFB85;
+extern s8 gTextureInitFlag;
 extern s16 gTimVramXCursor;
 extern char gBgWork[];
 extern u8 gBgLoadState[];
@@ -102,7 +102,7 @@ loop_2:
     outerIdx = 0;
     allocTexDisplayBuffers();
     mdecInit(0);
-    primTable = D_8009DBAC;
+    primTable = gFadeOverlayPrimTable;
     do {
         innerIdx = 0;
         tableOffset = outerIdx << 5;
@@ -118,7 +118,7 @@ loop_8:
             goto loop_8;
         }
         envPtr2 = (void *)(outerIdx << 4);
-        done = (s32)D_8009DBEC;
+        done = (s32)gPauseTile;
         envPtr2 += done;
         initSprtFlatPrim(envPtr2);
         setPrimSemiTrans(envPtr2, 1);
@@ -127,7 +127,7 @@ loop_8:
     CdRead(0xE1, 0x8011A000, 1, D_80010A08);
     gTimVramXCursor = 0x1C;
     Mapping_tim(0x8011A000);
-    D_800CFB85 = 0;
+    gTextureInitFlag = 0;
     gSoundOutputMode = 0;
     setSoundOutputMode(0);
     padSetCurrentMainMode(0, 1, 2);

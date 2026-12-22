@@ -14,17 +14,17 @@ extern u8 gGame[];
 extern s32 gSystemFlg[];
 extern u8 gMapUpFloorTable[];
 extern u8 gMapDownFloorTable[];
-extern u8 D_800AAA3E[];
+extern u8 gMapStageLoadTbl[];
 extern u8 D_800A9414[];
 extern u8 D_800A9418[];
 extern u8 D_800A941A[];
 extern u8 D_800A941B[];
-extern u8 D_800D4908;
-extern u16 D_80098E00;
-extern u8 D_80098E02;
+extern u8 gMapDownFloorFlags;
+extern u16 gMapSectionSectorLo;
+extern u8 gMapSectionSectorHi;
 extern s32 Cd_Fsize;
 extern s32 Cd_Fsector;
-extern s16 D_800D531C;
+extern s16 Cd_file_no;
 extern u8 Cd_Fsum;
 extern u8 cdMsgMapFile[];
 extern s16 Save_stage_no;
@@ -60,9 +60,9 @@ void mapScreenMain(void) {
     case 0:
         temp_a1 = getRoomBgmId(Save_stage_no, Room_no);
         *(pBF0 + 0x1A) = temp_a1;
-        temp_a2_0 = *(u16 *)(D_800AAA3E + (*(pBF0 + 0x1A) << 3)) * 8;
-        temp_v1_0 = (D_80098E02 << 0x10) + D_80098E00;
-        D_800D531C = 0xAB;
+        temp_a2_0 = *(u16 *)(gMapStageLoadTbl + (*(pBF0 + 0x1A) << 3)) * 8;
+        temp_v1_0 = (gMapSectionSectorHi << 0x10) + gMapSectionSectorLo;
+        Cd_file_no = 0xAB;
         Cd_Fsector = temp_v1_0;
         Cd_Fsize = *(s32 *)(D_800A9414 + temp_a2_0);
         Cd_Fsum = *(D_800A941B + temp_a2_0);
@@ -125,7 +125,7 @@ void mapScreenMain(void) {
             }
             if (*(u16 *)(pCC + 0x211C) & 0x4000) {
                 temp_a1 = *(gMapDownFloorTable + *(pBF0 + 0x1A));
-                if ((temp_a1 >= 2) && (isEventFlagSet((s32)&D_800D4908, (u32)temp_a1) != 0)) {
+                if ((temp_a1 >= 2) && (isEventFlagSet((s32)&gMapDownFloorFlags, (u32)temp_a1) != 0)) {
                     *(pBF0 + 0x1A) = *(gMapDownFloorTable + *(pBF0 + 0x1A));
                 }
             }
@@ -143,10 +143,10 @@ void mapScreenMain(void) {
         }
         break;
     case 4:
-        temp_a2_4 = *(u16 *)(D_800AAA3E + (*(pBF0 + 0x1A) << 3));
+        temp_a2_4 = *(u16 *)(gMapStageLoadTbl + (*(pBF0 + 0x1A) << 3));
         temp_a2_4 <<= 3;
-        temp_v1_4 = (D_80098E02 << 0x10) + D_80098E00;
-        D_800D531C = 0xAB;
+        temp_v1_4 = (gMapSectionSectorHi << 0x10) + gMapSectionSectorLo;
+        Cd_file_no = 0xAB;
         Cd_Fsector = temp_v1_4;
         Cd_Fsize = *(s32 *)(D_800A9414 + temp_a2_4);
         Cd_Fsum = *(D_800A941B + temp_a2_4);

@@ -14,7 +14,7 @@ struct SPRT {
 };
 
 s32 getClut();
-extern u8 D_800AB0A8;
+extern u8 gMenuSpriteUVTable;
 extern u8 D_800AB0A9;
 extern char D_800AB0AA[];
 extern char D_800AB0AB[];
@@ -48,10 +48,10 @@ void initMenuSpritePrimitives(s32 modeFlags, s32 altMode) {
         D_800AB0B4 = 0x30;
     }
     if (modeFlags & 2) {
-        D_800AB0A8 = 0x68;
+        gMenuSpriteUVTable = 0x68;
         D_800AB0A9 = 0x13;
     } else {
-        D_800AB0A8 = 0xC0;
+        gMenuSpriteUVTable = 0xC0;
         D_800AB0A9 = 0x38;
     }
     do {
@@ -64,7 +64,7 @@ void initMenuSpritePrimitives(s32 modeFlags, s32 altMode) {
             prim->r0 = 0x80;
             prim->g0 = 0x80;
             prim->b0 = 0x80;
-            prim->u0 = (&D_800AB0A8)[entryOffset];
+            prim->u0 = (&gMenuSpriteUVTable)[entryOffset];
             prim->v0 = (&D_800AB0A9)[entryOffset];
             prim->w = (s16) *(D_800AB0AA + entryOffset);
             prim->h = (s16) *(D_800AB0AB + entryOffset);
@@ -90,7 +90,7 @@ void initMenuSpritePrimitives(s32 modeFlags, s32 altMode) {
                 prim->g0 = 0x80;
             }
             prim->b0 = 0x80;
-            prim->u0 = (&D_800AB0A8)[entryOffset2];
+            prim->u0 = (&gMenuSpriteUVTable)[entryOffset2];
             prim->v0 = (&D_800AB0A9)[entryOffset2];
             prim->w = (s16) *(D_800AB0AA + entryOffset2);
             prim->h = (s16) *(D_800AB0AB + entryOffset2);

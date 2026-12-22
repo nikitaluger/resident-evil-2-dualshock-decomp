@@ -21,7 +21,7 @@ M2C_UNK checkHandAim(u8 *, s32, s32);
 M2C_UNK Pl_water(u8 *);
 s32 checkEquippedItemUsable(s32);
 M2C_UNK Tama_decrease_i(s32, M2C_UNK);
-extern S11010 motTblSeed;
+extern S11010 aimMotionTbl;
 extern u8 Pl_weapon_tbl[];
 typedef struct { u8 f0; u8 pad[2]; } Row_D_800A6D7A;
 extern Row_D_800A6D7A Pl_weapon_kyan[];
@@ -44,7 +44,7 @@ void updatePlayerWeapon(u8 *pEm, u32 pKan, u32 pSeq, s32 Key) {
     u8 moveCnt;
     s32 wepType;
 
-    *(S11010 *)motTbl = motTblSeed;
+    *(S11010 *)motTbl = aimMotionTbl;
     if (M2C_FIELD(pEm, u8 *, 7) == 0) {
         M2C_FIELD(pEm, u8 *, 7) = 1U;
         M2C_FIELD(pEm, s32 *, 0x14C) = (s32) ((&motTbl[0])[(u16) M2C_FIELD(pEm, u16 *, 0x154) >> 0xD] + 0x70000);

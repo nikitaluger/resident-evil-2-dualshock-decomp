@@ -6,7 +6,7 @@ s16 ssVabTransCompleted(s16 arg0);
 extern s8 gVabId[];
 extern s32 gVabHeadTable;
 extern s32 gEdtTable;
-extern s32 gVabWorkBase;
+extern s32 gVabHeadOffset;
 
 /** Copies VAB sound bank data into a work buffer, opens the VAB head sticky (retrying until
  * successful), transfers its body, and marks the transfer complete. */
@@ -31,7 +31,7 @@ void loadVabSoundBank(void) {
     } while (src != copyEnd);
     *(Rec8 *)dst = *(Rec8 *)src;
     vabIdPtr = gVabId;
-    gVabHeadTable = gVabWorkBase + 0x801FB700;
+    gVabHeadTable = gVabHeadOffset + 0x801FB700;
     if (*vabIdPtr >= 0) {
         releaseVabSlot(*vabIdPtr);
         *vabIdPtr = -1;

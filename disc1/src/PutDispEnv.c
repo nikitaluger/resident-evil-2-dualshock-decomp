@@ -8,8 +8,8 @@ struct Debug { u_char version; u_char D_800B8929; u_char level; u_char reverse; 
 extern struct Debug gGpuScreenInfo;
 #define info gGpuScreenInfo
 typedef struct { const char* ver; int (*addque)(void*, u_long, u_long); int (*addque2)(void*, u_long, int, u_long); int (*clr)(RECT*, u32); void (*ctl)(unsigned int); int (*cwb)(u32*, s32); void (*cwc)(u_long*); int (*drs)(RECT*, u_long*); int (*dws)(RECT*, u_long*); int (*exeque)(void); int (*getctl)(int); int (*otc)(void*, s32); int (*param)(int); int (*reset)(int); u_long (*status)(void); int (*sync)(int); } GpuVtable;
-extern GpuVtable *pGpuJumpTable;
-#define gpu pGpuJumpTable
+extern GpuVtable *pGpuDevice;
+#define gpu pGpuDevice
 extern s32 (*gGpuPrintf)();
 extern char D_8001265C[];
 extern s32 getVideoMode(void);

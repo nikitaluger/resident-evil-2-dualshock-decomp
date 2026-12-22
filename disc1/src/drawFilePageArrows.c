@@ -2,7 +2,7 @@ void addPrimToList(void *, void *);
 extern u8 gCbufId[];
 extern u8 gStatus_Sub_rtn1;
 extern u8 gStatusWinPosX[];
-extern u8 D_800D6BA8;
+extern u8 gStatusPrimBuf;
 
 /**
  * Positions the two page-flip arrow quads of the file/book screen and appends them to the ordering
@@ -51,5 +51,5 @@ void drawFilePageArrows(void) {
         prim += 0x28;
         vert = (void *)((s8 *)vert + 0x28);
     } while (phase != 0);
-    addPrimToList(ot, (void *)((gCbufId[0] * 0xC) + (s32)&D_800D6BA8));
+    addPrimToList(ot, (void *)((gCbufId[0] * 0xC) + (s32)&gStatusPrimBuf));
 }

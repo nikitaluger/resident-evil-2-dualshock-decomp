@@ -20,7 +20,7 @@ typedef struct {
 } FILE_STATUS;
 
 extern GAME_WORK gGpuWork;
-extern FILE_STATUS g_statusScreenWork;
+extern FILE_STATUS gStatusWork;
 s32 findInventorySlot(s32);
 void moveItemIcon(s32, s32);
 void clearItemIcon(s32);
@@ -38,7 +38,7 @@ void compactInventoryItems(void) {
 
     emptySlot = findInventorySlot(0);
     pGame = &gGpuWork;
-    pStatus = &g_statusScreenWork;
+    pStatus = &gStatusWork;
     slot = emptySlot + 1;
     if (emptySlot == 9) {
         clearItemIcon(13);

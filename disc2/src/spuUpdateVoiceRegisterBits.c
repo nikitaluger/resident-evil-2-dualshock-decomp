@@ -12,16 +12,16 @@ union SpuUnion
     volatile unsigned short raw[0x100];
 };
 
-extern union SpuUnion* gSpuRegisters;
+extern union SpuUnion* gSpuRegisterBase;
 extern unsigned short spuRegisterQueue[];
 extern volatile long spuRegisterQueueMask;
 extern long spuEnv;
 
-#define _spu_RXX gSpuRegisters
+#define _spu_RXX gSpuRegisterBase
 #define _spu_RQmask spuRegisterQueueMask
 #define _spu_env spuEnv
-#define SPUR_RAW(idx) (gSpuRegisters->raw[idx])
-#define SPUW_RAW(idx, val) gSpuRegisters->raw[idx] = (val)
+#define SPUR_RAW(idx) (gSpuRegisterBase->raw[idx])
+#define SPUW_RAW(idx, val) gSpuRegisterBase->raw[idx] = (val)
 #define SPUR_RQ(idx) (((volatile unsigned short *)spuRegisterQueue)[idx])
 
 /**

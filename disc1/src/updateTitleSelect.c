@@ -16,10 +16,10 @@ typedef struct {
     u8 unkE;
 } D80197000_t;
 
-extern D80197000_t gTitleMainRoutine;
+extern D80197000_t gTitleWork;
 extern s32 gPadTrigger;
 extern u16 gPadHeld;
-extern u16 gKeyPressed;
+extern u16 gPadTrigger1;
 extern s32 gKeyTrigger[];
 extern s32 gSystemFlg;
 extern s32 D_80196F90;
@@ -40,7 +40,7 @@ extern void updateTitleMenuBlink(void);
  * opening, active and closing phases.
  */
 void updateTitleSelect(void) {
-    D80197000_t *pSel = &gTitleMainRoutine;
+    D80197000_t *pSel = &gTitleWork;
     s32 sysFlg;
     u8 animStep;
     u8 animStepDown;
@@ -86,11 +86,11 @@ void updateTitleSelect(void) {
 block_17:
         if (pSel->unk7 == 0) {
 block_18:
-            if ((gKeyPressed & 0x8000) && (pSel->unkE == 1)) {
+            if ((gPadTrigger1 & 0x8000) && (pSel->unkE == 1)) {
                 pSel->unkE = 0;
                 stageSoundEffect(0x04040000, 0);
             }
-            if ((gKeyPressed & 0x2000) && (pSel->unkE == 0)) {
+            if ((gPadTrigger1 & 0x2000) && (pSel->unkE == 0)) {
                 pSel->unkE = 1;
                 stageSoundEffect(0x04040000, 0);
             }

@@ -15,14 +15,14 @@ extern s32 gCdVolumeLevel;
 extern s8 gCcPartsNum;
 extern u8 D_800D7533;
 extern s8 gTaskWork;
-extern s32 D_800D8CC0;
+extern s32 gSpawnEnemy;
 extern u8 D_800D8CCA;
 extern u8 D_800D8CCB;
 extern u8 D_800D8CCC;
 extern s8 gMizuDivMax;
-extern s8 D_800D8CCE;
+extern s8 gMizuDivCtr;
 extern s8 gRoomCompactFlag;
-extern s8 D_800D8CD0;
+extern s8 gRecentEnemyTypes;
 extern s8 D_800D8CD1;
 extern u8 Volume_Se_bak;
 
@@ -53,7 +53,7 @@ void initRoomRuntime(void) {
     i = 0x40;
     M2C_FIELD(game, s32 *, 0x868C) = 0;
     gMizuDivMax = 0;
-    D_800D8CCE = 0;
+    gMizuDivCtr = 0;
     gRoomCompactFlag = 0;
     M2C_FIELD(game, s16 *, 0x8646) = -1;
     M2C_FIELD(game, s16 *, 0x8648) = -1;
@@ -65,12 +65,12 @@ void initRoomRuntime(void) {
     D_800D8CCC = 0xFF;
     Volume_Se_bak = 0xFF;
     gCcPartsNum = 0;
-    D_800D8CD0 = 0;
+    gRecentEnemyTypes = 0;
     D_800D8CD1 = 0;
     gCdVolumeLevel = 0x78;
     *statusFlags &= ~0x800;
     *statusFlags &= ~0x400;
-    D_800D8CC0 = pEnemy2;
+    gSpawnEnemy = pEnemy2;
     do {
         *flagWord = -1;
         i -= 1;

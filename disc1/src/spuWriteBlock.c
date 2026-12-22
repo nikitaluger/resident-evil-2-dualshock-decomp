@@ -1,6 +1,6 @@
 /* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
 s32 spuTransferWrite();
-extern s32 gSpuTransferState;
+extern s32 _spu_inTransfer;
 extern s32 gSpuTransferCallback;
 
 /**
@@ -17,7 +17,7 @@ u32 spuWriteBlock(s32 srcAddr, u32 size) {
     }
     spuTransferWrite(srcAddr, clampedSize);
     if (gSpuTransferCallback == 0) {
-        gSpuTransferState = 0;
+        _spu_inTransfer = 0;
     }
     return clampedSize;
 }

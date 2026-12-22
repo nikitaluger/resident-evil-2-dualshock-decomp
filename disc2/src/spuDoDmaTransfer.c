@@ -1,7 +1,7 @@
 /* identical to func_80078EBC in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 extern u16 g_spuMemAddr;
 extern s32 g_spuDmaDirect;
-extern s32 g_spuAddrShift;
+extern s32 gSpuAddrShift;
 void spuWriteDma(s32 spuAddr, s32 size);
 void spuTransfer(s32 mode, ...);
 
@@ -15,7 +15,7 @@ s32 spuDoDmaTransfer(s32 spuAddr, s32 size) {
         spuWriteDma(spuAddr, size);
         return size;
     }
-    spuTransfer(2, g_spuMemAddr << g_spuAddrShift);
+    spuTransfer(2, g_spuMemAddr << gSpuAddrShift);
     spuTransfer(1);
     spuTransfer(3, spuAddr, size);
     return size;

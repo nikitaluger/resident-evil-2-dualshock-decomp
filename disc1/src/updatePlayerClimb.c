@@ -172,8 +172,8 @@ typedef struct GLOBAL
 } GLOBAL;
 extern GLOBAL gGame;
 #define G gGame
-extern USHORT D_800A262C[];
-extern USHORT D_800A258C[];
+extern USHORT gPlayerClimbSpeedX[];
+extern USHORT gNonPlayerClimbSpeedX[];
 #define RNO_INIT 0
 #define PL_R1_MV_STAND 0
 #define PL_R1_SCE_CLIMB_WALK 22
@@ -275,11 +275,11 @@ VOID updatePlayerClimb(register ENEMY_WORK* pEm)
                 pEm->Hokan_flg = PL_HOKAN_NONE;
                 if (pEm->Id < PLD_COUNT)
                 {
-                    pEm->Spd_x = D_800A262C[pEm->Id];
+                    pEm->Spd_x = gPlayerClimbSpeedX[pEm->Id];
                 }
                 else
                 {
-                    pEm->Spd_x = D_800A258C[pEm->Id];
+                    pEm->Spd_x = gNonPlayerClimbSpeedX[pEm->Id];
                 }
                 moveByFacingXZ(pEm, 0);
                 pEm->Pos_y -= 1800;
@@ -301,11 +301,11 @@ VOID updatePlayerClimb(register ENEMY_WORK* pEm)
             {
                 if (pEm->Id < PLD_COUNT)
                 {
-                    pEm->Spd_x = D_800A262C[pEm->Id];
+                    pEm->Spd_x = gPlayerClimbSpeedX[pEm->Id];
                 }
                 else
                 {
-                    pEm->Spd_x = D_800A258C[pEm->Id];
+                    pEm->Spd_x = gNonPlayerClimbSpeedX[pEm->Id];
                 }
                 moveByFacingXZ(pEm, 0);
                 pEm->Pos_y -= 1800;

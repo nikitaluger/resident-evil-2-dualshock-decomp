@@ -1,11 +1,11 @@
 /* identical to updateFadePrimitives in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 extern u8 gGpuWork[];
 extern s32 gSysFlag;
-extern s32 gStatusFlag;
+extern s32 gGameStatusFlag;
 extern s32 gStatusScreenWork;
 extern u8 gFades[];
 extern u8 g_primFadeLevel[];
-extern u8 D_8009DB68[];
+extern u8 gFadeOverlayTileBuf[];
 extern u8 D_8009DB6E[];
 
 void addPrimitive(void *arg0, void *arg1);
@@ -13,7 +13,7 @@ void addPrimitive(void *arg0, void *arg1);
 /**
  * Per-frame update of the faded status primitives: for each of four work entries it applies the fade
  * mask to the colour, advances the animation word, copies position data and links the primitives into
- * the appropriate ordering table. It then ramps g_primFadeLevel up or down from gStatusFlag and links
+ * the appropriate ordering table. It then ramps g_primFadeLevel up or down from gGameStatusFlag and links
  * the fade overlay primitives when they are visible.
  */
 void updateFadePrimitives(void) {
@@ -52,7 +52,7 @@ void updateFadePrimitives(void) {
         remaining--;
     } while (remaining > 0);
 
-    if (gStatusFlag & 0x10) {
+    if (gGameStatusFlag & 0x10) {
         if (g_primFadeLevel[0] < 0xF0) {
             g_primFadeLevel[0] += 0x10;
         }
@@ -60,7 +60,7 @@ void updateFadePrimitives(void) {
         g_primFadeLevel[0] -= 0x10;
     }
 
-    work = D_8009DB68;
+    work = gFadeOverlayTileBuf;
     fadePtr = g_primFadeLevel;
     bufIndex = *(u8 *)(gameWork + 0x23F8);
     bufIndex <<= 4;

@@ -12,9 +12,9 @@ extern void GteSetTransMatrixWrapper(s32 *);
 extern void RotMatrix(s16 *, s32 *);
 extern s32 g_lightMatrix[];
 extern s32 g_colorMatrix[];
-extern s32 D_800AB1B0;
-extern s32 D_800AB1B4;
-extern s32 D_800AB1B8;
+extern s32 g_fileModelBaseX;
+extern s32 g_fileModelBaseY;
+extern s32 g_fileScreenBaseZ;
 extern u8 gDrawBufferId[];
 extern u8 fileScreenStep;
 extern s8 g_fileSelBook;
@@ -49,9 +49,9 @@ void setupFileScreenModel(s32 *pOm, s32 type, s32 no) {
         sp58[2] = 0;
         RotMatrix(sp58, sp10);
         ApplyMatrixSV(sp10, sp50, sp50);
-        pOm[0xA] = (((sp50[0] + D_800AB1B0) - no) - 0x17);
-        pOm[0xB] = ((sp50[1] + D_800AB1B4 + (no * 0x3E)) - 0xDE);
-        pOm[0xC] = (sp50[2] + D_800AB1B8 + 0xE9);
+        pOm[0xA] = (((sp50[0] + g_fileModelBaseX) - no) - 0x17);
+        pOm[0xB] = ((sp50[1] + g_fileModelBaseY + (no * 0x3E)) - 0xDE);
+        pOm[0xC] = (sp50[2] + g_fileScreenBaseZ + 0xE9);
     } else {
         sp58[0] = 0;
         sp58[1] = 0;
@@ -66,9 +66,9 @@ void setupFileScreenModel(s32 *pOm, s32 type, s32 no) {
         sp50[1] = 0;
         sp50[2] = 0;
         ApplyMatrixSV(sp10, sp50, sp50);
-        pOm[0xA] = (sp50[0] + D_800AB1B0);
-        pOm[0xB] = (sp50[1] + D_800AB1B4);
-        pOm[0xC] = (sp50[2] + D_800AB1B8);
+        pOm[0xA] = (sp50[0] + g_fileModelBaseX);
+        pOm[0xB] = (sp50[1] + g_fileModelBaseY);
+        pOm[0xC] = (sp50[2] + g_fileScreenBaseZ);
         do { do { mode = fileScreenStep; } while (0); } while (0);
         if (mode == 8) {
             ((u16 *)pOm)[0x33] = ((u16 *)pOm)[0x33] + 0x26;

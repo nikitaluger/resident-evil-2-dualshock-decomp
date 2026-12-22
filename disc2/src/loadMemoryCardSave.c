@@ -42,26 +42,26 @@ typedef struct MWORK
     UCHAR Ident_sel;
 } MWORK;
 
-extern MWORK *gSaveDirTable;
-extern UCHAR D_801BFA20[];
-extern UCHAR D_801BFA30[];
+extern MWORK *gSaveScreenWork;
+extern UCHAR gMcSaveSearchPatternDs[];
+extern UCHAR gMcSaveSearchPatternBio2[];
 
 VOID memCopyBytes(VOID *arg0, VOID *arg1, s32 arg2);
 VOID buildSaveSlotMap(UCHAR *arg0);
 s32 writeMemoryCardBlock(VOID *arg0, CHAR *arg1, s32 arg2, s32 arg3);
 VOID readMemoryCardDirectory(CHAR arg0, CFILE_INFO *arg1, CHAR *arg2);
 s32 checkMemoryCard(s32 arg0);
-s32 func_801C3B54(s32 arg0);
+s32 checkMemoryCardFormat(s32 arg0);
 
 #define Memcpy(d, s, n) memCopyBytes((d), (s), (n))
 #define Card_search(p, b, s) readMemoryCardDirectory((p), (b), (s))
 #define Search_f_num(p) buildSaveSlotMap((p))
 #define Card_read(h, n, c, o) writeMemoryCardBlock((h), (n), (c), (o))
 #define Card_check(p) checkMemoryCard((p))
-#define Card_format_check(p) func_801C3B54((p))
-#define MC_FIND_DS ((CHAR *)D_801BFA20)
-#define MC_FIND_BIO2 ((CHAR *)D_801BFA30)
-#define pMwork gSaveDirTable
+#define Card_format_check(p) checkMemoryCardFormat((p))
+#define MC_FIND_DS ((CHAR *)gMcSaveSearchPatternDs)
+#define MC_FIND_BIO2 ((CHAR *)gMcSaveSearchPatternBio2)
+#define pMwork gSaveScreenWork
 
 /** Loads the save data of the selected memory card into the save info buffer.
  *  0 on success, 3 if the directory is unreadable, otherwise the card format check result. */

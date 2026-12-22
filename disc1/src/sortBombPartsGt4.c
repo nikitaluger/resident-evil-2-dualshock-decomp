@@ -50,8 +50,8 @@ typedef struct {
 } POLY_GT4;
 
 extern u8 gCbufId[];
-extern s16 D_8009DC28[2][30];
-#define Bomb_tbl D_8009DC28
+extern s16 gBombDisplaceTable[2][30];
+#define Bomb_tbl gBombDisplaceTable
 
 /**
  * Sorts a GT4 TMD part with bomb/explosion displacement. Offsets each GT4 primitive outward along its

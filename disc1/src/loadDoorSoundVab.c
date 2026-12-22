@@ -31,9 +31,9 @@ extern s32 *pSce_aot_on[];
 extern u16 Door_file_no[];
 extern u8 Door_info[];
 extern u16 gCdPosLo[];
-extern u8 gCdPosHi[];
+extern u8 gCdFilePosHi[];
 extern u8 D_8001084C[];
-extern s32 D_800C3A84;
+extern s32 gDoorResourceLoadFlag;
 extern s32 gSystemFlg;
 extern s32 gGameStatusFlags[];
 extern s8 Vab_id[];
@@ -66,13 +66,13 @@ retry:
     SpuSetTransferMode(0);
     doorInfo = Door_info + ((u8 *)pSce_aot_on[0])[0xC] * 12;
     gGameStatusFlags[0] |= 0x20000;
-    while (D_800C3A84 != 0) {
+    while (gDoorResourceLoadFlag != 0) {
         TaskSleep(1);
     }
     fileNo = Door_file_no[doorNo];
     soundSize = *(u16 *)doorInfo;
     soundSum = doorInfo[8];
-    *(u32 *)(cdWork + 0x14) = gCdPosLo[fileNo * 4] + ((u32)gCdPosHi[fileNo * 8] << 16);
+    *(u32 *)(cdWork + 0x14) = gCdPosLo[fileNo * 4] + ((u32)gCdFilePosHi[fileNo * 8] << 16);
     loadAddr = 0x801A1000 - soundSize;
     *(u32 *)(cdWork + 8) = soundSize;
     *(u8 *)(cdWork + 0x1E) = soundSum;

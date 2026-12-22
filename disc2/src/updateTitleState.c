@@ -1,13 +1,13 @@
 void clearWordBuffer(s32 *, s32);
-void func_80191B28(void);
+void copyTitleAssets(void);
 void loadSeCoreVab(s32, s32);
 s32 drawTitleMoji(u8, s32, s32, s32);
 s32 updateTitleFade(s32);
 extern s32 gSysFlag;
-extern s32 gStatusFlag[];
+extern s32 gGameStatusFlag[];
 extern s32 D_800D4670;
 extern u8 titleWork[];
-extern u8 g_titleFadeFlag;
+extern u8 gTitleRoutineIndex;
 extern u8 g_titleState;
 extern u8 g_titleSelect;
 extern u8 g_titleFadePhase;
@@ -43,24 +43,24 @@ void updateTitleState(void) {
         switch (g_titleSelect) {
         case 1:
             title[0] = 2;
-            g_titleFadeFlag = 3;
-            gStatusFlag[-25] |= 0x20000; /* gStatusFlag[-25] is the gSysFlag word */
+            gTitleRoutineIndex = 3;
+            gGameStatusFlag[-25] |= 0x20000; /* gGameStatusFlag[-25] is the gSysFlag word */
             break;
         case 0:
             title[0] = 2;
-            g_titleFadeFlag = 2;
+            gTitleRoutineIndex = 2;
             break;
         case 2:
             title[0] = 7;
             break;
         case 3:
             D_800D4670 = 0;
-            gStatusFlag[0] = 0;
-            clearWordBuffer(&gStatusFlag[0], 0x1419);
+            gGameStatusFlag[0] = 0;
+            clearWordBuffer(&gGameStatusFlag[0], 0x1419);
             gSysFlag &= 0xFEFFFFFF;
-            gStatusFlag[0] |= 0x80000000;
+            gGameStatusFlag[0] |= 0x80000000;
             loadSeCoreVab(0x11, 0);
-            func_80191B28();
+            copyTitleAssets();
             title[0] = 1;
             break;
         }

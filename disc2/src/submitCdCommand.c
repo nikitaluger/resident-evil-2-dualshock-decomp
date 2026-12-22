@@ -5,7 +5,7 @@ typedef struct {
     s32 payload[21];
 } CdlCmd;
 
-void func_8008609C(s32 arg0, s32 arg1);
+void callDmaCallback(s32 arg0, s32 arg1);
 s32 setIntMask(s32 arg0);
 s32 flushCdQueue(void);
 void beginGpuTimeout(void);
@@ -13,8 +13,8 @@ s32 checkGpuTimeoutExpired(void);
 
 extern u8 gGraphQueueMode;
 extern s32 cmdPending;
-extern s32 pendingCallback;
-extern volatile s32 *gGpuRegs;
+extern s32 gDrawSyncCallback;
+extern volatile s32 *gpuControlPort;
 extern volatile s32 *gDma2Chcr;
 extern volatile s32 activeCmd[];
 typedef struct { s32 value; } __repair_global_s32;
@@ -43,8 +43,8 @@ s32 submitCdCommand(void (*callback)(s32 *data, s32 param), s32 *data, s32 size,
     }
     cdSavedState.value = setIntMask(0);
     cmdPending = 1;
-    if ((gGraphQueueMode == 0) || ((gCdCmdWriteIdx == gCdCmdReadIdx) && !(*gDma2Chcr & 0x01000000) && (pendingCallback == 0))) {
-        while (!(*gGpuRegs & 0x04000000)) {
+    if ((gGraphQueueMode == 0) || ((gCdCmdWriteIdx == gCdCmdReadIdx) && !(*gDma2Chcr & 0x01000000) && (gDrawSyncCallback == 0))) {
+        while (!(*gpuControlPort & 0x04000000)) {
         }
         callback(data, param);
         activeCmd[0] = (s32)callback;
@@ -53,7 +53,7 @@ s32 submitCdCommand(void (*callback)(s32 *data, s32 param), s32 *data, s32 size,
         setIntMask(cdSavedState.value);
         return 0;
     }
-    func_8008609C(2, (s32)flushCdQueue);
+    callDmaCallback(2, (s32)flushCdQueue);
     if (size != 0) {
         for (index = 0; index < size / 4; index++) {
             cdCmdQueue[gCdCmdWriteIdx].payload[index] = data[index];

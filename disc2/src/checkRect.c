@@ -1,7 +1,7 @@
 /* identical to func_8009040C in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { s16 x,y,w,h; } Rect9040C;
 extern u8 gDebugLevel; extern s16 g_screenWidth; extern s16 g_screenHeight;
-extern void (*g_printf)(void *a0, s32 a1, s32 a2, s32 a3, s32 a4);
+extern void (*g_gpuDebugPrintf)(void *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 extern u8 g_rectBadFormat, g_rectCoordFormat, g_rectNameFormat;
 /**
  * Debug check for the GPU image-transfer wrappers: at debug level 1 it prints the caller's name and
@@ -38,6 +38,6 @@ void checkRect(s32 name, Rect9040C *rect) {
     case 2: format = &g_rectNameFormat; break;
     default: return;
     }
-    ((void (*)(void *, s32))g_printf)(format, name);
+    ((void (*)(void *, s32))g_gpuDebugPrintf)(format, name);
     checkrect_tail4(rect, *printfArg);
 }

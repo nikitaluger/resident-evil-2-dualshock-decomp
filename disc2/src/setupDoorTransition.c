@@ -28,7 +28,7 @@ typedef struct {
 
 extern DoorGfx *gDoor;
 extern s32 g_doorBusy;
-extern void *gInDoorWork;
+extern void *gDoorWorkPtr;
 extern s32 gSysFlag[];
 extern s16 gSpriteTexPage;
 extern s16 D_800D47BC;
@@ -36,7 +36,7 @@ extern s16 D_800D47BE;
 extern s16 D_800D47C0;
 extern s16 D_800D47C2;
 extern SceWork g_doorSce;
-extern Rcut g_rcut;
+extern Rcut g_roomCameraCut;
 extern DoorWorkTable g_pDoorWork;
 void loadDoorTexture(void);
 s32 loadTimImage(s32 arg0);
@@ -61,7 +61,7 @@ void setupDoorTransition(void) {
     u16 *dst;
     void *p;
 
-    rcut = g_rcut;
+    rcut = g_roomCameraCut;
     g_doorBusy = 1;
     loadDoorTexture();
     gDoor = (DoorGfx *)0x801BD000;
@@ -92,7 +92,7 @@ void setupDoorTransition(void) {
     p = gDoor;
     ptr = *(s32 *)0x801A1000;
     ((DoorGfx *)p)->pTmd = (s32 *)ptr;
-    p = gInDoorWork;
+    p = gDoorWorkPtr;
     if (((u8 *)p)[0xC] != 0x28) {
         val = 1;
         cnt = 0x15;
@@ -125,7 +125,7 @@ void setupDoorTransition(void) {
     setGeomScreen(0x122);
     buildLookAtMatrix(&rcut.View_p, &rcut.View_r);
     bgSetMode(2, 0);
-    val = (s32)gInDoorWork;
+    val = (s32)gDoorWorkPtr;
     D_800D47BC = ((u8 *)val)[0xD] & 0xFF7F;
     D_800D47BE = 1;
     dst = (u16 *)gDoor;

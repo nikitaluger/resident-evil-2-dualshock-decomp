@@ -1,6 +1,6 @@
 s32 checkBitFlag(s32 arg0, u32 arg1);
 extern char gItemHaveFlags[];
-extern s32 gStatusFlag[];
+extern s32 gGameStatusFlag[];
 extern s32 D_800CFB8C;
 extern char gItemSlotData[];
 extern u8 gEquipItemNo;
@@ -12,11 +12,11 @@ extern u8 gEquipItemNo;
         *(s32 *)((u8 *)&D_800CFB8C + 4) |= 0x800000;
     }
     if ((id == 0xF) && (*(u8 *)(gItemSlotData + gEquipItemNo * 4) == 0xFF)) {
-        gStatusFlag[0] |= 0x800000;
+        gGameStatusFlag[0] |= 0x800000;
         return 1;
     }
     if ((id == 0x11) && (*(u8 *)(gItemSlotData + gEquipItemNo * 4) == 0xFF)) {
-        gStatusFlag[0] |= 0x800000;
+        gGameStatusFlag[0] |= 0x800000;
         return 1;
     }
 

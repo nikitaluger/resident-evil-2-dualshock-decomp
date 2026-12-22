@@ -5,7 +5,7 @@
 extern u8 gEquipNo;
 extern u8 gEquipItemId;
 extern char gStatus[];
-extern s16 D_800D47F0;
+extern s16 gSceWorkVar2;
 extern char gPlayerWork[];
 extern u16 gEquipWeapon[];
 extern s32 gGameStatusFlags;
@@ -15,10 +15,10 @@ extern u16 gPlayerStatus[];
 extern s8 gMainVloop;
 extern s8 gBgChangeFlag;
 extern s16 gCutNo[];
-extern u8 D_800D4E00;
+extern u8 gPendingCutNo;
 extern u8 gNextCutNo;
 extern void *gCurrentRoom;
-extern s32 D_800DCBCC;
+extern s32 gSavedRoomLight;
 
 void releaseCdAsyncSlot(void);
 void removeWeaponPartsCount(void *arg0);
@@ -50,7 +50,7 @@ void statusScreenClose(void) {
 
     statusLoadScreenImage(1);
     do { pStatus = gStatus; } while (0);
-    if ((D_800D47F0 == 0x32) || (D_800D47F0 == 0x4B) || (D_800D47F0 == 0x43)) {
+    if ((gSceWorkVar2 == 0x32) || (gSceWorkVar2 == 0x4B) || (gSceWorkVar2 == 0x43)) {
         do { oldWeapon = *(u8 *)(pStatus + 8); } while (0);
         oldWeapon2 = *(u8 *)(pStatus + 0xA);
         *(u8 *)(pStatus + 0xE03) = 1;
@@ -92,9 +92,9 @@ join_0:
     setGeomOffset(0xA0, 0x78);
     pCutNo = &gCutNo[0];
     setGeomScreen(M2C_FIELD((s8 *)(*pCutNo << 5) + M2C_FIELD(gCurrentRoom, s32, 0x24), u16, 2) >> 7);
-    *pCutNo = (s16)D_800D4E00;
-    gNextCutNo = D_800D4E00;
-    M2C_FIELD(gCurrentRoom, s32, 0x2C) = D_800DCBCC;
+    *pCutNo = (s16)gPendingCutNo;
+    gNextCutNo = gPendingCutNo;
+    M2C_FIELD(gCurrentRoom, s32, 0x2C) = gSavedRoomLight;
     clearCdAsyncSlotFlag(0, gCurrentRoom);
     releaseCdAsyncSlot();
 }

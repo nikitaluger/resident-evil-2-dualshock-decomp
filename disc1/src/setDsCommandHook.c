@@ -3,7 +3,7 @@ typedef struct {
     s32 commandHook;
 } DsSystemWork;
 
-extern DsSystemWork D_800DCC00;
+extern DsSystemWork gDoorTransitionDist;
 
 /**
  * Sets the DS command-complete callback hook and returns the previous hook value.
@@ -11,7 +11,7 @@ extern DsSystemWork D_800DCC00;
 s32 setDsCommandHook(s32 hook) {
     s32 previousHook;
 
-    previousHook = D_800DCC00.commandHook;
-    D_800DCC00.commandHook = hook;
+    previousHook = gDoorTransitionDist.commandHook;
+    gDoorTransitionDist.commandHook = hook;
     return previousHook;
 }

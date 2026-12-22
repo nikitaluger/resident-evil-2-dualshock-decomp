@@ -2,13 +2,13 @@
 void *memcpy(void *dst, void *src, u32 n);
 extern u8 gPlayerStanceYOffset[];
 extern u8 gAttackWeaponTable[];
-extern u8 D_800A6F48[];
+extern u8 gGunJtgIndexTable[];
 extern u8 D_800D8CC3[];
 
-void func_80041070(void *arg0, void *arg1);
+void setPlayerWeaponShapeFlag(void *arg0, void *arg1);
 s32 espCall(s32 arg0, s32 arg1, void *arg2, void *arg3);
 u32 advanceAnimationFrame(u8 *arg0, u32 arg1, u32 arg2, u32 arg3);
-s32 func_800410A4(void *arg0, s32 arg1, void *arg2);
+s32 processWeaponAttackHit(void *arg0, s32 arg1, void *arg2);
 void checkHandAim(void *arg0, s32 arg1, s16 arg2);
 void spawnActorParticleBurst(void *arg0);
 
@@ -36,7 +36,7 @@ void updatePlayerAttackAction(void *pEm, s32 Kan, s32 Seq) {
         *(u8 *)((u8 *)pEm + 8) = 1;
         checkHandAim(pEm, *(s32 *)((u8 *)*(void **)((u8 *)pEm + 0x198) + 0x9C8), 3);
         *(u8 *)((u8 *)pEm + 8) = savedWorkNo;
-        func_80041070(pEm, (u8 *)gAttackWeaponTable + (D_800A6F48[(u32)*(u32 *)((u8 *)pEm + 0) >> 0x1D] * 8));
+        setPlayerWeaponShapeFlag(pEm, (u8 *)gAttackWeaponTable + (gGunJtgIndexTable[(u32)*(u32 *)((u8 *)pEm + 0) >> 0x1D] * 8));
         *(u16 *)((u8 *)pEm + 0x21C) &= 0xBFFF;
         posY = *(s16 *)((u8 *)pEm + 0x10C);
         if (posY != 0) {
@@ -52,7 +52,7 @@ void updatePlayerAttackAction(void *pEm, s32 Kan, s32 Seq) {
         *(D_800D8CC3 + ((espCall(0x01000E00, 0, espSrc, &espPos) & 0xFF) * 0x7C)) = 1;
     }
     aimNo = (u32)*(u32 *)((u8 *)pEm + 0) >> 0x1D;
-    hitRet = func_800410A4(pEm, aimNo | 0x20000, (u8 *)gAttackWeaponTable + (D_800A6F48[aimNo] * 8));
+    hitRet = processWeaponAttackHit(pEm, aimNo | 0x20000, (u8 *)gAttackWeaponTable + (gGunJtgIndexTable[aimNo] * 8));
     if (hitRet != 0) {
         if (hitRet != 0xFF) {
             *(u16 *)((u8 *)pEm + 0x21C) |= 0x4000;

@@ -35,8 +35,8 @@ typedef struct STATUS
     UCHAR pad2[0xE08 - 0x38];
     DR_MODE Dmode[24][2];
 } STATUS;
-extern STATUS g_statusScreenWork;
-#define St g_statusScreenWork
+extern STATUS gStatusWork;
+#define St gStatusWork
 typedef struct ITEM_WORK
 {
     UCHAR Id;

@@ -57,11 +57,11 @@ typedef struct GLOBAL
 } GLOBAL;
 extern GLOBAL gGpuWork;
 #define G gGpuWork
-extern UCHAR D_800A3FC1;
-#define Pl_poison_tint D_800A3FC1
+extern UCHAR gPlPoisonTint;
+#define Pl_poison_tint gPlPoisonTint
 typedef VOID (*PL_FUNC)(ENEMY_WORK*, ULONG, ULONG);
-extern PL_FUNC D_800A3FEC[];
-#define Pl_routine_0 D_800A3FEC
+extern PL_FUNC gPlayerRoutine0Table[];
+#define Pl_routine_0 gPlayerRoutine0Table
 #define PL_TBL_FN(tbl, idx) (((PL_FUNC*)&(tbl))[idx])
 #define StopFlag(mask) (G.Stop_flg & (mask))
 #define STOP_PL (1UL << 31)
@@ -79,7 +79,7 @@ extern PL_FUNC D_800A3FEC[];
 #define DIV_S(res, num, den) ((res) = (num) / (den))
 VOID plUpdateNeckTarget(ENEMY_WORK*, ULONG, SHORT);
 VOID UpdatePartsNeckAim(ENEMY_WORK*, SHORT);
-VOID func_800462DC(ENEMY_WORK*);
+VOID updatePlayerBowProjectiles(ENEMY_WORK*);
 VOID updatePartSwingAnimation(ENEMY_WORK*);
 VOID doorPartRotationUpdate(ENEMY_WORK*);
 VOID updatePartsBounce(ENEMY_WORK*);
@@ -159,7 +159,7 @@ VOID updatePlayerMain(ENEMY_WORK* pEm)
     UpdatePartsNeckAim(pEm, pEm->Cdir_y);
     if (PlWeapon(pEm) == ITEM_12)
     {
-        func_800462DC(pEm);
+        updatePlayerBowProjectiles(pEm);
     }
     updatePartSwingAnimation(pEm);
     doorPartRotationUpdate(pEm);

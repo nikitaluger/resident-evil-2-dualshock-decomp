@@ -15,7 +15,7 @@ struct SPRT {
 extern u8 gCbufId[];
 extern s16 D_800D5C34;
 extern s16 D_800D5C36;
-extern u16 D_800AB088[][2];
+extern u16 gStatusGaugePosTable[][2];
 extern u16 D_800AB08A[][2];
 extern u8 D_800D6A10[];
 extern u8 D_800D6B00[];
@@ -49,7 +49,7 @@ void drawStatusGaugePrims(void) {
     /* the four upper segments */
     do {
         i -= 1;
-        spr->x = (s16)(D_800AB088[i][0] + ofsX);
+        spr->x = (s16)(gStatusGaugePosTable[i][0] + ofsX);
         spr->y = (s16)(D_800AB08A[i][0] + ofsY);
         addPrimToList(ot, spr);
         spr += 2;
@@ -80,7 +80,7 @@ void drawStatusGaugePrims(void) {
                 spr->b0 = 0x28;
             }
         }
-        spr->x = (s16)(D_800AB088[i][0] + ofsX);
+        spr->x = (s16)(gStatusGaugePosTable[i][0] + ofsX);
         spr->y = (s16)(D_800AB08A[i][0] + ofsY);
         spr->clut = (u16)getClut(0x100, 0x1F0);
         addPrimToList(ot, spr);

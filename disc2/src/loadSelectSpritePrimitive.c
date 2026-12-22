@@ -1,7 +1,10 @@
 /* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
-extern s32 D_800C4018;
+extern s32 gTimDataCursor;
 
-s32 loadSelectSpritePrimitive(s32 arg0) {
-    D_800C4018 = arg0;
+/**
+ * Sets the TIM data cursor used by subsequent sprite/TIM parsing and returns 0.
+ */
+s32 loadSelectSpritePrimitive(s32 timData) {
+    gTimDataCursor = timData;
     return 0;
 }

@@ -11,12 +11,12 @@ extern struct Debug gGpuEnv;
 typedef struct { const char* ver; int (*addque)(void*, u_long, u_long); int (*addque2)(void*, u_long, int, u_long); int (*clr)(RECT*, u32); void (*ctl)(unsigned int); int (*cwb)(u32*, s32); void (*cwc)(u_long*); int (*drs)(RECT*, u_long*); int (*dws)(RECT*, u_long*); int (*exeque)(void); int (*getctl)(int); int (*otc)(void*, s32); int (*param)(int); int (*reset)(int); u_long (*status)(void); int (*sync)(int); } GpuVtable;
 extern GpuVtable *gGpuJumpTable;
 #define gpu gGpuJumpTable
-extern s32 (*g_printf)();
+extern s32 (*g_gpuDebugPrintf)();
 extern char D_8001265C[];
 extern s32 getVideoMode(void);
 extern u_long getDispEnvDisplayX(DISPENV*);
-extern void func_8009882C(void*, void*, int);
-#define GPU_printf g_printf
+extern void biosMemcpy(void*, void*, int);
+#define GPU_printf g_gpuDebugPrintf
 #define GetVideoMode getVideoMode
 #define get_dx getDispEnvDisplayX
 #define MODE_PAL 1
@@ -87,6 +87,6 @@ DISPENV* putDispEnv(DISPENV* env) {
         }
         gpu->ctl(mode);
     }
-    func_8009882C((void*)&info.disp, (void*)env, sizeof(DISPENV));
+    biosMemcpy((void*)&info.disp, (void*)env, sizeof(DISPENV));
     return env;
 }

@@ -193,26 +193,26 @@ ULONG func_80037258(OBJ_MODEL_WORK* pOm, OBJ_MODEL_WORK* pOm2);
 #define OM_FALL_TIP_FRAMES 13
 #define ANGLE_90 1024
 #define RNO_INIT 0
-extern SHORT D_800C3AC8;
-extern SHORT D_800C3ACC;
-extern SHORT D_800C3AD0;
-extern SHORT D_800C3AD4;
-extern SHORT D_800C3AD8;
-extern SHORT D_800C3ADC;
-extern SHORT D_800C3AE0;
-extern SVECTOR D_800C3AE4;
-extern UCHAR D_800C3AEC;
-extern SHORT D_800DCB50;
-extern SHORT D_800DCB5A;
-#define Pos_spd D_800C3AC8
-#define Pos_spd_add D_800C3ACC
-#define Dir_spd D_800C3AD0
-#define Dir_spd_add D_800C3AD4
-#define Fall_spd D_800C3AD8
-#define Dir_sum D_800C3ADC
-#define Ground D_800C3AE0
-#define Add_dir D_800C3AE4
-#define In_water_flg D_800C3AEC
+extern SHORT gObjFallPosSpd;
+extern SHORT gObjFallPosSpdAdd;
+extern SHORT gObjFallDirSpd;
+extern SHORT gObjFallDirSpdAdd;
+extern SHORT gObjFallSpeed;
+extern SHORT gObjFallDirSum;
+extern SHORT gObjFallGround;
+extern SVECTOR gObjFallAddDir;
+extern UCHAR gObjFallInWaterFlg;
+extern SHORT gObjModelFallDirX;
+extern SHORT gObjFallDirZ;
+#define Pos_spd gObjFallPosSpd
+#define Pos_spd_add gObjFallPosSpdAdd
+#define Dir_spd gObjFallDirSpd
+#define Dir_spd_add gObjFallDirSpdAdd
+#define Fall_spd gObjFallSpeed
+#define Dir_sum gObjFallDirSum
+#define Ground gObjFallGround
+#define Add_dir gObjFallAddDir
+#define In_water_flg gObjFallInWaterFlg
 LONG scaCheckCollision();
 VOID calcRotationAngles(LONG* pPos, SHORT* pDir, MATRIX* pM, SVECTOR* Add_dir);
 /**
@@ -244,8 +244,8 @@ VOID updateObjectModelFall(OBJ_MODEL_WORK* pOm)
         // fall through
 
     case OM_FALL_DROP:
-        pOm->Pos_x += Pos_spd * D_800DCB50;
-        pOm->Pos_z += Pos_spd * D_800DCB5A;
+        pOm->Pos_x += Pos_spd * gObjModelFallDirX;
+        pOm->Pos_z += Pos_spd * gObjFallDirZ;
 
         if (Dir_sum < ANGLE_90)
         {
@@ -255,8 +255,8 @@ VOID updateObjectModelFall(OBJ_MODEL_WORK* pOm)
                 Dir_spd += ANGLE_90 - Dir_sum;
             }
 
-            Add_dir.vx = Dir_spd * -D_800DCB5A;
-            Add_dir.vz = D_800DCB50 * Dir_spd;
+            Add_dir.vx = Dir_spd * -gObjFallDirZ;
+            Add_dir.vz = gObjModelFallDirX * Dir_spd;
         }
         else
         {
@@ -336,21 +336,21 @@ VOID updateObjectModelFall(OBJ_MODEL_WORK* pOm)
 
     case OM_FALL_BOUNCE:     // bounce up
         pOm->Pos_y -= 30;
-        pOm->Pos_x += D_800DCB50 * 20;
-        pOm->Pos_z += D_800DCB5A * 20;
+        pOm->Pos_x += gObjModelFallDirX * 20;
+        pOm->Pos_z += gObjFallDirZ * 20;
 
-        Add_dir.vx = -(D_800DCB5A * 30);
-        Add_dir.vz = D_800DCB50 * 30;
+        Add_dir.vx = -(gObjFallDirZ * 30);
+        Add_dir.vz = gObjModelFallDirX * 30;
 
         pOm->Routine_0++;
         break;
 
     case OM_FALL_SETTLE:     // settle
         pOm->Pos_y += 30;
-        pOm->Pos_x += D_800DCB50 * 20;
-        pOm->Pos_z += D_800DCB5A * 20;
-        Add_dir.vx = D_800DCB5A * 30;
-        Add_dir.vz = -(D_800DCB50 * 30);
+        pOm->Pos_x += gObjModelFallDirX * 20;
+        pOm->Pos_z += gObjFallDirZ * 20;
+        Add_dir.vx = gObjFallDirZ * 30;
+        Add_dir.vz = -(gObjModelFallDirX * 30);
 
         pOm->Routine_0 = OM_FALL_IDLE;
     }

@@ -146,10 +146,10 @@ extern CD gCd;
 #define Cd gCd
 extern fpos gCdFileLocTable[];
 #define floc gCdFileLocTable
-extern ULONG* D_800A71CC[7];
-#define Rdt_tbl D_800A71CC
-extern UCHAR D_800CBBD8[];
-#define Act_mtr_lv D_800CBBD8
+extern ULONG* gRdtFileNoTbl[7];
+#define Rdt_tbl gRdtFileNoTbl
+extern UCHAR gPadActuatorLevel[];
+#define Act_mtr_lv gPadActuatorLevel
 
 #define SCREEN_X 320
 #define SCREEN_Y 240
@@ -186,17 +186,17 @@ VOID loadTimImage(ULONG* pTim_Adr);
 VOID buildLookAtMatrix(LONG* pVp, LONG* pVr);
 VOID setGeomScreen(LONG z);
 VOID mdecInitOrRestart(LONG mode);
-VOID func_80094ACC(CODE_PTR cb);
+VOID installMdecOutDmaIntrHandler(CODE_PTR cb);
 VOID setupSpritePacket(ULONG* src, ULONG* dst);
-VOID func_80094994(ULONG* src, LONG mode);
-VOID func_80094A10(ULONG* dest, LONG size);
-LONG func_80094A6C(LONG mode);
-LONG setupGpuPrimitive(RECT* rect, ULONG* p);
-LONG func_80090680(RECT* rect, ULONG* p);
+VOID mdecSetCtrlFlags(ULONG* src, LONG mode);
+VOID callMdecOutSetup(ULONG* dest, LONG size);
+LONG mdecOutSync(LONG mode);
+LONG loadImage(RECT* rect, ULONG* p);
+LONG storeImage(RECT* rect, ULONG* p);
 
-RECT D_8009DBDC = { 0, 0, 16, SCREEN_Y };
+RECT g_bgImageRect = { 0, 0, 16, SCREEN_Y };
 extern UCHAR D_80010A10[];
-#define BgRect D_8009DBDC
+#define BgRect g_bgImageRect
 /**
  * Per-frame room background update for the current cut: when a new cut is selected or the background
  * change flag is set, it reads the cut's background data from the CD, decompresses it into the image
@@ -272,19 +272,19 @@ redraw:
     BgRect.y = Main.Rect.y = Main.pDb->Draw.ofs[1];
 
     mdecInitOrRestart(0);
-    func_80094ACC(0);
+    installMdecOutDmaIntrHandler(0);
     setupSpritePacket((ULONG*)BG_BS_BUF, (ULONG*)BG_DCT_IN_BUF);
-    func_80094994((ULONG*)BG_DCT_IN_BUF, 0);
+    mdecSetCtrlFlags((ULONG*)BG_DCT_IN_BUF, 0);
 
     for (i = 0; i < SCREEN_X; i += 16)
     {
-        func_80094A10((ULONG*)BG_IMG_BUF, 16 * SCREEN_Y / 2);
-        func_80094A6C(0);
-        setupGpuPrimitive(&BgRect, (ULONG*)BG_IMG_BUF);
+        callMdecOutSetup((ULONG*)BG_IMG_BUF, 16 * SCREEN_Y / 2);
+        mdecOutSync(0);
+        loadImage(&BgRect, (ULONG*)BG_IMG_BUF);
         BgRect.x += 16;
     }
 
-    func_80090680((RECT*)&Main.Rect, (ULONG*)BG_IMG_BUF);
+    storeImage((RECT*)&Main.Rect, (ULONG*)BG_IMG_BUF);
     setGeomScreen(FOCAL_PIXELS(pG->pRoom->pRcut[pG->SaveData.Cut_no].ViewR));
     buildLookAtMatrix(pG->pRoom->pRcut[pG->SaveData.Cut_no].View_p, pG->pRoom->pRcut[pG->SaveData.Cut_no].View_r);
     Act_mtr_lv[0] = Act[0];

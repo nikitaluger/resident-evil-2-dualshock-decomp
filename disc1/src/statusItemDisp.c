@@ -55,8 +55,8 @@ extern STATUS_S gStatus;
 #define St gStatus
 extern ITEM_DATA Item_info[101];
 #define Item_data_tbl Item_info
-extern SHORT D_800AADF8[18][2];
-#define N_pos D_800AADF8
+extern SHORT gItemIconPosTbl[18][2];
+#define N_pos gItemIconPosTbl
 #define ST_NUM_SPRT ((SPRT*)0x80199600)
 #define OT_NUM 3
 #define ST_TYPE_MAIN 0

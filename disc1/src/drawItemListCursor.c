@@ -39,8 +39,8 @@ extern STATUS_S gStatus;
 #define St gStatus
 extern GLOBAL_S gGame;
 #define G gGame
-extern SHORT D_800AAE4C[9][2];
-#define Cursol0_pos_tbl D_800AAE4C
+extern SHORT gItemCursorPosTbl[9][2];
+#define Cursol0_pos_tbl gItemCursorPosTbl
 #define ST_CURSOL0_SPRT ((SPRT*)0x8019BC00)
 #define OT_CURSOR 2
 #define ITEM_STEP_LIST 0

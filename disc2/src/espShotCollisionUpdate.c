@@ -24,9 +24,9 @@ s32 scaCheckCollision();
 s32 getGroundHeight();
 extern u8 D_80010964[];
 extern char gIdentityMatrix[];
-extern s32 D_800CFB40;
-extern s32 D_800CFB44;
-extern s32 D_800CFB48;
+extern s32 gEspHitPosX;
+extern s32 gEspHitPosY;
+extern s32 gEspHitPosZ;
 extern s32 gScaCollisionFlg;
 extern void *gEspWork;
 typedef struct {
@@ -83,10 +83,10 @@ void espShotCollisionUpdate(void) {
             }
         }
         if (CheckEnemyWeaponHit(pos, M2C_FIELD(gEspWork, s16 *, 0x22), at_work, 0x20010) != 0) {
-            D_800CFB40 = (s32) M2C_FIELD(gEspWork, s16 *, 0x34);
-            D_800CFB44 = (s32) M2C_FIELD(gEspWork, s16 *, 0x36);
+            gEspHitPosX = (s32) M2C_FIELD(gEspWork, s16 *, 0x34);
+            gEspHitPosY = (s32) M2C_FIELD(gEspWork, s16 *, 0x36);
             hit_kind = 2;
-            D_800CFB48 = (s32) M2C_FIELD(gEspWork, s16 *, 0x38);
+            gEspHitPosZ = (s32) M2C_FIELD(gEspWork, s16 *, 0x38);
         }
         if (scaCheckCollision(pos, 2, 0x2000, 0) < pos[1]) {
             hit_kind = 1;

@@ -3,14 +3,18 @@
 extern s8 gCdStatus;
 extern char gCdResult[];
 
-void cdRingReadyCallback(s32 arg0, s32 arg1) {
+/**
+ * CD-drive ready callback. It copies the 8-byte result block into gCdResult, then sets gCdStatus to 1
+ * when the low byte of the status code is 2 (a completed read) or 0 otherwise.
+ */
+void cdRingReadyCallback(s32 status, s32 resultBuf) {
     s32 i;
 
     i = 7;
     do {
-        *(gCdResult + i) = *(u8 *) (arg1 + i);
+        *(gCdResult + i) = *(u8 *) (resultBuf + i);
     } while (i-- != 0);
-    if ((arg0 & 0xFF) == 2) {
+    if ((status & 0xFF) == 2) {
         gCdStatus = 1;
         return;
     }

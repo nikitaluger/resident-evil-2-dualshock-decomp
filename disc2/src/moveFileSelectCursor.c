@@ -4,7 +4,7 @@ typedef struct {
 } FileSelectCursor;
 
 extern u8 g_fileSlot[];
-extern FileSelectCursor g_statusScreenWork;
+extern FileSelectCursor gStatusWork;
 extern s8 g_fileSelBook;
 
 /**
@@ -18,7 +18,7 @@ void moveFileSelectCursor(s32 prev) {
     s32 usedCount;
     s32 bookOffset;
 
-    p = &g_statusScreenWork;
+    p = &gStatusWork;
     slot = 8;
     usedCount = 0;
     bookOffset = g_fileSelBook * 8;

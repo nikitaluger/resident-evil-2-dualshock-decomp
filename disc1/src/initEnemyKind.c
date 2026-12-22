@@ -65,7 +65,7 @@ extern u16 D_80011620[];
 extern u16 D_80011658[];
 extern s16 D_800116C8[];
 extern s32 gGameStatusFlags[];
-extern void (*D_800A834C[])(EnemyEntity *);
+extern void (*gEnemyInitHandlers[])(EnemyEntity *);
 
 void *memcpy(void *dst, const void *src, u32 n);
 u32 updateMotionSequence(u8 *arg0, u32 arg1, u32 arg2, u32 arg3);
@@ -76,7 +76,7 @@ void setKageWork(u32 *pK, u32 Off, u32 Half, u32 Color, void *pPos);
  *
  * Copies per-type parameter tables, resets runtime fields, starts the default
  * motion sequence, sets up shadow/model defaults, applies status flags, then
- * dispatches to the type-specific initializer in D_800A834C.
+ * dispatches to the type-specific initializer in gEnemyInitHandlers.
  */
 void initEnemyKind(EnemyEntity *ent, void *arg1, void *arg2) {
     u16 typeTable[0x1C];
@@ -138,5 +138,5 @@ void initEnemyKind(EnemyEntity *ent, void *arg1, void *arg2) {
         ent->u04.b.b04 = 4;
         ent->u04.b.b05 = 6;
     }
-    D_800A834C[ent->id](ent);
+    gEnemyInitHandlers[ent->id](ent);
 }

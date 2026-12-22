@@ -68,7 +68,7 @@ typedef struct OmSub {
     /*0x18*/ u8 pad18[0x1F8 - 0x18];
 } OmSub;
 
-extern u8 gStatusFlag[];
+extern u8 gGameStatusFlag[];
 extern u8  gPlayerWork;
 extern u8  gObjectModelWork[];
 extern void * g_objModelWorkTop[3];
@@ -191,7 +191,7 @@ void updatePlayerFall(Work2 *pPlayer) {
         break;
     case 6:
         {
-            s32 *pFlags = gStatusFlag;
+            s32 *pFlags = gGameStatusFlag;
             *pFlags &= ~0x40;
             if (pPlayer->contactObject) {
                 clampActorToBox((void *)(pFlags + 8), pPlayer->contactObject, pPlayer->unk09 << 8, 0x3E8);

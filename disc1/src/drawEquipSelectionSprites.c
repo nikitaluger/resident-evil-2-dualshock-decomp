@@ -20,10 +20,10 @@ extern GLOBAL_WORK gGame;
 #define G gGame
 extern UCHAR gEquipNo;
 extern UCHAR St_type;
-extern SHORT D_800D5C24;
-extern SHORT D_800D5C26;
+extern SHORT gItemListPosX;
+extern SHORT gItemListPosY;
 extern UCHAR gItemSlotSize[];
-extern SHORT D_800AB144[7][2];
+extern SHORT gEquipPosTable[7][2];
 extern DR_MODE D_800D6A40[2];
 extern DR_MODE D_800D6B78[2];
 
@@ -33,7 +33,7 @@ extern DR_MODE D_800D6B78[2];
 #define setWH(p, a, b) { (p)->w = (a); (p)->h = (b); }
 #define setUV0(p, u, v) { (p)->u0 = (u); (p)->v0 = (v); }
 #define Inventory(i) ((i))
-#define Equip_pos_tbl D_800AB144
+#define Equip_pos_tbl gEquipPosTable
 
 ULONG getClut(ULONG, ULONG);
 VOID addPrimToList(void*, void*);
@@ -67,11 +67,11 @@ VOID drawEquipSelectionSprites(VOID)
     equip_load = *(UCHAR*)equip_load;
     equip_no = equip_load;
     equip_no = -(-(equip_no + 256UL) + 256UL);
-    list_x = (ULONG)&D_800D5C24;
+    list_x = (ULONG)&gItemListPosX;
     list_x = (ULONG)*(SHORT*)list_x;
     do
     {
-        list_y = (ULONG)&D_800D5C26;
+        list_y = (ULONG)&gItemListPosY;
         list_y = (ULONG)*(SHORT*)list_y - 41;
     } while (0);
     y = list_y;

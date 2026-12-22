@@ -149,9 +149,9 @@ typedef struct GLOBAL
 extern GLOBAL gGame;
 #define G gGame
 extern UCHAR Pl_chenge_flg;
-extern UCHAR D_800DFAD7;
+extern UCHAR gRoomSetTaskWait;
 extern SHORT* Rdt_tbl[7];
-#define Room_set_task_wait D_800DFAD7
+#define Room_set_task_wait gRoomSetTaskWait
 #define RoomFile(stage, room) (Rdt_tbl[(stage)][(room)])
 #define CTPAGE(g) (*(USHORT*)&(g).Ctpage)
 #define CLUT_PAGE(tpage, clut) ((tpage) | ((clut) << 8))

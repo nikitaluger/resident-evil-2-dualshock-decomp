@@ -1,19 +1,24 @@
 /* identical to func_80046F44 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
-int checkAngleDiff(int Tdir, int Pdir, int Add_dir, short *pDir) {
-    int ang_diff;
-    short new_dir;
+/**
+ * Steps currentAngle toward targetAngle by step (in 12-bit angle units).
+ * Writes the updated angle to outDir and returns 0 when the target is reached,
+ * or 1 when still turning.
+ */
+int checkAngleDiff(int targetAngle, int currentAngle, int step, short *outDir) {
+    int angDiff;
+    short newDir;
 
-    new_dir = (short) Tdir;
-    ang_diff = (Add_dir + (Tdir - Pdir)) & 0xFFF;
-    if (ang_diff < ((short) Add_dir << 1)) {
-        *pDir = new_dir;
+    newDir = (short) targetAngle;
+    angDiff = (step + (targetAngle - currentAngle)) & 0xFFF;
+    if (angDiff < ((short) step << 1)) {
+        *outDir = newDir;
         return 0;
     }
-    Pdir = Pdir - Add_dir;
-    new_dir = (short) Pdir;
-    if ((unsigned int) ang_diff < 0x801) {
-        new_dir = (short) (Pdir + Add_dir * 2);
+    currentAngle = currentAngle - step;
+    newDir = (short) currentAngle;
+    if ((unsigned int) angDiff < 0x801) {
+        newDir = (short) (currentAngle + step * 2);
     }
-    *pDir = new_dir;
+    *outDir = newDir;
     return 1;
 }

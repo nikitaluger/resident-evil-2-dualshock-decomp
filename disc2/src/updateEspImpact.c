@@ -18,7 +18,7 @@ typedef struct {
 extern ESP_WORK *gEspWork;
 extern void (*gEspRoutineTable[])();
 extern u8 gIdentityMatrix[];
-extern u8 D_800CFD83[];
+extern u8 gPlayerDamageCnt[];
 extern s16 gPlayerDamageFlag;
 extern s8 gEspHitTimer;
 extern u8 gEspHitFlags[];
@@ -50,7 +50,7 @@ void updateEspImpact(void) {
     if (hitEnt != NULL) {
         if (hitEnt[8] < 0x10) {
             if ((gEspWork->Type & 8) != 0) {
-                D_800CFD83[0] |= 0x80;
+                gPlayerDamageCnt[0] |= 0x80;
                 gPlayerDamageFlag = 0x1518;
                 gEspHitTimer = 0x1E;
             }

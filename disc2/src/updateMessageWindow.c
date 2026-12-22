@@ -7,17 +7,17 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-extern s32 D_800A3E44;
-extern s32 D_800A3E48;
-extern u8 D_800A3E4C;
-extern s8 D_800C3B18;
-extern s8 D_800C3B1C;
+extern s32 gMsgWinAck;
+extern s32 gMsgTextStatus;
+extern u8 gMsgWinInputMode;
+extern s8 gMsgWinMsgWork0;
+extern s8 gMsgWinScratch2;
 extern u16 pad1Trigger;
-extern s32 keyHeld;
+extern s32 gKeyHeld;
 extern s32 gWorkAllocPtr[];
-extern s32 gStatusFlag[];
-extern u8 D_800CFB34;
-extern u8 D_800D41ED;
+extern s32 gGameStatusFlag[];
+extern u8 gMessageRequest;
+extern u8 gMsgWinState;
 extern u8 gMsgWinAnimState;
 extern u8 *gMessageWork;
 extern s32 D_80010D0C[];
@@ -55,70 +55,70 @@ void updateMessageWindow(void) {
 
     pMsg = gMessageWork;
     if (animateMessageWindow() == 0) {
-        switch (D_800A3E4C) {
+        switch (gMsgWinInputMode) {
         case 0:
-            if (D_800A3E48 != 0 && (keyHeld & 0x1000)) {
-                D_800A3E44 = 1;
+            if (gMsgTextStatus != 0 && (gKeyHeld & 0x1000)) {
+                gMsgWinAck = 1;
             }
             break;
         case 1:
-            if (D_800A3E48 != 0) {
+            if (gMsgTextStatus != 0) {
                 if (pad1Trigger & 0xF0) {
-                    D_800A3E44 = 1;
+                    gMsgWinAck = 1;
                 }
                 if (pad1Trigger & 0xF) {
-                    D_800A3E44 = 1;
+                    gMsgWinAck = 1;
                 }
             }
             break;
         }
-        if (D_800A3E44 != 0) {
-            D_800C3B1C = 0;
-            D_800C3B18 = 0;
+        if (gMsgWinAck != 0) {
+            gMsgWinScratch2 = 0;
+            gMsgWinMsgWork0 = 0;
         }
-        stateAtEntry = D_800D41ED;
+        stateAtEntry = gMsgWinState;
         switch (stateAtEntry) {
         case 0: {
             s32 *pWorkPtr = gWorkAllocPtr;
             pMsg = gMessageWork = (u8 *)pWorkPtr[0];
             pWorkPtr[0] = (s32)pMsg + 0x53E0;
-            if (gStatusFlag[0] & 0x200) {
-                openMessageWindow(D_800CFB34 >> 4, 0);
-                advanceMessageText(0, D_80010D0C, &D_800A3E48);
+            if (gGameStatusFlag[0] & 0x200) {
+                openMessageWindow(gMessageRequest >> 4, 0);
+                advanceMessageText(0, D_80010D0C, &gMsgTextStatus);
             } else {
-                openMessageWindow(D_800CFB34 >> 4, 1);
+                openMessageWindow(gMessageRequest >> 4, 1);
             }
-            D_800A3E48 = 0;
-            D_800A3E44 = 0;
-            if (gStatusFlag[0] & 0x200) {
-                D_800D41ED = 8;
+            gMsgTextStatus = 0;
+            gMsgWinAck = 0;
+            if (gGameStatusFlag[0] & 0x200) {
+                gMsgWinState = 8;
                 break;
             }
-            D_800D41ED = 1;
+            gMsgWinState = 1;
         }
         /* fall through */
         case 1:
-            do { advanceMessageText(1, D_80010D28, &D_800A3E48); } while (0);
-            if (D_800A3E48 != 0) {
-                D_800D41ED = 2;
+            do { advanceMessageText(1, D_80010D28, &gMsgTextStatus); } while (0);
+            if (gMsgTextStatus != 0) {
+                gMsgWinState = 2;
             }
             break;
         case 2:
-            advanceMessageText(1, D_80010D60, &D_800A3E48);
-            if ((D_800A3E48 & D_800A3E44) != 0) {
-                D_800D41ED = 3;
+            advanceMessageText(1, D_80010D60, &gMsgTextStatus);
+            if ((gMsgTextStatus & gMsgWinAck) != 0) {
+                gMsgWinState = 3;
             }
             break;
         case 3:
-            advanceMessageText(1, D_80010D8C, &D_800A3E48);
-            if (D_800A3E48 != 0) {
-                D_800D41ED = 4;
+            advanceMessageText(1, D_80010D8C, &gMsgTextStatus);
+            if (gMsgTextStatus != 0) {
+                gMsgWinState = 4;
             }
             break;
         case 4:
-            advanceMessageText(1, D_80010DB4, &D_800A3E48);
-            if ((D_800A3E48 & D_800A3E44) != 0) {
-                D_800D41ED = 5;
+            advanceMessageText(1, D_80010DB4, &gMsgTextStatus);
+            if ((gMsgTextStatus & gMsgWinAck) != 0) {
+                gMsgWinState = 5;
                 gMsgWinAnimState = 1;
             }
             break;
@@ -126,43 +126,43 @@ void updateMessageWindow(void) {
             if (updateMessageInput(8, 0) != 0) {
                 gMsgWinAnimState = 2;
                 if (biosStrcmp((s32)(pMsg + 0x2E4), D_80010DCC) == 0) {
-                    D_800D41ED = 7;
+                    gMsgWinState = 7;
                     clearMessageText();
                 } else {
-                    D_800D41ED = 6;
+                    gMsgWinState = 6;
                 }
             }
             break;
         case 6:
-            advanceMessageText(1, D_80010DD4, &D_800A3E48);
-            if ((D_800A3E48 & D_800A3E44) != 0) {
-                D_800D41ED = 4;
+            advanceMessageText(1, D_80010DD4, &gMsgTextStatus);
+            if ((gMsgTextStatus & gMsgWinAck) != 0) {
+                gMsgWinState = 4;
             }
             break;
         case 7:
-            advanceMessageText(1, D_80010E08, &D_800A3E48);
-            if ((D_800A3E48 & D_800A3E44) != 0) {
-                gStatusFlag[0] |= 0x200;
-                setBitFlag((s32)gStatusFlag + 0x4C7C, 0x5B);
-                D_800D41ED = 0xC;
+            advanceMessageText(1, D_80010E08, &gMsgTextStatus);
+            if ((gMsgTextStatus & gMsgWinAck) != 0) {
+                gGameStatusFlag[0] |= 0x200;
+                setBitFlag((s32)gGameStatusFlag + 0x4C7C, 0x5B);
+                gMsgWinState = 0xC;
             }
             break;
         case 8:
-            advanceMessageText(1, D_80010E24, &D_800A3E48);
-            if (D_800A3E48 != 0) {
-                D_800D41ED = 9;
+            advanceMessageText(1, D_80010E24, &gMsgTextStatus);
+            if (gMsgTextStatus != 0) {
+                gMsgWinState = 9;
             }
             break;
         case 9:
-            advanceMessageText(1, D_80010E4C, &D_800A3E48);
-            if ((D_800A3E48 & D_800A3E44) != 0) {
-                D_800D41ED = 0xA;
+            advanceMessageText(1, D_80010E4C, &gMsgTextStatus);
+            if ((gMsgTextStatus & gMsgWinAck) != 0) {
+                gMsgWinState = 0xA;
             }
             break;
         case 0xA:
-            advanceMessageText(1, D_80010E68, &D_800A3E48);
-            if ((D_800A3E48 & D_800A3E44) != 0) {
-                gStatusFlag[0] &= ~0x200;
+            advanceMessageText(1, D_80010E68, &gMsgTextStatus);
+            if ((gMsgTextStatus & gMsgWinAck) != 0) {
+                gGameStatusFlag[0] &= ~0x200;
                 closeMessageWindow(1);
                 return;
             }
@@ -176,14 +176,14 @@ void updateMessageWindow(void) {
         }
         if (pMsg[0x2D9] == 1) {
             pMsg[0x2D9] = 0;
-            D_800D41ED = 0xB;
+            gMsgWinState = 0xB;
         }
     }
-    if ((D_800A3E44 & D_800A3E48) || stateAtEntry != D_800D41ED) {
-        D_800A3E48 = 0;
-        D_800A3E44 = 0;
-        D_800C3B1C = 0;
-        D_800C3B18 = 0;
+    if ((gMsgWinAck & gMsgTextStatus) || stateAtEntry != gMsgWinState) {
+        gMsgTextStatus = 0;
+        gMsgWinAck = 0;
+        gMsgWinScratch2 = 0;
+        gMsgWinMsgWork0 = 0;
     }
     renderMessageTextSprites(1);
     buildMessageSprites(0x16C);

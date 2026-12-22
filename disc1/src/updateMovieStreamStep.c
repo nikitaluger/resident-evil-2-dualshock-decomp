@@ -16,8 +16,8 @@ extern u16 gVmDispIsRgb24;
 extern u16 gMovieVolume;
 extern u8 gVmWork[];
 extern u8 gVmRno;
-extern u8 D_800D7685;
-extern u8 D_800D7686;
+extern u8 gVmStreamError;
+extern u8 gVmStopRequest;
 extern u16 gVmFrame;
 
 typedef struct {
@@ -66,7 +66,7 @@ void updateMovieStreamStep(void) {
         movieWork[0x10] = movieWork[0x10] + 1;
         return;
     }
-    if (D_800D7686 != 0) {
+    if (gVmStopRequest != 0) {
         stopMoviePlayback();
         gVmRno += 2;
     } else {
@@ -74,10 +74,10 @@ void updateMovieStreamStep(void) {
         spuSetInputMix(0, 0, 1);
         if (startMovieStream(gMovieId) != 0) {
             stopMoviePlayback();
-            D_800D7685 = 1;
+            gVmStreamError = 1;
             gVmRno += 2;
         } else {
-            D_800D7685 = 0;
+            gVmStreamError = 0;
             if (gVmDispAttribute & 1) {
                 clearFadeSlot(0);
                 bgSetMode(1, 0);

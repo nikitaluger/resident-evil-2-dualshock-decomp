@@ -19,21 +19,21 @@ extern f32 m2c_fbits;
 extern s32 gGameStatusFlags;
 extern s32 gStopFlags;
 extern s8 St_type;
-extern u8 D_800D69F2;
+extern u8 gMapId;
 extern s8 gDoorDemoFlg;
 extern s32 gStopFlagsBak;
 
 /**
  * SCE command that requests the map screen: sets the status-screen type to 4, raises gDoorDemoFlg,
  * saves gStopFlags in gStopFlagsBak and sets status bit 0x8000, then copies the command's parameter
- * byte into D_800D69F2 (read by the map screen) and advances the command stream by two bytes.
+ * byte into gMapId (read by the map screen) and advances the command stream by two bytes.
  */
 s32 startMapScreen(void *pSce) {
     St_type = 4;
     gDoorDemoFlg = 1;
     gStopFlagsBak = gStopFlags;
     gGameStatusFlags |= 0x8000;
-    D_800D69F2 = M2C_FIELD(M2C_FIELD(pSce, M2C_UNK **, 0x1C), u8 *, 1);
+    gMapId = M2C_FIELD(M2C_FIELD(pSce, M2C_UNK **, 0x1C), u8 *, 1);
     M2C_FIELD(pSce, M2C_UNK **, 0x1C) = (void *) ((s8 *) M2C_FIELD(pSce, M2C_UNK **, 0x1C) + 2);
     return 1;
 }

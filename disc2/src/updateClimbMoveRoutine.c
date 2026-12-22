@@ -1,4 +1,4 @@
-extern u8 D_800A8C3C[];
+extern u8 gClimbMoveDirTable[];
 extern u8 gClimbFlags;
 void setBitFlag(s32 arg0, u32 arg1);
 s32 updateClimbMove(u8 *arg0);
@@ -34,7 +34,7 @@ void updateClimbMoveRoutine(u8 *pPl) {
       value = climbIndex + 0x10;
     }
     do { value = value * 2; } while (0);
-    *(s16 *)(pPl + PL_CLIMB_DIR) = (s16) -(s16) *(D_800A8C3C + (value));
+    *(s16 *)(pPl + PL_CLIMB_DIR) = (s16) -(s16) *(gClimbMoveDirTable + (value));
     *(s32 *)(pPl + PL_CLIMB_TARGET_Y) = 0x70000;
     *(s16 *)(pPl + PL_CLIMB_UNK_148) = 0;
     pPl[PL_CLIMB_STATE] = 1;

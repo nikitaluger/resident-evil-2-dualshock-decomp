@@ -4,7 +4,7 @@ s32 DisableEvent(s32);
 s32 EnterCriticalSection(void);
 s32 ExitCriticalSection(void);
 extern volatile s32 gSpuTransferCallback;
-extern volatile s32 D_800AB258;
+extern volatile s32 gSpuTransferStatus;
 extern s32 gSpuTransferEvent;
 extern s32 gSpuTransferInit;
 
@@ -18,7 +18,7 @@ void spuExitTransferBuffer(void) {
         gSpuTransferInit = 0;
         EnterCriticalSection();
         gSpuTransferCallback = 0;
-        D_800AB258 = 0;
+        gSpuTransferStatus = 0;
         spuSetDmaCallback(0);
         CloseEvent(gSpuTransferEvent);
         DisableEvent(gSpuTransferEvent);

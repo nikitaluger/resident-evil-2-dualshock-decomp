@@ -5,7 +5,7 @@ extern u32 gCdEndSector;
 extern u8 gCdTimeCtr;
 extern u8 gCdStatus[];
 extern u8 gCdResult[];
-s32 dsPosToSector(u8 *arg0);
+s32 cdBcdPosToSector(u8 *arg0);
 
 /**
  * CD ready callback that captures the drive result bytes and advances sector tracking.
@@ -35,7 +35,7 @@ loop:
         gCdStatus[0] = 1;
         gCdTimeCtr = 0;
         gCdResult[8] = 0;
-        currentSector = dsPosToSector(gCdStatus + 6);
+        currentSector = cdBcdPosToSector(gCdStatus + 6);
         gCdCurrentSector = currentSector;
         if (gCdEndSector <= (u32)currentSector) {
             gCdXaRtnNo = 3;

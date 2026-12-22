@@ -70,10 +70,10 @@ extern MATRIX gIdentityMatrix;
 extern MATRIX GsWSMATRIX;
 #define GsWSMATRIX GsWSMATRIX
 extern UCHAR gMizuDivCoordX0[13][8];
-extern UCHAR D_8009DCC0[];
-extern USHORT D_8009DCD0[];
-#define Mizu_tbl D_8009DCC0
-#define Mizu_struct_tbl D_8009DCD0
+extern UCHAR gMizuTableOffset[];
+extern USHORT gMizuStructTable[];
+#define Mizu_tbl gMizuTableOffset
+#define Mizu_struct_tbl gMizuStructTable
 #define Div_prim_coord gMizuDivCoordX0
 #define ANGLE_MASK 0xFFF
 #define MIZU_VX(n, k) *(LONG*)&Svec[n].vx = Dx + A1[k] * 100

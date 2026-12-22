@@ -1,12 +1,12 @@
 /* identical to func_800479D8 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 extern u16 gActorClimbFlag[];
 u32 advanceAnimationFrame(u8 *, u32, u32, u32);
-s32 func_8006A23C(void);
+s32 checkEquipItemSlot(void);
 s32 soundEffect(s32, void *);
 s32 checkItemAvailable(s32);
 extern s16 g_aimOffsetTable[];
 extern u16 pad1Trigger;
-extern s32 keyTrigger;
+extern s32 gKeyTrigger;
 extern s32 gSysFlag;
 extern s32 gItemHaveFlags;
 typedef struct { s16 h[5]; } T10;
@@ -67,8 +67,8 @@ void updatePlayerAim(u8 *arg0, u32 arg1, u32 arg2, s32 arg3) {
             *(s16 *)&arg0[6] = 2;
             return;
         }
-        if (keyTrigger & 0x40) {
-            if (func_8006A23C() != 0) {
+        if (gKeyTrigger & 0x40) {
+            if (checkEquipItemSlot() != 0) {
                 *(s16 *)&arg0[6] = 4;
             } else {
                 soundEffect(0x01010001, arg0 + 0x38);

@@ -11,9 +11,9 @@ extern u8 D_800121F0[];
 extern u8 D_800121FC[];
 extern s32 g_cdSyncCallback;
 extern s32 g_cdReadyCallback;
-extern s32 D_800ACDB8;
-extern s32 D_800ACDBC;
-extern s8 D_800ACDC8;
+extern s32 g_cdLastStatus;
+extern s32 g_cdLastResult;
+extern s8 gCdMode;
 extern s8 gCdCommand;
 extern s8 *gCdStatusReg;
 extern s8 *gCdParamReg;
@@ -33,11 +33,11 @@ s32 cdInit(void) {
     cdPrintError(D_800121F0);
     biosPrintf(D_800121FC, D_800AD08C);
     gCdCommand = 0;
-    D_800ACDC8 = 0;
+    gCdMode = 0;
     g_cdReadyCallback = 0;
     g_cdSyncCallback = 0;
-    D_800ACDBC = 0;
-    D_800ACDB8 = 0;
+    g_cdLastResult = 0;
+    g_cdLastStatus = 0;
     resetCallback();
     InterruptCallback(2, cdInterruptDispatch);
     *gCdStatusReg = 1;
@@ -55,7 +55,7 @@ s32 cdInit(void) {
     *(volatile u8 *)gCdReg3 = 0;
     *(volatile s32 *)gComDelay = 0x1325;
     cdCommandWait(1, 0, 0, 0);
-    if (D_800ACDB8 & 0x10) {
+    if (g_cdLastStatus & 0x10) {
         cdCommandWait(1, 0, 0, 0);
     }
     if (cdCommandWait(0xA, 0, 0, 0) != 0) {

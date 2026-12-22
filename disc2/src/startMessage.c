@@ -59,18 +59,18 @@ extern GLOBAL gGpuWork;
 extern MOJIDISP gCharDisp;
 #define Moji gCharDisp
 
-extern UCHAR D_8009EC80[];
-extern USHORT D_8009EF58[];
-extern UCHAR D_8009EF88[];
-extern USHORT D_8009F324[];
-extern UCHAR D_8009F354[];
-extern USHORT D_800A0630[];
-extern UCHAR D_800A0718[];
-extern USHORT D_800A1E38[];
-#define MainMessageJP(Msg) (&D_8009EC80[D_8009EF58[(Msg)]])
-#define MainMessage(Msg) (&D_8009EF88[D_8009F324[(Msg)]])
-#define SubMessageJP(Msg) (&D_8009F354[D_800A0630[(Msg)]])
-#define SubMessage(Msg) (&D_800A0718[D_800A1E38[(Msg)]])
+extern UCHAR gMainMessageJpText[];
+extern USHORT gMainMessageJpOfs[];
+extern UCHAR gMainMessageAltText[];
+extern USHORT gMainMessageAltOfs[];
+extern UCHAR gSubMessageJpText[];
+extern USHORT gSubMessageJpOfs[];
+extern UCHAR gSubMessageAltText[];
+extern USHORT gSubMessageAltOfs[];
+#define MainMessageJP(Msg) (&gMainMessageJpText[gMainMessageJpOfs[(Msg)]])
+#define MainMessage(Msg) (&gMainMessageAltText[gMainMessageAltOfs[(Msg)]])
+#define SubMessageJP(Msg) (&gSubMessageJpText[gSubMessageJpOfs[(Msg)]])
+#define SubMessage(Msg) (&gSubMessageAltText[gSubMessageAltOfs[(Msg)]])
 
 #define MessageFlag(mask) (Moji.Mess_flg & (mask))
 #define SysFlag(mask) (G.System_flg & (mask))

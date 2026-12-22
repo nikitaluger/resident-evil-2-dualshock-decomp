@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 extern void *gEnemy1Ptr;
-extern s8 gEnemy1Flag;
+extern s8 gEnemy1HitFlag;
 extern s16 gEnemy1Life;
 
 /* SCE task step: resets enemy 1 (flag, life, and its work entries at +0x156/+0x162) to zero/200 and advances the sub-task index by 1. */ s32 sceTaskStepResetEnemy1(void *task) {
-    gEnemy1Flag = 0;
+    gEnemy1HitFlag = 0;
     gEnemy1Life = 0xC8;
     *(s16 *) ((s8 *) *(void * volatile *) &gEnemy1Ptr + 0x156) = 0xC8;
     *(s16 *) ((s8 *) *(void * volatile *) &gEnemy1Ptr + 0x162) = 0xC8;

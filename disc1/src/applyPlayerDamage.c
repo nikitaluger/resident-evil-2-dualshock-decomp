@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 
 extern s32 gSystemFlg[];
 extern s16 gPlayerLife;
-extern s16 D_800D482A;
+extern s16 gExBattleCharacter;
 extern u16 gPlayerStatus;
 extern u8 gPlayerHitFlags;
 
@@ -33,7 +33,7 @@ u32 applyPlayerDamage(s32 damage, u32 mode) {
     if (((gSystemFlg[0] & 0x40) || (gPlayerLife > 120)) && damage < 41) {
         damage += damage >> 1;
     }
-    if (D_800D482A == 3) {
+    if (gExBattleCharacter == 3) {
         if (damage < 30) {
             damage *= 5;
         } else if (damage < 60) {

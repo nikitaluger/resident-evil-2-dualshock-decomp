@@ -8,11 +8,11 @@ typedef struct {
 
 extern S10 D_80011024;
 extern u16 pad1Trigger;
-extern s32 keyTrigger;
+extern s32 gKeyTrigger;
 extern s32 gSysFlag;
-extern s32 gStatusFlag[];
+extern s32 gGameStatusFlag[];
 extern s32 gItemHaveFlags;
-s32 func_8006A23C();
+s32 checkEquipItemSlot();
 
 s32 checkItemAvailable(s32);
 void soundEffect(s32, void *);
@@ -71,7 +71,7 @@ u16 *__repair_phase_var_a1;
             return;
         }
     } else {
-        gStatusFlag[0] |= 0x40000;
+        gGameStatusFlag[0] |= 0x40000;
     }
     if (!(gItemHaveFlags & 1)) {
         if ((gSysFlag & 0x840) != 0x840) {
@@ -85,8 +85,8 @@ u16 *__repair_phase_var_a1;
             *(s16 *)(((u8 *)player) + 6) = 2;
             return;
         }
-        if (keyTrigger & 0x40) {
-            if (func_8006A23C() != 0) {
+        if (gKeyTrigger & 0x40) {
+            if (checkEquipItemSlot() != 0) {
                 if ((u32)((*(u16 *)(((u8 *)player) + 0x10E) & 0xFFF) - 9) >= 3U) {
                     *(s16 *)(((u8 *)player) + 6) = 4;
                 } else {

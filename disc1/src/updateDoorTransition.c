@@ -27,7 +27,7 @@ typedef struct ENEMY_WORK {
 
 extern void *gPlayerEm;
 extern ENEMY_WORK *pEnemy;
-extern u8 D_800DCC1C;
+extern u8 gDoorTransitionCur;
 extern DOOR_EX Dworkext;
 
 s32 updateMotionSequence(void *arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -53,7 +53,7 @@ void updateDoorTransition(void) {
     pPlayer = pEnemy;
     gPlayerEm = pPlayer;
     pDoorEx = &Dworkext;
-    if (D_800DCC1C != 0) {
+    if (gDoorTransitionCur != 0) {
         pCnt = &pDoorEx->cnt;
         do {
             if (pDoorEx->flg & 0x40) {

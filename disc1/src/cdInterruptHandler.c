@@ -1,7 +1,7 @@
 extern u8 *gCdReg0;
 extern u8 gCdIntrReadyStatus[];
 extern s32 gCdResultTable;
-extern s32 D_800C3D48;
+extern s32 gCdResult1;
 extern void (*gCdCallbackSync)(u8 arg0, s32 *arg1);
 extern void (*gCdCallbackReady)(u8 arg0, s32 *arg1);
 s32 CdInterrupt(void);
@@ -23,7 +23,7 @@ void cdInterruptHandler(void) {
     while ((intrFlags = CdInterrupt()) != 0) {
         if (intrFlags & 4) {
             if (gCdCallbackReady != NULL) {
-                gCdCallbackReady(*readyStatus, &D_800C3D48);
+                gCdCallbackReady(*readyStatus, &gCdResult1);
             }
         }
         if (((intrFlags & 2) != 0) && (gCdCallbackSync != NULL)) {

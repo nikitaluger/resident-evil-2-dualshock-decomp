@@ -20,7 +20,7 @@ M2C_UNK handleCdCommand(s32, u8 *);                   /* extern */
 M2C_UNK cdCommandSequence(s32, u8 *);                   /* extern */
 M2C_UNK cdHandleStatusResponse(s32, u8 *);                   /* extern */
 M2C_UNK cdDecodeStatus(u8 *);                        /* extern */
-extern u8 cdStatus;
+extern u8 cdCommandStatusCode;
 extern s32 cdControlState;
 extern s32 cdCommandBusy;
 extern M2C_UNK gCdCommandPending;
@@ -36,7 +36,7 @@ void cdCommandHandler(s32 command, u8 *statusBuf) {
     s32 commandCode;
 
     commandCode = command;
-    if ((*(&gCdCommandPending + cdStatus) != 0) || ((commandCode & 0xFF) == 5)) {
+    if ((*(&gCdCommandPending + cdCommandStatusCode) != 0) || ((commandCode & 0xFF) == 5)) {
         cdDecodeStatus(statusBuf);
     }
     cdCommandBusy = 0;

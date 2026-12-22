@@ -90,7 +90,7 @@ extern REQUEST gSeRequest[24];
 #define Se_pri gSeChannel
 #define Entory gSeRequest
 
-UCHAR func_8005C904(UCHAR, UCHAR);
+UCHAR checkSePriority(UCHAR, UCHAR);
 
 /**
  * Queues an enemy sound effect. Resolves the SE entry from the enemy EDT bank, allocates a voice
@@ -124,7 +124,7 @@ VOID enemySeRequest(UCHAR SENo, ENEMY_WORK* pEm)
     }
     pri_lo = pEdt_ent->tone_pri & 0xF;
     vch = pEdt_ent->monopoly & 0x1F;
-    if (func_8005C904((UCHAR)vch, pri_lo)) return;
+    if (checkSePriority((UCHAR)vch, pri_lo)) return;
     pRec = (REQUEST*)pVh_tbl[SE_BANK_ENEMY];
     Pno = pEdt_ent->pan_prog & 0x7F;
     Tno = pEdt_ent->tone_pri >> 4;

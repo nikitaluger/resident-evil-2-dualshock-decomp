@@ -10,13 +10,13 @@ void setPrimSemiTrans(void *, s32);
 s32 Rnd();
 void ApplyMatrixSV(u16 *, u16 *, u16 *);
 void RotMatrix(u8 *, u16 *);
-extern u8 D_800C4348[];
+extern u8 gPolyEff2Work[];
 extern s8 D_800C434A;
 extern s32 Player_Pos_x;
 extern s32 Player_Pos_y;
 extern s32 Player_Pos_z;
 extern u16 gPlayerFacingY;
-extern u16 D_800DCE30[];
+extern u16 gPolyEff2[];
 
 /**
  * Initializes and updates 8 polygon effect entries for effect type 2: on first run it sets up quad
@@ -40,8 +40,8 @@ void Move_poly_eff2(void) {
     u16 temp_v0;
 
     var_s4 = 8;
-    var_s3 = D_800DCE30;
-    pPew = D_800C4348;
+    var_s3 = gPolyEff2;
+    pPew = gPolyEff2Work;
     pPew[0] = 1;
     if (D_800C434A != 0) {
         if (D_800C434A == 1) {

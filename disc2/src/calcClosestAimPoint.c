@@ -22,9 +22,9 @@ struct ActorWork {
     s32 posZ;   /* 0x40 */
 };
 
-extern struct ActorWork *gEnemyList;
+extern struct ActorWork *gCurrentActor;
 extern s32 doorSoundPos;   /* player work X position */
-extern s32 D_800CFBF0;   /* player work Z position */
+extern s32 gPlayerPosZ;   /* player work Z position */
 extern u16 gPlayerCdirY; /* player facing angle, Y axis */
 
 void RotMatrix(struct SVec3 *angles, struct RotationMatrix *matrix);
@@ -36,7 +36,7 @@ u32 isqrt(s32 value, struct ActorWork *actor, s32 dxSquared);
  *
  * For each of two relative angles it builds a rotation matrix from the player's
  * facing angle, rotates the (radius, 0, 0) offset, and adds the player position.
- * It then measures how far each candidate lies from the actor in gEnemyList, writes
+ * It then measures how far each candidate lies from the actor in gCurrentActor, writes
  * the nearer candidate's X/Z to pOut and returns that distance.
  */
 u32 calcClosestAimPoint(s16 radius, s32 angleA, s32 angleB, void *pOut) {
@@ -58,21 +58,21 @@ u32 calcClosestAimPoint(s16 radius, s32 angleA, s32 angleB, void *pOut) {
     offset.z = 0;
     offset.y = 0;
     ApplyMatrix(&matrix, &offset, &candidateA);
-    dx = (s16) (gEnemyList->posX - (candidateA.x + doorSoundPos));
-    dz = (s16) (gEnemyList->posZ - (candidateA.y + D_800CFBF0));
-    distA = isqrt(dx * dx + dz * dz, gEnemyList, dx * dx);
+    dx = (s16) (gCurrentActor->posX - (candidateA.x + doorSoundPos));
+    dz = (s16) (gCurrentActor->posZ - (candidateA.y + gPlayerPosZ));
+    distA = isqrt(dx * dx + dz * dz, gCurrentActor, dx * dx);
     angles.y = gPlayerCdirY + angleB;
     RotMatrix(&angles, &matrix);
     ApplyMatrix(&matrix, &offset, &candidateB);
-    dx = (s16) (gEnemyList->posX - (candidateB.x + doorSoundPos));
-    dz = (s16) (gEnemyList->posZ - (candidateB.y + D_800CFBF0));
-    distB = isqrt(dx * dx + dz * dz, gEnemyList, dx * dx);
+    dx = (s16) (gCurrentActor->posX - (candidateB.x + doorSoundPos));
+    dz = (s16) (gCurrentActor->posZ - (candidateB.y + gPlayerPosZ));
+    distB = isqrt(dx * dx + dz * dz, gCurrentActor, dx * dx);
     *(s16 *) pOut = candidateA.x + doorSoundPos;
-    *(s16 *) ((s8 *) pOut + 4) = candidateA.y + D_800CFBF0;
+    *(s16 *) ((s8 *) pOut + 4) = candidateA.y + gPlayerPosZ;
     if (distB < distA) {
         *(s16 *) pOut = candidateB.x + doorSoundPos;
         distA = distB;
-        *(s16 *) ((s8 *) pOut + 4) = candidateB.y + D_800CFBF0;
+        *(s16 *) ((s8 *) pOut + 4) = candidateB.y + gPlayerPosZ;
     }
     return distA;
 }

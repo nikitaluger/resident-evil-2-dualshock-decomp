@@ -2,27 +2,27 @@
 s32 checkBitFlag(s32 arg0, u32 arg1);
 void soundEffect(s32 arg0, s32 arg1);
 u32 cdReadSectors(u32 arg0, u32 *arg1, u32 arg2, u8 *arg3);
-void setupGpuPrimitive(s16 *arg0, s32 arg1);
-void prepareSpritePrimitive(s32 arg0);
+void loadImage(s16 *arg0, s32 arg1);
+void drawSync(s32 arg0);
 void initMapScreenPrims(void);
-extern u8 g_statusScreenWork;
+extern u8 gStatusWork;
 extern u8 fileScreenStep;
 extern u8 D_800D5BC2;
 extern u8 gItemCounter;
 extern u8 D_800D5BD1;
 extern u8 gGpuWork[];
 extern s32 gSysFlag;
-extern s32 keyTrigger;
+extern s32 gKeyTrigger;
 extern u8 g_mapUpFloorTable[];
 extern u8 g_mapDownFloorTable[];
-extern u8 D_800AA9FA[];
-extern u8 D_800A93D0[];
+extern u8 gMapPageEntryTable[];
+extern u8 gMapPageTable[];
 extern u8 D_800A93D4[];
 extern u8 D_800A93D6[];
 extern u8 D_800A93D7[];
 extern u8 D_800D48C0;
-extern u16 D_80098DB8;
-extern u8 D_80098DBA;
+extern u16 gCdFileABPosLo;
+extern u8 gMapFileBasePosHi;
 extern s32 gCdReadSize;
 extern s32 gCdReadPos;
 extern s16 gCdReadFileNo;
@@ -48,7 +48,7 @@ void updateMapFloorSelect(void) {
         s16 f6;
     } sp;
 
-    statusWork = &g_statusScreenWork;
+    statusWork = &gStatusWork;
     gameWork = gGpuWork;
     switch (fileScreenStep) {
     case 0:
@@ -84,17 +84,17 @@ void updateMapFloorSelect(void) {
                 return;
             }
         }
-        if ((keyTrigger & 0x4000) || (*(s32 *)(gameWork + 0x2128) & 0x6000)) {
+        if ((gKeyTrigger & 0x4000) || (*(s32 *)(gameWork + 0x2128) & 0x6000)) {
             soundEffect(0x04050000, 0);
             *(statusWork + 1) = 0;
         }
         break;
     case 1:
-        entryOffset = *(u16 *)(D_800AA9FA + (D_800D5BC2 << 3)) * 8;
-        fileBase = (D_80098DBA << 0x10) + D_80098DB8;
+        entryOffset = *(u16 *)(gMapPageEntryTable + (D_800D5BC2 << 3)) * 8;
+        fileBase = (gMapFileBasePosHi << 0x10) + gCdFileABPosLo;
         gCdReadFileNo = 0xAB;
         gCdReadPos = fileBase;
-        gCdReadSize = *(s32 *)(D_800A93D0 + entryOffset);
+        gCdReadSize = *(s32 *)(gMapPageTable + entryOffset);
         gCdReadCheck = *(D_800A93D7 + entryOffset);
         gCdReadPos = fileBase + ((*(D_800A93D6 + entryOffset) << 0x10) + *(u16 *)(D_800A93D4 + entryOffset));
         cdReadSectors(0xAB, (u32 *)0x801A0000, 2, D_80011C88);
@@ -102,8 +102,8 @@ void updateMapFloorSelect(void) {
         sp.f2 = 0x100;
         sp.f4 = 0x40;
         sp.f6 = 0x100;
-        setupGpuPrimitive(&sp, 0x801A0000);
-        prepareSpritePrimitive(0);
+        loadImage(&sp, 0x801A0000);
+        drawSync(0);
         initMapScreenPrims();
         D_800D5BD1 = 0;
         gItemCounter = 2;

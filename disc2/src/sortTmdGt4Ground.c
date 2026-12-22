@@ -58,7 +58,7 @@ typedef struct {
 } POLY_GT4;
 
 extern u8 gDrawBufferId[];
-extern ENEMY_WORK *gEnemyList;
+extern ENEMY_WORK *gCurrentActor;
 extern MATRIX gCameraMatrix;
 
 /**
@@ -85,7 +85,7 @@ void sortTmdGt4Ground(TMD_MEM *pT_head, POLY_GT4 *bp, PARTS_W *pP_ptr, u32 D0) {
     s32 offsetY;
     s32 groundY;
 
-    groundY = gEnemyList->Ground;
+    groundY = gCurrentActor->Ground;
 
     trans.vx = 0;
     offsetY = pP_ptr->Free[1];

@@ -1,6 +1,6 @@
 /* Movie playback state, fields of Vm_work at 0x800D7670:
  * gVmRno is Vm_work.Rno (+0x10), the step routine to run next;
- * gVmMovieW is Vm_work.Movie_w (+0x12), the current frame width;
+ * gVmMovieWidth is Vm_work.Movie_w (+0x12), the current frame width;
  * gVmFrame is Vm_work.Frame (+0x18), frames shown so far.
  * gVmRno stays an array because the target keeps its address in a register
  * for the whole loop; it is still the single byte at 0x800D7680. */

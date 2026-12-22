@@ -4,7 +4,7 @@ s32 checkGpuTimeoutExpired(void);
 extern s16 g_screenWidth;
 extern s16 g_screenHeight;
 extern volatile s32 *gpuDataPort;
-extern volatile s32 *gGpuRegs;
+extern volatile s32 *gpuControlPort;
 extern volatile s32 **dma2Madr;
 extern volatile s32 *dma2Bcr;
 extern volatile s32 *gDma2Chcr;
@@ -61,24 +61,24 @@ s32 storeImageFromVram(void *rect, s32 *dst) {
     rem = wordCount % 16;
     blocks = wordCount / 16;
     {
-        if (!(*gGpuRegs & 0x04000000)) {
+        if (!(*gpuControlPort & 0x04000000)) {
             do {
                 if (checkGpuTimeoutExpired() != 0) {
                     return -1;
                 }
-            } while (!(*gGpuRegs & 0x04000000));
+            } while (!(*gpuControlPort & 0x04000000));
         }
-        *gGpuRegs = 0x04000000;
+        *gpuControlPort = 0x04000000;
         *gpuDataPort = 0x01000000;
         *gpuDataPort = 0xC0000000;
         *gpuDataPort = ((s32 *)rect)[0];
         *gpuDataPort = ((s32 *)rect)[1];
-        if (!(*gGpuRegs & 0x08000000)) {
+        if (!(*gpuControlPort & 0x08000000)) {
             do {
                 if (checkGpuTimeoutExpired() != 0) {
                     return -1;
                 }
-            } while (!(*gGpuRegs & 0x08000000));
+            } while (!(*gpuControlPort & 0x08000000));
         }
         rem--;
         if (rem != -1) {
@@ -89,7 +89,7 @@ s32 storeImageFromVram(void *rect, s32 *dst) {
             } while (rem != -1);
         }
         if (blocks != 0) {
-            *gGpuRegs = 0x04000003;
+            *gpuControlPort = 0x04000003;
             *dma2Madr = (s32 *)out;
             bcr = (blocks << 0x10) | 0x10;
             *dma2Bcr = bcr;

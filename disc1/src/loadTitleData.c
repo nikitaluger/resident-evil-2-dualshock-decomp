@@ -1,6 +1,6 @@
 extern s32 gSystemFlg[];
 extern s8 gBgLoadActive;
-extern s8 gTitleMainRoutine;
+extern s8 gTitleWork;
 void loadCdModule(s32, s32);
 void TaskSleep(s32);
 void copyTitleDataToWork(void);
@@ -17,5 +17,5 @@ void loadTitleData(void) {
     gBgLoadActive = 1;
     gSystemFlg[0] &= 0xF7FFFFFF;
     copyTitleDataToWork();
-    gTitleMainRoutine = 1;
+    gTitleWork = 1;
 }

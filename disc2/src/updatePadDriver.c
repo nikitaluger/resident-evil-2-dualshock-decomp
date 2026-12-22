@@ -25,7 +25,7 @@ typedef struct PadObj {
 } PadObj;
 
 s32 padRecvActStep(void *arg0);
-s32 func_800986D4(void *arg0);
+s32 isPadTransferBlocked(void *arg0);
 extern s32 (*gPadSendCommand)(void *);
 
 /**
@@ -53,7 +53,7 @@ void updatePadDriver(PadObj *arg0) {
         }
     }
     if (((arg0->unk3C[1] == 0) && ((arg0->unk46 != 1) || (arg0->unk14 != 0)) && (arg0->unk50 == 0)) ||
-        ((func_800986D4(arg0) == 0) && (arg0->unk37 == 0) && (arg0->unk4A == 0) && (arg0->unkE8 != prevType))) {
+        ((isPadTransferBlocked(arg0) == 0) && (arg0->unk37 == 0) && (arg0->unk4A == 0) && (arg0->unkE8 != prevType))) {
         gPadSendCommand(arg0);
     }
     arg0->unk4A = 0;

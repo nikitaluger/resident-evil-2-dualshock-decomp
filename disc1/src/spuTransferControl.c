@@ -12,8 +12,8 @@ extern volatile s32 *pDma4Chcr;
 extern u16 spuTransferAddr;
 extern s32 gSpuAddrShift;
 extern s32 gSpuDmaBusy;
-extern s32 D_800AB270;
-extern s32 D_800AB274;
+extern s32 gSpuDmaSourceAddr;
+extern s32 gSpuDmaBlockCount;
 extern void spuSetDmaWriteAccessDelay(void);
 extern void spuSetAccessDelay(void);
 
@@ -86,12 +86,12 @@ s32 spuTransferControl(s32 command, ...) {
             spuSetDmaWriteAccessDelay();
         }
         arg = va_arg(args, unsigned);
-        D_800AB270 = arg;
+        gSpuDmaSourceAddr = arg;
         arg = va_arg(args, unsigned);
-        D_800AB274 = arg / 0x40;
-        D_800AB274 += (arg % 0x40) ? 1 : 0;
-        *pDma4Madr = D_800AB270;
-        *pDma4Bcr = (D_800AB274 << 0x10) | 0x10;
+        gSpuDmaBlockCount = arg / 0x40;
+        gSpuDmaBlockCount += (arg % 0x40) ? 1 : 0;
+        *pDma4Madr = gSpuDmaSourceAddr;
+        *pDma4Bcr = (gSpuDmaBlockCount << 0x10) | 0x10;
         if (gSpuDmaBusy == 1) {
             channelControl = 0x01000200;
         } else {

@@ -16,24 +16,29 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void swapGt4PacketUv(void *arg0, u8 *arg1) {
-    u32 n;
-    u32 cnt;
-    u32 old;
-    u16 tmp;
+/**
+ * Swaps the texture-UV words of the middle two vertices (1 and 2) in every GT4 packet of a TMD
+ * object's primitive list, covering the two packets stored per primitive. Used after enemy/weapon
+ * model geometry is copied and relocated.
+ */
+void swapGt4PacketUv(void *tmdTop, u8 *primTop) {
+    u32 packetCount;
+    u32 remaining;
+    u32 prev;
+    u16 uvTmp;
     u8 *gt4;
 
-    n = M2C_FIELD(arg0, s32 *, 0x14) * 2;
-    cnt = n - 1;
-    if ((n & 0xFFFE) != 0) {
-        gt4 = arg1;
+    packetCount = M2C_FIELD(tmdTop, s32 *, 0x14) * 2;
+    remaining = packetCount - 1;
+    if ((packetCount & 0xFFFE) != 0) {
+        gt4 = primTop;
         do {
-            old = cnt;
-            cnt += 0xFFFF;
-            tmp = *(u16 *) (gt4 + 0x18);
+            prev = remaining;
+            remaining += 0xFFFF;
+            uvTmp = *(u16 *) (gt4 + 0x18);
             *(u16 *) (gt4 + 0x18) = *(u16 *) (gt4 + 0x24);
-            *(u16 *) (gt4 + 0x24) = tmp;
+            *(u16 *) (gt4 + 0x24) = uvTmp;
             gt4 += 0x34;
-        } while ((u16) old != 0);
+        } while ((u16) prev != 0);
     }
 }

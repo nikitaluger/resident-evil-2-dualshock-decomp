@@ -1,6 +1,6 @@
 s32 checkBitFlag(s32 arg0, u32 arg1);
-void func_8008FA9C(void *arg0);
-s32 func_8008FCA0(void *arg0, void *arg1);
+void setSprt(void *arg0);
+s32 concatPrim(void *arg0, void *arg1);
 void setGeomOffset(s32 arg0, s32 arg1);
 void addPrimitive(s32 arg0, void *arg1);
 void setDrawMode(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
@@ -49,9 +49,9 @@ void buildCutSceneSprites(void) {
             if ((*spriteEntry & 1) && (checkBitFlag(viewMask, *(u8 *)(spriteParam - 1)) != 0)) {
                 prim = (u8 *)sprtTable[((u8 *)roomState)[0]] + (spriteIdx << 5);
                 primEnv = prim + 0xC;
-                func_8008FA9C(primEnv);
+                setSprt(primEnv);
                 setDrawMode(prim, 1, 0, 0x95, 0);
-                func_8008FCA0(prim, primEnv);
+                concatPrim(prim, primEnv);
                 addPrimitive(*(s32 *)((u8 *)roomState - 0x3B4) + (*(u16 *)spriteParam * 4), prim);
             }
             if (spriteIdx == 0) {

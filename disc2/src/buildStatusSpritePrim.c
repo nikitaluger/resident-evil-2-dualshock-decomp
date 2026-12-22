@@ -1,6 +1,6 @@
-extern s32 D_800C3B70[];
+extern s32 gStatusSpriteDrMovePrim[];
 extern u8 gDrawBufferId[];
-void setSpritePrim(s32 *arg0, s16 *arg1, s32 arg2, s32 arg3);
+void buildDrMovePrim(s32 *arg0, s16 *arg1, s32 arg2, s32 arg3);
 
 /**
  * Builds and links a status sprite primitive for an actor when its 0x100 status flag is set,
@@ -16,7 +16,7 @@ void buildStatusSpritePrim(u8 *pActor) {
     s32 texY;
     s32 tag;
 
-    prim = D_800C3B70;
+    prim = gStatusSpriteDrMovePrim;
     flags = *(u16 *)(pActor + 0x10E);
     if (flags & 0x100) {
         spriteIndex = pActor[0x104];
@@ -31,7 +31,7 @@ void buildStatusSpritePrim(u8 *pActor) {
         spriteRect[2] = 0x40;
         spriteRect[1] = texY;
         spriteRect[3] = 0x100;
-        setSpritePrim(prim, spriteRect, texX + 0x40, texY);
+        buildDrMovePrim(prim, spriteRect, texX + 0x40, texY);
         otEntry = (s32 *)((gDrawBufferId[0] << 6) + (&gDrawBufferId[0] - 0x3B0));
         tag = prim[0];
         tag &= 0xFF000000;

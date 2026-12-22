@@ -25,7 +25,7 @@ typedef signed int s32;
 typedef unsigned int u32;
 
 void normalizeVector(s32, s32 *);              /* extern */
-extern u8 gSaveDirTable[];
+extern u8 gSaveScreenWork[];
 extern u8 func_801C382C[];
 extern u8 D_801C394C[];
 
@@ -41,7 +41,7 @@ void buildSelectEntryMatrices(s32 entryIndex, s32 offsetVec, u8 *color) {
     u8 *entry;
     u8 *lightMatrix;
 
-    entry = (entryIndex * 0x10) + gSaveDirTable;
+    entry = (entryIndex * 0x10) + gSaveScreenWork;
     matrixOfs = entryIndex << 5;
     lightMatrix = matrixOfs + &func_801C382C[0xFC];
     colorMatrix = matrixOfs + &D_801C394C[0x5C];

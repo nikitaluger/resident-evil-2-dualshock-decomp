@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 
 extern s32 sClearOTagRFmt;
 extern void *gGpuJumpTable;
-extern M2C_UNK (*g_printf)(M2C_UNK *, s32 *, M2C_UNK);
+extern M2C_UNK (*g_gpuDebugPrintf)(M2C_UNK *, s32 *, M2C_UNK);
 extern u8 gDebugLevel;
 extern M2C_UNK gOtTerminator;
 
@@ -29,7 +29,7 @@ extern M2C_UNK gOtTerminator;
  */
 s32 *clearOTagR(s32 *ot, s32 n) {
     if ((u8) gDebugLevel >= 2U) {
-        g_printf(&sClearOTagRFmt, ot, n);
+        g_gpuDebugPrintf(&sClearOTagRFmt, ot, n);
     }
     M2C_FIELD(gGpuJumpTable, M2C_UNK (**)(s32 *, M2C_UNK), 0x2C)(ot, n);
     *ot = (s32) &gOtTerminator & 0xFFFFFF;

@@ -1,7 +1,7 @@
 /* identical to func_8005DDDC in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 s32 checkBitFlag(s32 arg0, u32 arg1);
 s32 RotMatrix();
-extern u8 gStatusFlag[];
+extern u8 gGameStatusFlag[];
 extern u16 gEnemyNeckLife;
 
 typedef struct {
@@ -50,11 +50,11 @@ typedef struct {
     s16 mAAE;
 } Rec_s0;
 
-/* Initializes a camera/actor work record: sets control flags from gStatusFlag, copies the status pointer and a status value, resets motion/turn fields, builds the rotation matrix at +0xA7C, and enables render flags based on a status bit check. Called through a function table during scene setup. */ void initCameraRecord(void *arg0) {
+/* Initializes a camera/actor work record: sets control flags from gGameStatusFlag, copies the status pointer and a status value, resets motion/turn fields, builds the rotation matrix at +0xA7C, and enables render flags based on a status bit check. Called through a function table during scene setup. */ void initCameraRecord(void *arg0) {
     void *work;
 
-    if (*(s32 *)gStatusFlag & 0x10000000) {
-        ((Rec_arg0 *)arg0)->m1B8 = (void *)(gStatusFlag + 0x20);
+    if (*(s32 *)gGameStatusFlag & 0x10000000) {
+        ((Rec_arg0 *)arg0)->m1B8 = (void *)(gGameStatusFlag + 0x20);
         ((Rec_arg0 *)arg0)->m1C0 = 0;
         ((Rec_arg0 *)arg0)->m4 = 1;
         ((Rec_arg0 *)arg0)->m5 = 0;
@@ -81,7 +81,7 @@ typedef struct {
     ((Rec_s0 *)work)->mAAC = 0;
     ((Rec_s0 *)work)->mAAE = 0;
     ((Rec_s0 *)work)->mA14 |= 0x40;
-    if (checkBitFlag((s32)(gStatusFlag + 0x4C7C), 0xFF) != 0) {
+    if (checkBitFlag((s32)(gGameStatusFlag + 0x4C7C), 0xFF) != 0) {
         ((Rec_s0 *)work)->mA14 |= 1;
     }
 }

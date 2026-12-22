@@ -9,7 +9,7 @@ typedef struct {
     char padC[0xC];
     s32 m18;
 } D_800B26F8_struct;
-extern D_800B26F8_struct *pGpuJumpTable;
+extern D_800B26F8_struct *pGpuDevice;
 
 typedef struct {
     s32 m0;
@@ -50,7 +50,7 @@ if (0) goto __repair_rows;
     drEnv = &arg0->m1C;
     PutDrawEnvPacket(drEnv, arg0);
     arg0->m1C |= 0xFFFFFF;
-    pGpuJumpTable->m8(pGpuJumpTable->m18, drEnv, 0x40, 0);
+    pGpuDevice->m8(pGpuDevice->m18, drEnv, 0x40, 0);
     p += 0xE;
     dst = (Block *)p;
     src = (Block *)arg0;

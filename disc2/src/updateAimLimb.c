@@ -21,8 +21,8 @@ s32 checkBitFlag(s32, u32); /* matched callee */
 M2C_UNK updateAimPose();                            /* extern */
 M2C_UNK updateAimJointTransform(void *);                      /* extern */
 M2C_UNK drawJointModel(void *);                      /* extern */
-extern s32 gSystemFlags;
-extern M2C_UNK D_800D480C;
+extern s32 gSysFlags;
+extern M2C_UNK gCommonFlags;
 
 /**
  * Updates a player aim limb: refreshes aim pose for active odd limb IDs below 10, draws limb 0x0E, and
@@ -31,7 +31,7 @@ extern M2C_UNK D_800D480C;
 void updateAimLimb(void *work) {
     u8 limbId;
 
-    if (gSystemFlags >= 0) {
+    if (gSysFlags >= 0) {
         limbId = M2C_FIELD(work, u8 *, 8);
         if ((limbId < 0xAU) && (limbId & 1)) {
             updateAimPose();
@@ -41,7 +41,7 @@ void updateAimLimb(void *work) {
     if (M2C_FIELD(work, u8 *, 8) == 0xE) {
         drawJointModel(work);
     }
-    if ((M2C_FIELD(work, u8 *, 8) == 0xF) && (checkBitFlag((s32) &D_800D480C, 0xFFU) != 0)) {
+    if ((M2C_FIELD(work, u8 *, 8) == 0xF) && (checkBitFlag((s32) &gCommonFlags, 0xFFU) != 0)) {
         updateAimJointTransform(work);
     }
 }

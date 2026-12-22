@@ -1,6 +1,6 @@
 void svmKeyOffNoiseVoice(u8 voiceNum);
 s32 svmSetVoiceKeyOff(s32 arg0, s32 arg1);
-extern char gSpuVoices[];
+extern char gSvmVoices[];
 extern char gSvmVoiceNote[];
 extern char gSvmVoiceSeqSepNo[];
 extern char gSvmVoiceProg[];
@@ -37,7 +37,7 @@ s32 svmKeyOffMatchingVoices(s32 seqSepNoIn, s32 vabIdIn, s32 progIn, s32 noteIn)
             voiceNum = voiceIndex & 0xFF;
             voiceOffset = voiceNum * 0x36;
             if ((*(s16 *)(gSvmVoiceNote + voiceOffset) == (note & 0xFFFF)) && (*(s16 *)(gSvmVoiceProg + voiceOffset) == prog) && (*(s16 *)(gSvmVoiceSeqSepNo + voiceOffset) == seqSepNo) && (*(s16 *)(gSvmVoiceVabId + voiceOffset) == vabId)) {
-                if (*(s16 *)(gSpuVoices + voiceOffset) == 0xFF) {
+                if (*(s16 *)(gSvmVoices + voiceOffset) == 0xFF) {
                     keyedOffCount += 1;
                     svmKeyOffNoiseVoice(voiceNum);
                     voiceIndex += 1;

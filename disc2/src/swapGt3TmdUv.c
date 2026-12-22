@@ -16,18 +16,22 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void swapGt3TmdUv(void *tmd_top) {
-    s32 n;
-    s32 tmp;
-    s32 *p_v;
+/**
+ * Swaps the first two UV words in each GT3 TMD primitive of a TMD object, walking primTop for nPrim
+ * primitives.
+ */
+void swapGt3TmdUv(void *tmdObj) {
+    s32 count;
+    s32 temp;
+    s32 *prim;
 
-    p_v = M2C_FIELD(tmd_top, s32 **, 0x10);
-    p_v += 1;
-    n = M2C_FIELD(tmd_top, s32 *, 0x14);
-    while (n-- != 0) {
-        tmp = p_v[0];
-        p_v[0] = p_v[1];
-        p_v[1] = tmp;
-        p_v += 3;
+    prim = M2C_FIELD(tmdObj, s32 **, 0x10);
+    prim += 1;
+    count = M2C_FIELD(tmdObj, s32 *, 0x14);
+    while (count-- != 0) {
+        temp = prim[0];
+        prim[0] = prim[1];
+        prim[1] = temp;
+        prim += 3;
     }
 }

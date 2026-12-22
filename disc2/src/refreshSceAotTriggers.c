@@ -1,7 +1,7 @@
 /* identical to func_8005264C in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 extern void *gRoomWork;
 extern void *gEnemyPtrRange;
-extern s32 gStatusFlag;
+extern s32 gGameStatusFlag;
 extern s16 D_800CFCBC;
 extern s16 gPlayerLife[];
 extern struct { void * value; } g_pEnemy;
@@ -24,7 +24,7 @@ void refreshSceAotTriggers(void) {
     pCur = gPlayerLife;
     if (*pCur >= 0) {
         D_800CFCBC = 0;
-        if (gStatusFlag & 0x200000) {
+        if (gGameStatusFlag & 0x200000) {
             checkSceAotTriggers(pCur - 0xAB, 1, 0x10);
         }
         checkSceAotTriggers(pCur - 0xAB, 1, 0);

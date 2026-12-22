@@ -4,7 +4,7 @@ void moveActorByVelocity(void *, s32);
 void evalActorMotion(u8 *, u8 *, u8 *, u32);
 u32 advanceAnimationFrame(u8 *, u32, u32, u32);
 s32 playFootstepSound(s32, s32, u8 *);
-extern s32 gStatusFlag[];
+extern s32 gGameStatusFlag[];
 extern u16 gActorClimbFlag[];
 
 typedef struct {
@@ -37,7 +37,7 @@ void plTurnAlignStep(u8 *pEm) {
     case 0:
         *(s32 *) ((s8 *) pEm + 0x14C) = 0x70000;
         *(u8 *) ((s8 *) pEm + 6) = 1;
-        gStatusFlag[0] |= 0x40;
+        gGameStatusFlag[0] |= 0x40;
         *(u8 *) ((s8 *) pEm + 0x1D3) = (u8) (*(u8 *) ((s8 *) pEm + 0x1D3) | 0x80);
     case 1:
         cdir = *(u16 *) ((s8 *) pEm + 0x76);

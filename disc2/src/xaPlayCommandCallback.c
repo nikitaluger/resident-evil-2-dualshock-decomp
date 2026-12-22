@@ -3,7 +3,7 @@ extern u8 gCdTimeCtr;
 extern u8 gCdStatus[];
 extern u8 gCdResult[];
 extern s32 cdDataReadyCallback;
-s32 func_8008AC0C(void);
+s32 getDsCmdCount(void);
 void cdSetReadyCallback(void *arg0);
 
 /**
@@ -29,7 +29,7 @@ loop:
     if (status == 2) {
         gCdStatus[0]++;
         gCdTimeCtr = 0;
-        if (func_8008AC0C() == 0) {
+        if (getDsCmdCount() == 0) {
             cdSetReadyCallback(&cdDataReadyCallback);
         }
     } else {

@@ -1,7 +1,7 @@
 /* identical to updateMotionWorks in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (matched), with its names changed by decompdecomp */
 u32 advanceAnimationFrame(u8 *arg0, u32 arg1, u32 arg2, u32 arg3);
 extern void *gMotionWork;
-extern void *gEnemyList;
+extern void *gCurrentActor;
 
 /**
  * Advances the animation state machines of the four motion works: for each work it runs the per-state
@@ -18,7 +18,7 @@ void updateMotionWorks(void) {
     work = (u8 *)gMotionWork;
     motion = work + 6;
     for (i = 0; i < 4; i++) {
-        gEnemyList = (void *)work;
+        gCurrentActor = (void *)work;
         state = *(u8 *)(motion + 2);
         switch (state) {
         case 0:

@@ -1,10 +1,10 @@
 /* identical to func_80071BA0 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (matched), with its names changed by decompdecomp */
-extern signed char g_statusScreenWork;
+extern signed char gStatusWork;
 extern short D_800D5C4C;
 extern signed char gItemGetSequenceStep;
 extern signed char g_fileListY;
 u32 fadeGetStatus();
-void func_80031F88();
+void startTaskSlot();
 s32 getTaskStatus();
 u32 allocFileSlot();
 s32 cdReadSectors();
@@ -54,7 +54,7 @@ void openFileScreenEntry(void) {
     s16 *pTpage;
     signed char *pSt;
     pTpage = &gSpriteTexPage;
-    pSt = &g_statusScreenWork;
+    pSt = &gStatusWork;
     if ((u8) gCurPickedItem < 0x68U) {
         pSt[0] = 1;
         gItemGetSequenceStep = 2;
@@ -89,7 +89,7 @@ void openFileScreenEntry(void) {
     g_filePageNo = 0;
     gFileViewerFlag = 1;
     g_fileReadFlag = 0;
-    func_80031F88(2, (s32) &readFilePage);
+    startTaskSlot(2, (s32) &readFilePage);
     do {
         taskSleep(1);
     } while (getTaskStatus(2) != 0);

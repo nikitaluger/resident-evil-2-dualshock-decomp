@@ -1,5 +1,5 @@
 /* identical to func_8008C84C in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (matched), with its names changed by decompdecomp */
-extern s32 cdReadSector;
+extern s32 sCdReadSector;
 extern s32 cdReadLastSector;
 extern s32 cdReadCallback;
 extern s32 cdReadRestart;
@@ -21,7 +21,7 @@ s32 cdSetupReadCallback(s32 callback, s32 retries) {
     busyFlag = &gCdReadBusyFlag;
     if (*busyFlag != 1) {
         cdReadCallback = callback;
-        cdReadSector = -1;
+        sCdReadSector = -1;
         cdReadLastSector = 0;
         cdReadRestart = 0;
         cdReadRetries = retries;

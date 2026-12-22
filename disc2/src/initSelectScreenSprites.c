@@ -60,12 +60,12 @@ extern SELECT_XY D_801C3AE8[6];
 #define Select_sprt_def D_801C2AF0
 #define Select_sprt_pos D_801C3AE8
 
-#define SetSprt(p) func_8008FA9C((void *)(p))
+#define SetSprt(p) setSprt((void *)(p))
 #define SetSemiTrans(p, s) setSemiTrans((void *)(p), (s))
 #define GetTPage(a, b, c, d) getTPage((a), (b), (c), (d))
 #define SetDrawMode(p, a, b, t, r) setDrawMode((void *)(p), (a), (b), (t), (r))
 
-void func_8008FA9C(void *p);
+void setSprt(void *p);
 void setSemiTrans(void *p, s32 s);
 USHORT getTPage(s32, s32, s32, s32);
 void setDrawMode(void *p, s32, s32, s32, void *);

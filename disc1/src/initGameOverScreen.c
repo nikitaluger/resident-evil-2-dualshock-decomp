@@ -13,7 +13,7 @@ extern s32 gEventFlags;
 extern s8 gMainVloop;
 extern s8 gBgLoadActive;
 extern s32 gTitleTilePrims;
-extern u8 gTitleMainRoutine;
+extern u8 gTitleWork;
 extern s8 gTitleSubRoutine0;
 extern s8 gTitleNextSubRoutine;
 extern s8 gTitleSubPhase;
@@ -71,7 +71,7 @@ void initGameOverScreen(void) {
     gTitleFadeStep = 0x20;
     gTitleFadeValue2 = 0;
     pFlags = &gSystemFlg;
-    state = &gTitleMainRoutine;
+    state = &gTitleWork;
     if ((*pFlags) & 2) {
         (*pFlags) &= ~2;
         bgSetMode(2, 0, pFlags);

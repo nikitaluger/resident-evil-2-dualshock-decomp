@@ -1,24 +1,28 @@
 /* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
-void dsCopyParam(u8 *arg0, u8 *arg1) {
-    s32 var_v1;
-    u8 *var_a0;
-    u8 *var_a1;
-    u8 temp_v0;
+/**
+ * Copies a 4-byte CD command parameter from src into dst. When src is NULL it only clears the first
+ * byte at dst, and does nothing when dst is NULL too.
+ */
+void dsCopyParam(u8 *dst, u8 *src) {
+    s32 i;
+    u8 *dstCursor;
+    u8 *srcCursor;
+    u8 c;
 
-    var_a0 = arg0;
-    var_a1 = arg1;
-    if (var_a1 != NULL) {
-        var_v1 = 0;
-        if (var_a0 != NULL) {
+    dstCursor = dst;
+    srcCursor = src;
+    if (srcCursor != NULL) {
+        i = 0;
+        if (dstCursor != NULL) {
             do {
-                temp_v0 = *var_a1;
-                var_a1 += 1;
-                var_v1 += 1;
-                *var_a0 = temp_v0;
-                var_a0 += 1;
-            } while (var_v1 < 4);
+                c = *srcCursor;
+                srcCursor += 1;
+                i += 1;
+                *dstCursor = c;
+                dstCursor += 1;
+            } while (i < 4);
         }
-    } else if (var_a0 != NULL) {
-        *var_a0 = 0;
+    } else if (dstCursor != NULL) {
+        *dstCursor = 0;
     }
 }

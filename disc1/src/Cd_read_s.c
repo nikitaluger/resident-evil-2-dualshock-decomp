@@ -63,10 +63,10 @@ typedef struct CD
 
 extern CD gCdWork;
 #define Cd gCdWork
-extern fpos D_800988A4[];
-#define floc D_800988A4
-extern ULONG D_800D7668;
-#define Cd_wait_busy D_800D7668
+extern fpos gCdFileInfoTable[];
+#define floc gCdFileInfoTable
+extern ULONG gCdWaitBusy;
+#define Cd_wait_busy gCdWaitBusy
 
 #define CD_SECTOR 2048
 #define SECTOR_SIZE 512

@@ -1,4 +1,4 @@
-/* identical to func_8001A4A0 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
+/* identical to setAnimationAndMoveActor in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 /* identical to SetAnimAndApplyMotion (matched), with its names changed by decompdecomp */
 void moveActorByVelocity(void *, s32, s32);
 void evalActorMotion(void *, s32, s32, s32);

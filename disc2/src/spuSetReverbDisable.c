@@ -19,6 +19,10 @@ extern f32 m2c_fbits;
 
 M2C_UNK spuSetReverbEnable(M2C_UNK);                     /* extern */
 
+/**
+ * Turns the SPU reverb off by calling spuSetReverbEnable with zero. Used when a sequence track or tone
+ * attribute is reset.
+ */
 void spuSetReverbDisable(void) {
     spuSetReverbEnable(0);
 }

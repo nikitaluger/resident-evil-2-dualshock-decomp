@@ -20,10 +20,10 @@ s32 getDirectionAngle(s32, s32, s32, s32);
 s32 checkAngleDiff(s32, s16, s16, s32 *);
 u32 isqrt(s32, s32);
 extern void *gGpuWork[];
-extern void *gEnemyList;
+extern void *gCurrentActor;
 extern u8 gActorCount;
 
-/* Scans active actors and returns the nearest one within a direction cone (angle tolerance arg3) and max distance (arg2), measured from the arg0 position; returns gEnemyList when none qualifies */ void *findNearestActorInCone(void *pos, s16 dirY, u32 maxDist, s16 angleTol) {
+/* Scans active actors and returns the nearest one within a direction cone (angle tolerance arg3) and max distance (arg2), measured from the arg0 position; returns gCurrentActor when none qualifies */ void *findNearestActorInCone(void *pos, s16 dirY, u32 maxDist, s16 angleTol) {
     s32 dx;
     s32 dx2;
     s16 angle;
@@ -65,5 +65,5 @@ extern u8 gActorCount;
             return bestActor;
         }
     }
-    return gEnemyList;
+    return gCurrentActor;
 }

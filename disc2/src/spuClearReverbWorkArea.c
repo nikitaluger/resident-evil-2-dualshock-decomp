@@ -19,10 +19,10 @@ M2C_UNK spuTransfer();     /* extern */
 s32 spuIsReverbWorkAreaReserved(s32);                             /* extern */
 M2C_UNK func_800956BC(s32);                         /* extern */
 extern s32 g_spuDmaDirect;
-extern s32 g_spuAddrShift;
-extern volatile s32 gSpuDmaCallback;
-extern s32 D_800AB23C;
-extern M2C_UNK D_800AB2A0;
+extern s32 gSpuAddrShift;
+extern volatile s32 gSpuDmaCallbackAddr;
+extern s32 gSpuDmaChannel;
+extern M2C_UNK g_spuReverbClearBuf;
 extern M2C_UNK g_spuReverbWorkAreaSizes;
 
 /**
@@ -47,11 +47,11 @@ s32 spuClearReverbWorkArea(u32 reverbMode) {
         return -1;
     }
     if (reverbMode == 0) {
-        remaining = 0x10 << g_spuAddrShift;
-        spuAddr = 0xFFF0 << g_spuAddrShift;
+        remaining = 0x10 << gSpuAddrShift;
+        spuAddr = 0xFFF0 << gSpuAddrShift;
     } else {
-        remaining = (0x10000 - *(s32 *)((s8 *)&g_spuReverbWorkAreaSizes + (reverbMode * 4))) << g_spuAddrShift;
-        spuAddr = *(s32 *)((s8 *)&g_spuReverbWorkAreaSizes + (reverbMode * 4)) << g_spuAddrShift;
+        remaining = (0x10000 - *(s32 *)((s8 *)&g_spuReverbWorkAreaSizes + (reverbMode * 4))) << gSpuAddrShift;
+        spuAddr = *(s32 *)((s8 *)&g_spuReverbWorkAreaSizes + (reverbMode * 4)) << gSpuAddrShift;
     }
     savedMode = g_spuDmaDirect;
     if (savedMode == 1) {
@@ -59,9 +59,9 @@ s32 spuClearReverbWorkArea(u32 reverbMode) {
         restoreMode = 1;
     }
     more = 1;
-    if (gSpuDmaCallback != 0) {
-        savedSpuState = gSpuDmaCallback;
-        gSpuDmaCallback = 0;
+    if (gSpuDmaCallbackAddr != 0) {
+        savedSpuState = gSpuDmaCallbackAddr;
+        gSpuDmaCallbackAddr = 0;
     }
     belowChunk = remaining < 0x401U;
     do {
@@ -73,8 +73,8 @@ s32 spuClearReverbWorkArea(u32 reverbMode) {
         }
         spuTransfer(2, (M2C_UNK *) spuAddr);
         spuTransfer(1);
-        spuTransfer(3, &D_800AB2A0, blockSize);
-        func_800956BC(D_800AB23C);
+        spuTransfer(3, &g_spuReverbClearBuf, blockSize);
+        func_800956BC(gSpuDmaChannel);
         remaining -= 0x400;
         spuAddr += 0x400;
         belowChunk = remaining < 0x401U;
@@ -83,7 +83,7 @@ s32 spuClearReverbWorkArea(u32 reverbMode) {
         g_spuDmaDirect = savedMode;
     }
     if (savedSpuState != 0) {
-        gSpuDmaCallback = savedSpuState;
+        gSpuDmaCallbackAddr = savedSpuState;
     }
     return 0;
 }

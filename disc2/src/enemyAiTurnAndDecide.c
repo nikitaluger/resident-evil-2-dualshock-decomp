@@ -1,4 +1,4 @@
-s32 func_80015930(void *arg0, void *arg1);
+s32 isFacingAwayFrom(void *arg0, void *arg1);
 s32 turnTowardPoint(void *arg0, s16 arg1, s16 arg2, s32 arg3);
 s32 stepTurnTowardAngle(void *arg0, s16 arg1, s32 arg2);
 s32 randByte();
@@ -79,7 +79,7 @@ void enemyAiTurnAndDecide(EnemyAiWork *self) {
         return;
     }
     if (dist < 0x7D0) {
-        if ((gPlayerWork[5] == 2) && (func_80015930(self, gPlayerWork) == 0)) {
+        if ((gPlayerWork[5] == 2) && (isFacingAwayFrom(self, gPlayerWork) == 0)) {
             self->actionState = 0x301;
             return;
         }

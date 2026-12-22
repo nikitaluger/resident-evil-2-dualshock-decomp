@@ -17,22 +17,22 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8008CC58(s32); /* matched callee */
+void cdSyncIntInstall(s32); /* matched callee */
 M2C_UNK CdIssueCommand(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK cdFlushCommandQueue();                            /* extern */
-M2C_UNK func_8008C890();                            /* extern */
-extern s32 cdReadAsync;
-extern s32 D_800AD2D4;
-extern s32 D_800AD2E0;
+M2C_UNK cdReadReset();                            /* extern */
+extern s32 gCdReadAsync;
+extern s32 gCdReadSyncCallback;
+extern s32 gCdReadStopFlag;
 
-void cdReadStop(void) {
-    if (D_800AD2E0 == 1) {
+/* Stops an in-progress CD read: flushes the command queue, resets the read state, reinstalls the sync callback for async reads and issues a stop command; clears the stop flag when done. */ void cdReadStop(void) {
+    if (gCdReadStopFlag == 1) {
         cdFlushCommandQueue();
-        func_8008C890();
-        if (cdReadAsync & 1) {
-            func_8008CC58(D_800AD2D4);
+        cdReadReset();
+        if (gCdReadAsync & 1) {
+            cdSyncIntInstall(gCdReadSyncCallback);
         }
         CdIssueCommand(9, 0, 0, -1);
     }
-    D_800AD2E0 = 0;
+    gCdReadStopFlag = 0;
 }

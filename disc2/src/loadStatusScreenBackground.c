@@ -17,21 +17,25 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK prepareSpritePrimitive(M2C_UNK);                     /* extern */
-M2C_UNK setupGpuPrimitive(s16 *, M2C_UNK);              /* extern */
-M2C_UNK func_80090680(s16 *, M2C_UNK);              /* extern */
+M2C_UNK drawSync(M2C_UNK);                     /* extern */
+M2C_UNK loadImage(s16 *, M2C_UNK);              /* extern */
+M2C_UNK storeImage(s16 *, M2C_UNK);              /* extern */
 
-void loadStatusScreenBackground(s32 arg0) {
-    s16 sp10[4];
+/**
+ * Saves or restores the status screen background image region between VRAM and a RAM buffer;
+ * restore!=0 loads the buffer back to VRAM, restore==0 stores the VRAM region into the buffer.
+ */
+void loadStatusScreenBackground(s32 restore) {
+    s16 rect[4];
 
-    sp10[0] = 0x1C0;
-    sp10[1] = 0x100;
-    sp10[2] = 0x40;
-    sp10[3] = 0x100;
-    if (arg0 != 0) {
-        setupGpuPrimitive(sp10, 0x801B5000);
+    rect[0] = 0x1C0;
+    rect[1] = 0x100;
+    rect[2] = 0x40;
+    rect[3] = 0x100;
+    if (restore != 0) {
+        loadImage(rect, 0x801B5000);
     } else {
-        func_80090680(sp10, 0x801B5000);
+        storeImage(rect, 0x801B5000);
     }
-    prepareSpritePrimitive(0);
+    drawSync(0);
 }

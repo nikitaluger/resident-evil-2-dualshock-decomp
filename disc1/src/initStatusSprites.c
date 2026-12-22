@@ -1,15 +1,15 @@
-extern char D_800AB0F0[];
+extern char gStatusSprtUVTable[];
 extern u8 D_800AB0F1[];
 extern char D_800AB0F2[];
 extern char D_800AB0F3[];
 extern char gStatus[];
-extern u8 D_800CFC00;
+extern u8 gGameMode;
 s32 getClut(s32 arg0, s32 arg1);
 
 /**
  * Initialises the status screen's SPRT primitives: fills 14 sprite entries (7 rows x 2) with grey RGB,
- * the SPRT code, UV/CLUT/width/height from the D_800AB0F0 tables, and sets the status window position
- * in gStatus. The blink duration at D_800AB0F1[0] is 0x3C or 0x1E depending on D_800CFC00.
+ * the SPRT code, UV/CLUT/width/height from the gStatusSprtUVTable tables, and sets the status window position
+ * in gStatus. The blink duration at D_800AB0F1[0] is 0x3C or 0x1E depending on gGameMode.
  */
 void initStatusSprites(void) {
     s32 __repair_entry_var_a0;
@@ -25,7 +25,7 @@ void initStatusSprites(void) {
     pStatus = (u8 *)gStatus;
     clut = getClut(0, 0x1E4) & 0xFFFF;
     row = 7;
-    if (D_800CFC00 >= 0xE) {
+    if (gGameMode >= 0xE) {
         D_800AB0F1[0] = 0x3C;
     } else {
         D_800AB0F1[0] = 0x1E;
@@ -42,7 +42,7 @@ loop_2:
         *(u8 *)(pPrim - 0xA) = 0x80;
         *(u8 *)(pPrim - 9) = 0x80;
         *(u8 *)(pPrim - 8) = 0x80;
-        *(u8 *)(pPrim - 2) = *(D_800AB0F0 + __repair_entry_var_a0);
+        *(u8 *)(pPrim - 2) = *(gStatusSprtUVTable + __repair_entry_var_a0);
         *(u8 *)(pPrim - 1) = *(D_800AB0F1 + __repair_entry_var_a0);
         primAddr += 0x14;
         *(s16 *)(pPrim + 2) = *(D_800AB0F2 + __repair_entry_var_a0);

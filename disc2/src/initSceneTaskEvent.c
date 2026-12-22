@@ -1,16 +1,20 @@
 /* identical to func_800530EC in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
-extern s32 gSceneCurrentTaskPtr;
+extern s32 gSceneTaskCursor;
 
-void initSceneTaskEvent(u8 *pSce, u32 Evt_no) {
-    u8 *pScd;
-    u32 D0;
+/**
+ * Initializes a scene script task for an event by looking up its offset in the current script table
+ * and setting the task's initial state and script pointer.
+ */
+void initSceneTaskEvent(u8 *task, u32 eventNo) {
+    u8 *scriptBase;
+    u32 eventOffset;
 
-    pScd = (u8 *)gSceneCurrentTaskPtr;
-    D0 = ((u16 *)pScd)[Evt_no];
-    pSce[1] = 1;
-    pSce[0] = 0;
-    *(s32 *)(pSce + 0x140) = (s32)(pSce + ((*(s8 *)(pSce + 2) << 5) + 0xC0));
-    *(s8 *)(pSce + 4) = -1;
-    *(s8 *)(pSce + 8) = -1;
-    *(u8 **)(pSce + 0x1C) = pScd + D0;
+    scriptBase = (u8 *)gSceneTaskCursor;
+    eventOffset = ((u16 *)scriptBase)[eventNo];
+    task[1] = 1;
+    task[0] = 0;
+    *(s32 *)(task + 0x140) = (s32)(task + ((*(s8 *)(task + 2) << 5) + 0xC0));
+    *(s8 *)(task + 4) = -1;
+    *(s8 *)(task + 8) = -1;
+    *(u8 **)(task + 0x1C) = scriptBase + eventOffset;
 }

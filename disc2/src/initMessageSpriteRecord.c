@@ -17,9 +17,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void initMessageSpriteRecord(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(arg1, s32 *, 0);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg1, s32 *, 4);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) (M2C_FIELD(arg1, s32 *, 8) + ((M2C_FIELD(arg1, u16 *, 0xA) + 0x7B40) << 0x10));
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32) (M2C_FIELD(arg1, u8 *, 0xC) + (M2C_FIELD(arg1, u8 *, 0xD) << 8) + (M2C_FIELD(arg1, u8 *, 0xE) << 0x10) + (M2C_FIELD(arg1, u8 *, 0xF) << 0x18));
+/**
+ * Initialises one message-window character sprite record from a 16-byte source entry: copies the
+ * position/size words, builds the UV word adding the 0x7B40 CLUT base to the entry's palette field,
+ * and packs the four attribute bytes into the last word.
+ */
+void initMessageSpriteRecord(void *pDst, void *pSrc) {
+    M2C_FIELD(pDst, s32 *, 0) = (s32) M2C_FIELD(pSrc, s32 *, 0);
+    M2C_FIELD(pDst, s32 *, 4) = (s32) M2C_FIELD(pSrc, s32 *, 4);
+    M2C_FIELD(pDst, s32 *, 8) = (s32) (M2C_FIELD(pSrc, s32 *, 8) + ((M2C_FIELD(pSrc, u16 *, 0xA) + 0x7B40) << 0x10));
+    M2C_FIELD(pDst, s32 *, 0xC) = (s32) (M2C_FIELD(pSrc, u8 *, 0xC) + (M2C_FIELD(pSrc, u8 *, 0xD) << 8) + (M2C_FIELD(pSrc, u8 *, 0xE) << 0x10) + (M2C_FIELD(pSrc, u8 *, 0xF) << 0x18));
 }

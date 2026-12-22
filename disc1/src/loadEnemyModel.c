@@ -37,7 +37,7 @@ typedef struct tagGLOBAL {
 } GLOBAL;
 
 extern u8 gGame[];
-extern u32 D_800D4A2C;
+extern u32 gEnemyModelVariantFlags;
 
 u32 loadEnemyModelData(u32 arg0, u32 *arg1);
 void Mapping_tim(u32 *arg0);
@@ -65,12 +65,12 @@ u32 loadEnemyModel(u32 Id, ENEMY_WORK *pEm, u32 Mem_top) {
 
     if (resolvedId >= 0x50 && resolvedId <= 0x5A) {
         if ((resolvedId & 1) != 0) {
-            if (isEventFlagSet((s32)&D_800D4A2C, 6)) {
+            if (isEventFlagSet((s32)&gEnemyModelVariantFlags, 6)) {
                 resolvedId = 0x59;
             }
         } else {
             s32 *pZap;
-            pZap = (s32 *)&D_800D4A2C;
+            pZap = (s32 *)&gEnemyModelVariantFlags;
             if (isEventFlagSet((s32)pZap, 5)) {
                 resolvedId = 0x58;
             }

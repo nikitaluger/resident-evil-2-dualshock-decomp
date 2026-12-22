@@ -19,6 +19,10 @@ extern f32 m2c_fbits;
 
 extern void *g_pIntrHandlerTable;
 
-void VSyncCallback(s32 arg0) {
-    M2C_FIELD(g_pIntrHandlerTable, M2C_UNK (**)(M2C_UNK, s32), 0x14)(4, arg0);
+/**
+ * Dispatches the VSync interrupt to handler slot 5 in the interrupt handler table, passing through the
+ * argument.
+ */
+void VSyncCallback(s32 arg) {
+    M2C_FIELD(g_pIntrHandlerTable, M2C_UNK (**)(M2C_UNK, s32), 0x14)(4, arg);
 }

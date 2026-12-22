@@ -1,7 +1,7 @@
 extern void stageSoundEffect(s32 arg0, void *arg1);
-extern u16 D_800C3B9C;
-extern s16 D_800C3BA0;
-extern void *D_800C3BA4;
+extern u16 gHikidashiSpringVel;
+extern s16 gHikidashiSpringAccel;
+extern void *gHikidashiModel;
 extern u8 gGame[];
 extern s32 gGameStatusFlags;
 extern s32 gStopFlags;
@@ -33,37 +33,37 @@ void aotHikidashiMotion(void) {
     pGame = gGame;
     switch (gBackFuncRtn) {
     case 0:
-        D_800C3B9C = 1;
-        D_800C3BA0 = 3;
+        gHikidashiSpringVel = 1;
+        gHikidashiSpringAccel = 3;
         gStopFlagsBak = gStopFlags;
         gStopFlags |= 0x7F000000;
         stageSoundEffect(0x02150000, 0);
         gBackFuncRtn = 1;
-        D_800C3BA4 = (gHikidashiObjNo * 0x1F8) + 0x413C + pGame;
+        gHikidashiModel = (gHikidashiObjNo * 0x1F8) + 0x413C + pGame;
         /* fallthrough */
     case 1:
-        pModel = (Unk80051C64 *)D_800C3BA4;
-        pModel->m78 = pModel->m78 - D_800C3B9C;
-        D_800C3B9C += *(u16 *)&D_800C3BA0;
+        pModel = (Unk80051C64 *)gHikidashiModel;
+        pModel->m78 = pModel->m78 - gHikidashiSpringVel;
+        gHikidashiSpringVel += *(u16 *)&gHikidashiSpringAccel;
         if ((s16)pModel->m78 < -0x18F) {
             s32 tmp;
 
             pGame[0x8062] = 2;
-            tmp = D_800C3BA0;
-            D_800C3BA0 = -tmp;
+            tmp = gHikidashiSpringAccel;
+            gHikidashiSpringAccel = -tmp;
         }
         break;
 
     case 2:
-        __repair_phase_ptr = (Unk80051C64 *)D_800C3BA4;
-        oldVel = D_800C3B9C;
-        newVel = oldVel + *(u16 *)&D_800C3BA0;
-        D_800C3B9C = newVel;
+        __repair_phase_ptr = (Unk80051C64 *)gHikidashiModel;
+        oldVel = gHikidashiSpringVel;
+        newVel = oldVel + *(u16 *)&gHikidashiSpringAccel;
+        gHikidashiSpringVel = newVel;
         __repair_phase_ptr->m78 = __repair_phase_ptr->m78 - oldVel;
         if ((newVel << 16) <= 0) {
             St_type = 1;
             gDoorDemoFlg = 1;
-            D_800C3B9C = 0;
+            gHikidashiSpringVel = 0;
             gBackFuncRtn = 3;
             gGameStatusFlags |= 0x8000;
             /* fallthrough */
@@ -71,10 +71,10 @@ void aotHikidashiMotion(void) {
             break;
         }
     case 3:
-        holdCount = D_800C3B9C + 1;
-        D_800C3B9C = holdCount;
+        holdCount = gHikidashiSpringVel + 1;
+        gHikidashiSpringVel = holdCount;
         if ((s16)holdCount >= 5) {
-            ((Unk80051C64 *)D_800C3BA4)->m78 = 0;
+            ((Unk80051C64 *)gHikidashiModel)->m78 = 0;
             pGame[0x8062] = 0;
             *(s32 *)(pGame + 0x82B4) = 0;
         }

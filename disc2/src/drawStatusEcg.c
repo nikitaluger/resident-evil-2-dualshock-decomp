@@ -38,15 +38,15 @@ typedef struct {
     UCHAR pad0[0x23F8 - 0x40];
     UCHAR Cbuf_id;
 } GLOBAL_S;
-extern STATUS g_statusScreenWork;
-#define St g_statusScreenWork
+extern STATUS gStatusWork;
+#define St gStatusWork
 extern GLOBAL_S gGpuWork;
 #define G gGpuWork
 
-extern UCHAR D_800AB11C[5][6];
-#define Ecg_col_tbl D_800AB11C
-extern ECG_POINT* D_800AB13C[5];
-#define Ecg_line_tbl D_800AB13C
+extern UCHAR g_ecgTraceColorTable[5][6];
+#define Ecg_col_tbl g_ecgTraceColorTable
+extern ECG_POINT* g_ecgWaveformPointers[5];
+#define Ecg_line_tbl g_ecgWaveformPointers
 
 #define ST_PRIM_E ((SPRT*)0x80198100)
 #define ST_PRIM_F ((LINE_F2*)0x80198180)

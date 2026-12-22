@@ -9,7 +9,7 @@ s32 stepMessageFrameAnim(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK clearMessageText();
 M2C_UNK buildMessageSprites(M2C_UNK);
 M2C_UNK soundEffect(M2C_UNK, M2C_UNK);
-extern M2C_UNK D_800A26C4;
+extern M2C_UNK gMsgWinSpriteInitTbl;
 extern u8 gCurCutId[];
 extern s8 gMsgWinAnimDir;
 extern s8 gStatusScreenBgFlag;
@@ -19,7 +19,7 @@ extern void *gMessageWork;
 /**
  * Initialises the message window: turns off the status-screen background,
  * clears the text buffer, fills all 364 character sprite records from the
- * default table at D_800A26C4, resets the window state, requests background
+ * default table at gMsgWinSpriteInitTbl, resets the window state, requests background
  * bgNo and, when animate is non-zero, plays the window sound and steps the
  * opening animation to completion.
  */
@@ -33,7 +33,7 @@ void openMessageWindow(s32 bgNo, s32 animate) {
     gStatusScreenBgFlag = 0;
     clearMessageText();
     spriteIndex = 0;
-    pInitRecord = &D_800A26C4;
+    pInitRecord = &gMsgWinSpriteInitTbl;
     spriteOffset = 0x300;
     do {
         initMessageSpriteRecord(pMsgWork + spriteOffset, pInitRecord);

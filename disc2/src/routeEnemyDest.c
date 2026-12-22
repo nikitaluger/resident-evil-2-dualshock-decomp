@@ -131,7 +131,12 @@ extern ULONG isqrt(ULONG v);
 #define SquareRoot0 isqrt
 extern VOID OuterProduct0(VECTOR* a, VECTOR* b, VECTOR* c);
 #define OuterProduct0 OuterProduct0
-VOID routeEnemyDest(UCHAR hontai_area, UCHAR target_area, SHORT target_x, SHORT target_z)
+/**
+ * Finds a path between room collision areas for an enemy and sets its destination to the first
+ * waypoint toward the target. Searches area connections to pick the shortest route, then adjusts the
+ * waypoint to keep the enemy clear of edge corners.
+ */
+VOID routeEnemyDest(UCHAR startArea, UCHAR targetArea, SHORT targetX, SHORT targetZ)
 {
     USHORT tnari_st[16]; // per-depth stack of neighbour-area masks still to try
     USHORT* tnari_pt;    // top of tnari_st
@@ -183,7 +188,7 @@ VOID routeEnemyDest(UCHAR hontai_area, UCHAR target_area, SHORT target_x, SHORT 
 
     pEm = G.pEm;
 
-    target_bit = 1 << target_area;
+    target_bit = 1 << targetArea;
 
     tnari_pt = tnari_st;
     tuuka_pt = tuuka_st;
@@ -193,12 +198,12 @@ VOID routeEnemyDest(UCHAR hontai_area, UCHAR target_area, SHORT target_x, SHORT 
     pMM = MinMax;
     pSf = Sflg;
 
-    *tuuka_pt = 1 << hontai_area;
+    *tuuka_pt = 1 << startArea;
 
-    *tnari_pt = pBlock[hontai_area * 6 + 7];
+    *tnari_pt = pBlock[startArea * 6 + 7];
     poxz_pt[0] = pEm->Pos_x;
     poxz_pt[1] = pEm->Pos_z;
-    area_no = hontai_area;
+    area_no = startArea;
     *ll_pt = 0;
     D6 = 2147483647;
     root[0] = area_no;
@@ -225,7 +230,7 @@ VOID routeEnemyDest(UCHAR hontai_area, UCHAR target_area, SHORT target_x, SHORT 
             *tnari_pt &= ~target_bit;
 
             pA = pBlock + area_no * 6 + 2;
-            pB = pBlock + target_area * 6 + 2;
+            pB = pBlock + targetArea * 6 + 2;
 
             edge_side = pA[3] - pB[1];
             Min_z = pA[1];
@@ -291,12 +296,12 @@ VOID routeEnemyDest(UCHAR hontai_area, UCHAR target_area, SHORT target_x, SHORT 
 
             poxz_pt[2] = D0;
             poxz_pt[3] = D1;
-            poxz_pt[4] = target_x;
-            poxz_pt[5] = target_z;
+            poxz_pt[4] = targetX;
+            poxz_pt[5] = targetZ;
 
-            D7 = *ll_pt + SquareRoot0(((poxz_pt[0] - D0) >> 3) * ((poxz_pt[0] - D0) >> 3) + ((poxz_pt[1] - D1) >> 3) * ((poxz_pt[1] - D1) >> 3)) + SquareRoot0(((target_x - D0) >> 3) * ((target_x - D0) >> 3) + ((target_z - D1) >> 3) * ((target_z - D1) >> 3));
+            D7 = *ll_pt + SquareRoot0(((poxz_pt[0] - D0) >> 3) * ((poxz_pt[0] - D0) >> 3) + ((poxz_pt[1] - D1) >> 3) * ((poxz_pt[1] - D1) >> 3)) + SquareRoot0(((targetX - D0) >> 3) * ((targetX - D0) >> 3) + ((targetZ - D1) >> 3) * ((targetZ - D1) >> 3));
 
-            root[deep + 1] = target_area;
+            root[deep + 1] = targetArea;
 
             if (D7 < D6)
             {

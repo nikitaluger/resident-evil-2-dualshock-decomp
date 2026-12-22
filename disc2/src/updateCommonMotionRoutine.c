@@ -4,7 +4,7 @@ typedef struct {
 
 extern MotionAnimIds g_motionAnimIds;
 extern s32 doorSoundPos;
-extern s32 D_800CFBF0;
+extern s32 gPlayerPosZ;
 
 s32 getTurnDirection(u8 *pEm, s32 Vec_x, s32 Vec_z, s16 Add_dir);
 u32 advanceAnimationFrame(u8 *entity, u32 kan, u32 seq, u32 flags);
@@ -42,7 +42,7 @@ void updateCommonMotionRoutine(u8 *pEm, s32 kan, s32 seq) {
         advanceAnimationFrame(pEm, *(s32 *)(pEm + 0x180), *(s32 *)(pEm + 0x184), 0x200);
         break;
     case 2:
-        turnDir = getTurnDirection(pEm, doorSoundPos, D_800CFBF0, 1);
+        turnDir = getTurnDirection(pEm, doorSoundPos, gPlayerPosZ, 1);
         *(s32 *)(pEm + 0x14C) = 0x70009;
         if (turnDir < 0) {
             *(s32 *)(pEm + 0x14C) = 0x7000B;

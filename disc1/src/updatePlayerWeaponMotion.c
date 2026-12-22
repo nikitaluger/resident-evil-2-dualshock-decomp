@@ -20,7 +20,7 @@ typedef struct {
 extern u32 pl_mv05_t2_init[];
 extern u32 pl_mv05_t2_spr[];
 extern u8 gunJtgIndex[];
-extern u8 D_800A6ED2[];
+extern u8 gWeaponVibrationTable[];
 extern u8 Pl_weapon_tbl[];
 extern s32 gKeyTrigger;
 
@@ -58,7 +58,7 @@ void updatePlayerWeaponMotion(PlayerWork *pEm, u32 motionParam1, u32 motionParam
         stageSoundEffect(0x10B0001, pEm->pos);
         {
             s32 j = (pEm->weaponType & 0xFFF) - 2;
-            padVibFadeSet(0xF, 0, D_800A6ED2[j * 6], 0);
+            padVibFadeSet(0xF, 0, gWeaponVibrationTable[j * 6], 0);
         }
         setWeaponPartTimer(pEm);
         if (updateMotionSequence((u8 *)pEm, motionParam1, motionParam2, 0x200) != 0) {

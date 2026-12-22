@@ -1,4 +1,4 @@
-extern u8 gTitleMainRoutine[];
+extern u8 gTitleWork[];
 extern u8 gTitleSubRoutine0;
 extern u8 gTitleNextSubRoutine;
 extern s16 gTitleTileKido;
@@ -14,7 +14,7 @@ void updateTitleTilePrims(void);
 void initTitleBgMode(void) {
     u8 *p;
 
-    p = gTitleMainRoutine;
+    p = gTitleWork;
     switch (gTitleNextSubRoutine) {
     case 0:
         bgSetMode(0, 0);

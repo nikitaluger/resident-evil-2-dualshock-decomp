@@ -58,7 +58,7 @@ typedef struct {
     UCHAR Cbuf_id;
 } GLOBAL;
 
-extern STATUS g_statusScreenWork;
+extern STATUS gStatusWork;
 extern u8 fileScreenStep;
 extern GLOBAL gGpuWork;
 extern s16 g_itemIconX;
@@ -98,8 +98,8 @@ void drawStatusItemPrim(register ULONG drawIcon)
     pOt = &gGpuWork.Ot0[gGpuWork.Cbuf_id][OT_NUM];
     sp = ST_ITP_SPRT;
     pft4 = ST_POOL_0->ft4;
-    iconScrX = g_statusScreenWork.Frame_pos_x + g_itemIconX;
-    iconScrY = g_statusScreenWork.Frame_pos_y + g_itemIconY;
+    iconScrX = gStatusWork.Frame_pos_x + g_itemIconX;
+    iconScrY = gStatusWork.Frame_pos_y + g_itemIconY;
 
     if (gGpuWork.Cbuf_id)
     {
@@ -107,14 +107,14 @@ void drawStatusItemPrim(register ULONG drawIcon)
     }
     if (drawIcon)
     {
-        setXY0(sp, g_statusScreenWork.Frame_pos_x + 16, g_statusScreenWork.Frame_pos_y + 10);
+        setXY0(sp, gStatusWork.Frame_pos_x + 16, gStatusWork.Frame_pos_y + 10);
     }
     else
     {
-        setXY0(sp, g_statusScreenWork.Frame_pos_x + 50, g_statusScreenWork.Frame_pos_y + 10);
+        setXY0(sp, gStatusWork.Frame_pos_x + 50, gStatusWork.Frame_pos_y + 10);
     }
     AddPrim(pOt, sp);
-    AddPrim(pOt, &g_statusScreenWork.Dmode[18][gGpuWork.Cbuf_id]);
+    AddPrim(pOt, &gStatusWork.Dmode[18][gGpuWork.Cbuf_id]);
 
     if (drawIcon)
     {
@@ -127,6 +127,6 @@ void drawStatusItemPrim(register ULONG drawIcon)
         {
             AddPrim(pOt, pft4);
         }
-        AddPrim(pOt, &g_statusScreenWork.Dmode[7][gGpuWork.Cbuf_id]);
+        AddPrim(pOt, &gStatusWork.Dmode[7][gGpuWork.Cbuf_id]);
     }
 }

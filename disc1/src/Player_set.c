@@ -117,7 +117,7 @@ extern USHORT gPldFileIds[16];
 typedef struct STATUS { UCHAR pad0[8]; UCHAR Equip_item_no; UCHAR pad1[1]; UCHAR Equip_item_id; } STATUS;
 extern STATUS gStatus;
 #define St gStatus
-extern UCHAR D_800A4005;
+extern UCHAR gPlayerPoisonTint;
 extern ULONG (*gAltPartsTmd)[1];
 extern ULONG (*gAltPartsTmd2)[1];
 extern ULONG (*gAltPartsPacket)[1];
@@ -267,7 +267,7 @@ VOID Player_set(ENEMY_WORK* pEm)
     {
         pEm->pSin_parts_ptr->Be_flg |= PARTS_BE_NO_DRAW;
     }
-    D_800A4005 = 0;
+    gPlayerPoisonTint = 0;
     if (((pEm->Id == PLD_00) || (pEm->Id == PLD_02)) && (ck_res = isEventFlagSet(G.SaveData.Common_flg, COMMON_FLG_62), ck_res != 0))
     {
         Texture_Move((MODEL_WORK*)&pEm->pSin_parts_ptr->Attribute, pEm->Tpage + 2, 0, pEm->Clut + 482);

@@ -1,6 +1,6 @@
 extern void *gNearEnemies;
 extern u16 gNearEnemyDist;
-extern s16 D_800CFD3C;
+extern s16 gAiTimer;
 void turnTowardPoint(u8 *pEm, s32 Vec_x, s32 Vec_z, s16 Add_dir);
 
 /**
@@ -35,7 +35,7 @@ void updateEnemyAiRoutine(u8 *pWork) {
         *(s32 *)(pWork + 4) = 0xD01;
         return;
     }
-    if ((*(u16 *)(pWork + 0x21E) >= 0x2BDU) && (D_800CFD3C >= 0x65)) {
+    if ((*(u16 *)(pWork + 0x21E) >= 0x2BDU) && (gAiTimer >= 0x65)) {
         *(s32 *)(pWork + 4) = 0xD01;
     }
     if (*(s16 *)(pWork + 0x158) == 0) {

@@ -1,5 +1,3 @@
-/* identical to func_80031FE4 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
-/* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,19 +15,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8009570C(s32);                         /* extern */
-M2C_UNK func_8009571C(M2C_UNK);                     /* extern */
-M2C_UNK EnterCriticalSection();                            /* extern */
-M2C_UNK ExitCriticalSection();                            /* extern */
-extern s16 *gCurrentTask;
+void closeTaskHandle(s32 handle);                          /* extern */
+void switchToKernel(u32 entry);                             /* extern */
+s32 EnterCriticalSection(void);                            /* extern */
+s32 ExitCriticalSection(void);                             /* extern */
+extern TaskControl *gCurrentTask;
 
+/**
+ * Retires the running task: clears its status word, closes the kernel handle
+ * it registered (TaskControl.id) inside a critical section, then switches
+ * back to the kernel.
+ */
 void taskExit(void) {
-    s16 *temp_s0;
+    TaskControl *task = gCurrentTask;
 
-    temp_s0 = gCurrentTask;
-    M2C_FIELD(temp_s0, s16 *, 0) = 0;
+    task->status = 0;
     EnterCriticalSection();
-    func_8009570C(M2C_FIELD(temp_s0, s32 *, 8));
+    closeTaskHandle(task->id);
     ExitCriticalSection();
-    func_8009571C(0xFF000000);
+    switchToKernel(0xFF000000);
 }

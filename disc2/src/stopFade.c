@@ -3,8 +3,11 @@
 typedef struct { s16 f0; u8 pad[74]; } Slot_800DFC1C;
 extern Slot_800DFC1C gFades[];
 
-void stopFade(s32 arg0) {
-    gFades[arg0].f0 = -1;
+/**
+ * Stops the specified fade slot by setting its state field to inactive (-1).
+ */
+void stopFade(s32 fadeIndex) {
+    gFades[fadeIndex].f0 = -1;
 }
 
 

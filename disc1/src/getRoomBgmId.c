@@ -1,7 +1,7 @@
 s32 isEventFlagSet(s32 arg0, u32 arg1);
-extern u8 D_800CFCFE;
+extern u8 gFloorNo;
 extern s16 gRoomNoOld;
-extern u8 D_800D4E00;
+extern u8 gPendingCutNo;
 typedef struct GStruct { s32 Status_flg; u8 pad04[0x4C78]; char Common_flg[0x100]; } GStruct;
 extern GStruct gGameStatusFlags;
 
@@ -11,7 +11,7 @@ extern GStruct gGameStatusFlags;
  */
 s32 getRoomBgmId(u32 stage, u32 roomNo) {
     u32 floorNo;
-    floorNo = D_800CFCFE;
+    floorNo = gFloorNo;
     switch (stage) {
     case 0:
         if (roomNo == 0x11 || roomNo == 0x17 || (roomNo == 0x12 && floorNo == 3)) {
@@ -99,7 +99,7 @@ s32 getRoomBgmId(u32 stage, u32 roomNo) {
         if (roomNo == 3 && floorNo < 3) {
             return 14;
         }
-        if (roomNo == 14 && D_800D4E00 == 1) {
+        if (roomNo == 14 && gPendingCutNo == 1) {
             return 17;
         }
         if (roomNo < 5) {

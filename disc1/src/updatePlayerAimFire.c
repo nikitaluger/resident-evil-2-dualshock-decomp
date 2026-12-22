@@ -221,8 +221,8 @@ typedef struct GLOBAL
 } GLOBAL;
 extern GLOBAL gGame;
 #define G gGame
-extern UCHAR D_800A6D78[19][3];
-#define Pl_weapon_kyan D_800A6D78
+extern UCHAR gWeaponAimTable[19][3];
+#define Pl_weapon_kyan gWeaponAimTable
 extern ATTACK_WEAPON_TBL Pl_weapon_tbl[19][3];
 #define Pl_weapon_tbl Pl_weapon_tbl
 extern UCHAR gunJtgIndex[];

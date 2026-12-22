@@ -22,10 +22,10 @@ extern u8 gMovieTbl[];
 extern u8 D_800A2170[];
 extern u8 D_800A2182[];
 extern u8 D_800A2188[];
-extern u8 D_800988A4[];
+extern u8 gCdFileInfoTable[];
 extern u8 gCdSeekPos[];
-extern u8 D_800D5B80[];
-extern u8 D_800D5B81;
+extern u8 gCdStreamFilterParam[];
+extern u8 gCdStreamFilterChannel;
 extern u16 gMovieIsrgb24;
 extern u32 *gMovieAttrPtr;
 extern s32 mdecDecodeSliceCallback;
@@ -120,7 +120,7 @@ u32 startMovieStream(u32 movieId) {
     StSetStream(1, 0, 0xFFFFFFF, 0, 0);
 
     sectorOffset = M2C_FIELD(D_800A2188 + (movieId << 5), u16 *, 0);
-    filePos = D_800988A4 + M2C_FIELD(gMovieTbl + (movieId << 5), u32 *, 0) * 8;
+    filePos = gCdFileInfoTable + M2C_FIELD(gMovieTbl + (movieId << 5), u32 *, 0) * 8;
     startSector = ((u32)(((Rec_func_80032CE8_pFpos *) filePos)->m6) << 16) + (((Rec_func_80032CE8_pFpos *) filePos)->m4);
     if (sectorOffset != 0) {
         startSector += sectorOffset * 5;
@@ -129,8 +129,8 @@ u32 startMovieStream(u32 movieId) {
     cdLoc = gCdSeekPos;
     framesToTimecode(startSector, cdLoc);
 
-    cdChannel = D_800D5B80;
-    D_800D5B81 = 1;
+    cdChannel = gCdStreamFilterParam;
+    gCdStreamFilterChannel = 1;
     (((Rec_func_80032CE8_pChannel *) cdChannel)->m0) = 1;
     cdModeParam[0] = 0xA8;
     dsCQEnqueue(9, (u8 *)0, 0, -1);

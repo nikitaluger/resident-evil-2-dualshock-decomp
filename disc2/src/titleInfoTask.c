@@ -24,7 +24,7 @@ extern UCHAR gDrawBufferId[];
 extern USHORT pad1State;
 extern USHORT pad1Trigger;
 extern ULONG padTrigger;
-extern ULONG keyTrigger;
+extern ULONG gKeyTrigger;
 extern ULONG gSysFlag[];
 extern UCHAR titleWork;
 
@@ -36,7 +36,7 @@ extern UCHAR titleWork;
 #define Padd_trg padTrigger
 #define Padd1 pad1State
 #define Padd1_trg pad1Trigger
-#define Key_trg keyTrigger
+#define Key_trg gKeyTrigger
 
 #define PAD_START 0x0800
 #define PAD_UP 0x1000

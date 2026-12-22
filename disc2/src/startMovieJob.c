@@ -8,11 +8,11 @@ extern s32 gMovieEndedCallback;
 extern s32 gMovieUserParam;
 extern s32 gMovieState;
 extern s32 gMovieTimer;
-extern s32 gMovieFrameCounter;
+extern s32 gMovieFrameBuffer;
 
 /* Starts a movie job: calls setMovieJobParams to begin stream setup, clears the movie state/timer/frame/flag/busy/frame-counter globals, stores the movie-ended callback and user param, and sets the loop flag from arg0 & 1. */ void startMovieJob(s32 loopFlag, s32 movieId, s32 channel, s32 endedCallback, s32 userParam) {
     setMovieJobParams(1, movieId, channel);
-    gMovieFrameCounter = 0;
+    gMovieFrameBuffer = 0;
     gMovieEndedCallback = endedCallback;
     gMovieLoopFlag = loopFlag & 1;
     gMovieTimer = 0;

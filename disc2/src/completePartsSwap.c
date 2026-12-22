@@ -19,8 +19,8 @@ typedef struct PartsWork {
     PartsEntry *parts; /* 0x198: part array */
 } PartsWork;
 
-extern u8 gPartsSwapOld[]; /* seven part indices: the old part of each pair */
-extern u8 gPartsSwapNew[]; /* gPartsSwapOld + 1: the new part of each pair */
+extern u8 gPartsSwapPairs[]; /* seven part indices: the old part of each pair */
+extern u8 gPartsSwapNew[]; /* gPartsSwapPairs + 1: the new part of each pair */
 
 /**
  * Completes a parts swap on a jointed entity model.  For each of the seven part
@@ -59,7 +59,7 @@ void completePartsSwap(PartsWork *pWork) {
         pairOffset = 0xC;
         do {
             pParts = pWork->parts;
-            pOld = (PartsEntry *)((u8 *)pParts + (*(gPartsSwapOld + pairOffset) * 0xAC));
+            pOld = (PartsEntry *)((u8 *)pParts + (*(gPartsSwapPairs + pairOffset) * 0xAC));
             pNew = (PartsEntry *)((u8 *)pParts + (*(gPartsSwapNew + pairOffset) * 0xAC));
             if (pOld->swapPhase == 0) {
                 pOld->rgb = midGrey;

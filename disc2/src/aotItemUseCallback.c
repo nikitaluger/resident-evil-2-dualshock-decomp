@@ -5,7 +5,7 @@ s32 startMessage(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 findItemSlotById(s32 arg0);
 extern u8 gGpuWork[];
 extern s32 gSysFlag;
-extern s32 gSystemFlags;
+extern s32 gSysFlags;
 extern s8 gDoorDemoFlag;
 extern s32 gSavedSystemFlags;
 extern u8 gItemUseFlags;
@@ -29,7 +29,7 @@ void aotItemUseCallback(void) {
             gAotCallbackState = 1;
             return;
         }
-        gSystemFlags = gSavedSystemFlags;
+        gSysFlags = gSavedSystemFlags;
         startMessage(0, 0x100, 0, 0xFF000000);
         gAotCallback = 0;
         gAotCallbackState = 0;
@@ -40,7 +40,7 @@ void aotItemUseCallback(void) {
                 gDoorDemoFlag = 1;
                 gSysFlag |= 0x40000;
             } else {
-                gSystemFlags = gSavedSystemFlags;
+                gSysFlags = gSavedSystemFlags;
             }
             *(s32 *)(gameWork + 0x82B4) = 0;
             *(u8 *)(gameWork + 0x8062) = 0;

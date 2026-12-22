@@ -7,17 +7,21 @@ typedef struct {
 } ITEM_WORK;
 
 extern ITEM_WORK g_itemIdBySlot[];
-extern unsigned char D_800D4664[];
+extern unsigned char g_maxItemSlots[];
 
-int findItemSlotById(unsigned int id) {
-    unsigned int ctr;
+/**
+ * Returns the inventory slot index for the given item ID, or -1 if the item is not in the current
+ * inventory.
+ */
+int findItemSlotById(unsigned int itemId) {
+    unsigned int slot;
 
-    ctr = 0;
+    slot = 0;
     do {
-        if (g_itemIdBySlot[ctr].Id == id) {
-            return (int) ctr;
+        if (g_itemIdBySlot[slot].Id == itemId) {
+            return (int) slot;
         }
-        ctr++;
-    } while (ctr < D_800D4664[0]);
+        slot++;
+    } while (slot < g_maxItemSlots[0]);
     return -1;
 }

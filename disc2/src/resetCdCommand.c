@@ -1,19 +1,23 @@
 /* identical to func_8008BCBC in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
-extern s32 D_800AD1F4;
+extern s32 gCdCommandQueue;
 extern s32 g_cdState;
 extern s32 g_cdResultCode;
 void cdResetIntr(void);
 
+/**
+ * Resets the CD command queue and interrupt state, restoring a pending read state when the command
+ * result requires it.
+ */
 void resetCdCommand(void) {
-    D_800AD1F4 = 0;
+    gCdCommandQueue = 0;
     cdResetIntr();
     if (g_cdState == 2) {
-        s32 mode;
+        s32 resultCode;
 
-        mode = g_cdResultCode;
-        if (mode == 0xB) {
+        resultCode = g_cdResultCode;
+        if (resultCode == 0xB) {
             g_cdState = 1;
-            g_cdResultCode = mode;
+            g_cdResultCode = resultCode;
         }
     }
 }

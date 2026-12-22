@@ -1,4 +1,4 @@
-extern s32 gSpuTransferState;
+extern s32 _spu_inTransfer;
 extern s32 gSpuTransferEvent;
 extern s32 gSpuTransferMode;
 s32 spuTransferStatus(s32 chan);
@@ -13,7 +13,7 @@ s32 vabTransCompleted(s32 wait) {
     s32 constOne = 1;
     s32 status;
 
-    if ((gSpuTransferMode == constOne) || (gSpuTransferState == constOne)) {
+    if ((gSpuTransferMode == constOne) || (_spu_inTransfer == constOne)) {
         return 1;
     }
     status = spuTransferStatus(gSpuTransferEvent);
@@ -26,7 +26,7 @@ s32 vabTransCompleted(s32 wait) {
     }
     if (status == constOne) {
 transferDone:
-        gSpuTransferState = status;
+        _spu_inTransfer = status;
     }
     return status;
 }

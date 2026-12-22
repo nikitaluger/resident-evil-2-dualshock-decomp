@@ -11,9 +11,9 @@ void updateTitleGameModeSelect(void);
 void updateTitleSoundMenu(void);
 void submitTitlePrims(void);
 void updateTitleBackground(void);
-extern u16 gKeyPressed;
+extern u16 gPadTrigger1;
 extern s32 gSystemFlg[];
-extern u8 D_800CFB87;
+extern u8 gTitleDemoIndex;
 extern char D_800DF390[];
 extern u16 gTitleTimer;
 extern u16 gTitleKido[];
@@ -57,15 +57,15 @@ void Title_main_select(void) {
                 setFadeEntry(0, 0x7FFF, 0, 0);
                 pSystemFlg = gSystemFlg;
                 *pSystemFlg |= 0x2000;
-                CdRead(D_800CFB87 + 0x1D7, D_800DF390, 0, jtbl_8019005C);
-                D_800CFB87++;
-                if (2 < D_800CFB87) {
-                    D_800CFB87 = 0;
+                CdRead(gTitleDemoIndex + 0x1D7, D_800DF390, 0, jtbl_8019005C);
+                gTitleDemoIndex++;
+                if (2 < gTitleDemoIndex) {
+                    gTitleDemoIndex = 0;
                 }
                 gTitleSubRoutine0 = 3;
             }
         }
-        if ((gKeyPressed & 0x9FF) != 0) {
+        if ((gPadTrigger1 & 0x9FF) != 0) {
             stageSoundEffect(0x4050000, 0);
             gTitleTimer = 0;
             fadeValue = -0x1000;
@@ -73,7 +73,7 @@ void Title_main_select(void) {
             gTitleSubPhase = 0;
         }
     } else {
-        if (gKeyPressed != 0) {
+        if (gPadTrigger1 != 0) {
             gTitleFadeValue2 = 0x80;
             gTitleFadeValue = 0x80;
             gTitleFadeStep = 0;

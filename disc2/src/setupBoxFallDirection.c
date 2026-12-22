@@ -11,11 +11,11 @@ typedef struct {
 } OBJ_MODEL_WORK;
 
 extern int doorSoundPos;
-extern int D_800CFBF0;
-extern short D_800DCB50;
-extern short D_800DCB5A;
-extern short D_800D75F0;
-extern short D_800D75FA;
+extern int gPlayerPosZ;
+extern short gObjModelFallDirX;
+extern short gObjFallDirZ;
+extern short gObjModelCdirX;
+extern short gObjModelCdirZ;
 
 /**
  * Chooses the fall-slide axis and direction for a box object relative to the door sound position, and
@@ -26,14 +26,14 @@ void setupBoxFallDirection(OBJ_MODEL_WORK *pOm) {
     short deltaZ;
 
     deltaX = (short) (pOm->Pos_x - doorSoundPos);
-    deltaZ = (short) (pOm->Pos_z - D_800CFBF0);
+    deltaZ = (short) (pOm->Pos_z - gPlayerPosZ);
     if (((deltaX >= 0) ? deltaX : -deltaX) < 900) {
-        D_800DCB50 = 0;
-        D_800DCB5A = (deltaZ >> 15) | 1;
+        gObjModelFallDirX = 0;
+        gObjFallDirZ = (deltaZ >> 15) | 1;
     } else {
-        D_800DCB5A = 0;
-        D_800DCB50 = (deltaX >> 15) | 1;
+        gObjFallDirZ = 0;
+        gObjModelFallDirX = (deltaX >> 15) | 1;
     }
-    D_800D75F0 = pOm->Cdir_x;
-    D_800D75FA = pOm->Cdir_z;
+    gObjModelCdirX = pOm->Cdir_x;
+    gObjModelCdirZ = pOm->Cdir_z;
 }

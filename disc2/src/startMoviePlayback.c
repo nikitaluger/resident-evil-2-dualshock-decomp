@@ -1,7 +1,7 @@
-void func_800333E0(u32 arg0);
+void setCdVolumeValue(u32 arg0);
 void setSpuCdExtReverbMix(s32 arg0, s32 arg1, s32 arg2);
-void func_80090680(void *arg0, s32 arg1);
-void prepareSpritePrimitive(s32 arg0);
+void storeImage(void *arg0, s32 arg1);
+void drawSync(s32 arg0);
 u32 startMovieStream(u32 arg0);
 void finishMoviePlayback(void);
 void stopFade(s32 arg0);
@@ -13,7 +13,7 @@ extern s32 gWorkAllocPtr[];
 extern u8 movieIndex;
 extern u16 movieAttribute;
 extern u16 movieIsRgb24;
-extern u16 D_800D7636;
+extern u16 gCdVolumeTarget;
 extern u8 gMovieWork[];
 extern u8 movieState;
 extern u8 D_800D763D;
@@ -48,20 +48,20 @@ void startMoviePlayback(void) {
     imagePkt0 = *(MovieImagePkt *)&movieImageRect0;
     imagePkt1 = *(MovieImagePkt *)&movieImageRect1;
     if (movieAttribute & 8) {
-        func_800333E0(D_800D7636);
+        setCdVolumeValue(gCdVolumeTarget);
         setSpuCdExtReverbMix(0, 0, 1);
         if (movieIsRgb24 == 1) {
             if (movieAttribute & 4) {
                 *(s32 *)&imagePkt0.v[2] = 0xF000A0;
-                func_80090680(&imagePkt0, (gWorkAllocPtr[0] + 0xF) & ~0xF);
+                storeImage(&imagePkt0, (gWorkAllocPtr[0] + 0xF) & ~0xF);
                 gWorkAllocPtr[0] += 0x12C10;
-                func_80090680(&imagePkt1, (gWorkAllocPtr[0] + 0xF) & ~0xF);
+                storeImage(&imagePkt1, (gWorkAllocPtr[0] + 0xF) & ~0xF);
                 gWorkAllocPtr[0] += 0x3C10;
             } else {
-                func_80090680(&imagePkt0, (gWorkAllocPtr[0] + 0xF) & ~0xF);
+                storeImage(&imagePkt0, (gWorkAllocPtr[0] + 0xF) & ~0xF);
                 gWorkAllocPtr[0] += 0x25810;
             }
-            prepareSpritePrimitive(0);
+            drawSync(0);
         }
         if (startMovieStream(movieIndex) != 0) {
             finishMoviePlayback();
@@ -78,7 +78,7 @@ void startMoviePlayback(void) {
         finishMoviePlayback();
         movieState += 2;
     } else {
-        func_800333E0(D_800D7636);
+        setCdVolumeValue(gCdVolumeTarget);
         setSpuCdExtReverbMix(0, 0, 1);
         if (startMovieStream(movieIndex) != 0) {
             finishMoviePlayback();

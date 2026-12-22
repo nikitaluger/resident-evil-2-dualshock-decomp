@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 
 s32 cdGetReadStatus(void); /* matched callee */
 s32 dsCQEnqueue(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-extern u8 D_8009A428;
+extern u8 gCdReadToggle;
 extern s8 gCdXaState;
-extern u32 D_800D5324;
+extern u32 gCdStartSector;
 extern u32 gCdCurrentSector;
 extern u8 gCdTimeoutCount;
 extern u8 gCdCommandStatus;
@@ -34,8 +34,8 @@ void updateCdReadStatus(void) {
     u8 timeoutCount;
 
     if (cdGetReadStatus() == 1) {
-        toggle = D_8009A428 ^ 1;
-        D_8009A428 = toggle;
+        toggle = gCdReadToggle ^ 1;
+        gCdReadToggle = toggle;
         if (toggle != 0) {
             do {
 
@@ -45,7 +45,7 @@ void updateCdReadStatus(void) {
             gCdXaState = 3;
         }
     }
-    if ((u32) gCdCurrentSector < (u32) D_800D5324) {
+    if ((u32) gCdCurrentSector < (u32) gCdStartSector) {
         gCdXaState = 3;
     }
     timeoutCount = gCdTimeoutCount + 1;

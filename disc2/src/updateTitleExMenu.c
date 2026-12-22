@@ -22,12 +22,12 @@ M2C_UNK padVibFadeSet();
 M2C_UNK soundEffect();
 M2C_UNK titleExtraModeTask();
 M2C_UNK drawTitleMoji();
-M2C_UNK func_8019640C();
+M2C_UNK updateTitleAnimCounter();
 extern s32 padTrigger;
 extern u16 gItemGetSequenceActive;
-extern s32 keyTrigger;
+extern s32 gKeyTrigger;
 extern s32 gSysFlag;
-extern u8 D_800CFB51;
+extern u8 gExtraModeOpenLevel;
 extern u8 titleWork[];
 
 /**
@@ -60,10 +60,10 @@ void updateTitleExMenu(void) {
                 M2C_FIELD(pTitle, u8 *, 7)++;
             }
         }
-        if ((keyTrigger & 0x1000) != 0 || (padTrigger & 0x800) != 0) {
+        if ((gKeyTrigger & 0x1000) != 0 || (padTrigger & 0x800) != 0) {
             switch ((s32)M2C_FIELD(pTitle, u8 *, 7)) {
             case 1:
-                if (D_800CFB51 == 0) {
+                if (gExtraModeOpenLevel == 0) {
                     M2C_FIELD(pTitle, s8 *, 0x43) = 0;
                     M2C_FIELD(pTitle, s8 *, 2) = 1;
                     M2C_FIELD(pTitle, s8 *, 3) = 0;
@@ -94,7 +94,7 @@ void updateTitleExMenu(void) {
                 break;
             }
         }
-        func_8019640C();
+        updateTitleAnimCounter();
         menuRow = M2C_FIELD(pTitle, u8 *, 7);
         goto block_32;
     case 2:

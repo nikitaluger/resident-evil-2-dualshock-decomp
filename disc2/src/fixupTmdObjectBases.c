@@ -1,17 +1,22 @@
 /* identical to func_8002CFD8 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
-void fixupTmdObjectBases(s32 *arg0) {
-    s32 n;
-    s32 base;
-    s32 *q;
+/**
+ * Fixes up a TMD model's object table. For each of the header's object entries it adds the table's
+ * base address to the four relative pointers (vertex, normal, primitive and next-object/extra fields),
+ * walking one 7-word entry at a time.
+ */
+void fixupTmdObjectBases(s32 *tmd) {
+    s32 objectCount;
+    s32 baseAddr;
+    s32 *object;
 
-    n = arg0[1];
-    q = arg0 + 2;
-    base = (s32)q;
+    objectCount = tmd[1];
+    object = tmd + 2;
+    baseAddr = (s32)object;
     do {
-        q[0] += base;
-        q[2] += base;
-        q[4] += base;
-        q[6] += base;
-        q += 7;
-    } while (--n);
+        object[0] += baseAddr;
+        object[2] += baseAddr;
+        object[4] += baseAddr;
+        object[6] += baseAddr;
+        object += 7;
+    } while (--objectCount);
 }

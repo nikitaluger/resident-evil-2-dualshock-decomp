@@ -11,10 +11,10 @@ s32 TestEvent(s32);
 extern s32 D_800D8CD4;
 extern s32 D_800D8CDC;
 extern s32 D_800D8CE0;
-extern s32 D_800D7650;
-extern s32 D_800D77E0;
-extern s32 D_800D77E4;
-extern s32 D_800D77E8;
+extern s32 gCardEventIoE;
+extern s32 gCardEventError;
+extern s32 gCardEventNew;
+extern s32 gCardEventTimeout;
 
 s32 func_801C3CB4(void) {
     s32 count = 0x3D08F;
@@ -34,10 +34,10 @@ s32 func_801C3CB4(void) {
 s32 waitCardEvents(void) {
     s32 count = 0x3D08F;
     do {
-        if (TestEvent(D_800D7650) != 0) return 0;
-        if (TestEvent(D_800D77E0) != 0) return 1;
-        if (TestEvent(D_800D77E4) != 0) return 2;
-        if (TestEvent(D_800D77E8) != 0) return 3;
+        if (TestEvent(gCardEventIoE) != 0) return 0;
+        if (TestEvent(gCardEventError) != 0) return 1;
+        if (TestEvent(gCardEventNew) != 0) return 2;
+        if (TestEvent(gCardEventTimeout) != 0) return 3;
         count--;
     } while (count != 0);
     return 3;

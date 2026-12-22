@@ -15,7 +15,7 @@ extern s8 gCdDataResultCode;
 extern char gCdDataResultData[];
 extern char gDsQueue[];
 extern s32 gDsQueueHead;
-extern s32 gDsQueueCurrent;
+extern s32 gDsQueueCurrentSlot;
 extern s32 gDsQueueCount;
 extern char gDsResultRing[];
 extern s32 gDsResultRingHead;
@@ -62,7 +62,7 @@ s32 initDsSystem(void) {
         queueEntry += 0x18;
     } while (queueIndex < 8);
     ringOffset = 0x70;
-    gDsQueueCurrent = 0;
+    gDsQueueCurrentSlot = 0;
     gDsQueueHead = 0;
     gDsQueueCount = 0;
     do {

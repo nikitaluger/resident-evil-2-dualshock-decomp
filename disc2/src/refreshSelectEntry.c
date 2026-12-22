@@ -1,7 +1,7 @@
 void updateSelectEntry(s32 arg0, void *arg1);
 void setColorMatrix(void *arg0);
 
-extern u8 gSaveDirTable[];
+extern u8 gSaveScreenWork[];
 extern s32 g_lightMatrix[];
 extern s32 g_colorMatrix[];
 extern u8 D_801C382C;
@@ -45,7 +45,7 @@ void refreshSelectEntry(SelectMotionWork *work) {
     SelectEntry *entry;
     u8 *colorTable;
 
-    entry = (SelectEntry *)(gSaveDirTable + work->entryIndex * 0x10);
+    entry = (SelectEntry *)(gSaveScreenWork + work->entryIndex * 0x10);
     gSelectCameraData[entry->callbackIndex](work, entry);
     entry->x = work->posX + 0x4B0;
     entry->y = work->posY - 0x3E8;

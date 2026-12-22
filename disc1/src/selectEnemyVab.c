@@ -1,4 +1,4 @@
-extern u8 D_800D8CD0[];
+extern u8 gRecentEnemyTypes[];
 extern u8 enemyVabTable[];
 extern void *ppEnemyEnd;
 typedef struct {
@@ -31,7 +31,7 @@ void selectEnemyVab(void) {
     s32 objectFlags;
     s8 objectType;
 
-    recentTypes = D_800D8CD0;
+    recentTypes = gRecentEnemyTypes;
     if (*(u16 *)recentTypes != 0)
     {
         pairSwapped = 0;
@@ -93,7 +93,7 @@ found:
     list = gEnemy1Ptr.list;
     if (ppEnemyEnd != (void *)list)
     {
-        recentTypesBase = D_800D8CD0;
+        recentTypesBase = gRecentEnemyTypes;
         constOne = 1;
         listEndPtr = (void **)((u8 *)&gEnemy1Ptr.result - 0x5F17);
         do

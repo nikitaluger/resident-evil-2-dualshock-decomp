@@ -52,18 +52,18 @@ typedef struct BRANCH_TBL
 typedef LONG (*PRINT14_VA)(ULONG x, ULONG y, ULONG c, ULONG p, UCHAR* pPtr, ...);
 extern MOJIDISP gCharDisp;
 #define Moji gCharDisp
-extern ULONG keyTrigger;
-extern ULONG keyHeld;
-extern ULONG gSystemFlags;
+extern ULONG gKeyTrigger;
+extern ULONG gKeyHeld;
+extern ULONG gSysFlags;
 extern UCHAR gStatusScreenBgFlag;
 extern UCHAR D_800A1F64[220];
 extern USHORT D_800A2040[42];
 extern UCHAR D_80010A40[4];
 #define MojiSelStr D_80010A40
 #define Main_Vloop gStatusScreenBgFlag
-#define KeyPress(mask) (keyTrigger & (mask))
-#define G_Key keyHeld
-#define G_Stop_flg gSystemFlags
+#define KeyPress(mask) (gKeyTrigger & (mask))
+#define G_Key gKeyHeld
+#define G_Stop_flg gSysFlags
 #define KEY_CONFIRM 0x1000
 #define KEY_NEXT 0x0800
 #define KEY_PREV 0x0400

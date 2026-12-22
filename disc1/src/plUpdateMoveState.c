@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #endif
 
 extern u16 gPlayerPoison;
-extern s8 Pl_stk_in;
+extern s8 gPlayerStickInput;
 extern s8 Ana_mode;
-extern u8 D_800A2694[];
+extern u8 gPlayerTurnRateMultTbl[];
 extern s32 gGameStatusFlags[];
 
 /**
@@ -61,12 +61,12 @@ void plUpdateMoveState(void *player, u32 padHeld, u32 padTrig) {
         }
     } else {
         if ((padHeld & 2) != 0) {
-            turnDelta = (s32)turnSpd[M2C_FIELD(player, s8 *, 0x151)] * (s32)*(D_800A2694 + Ana_mode);
-            M2C_FIELD(player, s16 *, 0x76) = ((Pl_stk_in != 0) ? turnDelta / 0x69 : turnDelta / 0x5A) + M2C_FIELD(player, s16 *, 0x76);
+            turnDelta = (s32)turnSpd[M2C_FIELD(player, s8 *, 0x151)] * (s32)*(gPlayerTurnRateMultTbl + Ana_mode);
+            M2C_FIELD(player, s16 *, 0x76) = ((gPlayerStickInput != 0) ? turnDelta / 0x69 : turnDelta / 0x5A) + M2C_FIELD(player, s16 *, 0x76);
         }
         if ((padHeld & 8) != 0) {
-            turnDelta = (s32)turnSpd[M2C_FIELD(player, s8 *, 0x151)] * (s32)*(D_800A2694 + Ana_mode);
-            M2C_FIELD(player, s16 *, 0x76) = M2C_FIELD(player, s16 *, 0x76) - ((Pl_stk_in != 0) ? turnDelta / 0x69 : turnDelta / 0x5A);
+            turnDelta = (s32)turnSpd[M2C_FIELD(player, s8 *, 0x151)] * (s32)*(gPlayerTurnRateMultTbl + Ana_mode);
+            M2C_FIELD(player, s16 *, 0x76) = M2C_FIELD(player, s16 *, 0x76) - ((gPlayerStickInput != 0) ? turnDelta / 0x69 : turnDelta / 0x5A);
         }
         if ((padTrig & 0x80) != 0) {
             gGameStatusFlags[0] |= 0x200000;

@@ -63,7 +63,7 @@ typedef struct S_8005D3CC {
 extern u16 gEntityInitFlagsTable[];
 extern u16 gEntityInitSizeTable[];
 extern s16 gEntityInitParamTable[];
-extern s32 gStatusFlag[];
+extern s32 gGameStatusFlag[];
 extern void (*gEntityInitDispatchTable[])(S_8005D3CC *);
 
 void *memcpy(void *dst, const void *src, u32 n);
@@ -120,14 +120,14 @@ void initEntityById(S_8005D3CC *entity, void *animData, void *frameData) {
     tmp10E = entity->unk_10E;
     entity->unk_10E = tmp10E | 0x1000;
     if (entity->unk_10E & 0x400) {
-        gStatusFlag[0] |= 0x10000000;
+        gGameStatusFlag[0] |= 0x10000000;
         entity->unk_10E &= 0xEFFF;
     } else {
         entity->unk_10E = tmp10E | 0x5000;
         entity->unk_156 = -1;
         entity->unk_162 = -1;
         if (entity->unk_08 == 0x41 || entity->unk_08 == 0x43 || entity->unk_08 == 0x45 || entity->unk_08 == 0x4F) {
-            gStatusFlag[0] &= 0xEFFFFFFF;
+            gGameStatusFlag[0] &= 0xEFFFFFFF;
         }
     }
     if (entity->unk_10E & 0x4000) {

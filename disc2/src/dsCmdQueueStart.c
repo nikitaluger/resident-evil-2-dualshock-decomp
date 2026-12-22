@@ -3,15 +3,15 @@ extern u8 dsCmdIndex[];
 s32 dsSystemStatus(s32 arg0);
 s32 cdIssueQueuedCommand(u8 arg0, s32 arg1);
 
-s32 dsCmdQueueStart(void) {
-    s32 *idx_ptr;
-    u8 *entry;
+/* Starts the next queued CD command when the drive is idle (status 1). Returns 1 if a command was issued, 0 otherwise. */ s32 dsCmdQueueStart(void) {
+    s32 *cmdIndexPtr;
+    u8 *queueEntry;
 
     if (dsSystemStatus(0) == 1) {
-        idx_ptr = dsCmdIndex;
-        entry = (u8 *)dsCmdIndex - 0xC4 + *idx_ptr * 0x18;
-        if (*(s32 *)entry != 0) {
-            return cdIssueQueuedCommand(entry[4], *(s32 *)(entry + 0xC)) != 0;
+        cmdIndexPtr = dsCmdIndex;
+        queueEntry = (u8 *)dsCmdIndex - 0xC4 + *cmdIndexPtr * 0x18;
+        if (*(s32 *)queueEntry != 0) {
+            return cdIssueQueuedCommand(queueEntry[4], *(s32 *)(queueEntry + 0xC)) != 0;
         }
         return 0;
     }

@@ -25,9 +25,9 @@ M2C_UNK buildHeadParts(void *arg0, void *arg1);
 M2C_UNK initSelectPlayerTexture(void *arg0, s32 arg1);
 extern u8 gTimVramXCursor;
 extern u8 gTimClutYCursor;
-extern s32 D_800CE31C;
+extern s32 gPlPartsWorkPtr;
 extern s8 gSelectMenuState;
-extern u8 D_801BFA20[];
+extern u8 gMemCardFindDs[];
 extern s32 checkMemoryCard;
 
 /**
@@ -42,7 +42,7 @@ s32 initSelectPlayerModel(s8 *pEm, u32 pHeap, u8 Tpage, u8 Clut) {
     s32 *pTmd;
     u32 pTim;
 
-    CdRead(*(u16 *)((s8 *)&checkMemoryCard + 0x90 + (gSelectMenuState * 2)), (u32 *)pHeap, 0, D_801BFA20);
+    CdRead(*(u16 *)((s8 *)&checkMemoryCard + 0x90 + (gSelectMenuState * 2)), (u32 *)pHeap, 0, gMemCardFindDs);
     pSectionOffset = (s32 *)(pHeap + *(s32 *)pHeap);
     M2C_FIELD(pEm, s32 **, 0x17C) = (s32 *)(pHeap + pSectionOffset[0]);
     M2C_FIELD(pEm, s32 **, 0x108) = (s32 *)(pHeap + pSectionOffset[1]);
@@ -63,7 +63,7 @@ s32 initSelectPlayerModel(s8 *pEm, u32 pHeap, u8 Tpage, u8 Clut) {
         pHeap += 0x2800;
     }
     pHeap = setPartsWork(pEm, pHeap);
-    D_800CE31C = pHeap;
+    gPlPartsWorkPtr = pHeap;
     pHeap = linkPartsWork(pEm, pHeap, M2C_FIELD(pEm, s32 **, 0x108), 1);
     if (M2C_FIELD(pEm, u8 *, 8) == 0xE) {
         buildHeadParts(pEm, (void *)pTim);

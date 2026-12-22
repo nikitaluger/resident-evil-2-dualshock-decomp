@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #endif
 
 extern u16 gPlayerPoison;
-extern s8 Pl_stk_in;
+extern s8 gPlayerStickInput;
 extern s8 Ana_mode;
-extern u8 D_800A2694[];
+extern u8 gPlayerTurnRateMultTbl[];
 extern u32 gGameStatusFlags[];
-extern s32 D_800D7694;
+extern s32 gStairDataPtr;
 s32 plCheckLedgeMove(s32 arg0);
 void plSetupLedgeClimb(void *arg0, s32 arg1, void *arg2);
 
@@ -67,12 +67,12 @@ void plMoveWalk(void *player, u32 padHeld, u32 padTrig) {
         return;
     }
     if ((padHeld & 2) != 0) {
-        turnDelta = (s32)walkSpd[M2C_FIELD(player, s8 *, 0x151)] * (s32)*(D_800A2694 + Ana_mode);
-        M2C_FIELD(player, s16 *, 0x76) = ((Pl_stk_in != 0) ? turnDelta / 0x69 : turnDelta / 0x5A) + M2C_FIELD(player, s16 *, 0x76);
+        turnDelta = (s32)walkSpd[M2C_FIELD(player, s8 *, 0x151)] * (s32)*(gPlayerTurnRateMultTbl + Ana_mode);
+        M2C_FIELD(player, s16 *, 0x76) = ((gPlayerStickInput != 0) ? turnDelta / 0x69 : turnDelta / 0x5A) + M2C_FIELD(player, s16 *, 0x76);
     }
     if ((padHeld & 8) != 0) {
-        turnDelta = (s32)walkSpd[M2C_FIELD(player, s8 *, 0x151)] * (s32)*(D_800A2694 + Ana_mode);
-        M2C_FIELD(player, s16 *, 0x76) = M2C_FIELD(player, s16 *, 0x76) - ((Pl_stk_in != 0) ? turnDelta / 0x69 : turnDelta / 0x5A);
+        turnDelta = (s32)walkSpd[M2C_FIELD(player, s8 *, 0x151)] * (s32)*(gPlayerTurnRateMultTbl + Ana_mode);
+        M2C_FIELD(player, s16 *, 0x76) = M2C_FIELD(player, s16 *, 0x76) - ((gPlayerStickInput != 0) ? turnDelta / 0x69 : turnDelta / 0x5A);
     }
     if ((padHeld & 0x200) != 0) {
         M2C_FIELD(player, s32 *, 4) = 0x201;
@@ -83,7 +83,7 @@ void plMoveWalk(void *player, u32 padHeld, u32 padTrig) {
     }
     if (((padHeld & 0x80) != 0) || ((padTrig & 0x80) != 0)) {
         if ((M2C_FIELD(player, u16 *, 0x112) & 0x10) != 0) {
-            plSetupLedgeClimb(player, 0x1C2, (void *)D_800D7694);
+            plSetupLedgeClimb(player, 0x1C2, (void *)gStairDataPtr);
             return;
         }
         ledgeResult = plCheckLedgeMove(M2C_FIELD(player, u8 *, 8) + 4);

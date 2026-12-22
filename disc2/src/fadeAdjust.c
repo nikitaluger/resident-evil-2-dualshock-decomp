@@ -19,21 +19,21 @@ extern f32 m2c_fbits;
 extern u8 gDrawBufferId;
 extern char gFades[];
 
-void fadeAdjust(u32 arg0, u32 arg1, u32 arg2, void *arg3) {
-    u32 Color;
-    u8 alpha;
-    s8 *pF;
+/* Writes the fade slot for the current draw buffer: the fade level, a color word holding the blend amount plus the fade flag bits, and an optional 8-byte rectangle (default cleared with a fixed tile). */ void fadeAdjust(u32 slot, u32 level, u32 color, void *rect) {
+    u32 bgColor;
+    u8 blend;
+    s8 *fadeSlot;
 
-    pF = (s8 *)gFades + arg0 * 0x4C;
-    alpha = M2C_FIELD(pF, u8 *, 0x13);
-    M2C_FIELD(pF, s16 *, 0) = (s16)arg1;
-    Color = arg2 | alpha << 0x18;
-    M2C_FIELD(pF, s32 *, (gDrawBufferId * 0x10) + 0x10) = Color;
-    if (arg3 != NULL) {
-        M2C_FIELD(pF, s32 *, 0x44) = M2C_FIELD(arg3, s32 *, 0);
-        M2C_FIELD(pF, s32 *, 0x48) = M2C_FIELD(arg3, s32 *, 4);
+    fadeSlot = (s8 *)gFades + slot * 0x4C;
+    blend = M2C_FIELD(fadeSlot, u8 *, 0x13);
+    M2C_FIELD(fadeSlot, s16 *, 0) = (s16)level;
+    bgColor = color | blend << 0x18;
+    M2C_FIELD(fadeSlot, s32 *, (gDrawBufferId * 0x10) + 0x10) = bgColor;
+    if (rect != NULL) {
+        M2C_FIELD(fadeSlot, s32 *, 0x44) = M2C_FIELD(rect, s32 *, 0);
+        M2C_FIELD(fadeSlot, s32 *, 0x48) = M2C_FIELD(rect, s32 *, 4);
     } else {
-        M2C_FIELD(pF, s32 *, 0x44) = 0;
-        M2C_FIELD(pF, s32 *, 0x48) = 0xF00140;
+        M2C_FIELD(fadeSlot, s32 *, 0x44) = 0;
+        M2C_FIELD(fadeSlot, s32 *, 0x48) = 0xF00140;
     }
 }

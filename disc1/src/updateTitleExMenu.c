@@ -26,8 +26,8 @@ extern s32 gPadTrigger;
 extern u16 gPadHeld;
 extern s32 gKeyTrigger;
 extern s32 gSystemFlg;
-extern u8 D_800CFB99;
-extern u8 gTitleMainRoutine[];
+extern u8 gTitleOpenLevel;
+extern u8 gTitleWork[];
 
 /**
  * Handles the EX menu state machine: waits for the intro timer, reads up/down and confirm input to
@@ -35,7 +35,7 @@ extern u8 gTitleMainRoutine[];
  * Title_ex_sel.
  */
 void updateTitleExMenu(void) {
-    s8 *ti = (s8 *)gTitleMainRoutine;
+    s8 *ti = (s8 *)gTitleWork;
     s32 subRtn2;
     u8 cur;
 
@@ -61,7 +61,7 @@ void updateTitleExMenu(void) {
         if ((gKeyTrigger & 0x1000) != 0 || (gPadTrigger & 0x800) != 0) {
             switch ((s32)M2C_FIELD(ti, u8 *, 7)) {
             case 1:
-                if (D_800CFB99 == 0) {
+                if (gTitleOpenLevel == 0) {
                     M2C_FIELD(ti, s8 *, 0x43) = 0;
                     M2C_FIELD(ti, s8 *, 2) = 1;
                     M2C_FIELD(ti, s8 *, 3) = 0;

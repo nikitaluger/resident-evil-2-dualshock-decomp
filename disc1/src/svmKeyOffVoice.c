@@ -1,4 +1,4 @@
-extern s16 gSpuVoices[];
+extern s16 gSvmVoices[];
 extern s16 gSvmVoiceNote[];
 extern s16 gSvmVoiceProg[];
 extern s16 gSvmVoiceTone[];
@@ -31,7 +31,7 @@ s32 svmKeyOffVoice(s16 voice, s16 vabId, s16 prog, s16 tone, s32 note) {
             (gSvmVoiceProg[voiceHalfOffset] == prog) &&
             (gSvmVoiceTone[voiceHalfOffset] == tone) &&
             (gSvmVoiceNote[voiceHalfOffset] == (s16)note) &&
-            (gSpuVoices[voiceHalfOffset] == 0xFF)) {
+            (gSvmVoices[voiceHalfOffset] == 0xFF)) {
             svmKeyOffNoiseVoice((u8) voice);
         } else {
             gCurrentSvmVoice = voice;

@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 s32 Hit_ck_point4(void *arg0, s32 arg1);
 s32 sortTmdGt4(void *arg0, void *arg1, s32 arg2, s32 arg3);
 void mizuDivAll(void *arg0, u32 arg1, u32 arg2);
-extern u8 D_8009DCA0[][2];
-extern u8 D_8009DCC0[];
-extern u16 D_8009DCD0[];
+extern u8 gMizuSizeTable[][2];
+extern u8 gMizuTableOffset[];
+extern u16 gMizuStructTable[];
 extern s32 gDoorWorkBase;
 extern u8 gCbufId;
 
@@ -73,9 +73,9 @@ void updateObjectGridHitState(void *arg0, s32 arg1) {
 
     pP = (s8 *)M2C_FIELD(arg0, s32 *, 0x20);
     pP += gCbufId * 0x34;
-    Dx = D_8009DCA0[M2C_FIELD(arg0, u16 *, 0x10E)][0];
-    Dz = D_8009DCA0[M2C_FIELD(arg0, u16 *, 0x10E)][1];
-    A0 = (u16 *)((u8 *)D_8009DCD0 + D_8009DCC0[M2C_FIELD(arg0, u16 *, 0x10E)] * 2);
+    Dx = gMizuSizeTable[M2C_FIELD(arg0, u16 *, 0x10E)][0];
+    Dz = gMizuSizeTable[M2C_FIELD(arg0, u16 *, 0x10E)][1];
+    A0 = (u16 *)((u8 *)gMizuStructTable + gMizuTableOffset[M2C_FIELD(arg0, u16 *, 0x10E)] * 2);
 
     switch (D0) {
     case 0:

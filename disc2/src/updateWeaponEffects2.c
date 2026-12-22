@@ -1,7 +1,7 @@
 /* identical to func_80045354 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 s32 espCall(s32, s16, s32, s16 *);
 s32 startPadVibration(void *);
-extern u8 D_800CFBB8;
+extern u8 gSelectedOption;
 extern u16 gPlayerCdirY;
 
 /**
@@ -18,7 +18,7 @@ void updateWeaponEffects2(void *pEm) {
         effectOfs = *(s32 *)((s8 *)pEm + 0x198) + 0x764;
         hotSpot[0] = 0x46;
         hotSpot[1] = 0x3E8;
-        if ((u8) D_800CFBB8 >= 4U) {
+        if ((u8) gSelectedOption >= 4U) {
             hotSpot[2] = -0x64;
         } else {
             hotSpot[2] = -0x3C;

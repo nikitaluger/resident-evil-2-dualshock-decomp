@@ -10,11 +10,11 @@ extern s32 gRodemMessageDone;
 extern u8 gRodemInputMode;
 extern s8 D_800C3B60;
 extern s8 D_800C3B64;
-extern u16 gKeyPressed;
+extern u16 gPadTrigger1;
 extern s32 gKeyHeld;
 extern s32 gRodemBufPtr[];
 extern s32 gGameStatusFlags[];
-extern u8 D_800CFB7C;
+extern u8 gRodemTerminalConfig;
 extern u8 gRodemTerminalState;
 extern u8 gRodemTerminalSubstep;
 extern u8 *gRodemWorkBuf;
@@ -60,10 +60,10 @@ void rodemTerminalUpdate(void) {
             break;
         case 1:
             if (gRodemMessageDone != 0) {
-                if (gKeyPressed & 0xF0) {
+                if (gPadTrigger1 & 0xF0) {
                     gRodemKeyPressed = 1;
                 }
-                if (gKeyPressed & 0xF) {
+                if (gPadTrigger1 & 0xF) {
                     gRodemKeyPressed = 1;
                 }
             }
@@ -80,10 +80,10 @@ void rodemTerminalUpdate(void) {
             pWork = gRodemWorkBuf = (u8 *)cp[0];
             cp[0] = (s32)pWork + 0x53E0;
             if (gGameStatusFlags[0] & 0x200) {
-                openRodemTerminal(D_800CFB7C >> 4, 0);
+                openRodemTerminal(gRodemTerminalConfig >> 4, 0);
                 printRodemMessage(0, s_rodemRegisterFingerprintPrompt, &gRodemMessageDone);
             } else {
-                openRodemTerminal(D_800CFB7C >> 4, 1);
+                openRodemTerminal(gRodemTerminalConfig >> 4, 1);
             }
             gRodemMessageDone = 0;
             gRodemKeyPressed = 0;

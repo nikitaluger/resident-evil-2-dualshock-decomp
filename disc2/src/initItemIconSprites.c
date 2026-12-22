@@ -1,9 +1,9 @@
 /* identical to func_80075A00 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
-extern u8 D_800AB158[];
+extern u8 g_itemIconGridDesc[];
 extern u8 D_800AB159[];
 extern u8 D_800AB15A[];
 extern u8 D_800AB15B[];
-extern s8 D_800CBBE0;
+extern s8 g_itemIconTimer;
 extern s16 g_itemIconW;
 extern s16 g_itemIconH;
 extern s16 g_itemIconX;
@@ -16,7 +16,7 @@ void setPolyFt4(void *arg0);
 /**
  * Initializes the item-screen icon sprites in the icon buffer: two 0x70x0x48 sprites sharing one CLUT
  * and, when drawGrid is set, two larger textured sprites plus an 8x2 grid of small ones sized from the
- * table at D_800AB158. Finally resets the screen scroll and cursor-step globals.
+ * table at g_itemIconGridDesc. Finally resets the screen scroll and cursor-step globals.
  */
 void initItemIconSprites(s32 arg0) {
     u8 *spr;
@@ -93,7 +93,7 @@ loop3i:
         *(u8 *)(spr - 0xA) = v3;
         *(u8 *)(spr - 9) = v3;
         *(u8 *)(spr - 8) = v3;
-        *(u8 *)(spr - 2) = D_800AB158[base_b1];
+        *(u8 *)(spr - 2) = g_itemIconGridDesc[base_b1];
         *(u8 *)(spr - 1) = D_800AB159[base_b1];
         *(s16 *)(spr + 2) = D_800AB15A[base_b1];
         *(s16 *)(spr + 4) = D_800AB15B[base_b1];
@@ -109,6 +109,6 @@ loop3i:
         g_itemIconY = 0xA;
         g_itemIconW = 0x70;
         g_itemIconH = 0x48;
-        D_800CBBE0 = 0;
+        g_itemIconTimer = 0;
     }
 }

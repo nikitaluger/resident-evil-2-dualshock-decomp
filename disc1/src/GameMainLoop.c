@@ -83,8 +83,8 @@ extern CD gCdWork;
 #define Cd gCdWork
 extern GAME gDoorDemoFlg;
 #define Game gDoorDemoFlg
-extern TILE D_8009DBEC[2];
-#define Pause D_8009DBEC
+extern TILE gPauseTile[2];
+#define Pause gPauseTile
 extern UCHAR gPadActuatorLevel[];
 #define Act_mtr_lv gPadActuatorLevel
 extern UCHAR D_800109E0[];

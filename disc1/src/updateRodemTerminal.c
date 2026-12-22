@@ -29,8 +29,8 @@ extern u8 D_80010C78[];
 extern u8 D_80010C7C[];
 extern u8 D_80010CA8[];
 extern u8 D_80010CCC[];
-extern u8 D_800A3DC8[];
-extern u16 D_800A3E68;
+extern u8 gRodemMessageText[];
+extern u16 gRodemMsgOffsets;
 extern u16 D_800A3E6A;
 extern u16 D_800A3E6C;
 extern u16 D_800A3E6E;
@@ -40,16 +40,16 @@ extern u16 D_800A3E74;
 extern u16 D_800A3E76;
 extern u16 D_800A3E78;
 extern u16 D_800A3E7A;
-extern s32 D_800A3E7C;
-extern s32 D_800A3E80;
-extern u8 D_800A3E84;
-extern u8 D_800C3B48;
-extern s32 D_800C3B50;
-extern s32 D_800C3B54;
-extern u16 gKeyPressed;
+extern s32 gRodemKeyAccepted;
+extern s32 gRodemPrintDone;
+extern u8 gRodemAnyKeyMode;
+extern u8 gRodemIdCardSlot;
+extern s32 gRodemMsgLine1Ptr;
+extern s32 gRodemMsgLine2Ptr;
+extern u16 gPadTrigger1;
 extern s32 gKeyHeld;
 extern s32 gRodemBufPtr[];
-extern u8 D_800CFB7C;
+extern u8 gRodemTerminalConfig;
 extern s32 gGameStatusFlags;
 extern u8 gNextCutNo;
 extern u8 gRodemTerminalState;
@@ -80,26 +80,26 @@ void updateRodemTerminal(void) {
 
     workPtr = gRodemWorkBuf;
     if (updateRodemWindow() == 0) {
-        switch (D_800A3E84) {
+        switch (gRodemAnyKeyMode) {
         case 0:
-            if ((D_800A3E80 != 0) && ((gKeyHeld & 0x1000) != 0)) {
-                D_800A3E7C = 1;
+            if ((gRodemPrintDone != 0) && ((gKeyHeld & 0x1000) != 0)) {
+                gRodemKeyAccepted = 1;
             }
             break;
         case 1:
-            if (D_800A3E80 != 0) {
-                if ((gKeyPressed & 0xF0) != 0) {
-                    D_800A3E7C = D_800A3E84;
+            if (gRodemPrintDone != 0) {
+                if ((gPadTrigger1 & 0xF0) != 0) {
+                    gRodemKeyAccepted = gRodemAnyKeyMode;
                 }
-                if ((gKeyPressed & 0xF) != 0) {
-                    D_800A3E7C = D_800A3E84;
+                if ((gPadTrigger1 & 0xF) != 0) {
+                    gRodemKeyAccepted = gRodemAnyKeyMode;
                 }
             }
             break;
         }
-        if (D_800A3E7C != 0) {
-            D_800C3B54 = 0;
-            D_800C3B50 = 0;
+        if (gRodemKeyAccepted != 0) {
+            gRodemMsgLine2Ptr = 0;
+            gRodemMsgLine1Ptr = 0;
         }
         state = gRodemTerminalState;
         switch (state) {
@@ -110,45 +110,45 @@ void updateRodemTerminal(void) {
             workPtr = (void *) bufVal;
             gRodemWorkBuf = workPtr;
             *bufPtr = nextBufVal;
-            openRodemTerminal(D_800CFB7C >> 4, 1);
+            openRodemTerminal(gRodemTerminalConfig >> 4, 1);
             slot = findItemSlotById(0x35);
-            D_800C3B48 = slot;
+            gRodemIdCardSlot = slot;
             if ((s8) slot < 0) {
                 slot = findItemSlotById(0x35);
-                D_800C3B48 = slot;
+                gRodemIdCardSlot = slot;
             }
-            D_800A3E80 = 0;
-            D_800A3E7C = 0;
+            gRodemPrintDone = 0;
+            gRodemKeyAccepted = 0;
             gRodemTerminalState = 1;
         case 1:
-            D_800C3B54 = (s32) (D_800A3DC8 + D_800A3E68);
-            printRodemMessage(1, D_80010BCC, (u32 *) &D_800A3E80);
-            if ((D_800A3E80 & D_800A3E7C) != 0) {
+            gRodemMsgLine2Ptr = (s32) (gRodemMessageText + gRodemMsgOffsets);
+            printRodemMessage(1, D_80010BCC, (u32 *) &gRodemPrintDone);
+            if ((gRodemPrintDone & gRodemKeyAccepted) != 0) {
                 gRodemTerminalState = 2;
             }
             break;
         case 2:
             if (isEventFlagSet((s32) Common_flg, 0x46) != 0) {
-                D_800C3B50 = (s32) (D_800A3DC8 + D_800A3E6A);
-                D_800C3B54 = (s32) (D_800A3DC8 + D_800A3E6C);
-                printRodemMessage(1, D_80010C00, (u32 *) &D_800A3E80);
-                if ((D_800A3E80 & D_800A3E7C) != 0) {
+                gRodemMsgLine1Ptr = (s32) (gRodemMessageText + D_800A3E6A);
+                gRodemMsgLine2Ptr = (s32) (gRodemMessageText + D_800A3E6C);
+                printRodemMessage(1, D_80010C00, (u32 *) &gRodemPrintDone);
+                if ((gRodemPrintDone & gRodemKeyAccepted) != 0) {
                     gRodemTerminalState = 0xB;
                 }
             } else {
-                D_800C3B50 = (s32) (D_800A3DC8 + D_800A3E6E);
-                D_800C3B54 = (s32) (D_800A3DC8 + D_800A3E70);
-                printRodemMessage(1, D_80010C24, (u32 *) &D_800A3E80);
-                if ((D_800A3E80 & D_800A3E7C) != 0) {
+                gRodemMsgLine1Ptr = (s32) (gRodemMessageText + D_800A3E6E);
+                gRodemMsgLine2Ptr = (s32) (gRodemMessageText + D_800A3E70);
+                printRodemMessage(1, D_80010C24, (u32 *) &gRodemPrintDone);
+                if ((gRodemPrintDone & gRodemKeyAccepted) != 0) {
                     gRodemTerminalState = 3;
                 }
             }
             break;
         case 3:
-            D_800C3B50 = (s32) (D_800A3DC8 + D_800A3E72);
-            D_800C3B54 = (s32) (D_800A3DC8 + D_800A3E74);
-            printRodemMessage(1, D_80010C48, (u32 *) &D_800A3E80);
-            if ((D_800A3E80 & D_800A3E7C) != 0) {
+            gRodemMsgLine1Ptr = (s32) (gRodemMessageText + D_800A3E72);
+            gRodemMsgLine2Ptr = (s32) (gRodemMessageText + D_800A3E74);
+            printRodemMessage(1, D_80010C48, (u32 *) &gRodemPrintDone);
+            if ((gRodemPrintDone & gRodemKeyAccepted) != 0) {
                 if (isEventFlagSet((s32) Common_flg, 0x46) != 0) {
                     gRodemTerminalState = 0xB;
                 } else {
@@ -179,20 +179,20 @@ void updateRodemTerminal(void) {
                         removeInventoryItem();
                         gRodemTerminalState = 6;
                     } else {
-                        printRodemMessage(0, D_80010C78, (u32 *) &D_800A3E80);
+                        printRodemMessage(0, D_80010C78, (u32 *) &gRodemPrintDone);
                         clearRodemConsole();
                         gRodemTerminalState = 0xB;
                     }
                 } else {
                     gRodemTerminalState = 0xB;
-                    printRodemMessage(0, D_80010C78, (u32 *) &D_800A3E80);
+                    printRodemMessage(0, D_80010C78, (u32 *) &gRodemPrintDone);
                 }
             }
             break;
         case 6:
-            D_800C3B54 = (s32) (D_800A3DC8 + D_800A3E76);
-            printRodemMessage(1, D_80010C7C, (u32 *) &D_800A3E80);
-            if (D_800A3E80 != 0) {
+            gRodemMsgLine2Ptr = (s32) (gRodemMessageText + D_800A3E76);
+            printRodemMessage(1, D_80010C7C, (u32 *) &gRodemPrintDone);
+            if (gRodemPrintDone != 0) {
                 gRodemTerminalState = 7;
             }
             break;
@@ -235,20 +235,20 @@ void updateRodemTerminal(void) {
             gRodemTerminalState = 8;
             break;
         case 8:
-            D_800C3B54 = (s32) (D_800A3DC8 + D_800A3E78);
-            printRodemMessage(1, D_80010CA8, (u32 *) &D_800A3E80);
-            if ((D_800A3E80 & D_800A3E7C) != 0) {
+            gRodemMsgLine2Ptr = (s32) (gRodemMessageText + D_800A3E78);
+            printRodemMessage(1, D_80010CA8, (u32 *) &gRodemPrintDone);
+            if ((gRodemPrintDone & gRodemKeyAccepted) != 0) {
                 gRodemTerminalState = 0xB;
             }
             break;
         case 9:
-            D_800C3B54 = (s32) (D_800A3DC8 + D_800A3E7A);
-            printRodemMessage(1, D_80010CCC, (u32 *) &D_800A3E80);
-            D_800A3E84 = 1;
-            if ((D_800A3E80 & D_800A3E7C) != 0) {
+            gRodemMsgLine2Ptr = (s32) (gRodemMessageText + D_800A3E7A);
+            printRodemMessage(1, D_80010CCC, (u32 *) &gRodemPrintDone);
+            gRodemAnyKeyMode = 1;
+            if ((gRodemPrintDone & gRodemKeyAccepted) != 0) {
                 clearRodemConsole();
                 gRodemTerminalState = 0xB;
-                D_800A3E84 = 0;
+                gRodemAnyKeyMode = 0;
             }
             break;
         case 10:
@@ -269,11 +269,11 @@ void updateRodemTerminal(void) {
             gRodemTerminalState = 0xB;
         }
     }
-    if (((D_800A3E7C & D_800A3E80) != 0) || (state != gRodemTerminalState)) {
-        D_800A3E80 = 0;
-        D_800A3E7C = 0;
-        D_800C3B54 = 0;
-        D_800C3B50 = 0;
+    if (((gRodemKeyAccepted & gRodemPrintDone) != 0) || (state != gRodemTerminalState)) {
+        gRodemPrintDone = 0;
+        gRodemKeyAccepted = 0;
+        gRodemMsgLine2Ptr = 0;
+        gRodemMsgLine1Ptr = 0;
     }
     renderRodemText(1);
     flushRodemText(0x16C);

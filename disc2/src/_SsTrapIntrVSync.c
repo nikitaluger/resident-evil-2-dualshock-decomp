@@ -17,12 +17,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK (*D_800AB9EC)();
+extern M2C_UNK (*gSeqTickCallback)();
 extern M2C_UNK (*gSsEndCallbackArg)();
 
+/**
+ * VSync trap handler for the sequencer: calls the optional SS end callback, then invokes the sequencer
+ * tick callback each VSync.
+ */
 void _SsTrapIntrVSync(void) {
     if (gSsEndCallbackArg != NULL) {
         gSsEndCallbackArg();
     }
-    D_800AB9EC();
+    gSeqTickCallback();
 }

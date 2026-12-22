@@ -126,10 +126,10 @@ extern OBJ_MODEL_WORK gRoomObjects[32];
 extern OBJ_MODEL_WORK* gRoomObjectsEnd;
 extern ULONG gGameStatusFlags;
 extern ENEMY_WORK* gEnemy1Ptr;
-extern USHORT D_800A262C[32];
-extern SHORT D_800A258C[4];
-extern USHORT D_800A266C[16];
-extern SHORT D_800A25CC[48];
+extern USHORT gPlayerClimbSpeedX[32];
+extern SHORT gNonPlayerClimbSpeedX[4];
+extern USHORT gNonPlayerDropDownProbeDist[16];
+extern SHORT gDropDownProbeDist[48];
 extern LONG gScaCollisionFlags;
 #define Ground_in_flg gScaCollisionFlags
 #define ANGLE_45 512
@@ -184,11 +184,11 @@ ULONG playerClimbCheck(ENEMY_WORK* pEm)
     // climb up
     if (pEm->Id < PLD_COUNT)
     {
-        Sv.vx = D_800A262C[pEm->Id];
+        Sv.vx = gPlayerClimbSpeedX[pEm->Id];
     }
     else
     {
-        Sv.vx = D_800A258C[pEm->Id];
+        Sv.vx = gNonPlayerClimbSpeedX[pEm->Id];
     }
     Sv.vz = 0;
     Rot_vector(Cdir_y, &Sv, &Sv);
@@ -227,11 +227,11 @@ ULONG playerClimbCheck(ENEMY_WORK* pEm)
         // jump down
         if (pEm->Id < PLD_COUNT)
         {
-            Sv.vx = D_800A266C[pEm->Id];
+            Sv.vx = gNonPlayerDropDownProbeDist[pEm->Id];
         }
         else
         {
-            Sv.vx = D_800A25CC[pEm->Id];
+            Sv.vx = gDropDownProbeDist[pEm->Id];
         }
         Sv.vz = 0;
         Rot_vector(Cdir_y, &Sv, &Sv);

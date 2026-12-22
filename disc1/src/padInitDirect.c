@@ -12,18 +12,18 @@ typedef struct padPort {
     u8 pad63[0x8D];
 } padPort;
 
-extern s32 D_800C39D4;
-extern s32 D_800C39E8;
-extern void *D_800C399C;
+extern s32 gPadBusy;
+extern s32 gPadMultitapFlag;
+extern void *pPadInitPorts;
 extern void *pPadResetSlot;
 extern void *pPadGetActuatorData;
-extern void *D_800C39A8;
-extern void *D_800C39AC;
+extern void *pPadUpdateActuators;
+extern void *pPadGetPortId;
 extern void *getPadPort;
-extern void *D_800C39C0;
+extern void *gPadConsumeField36;
 extern void *pPadPorts;
-extern u8 D_800C40D8[];
-extern u8 D_800C4120[];
+extern u8 gPadReceiveBuffers[];
+extern u8 gPadTransmitBuffers[];
 extern padPort padPorts[2];
 extern void func_800982D4(void);
 extern void func_80098864(void *, s32);
@@ -48,17 +48,17 @@ void padInitDirect(u8 *pad1, u8 *pad2)
     s32 portIndex;
     padPort *port;
 
-    D_800C39D4 = 0;
-    D_800C39E8 = 0;
+    gPadBusy = 0;
+    gPadMultitapFlag = 0;
     func_800982D4();
     pPadPorts = (void *)padPorts;
-    D_800C399C = (void *)initPadPorts;
+    pPadInitPorts = (void *)initPadPorts;
     pPadResetSlot = (void *)padResetSlot;
     pPadGetActuatorData = (void *)padGetActuatorData;
-    D_800C39A8 = (void *)updatePadActuators;
-    D_800C39AC = (void *)padGetPortId;
+    pPadUpdateActuators = (void *)updatePadActuators;
+    pPadGetPortId = (void *)padGetPortId;
     getPadPort = (void *)padGetPort;
-    D_800C39C0 = (void *)padConsumeField36;
+    gPadConsumeField36 = (void *)padConsumeField36;
     func_80098864((void *)padPorts, 0x1E0);
     padPorts[0].padBuf = pad1;
     padPorts[1].padBuf = pad2;
@@ -69,14 +69,14 @@ void padInitDirect(u8 *pad1, u8 *pad2)
         port->self = port;
         port->padBuf[0] = 0xFF;
         port->padBuf[1] = 0;
-        port->rxBuf = &D_800C40D8[portIndex * 0x23];
-        port->txBuf = &D_800C4120[portIndex * 0x23];
+        port->rxBuf = &gPadReceiveBuffers[portIndex * 0x23];
+        port->txBuf = &gPadTransmitBuffers[portIndex * 0x23];
         slot = port->actMap;
         for (slotIndex = 0; slotIndex < 6; ++slotIndex) {
             *slot++ = 0xFF;
         }
     }
     initPadCallbackTable();
-    D_800C39D4 = 1;
+    gPadBusy = 1;
     empty_barrier();
 }

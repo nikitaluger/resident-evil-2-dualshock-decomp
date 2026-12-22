@@ -192,26 +192,26 @@ ULONG Oma_on_om(OBJ_MODEL_WORK* pOm, OBJ_MODEL_WORK* pOm2);
 #define OM_FALL_TIP_FRAMES 13
 #define ANGLE_90 1024
 #define RNO_INIT 0
-extern SHORT D_800C3B10;
-extern SHORT D_800C3B14;
-extern SHORT D_800C3B18;
-extern SHORT D_800C3B1C;
-extern SHORT D_800C3B20;
-extern SHORT D_800C3B24;
-extern SHORT D_800C3B28;
-extern SVECTOR D_800C3B2C;
-extern UCHAR D_800C3B34;
+extern SHORT gOmFallPosSpeed;
+extern SHORT gOmFallPosSpeedAdd;
+extern SHORT gOmFallDirSpeed;
+extern SHORT gOmFallDirSpeedAdd;
+extern SHORT gOmFallSpeed;
+extern SHORT gOmFallDirSum;
+extern SHORT gOmFallGroundHeight;
+extern SVECTOR gOmFallAddDir;
+extern UCHAR gOmFallInWaterFlg;
 extern SHORT Om_fall_dir_x;
 extern SHORT Om_fall_dir_z;
-#define Pos_spd D_800C3B10
-#define Pos_spd_add D_800C3B14
-#define Dir_spd D_800C3B18
-#define Dir_spd_add D_800C3B1C
-#define Fall_spd D_800C3B20
-#define Dir_sum D_800C3B24
-#define Ground D_800C3B28
-#define Add_dir D_800C3B2C
-#define In_water_flg D_800C3B34
+#define Pos_spd gOmFallPosSpeed
+#define Pos_spd_add gOmFallPosSpeedAdd
+#define Dir_spd gOmFallDirSpeed
+#define Dir_spd_add gOmFallDirSpeedAdd
+#define Fall_spd gOmFallSpeed
+#define Dir_sum gOmFallDirSum
+#define Ground gOmFallGroundHeight
+#define Add_dir gOmFallAddDir
+#define In_water_flg gOmFallInWaterFlg
 LONG scaCheckFloor();
 VOID calcRotationAngles(LONG* pPos, SHORT* pDir, MATRIX* pM, SVECTOR* Add_dir);
 /**

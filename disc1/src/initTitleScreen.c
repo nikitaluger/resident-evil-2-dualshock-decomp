@@ -14,7 +14,7 @@ extern u8 D_80190080[];
 extern u8 D_8019008C[];
 extern u8 D_80190098[];
 extern u8 D_801900A4[];
-extern u8 gTitleMainRoutine[];
+extern u8 gTitleWork[];
 
 #define TITLE_TIM_BUF 0x8011A000
 #define TITLE_SPRITE_TIM_BUF 0x80198000
@@ -26,7 +26,7 @@ extern u8 gTitleMainRoutine[];
  * advancing to the next main routine.
  */
 void initTitleScreen(void) {
-    TitleWork *pTitle = (TitleWork *)gTitleMainRoutine;
+    TitleWork *pTitle = (TitleWork *)gTitleWork;
 
     gMainVloop = 0;
     if (gSystemFlg & 1) {

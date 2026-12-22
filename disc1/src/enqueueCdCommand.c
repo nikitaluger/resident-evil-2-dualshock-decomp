@@ -12,16 +12,16 @@ void gpuResetTimeout(void);
 s32 gpuCheckTimeout(void);
 
 extern u8 gGrapQue;
-extern s32 D_800B2708;
+extern s32 gCdDrawSyncPending;
 extern s32 gDrawSyncCallback;
 extern volatile s32 *gGpuStatusReg;
 extern volatile s32 *gDma2ChcrReg;
-extern volatile s32 D_800B27F4[];
+extern volatile s32 gCdCmdCallback[];
 typedef struct { s32 value; } __repair_global_s32;
-extern __repair_global_s32 D_800B280C;
+extern __repair_global_s32 gCdSavedIntMask;
 extern volatile s32 gGpuTimeoutQueueA;
-extern volatile s32 gGpuTimeoutQueueB;
-extern volatile CdlCmd8009245C D_800E8998[];
+extern volatile s32 gGpuTimeoutQueueReadIndex;
+extern volatile CdlCmd8009245C gCdCmdRing[];
 
 /**
  * Enqueues a CD command callback/args into the 64-entry command ring, or issues it immediately
@@ -33,37 +33,37 @@ s32 enqueueCdCommand(void (*callback)(s32 *arg1, s32 arg3), s32 *args, s32 argSi
     s32 i;
 
     gpuResetTimeout();
-    while (((gGpuTimeoutQueueA + 1) & 0x3F) == gGpuTimeoutQueueB) {
+    while (((gGpuTimeoutQueueA + 1) & 0x3F) == gGpuTimeoutQueueReadIndex) {
         if (gpuCheckTimeout() != 0) {
             return -1;
         }
         processCdCommandQueue();
     }
-    D_800B280C.value = setIntMask(0);
-    D_800B2708 = 1;
-    if ((gGrapQue == 0) || ((gGpuTimeoutQueueA == gGpuTimeoutQueueB) && !(*gDma2ChcrReg & 0x01000000) && (gDrawSyncCallback == 0))) {
+    gCdSavedIntMask.value = setIntMask(0);
+    gCdDrawSyncPending = 1;
+    if ((gGrapQue == 0) || ((gGpuTimeoutQueueA == gGpuTimeoutQueueReadIndex) && !(*gDma2ChcrReg & 0x01000000) && (gDrawSyncCallback == 0))) {
         while (!(*gGpuStatusReg & 0x04000000)) {
         }
         callback(args, param);
-        D_800B27F4[0] = (s32)callback;
-        D_800B27F4[1] = (s32)args;
-        D_800B27F4[2] = param;
-        setIntMask(D_800B280C.value);
+        gCdCmdCallback[0] = (s32)callback;
+        gCdCmdCallback[1] = (s32)args;
+        gCdCmdCallback[2] = param;
+        setIntMask(gCdSavedIntMask.value);
         return 0;
     }
     spuInstallDmaCallback(2, (s32)processCdCommandQueue);
     if (argSize != 0) {
         for (i = 0; i < argSize / 4; i++) {
-            D_800E8998[gGpuTimeoutQueueA].data[i] = args[i];
+            gCdCmdRing[gGpuTimeoutQueueA].data[i] = args[i];
         }
-        D_800E8998[gGpuTimeoutQueueA].a1 = D_800E8998[gGpuTimeoutQueueA].data;
+        gCdCmdRing[gGpuTimeoutQueueA].a1 = gCdCmdRing[gGpuTimeoutQueueA].data;
     } else {
-        D_800E8998[gGpuTimeoutQueueA].a1 = args;
+        gCdCmdRing[gGpuTimeoutQueueA].a1 = args;
     }
-    D_800E8998[gGpuTimeoutQueueA].a2 = param;
-    D_800E8998[gGpuTimeoutQueueA].fn = callback;
+    gCdCmdRing[gGpuTimeoutQueueA].a2 = param;
+    gCdCmdRing[gGpuTimeoutQueueA].fn = callback;
     gGpuTimeoutQueueA = (gGpuTimeoutQueueA + 1) & 0x3F;
-    setIntMask(D_800B280C.value);
+    setIntMask(gCdSavedIntMask.value);
     processCdCommandQueue();
-    return (gGpuTimeoutQueueA - gGpuTimeoutQueueB) & 0x3F;
+    return (gGpuTimeoutQueueA - gGpuTimeoutQueueReadIndex) & 0x3F;
 }

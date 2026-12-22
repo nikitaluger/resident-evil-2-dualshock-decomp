@@ -2,7 +2,7 @@ extern s32 dsCQGetResult(s32, s32);
 extern u8 *framesToTimecode(s32 arg0, u8 *arg1);
 extern s32 sendCdCommand(s32 arg0, s32 arg1, s32 arg2);
 extern u16 gCdPosLo;
-extern u8 gCdPosHi;
+extern u8 gCdFilePosHi;
 extern u8 gCdSeekPos[];
 extern u8 *gMovieResultPtr;
 
@@ -14,7 +14,7 @@ extern u8 *gMovieResultPtr;
 s32 initMoviePlayback(s32 arg0) {
     u8 cdModeParam;
     s32 retryCount;
-    u8 cdStatus;
+    u8 cdCommandStatusCode;
     s32 cdMode;
 
     retryCount = 0;
@@ -33,13 +33,13 @@ wait10:
     vsyncService(5);
     sendCdCommand(1, 0, (s32)gMovieResultPtr);
     retryCount++;
-    cdStatus = *gMovieResultPtr;
+    cdCommandStatusCode = *gMovieResultPtr;
     if (!(retryCount < 0x25U)) {
         goto ret0;
     }
 check:
-    if (cdStatus & 0x10) goto wait10;
-    if (cdStatus & 2) {
+    if (cdCommandStatusCode & 0x10) goto wait10;
+    if (cdCommandStatusCode & 2) {
         retryCount = 0;
         goto main;
     }
@@ -48,19 +48,19 @@ wait2:
     vsyncService(5);
     sendCdCommand(1, 0, (s32)gMovieResultPtr);
     retryCount++;
-    cdStatus = *gMovieResultPtr;
+    cdCommandStatusCode = *gMovieResultPtr;
     if (!(retryCount < 0x25U)) {
         goto ret0;
     }
-    if (!(cdStatus & 2)) goto wait2;
+    if (!(cdCommandStatusCode & 2)) goto wait2;
     goto main;
 
 main:
     sendCdCommand(0xE, (s32)&cdModeParam, (s32)gMovieResultPtr);
-    cdStatus = *gMovieResultPtr;
-    if (!(cdStatus & 0x15)) {
+    cdCommandStatusCode = *gMovieResultPtr;
+    if (!(cdCommandStatusCode & 0x15)) {
         vsyncService(3);
-        framesToTimecode((gCdPosHi << 16) | gCdPosLo, gCdSeekPos);
+        framesToTimecode((gCdFilePosHi << 16) | gCdPosLo, gCdSeekPos);
         retryCount = 2;
         do {
             while (dsCQGetResult(1, 0) != retryCount) {

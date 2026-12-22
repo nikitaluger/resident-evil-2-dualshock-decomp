@@ -6,16 +6,20 @@ typedef struct {
 
 extern MOJI gMojiWork;
 
+/**
+ * Clears the moji text work buffer (0xC0 words) and resets the buffer write pointer to the start of
+ * the buffer.
+ */
 void clearMojiBuffer(void) {
-    u32 *p;
-    s32 i;
+    u32 *ptr;
+    s32 remaining;
 
-    p = gMojiWork.Moji_buff;
-    i = 0xC0;
+    ptr = gMojiWork.Moji_buff;
+    remaining = 0xC0;
     do {
-        *p = 0;
-        i--;
-        p++;
-    } while (i != 0);
+        *ptr = 0;
+        remaining--;
+        ptr++;
+    } while (remaining != 0);
     gMojiWork.pBuff_ptr = gMojiWork.Moji_buff;
 }

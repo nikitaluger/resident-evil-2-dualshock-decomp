@@ -19,6 +19,10 @@ extern f32 m2c_fbits;
 
 M2C_UNK drawJointModel();                            /* extern */
 
+/**
+ * Draws the actor's parts model by delegating to drawJointModel. Called while initialising model
+ * parts.
+ */
 void drawPartsModel(void) {
     drawJointModel();
 }

@@ -47,7 +47,7 @@ void spawnActorParticleBurst(void *arg0);
 s32 playFootstepSound(s32 arg0, s32 arg1, void *arg2);
 
 extern ENEMY_WORK_3E8DC gPlayerWork;
-extern s32 gStatusFlag[];
+extern s32 gGameStatusFlag[];
 
 /**
  * Runs an enemy's walking action state machine: starts and advances the walk animation, turns the
@@ -68,7 +68,7 @@ void updateEnemyWalkAction(ENEMY_WORK_3E8DC *pEm) {
         pEm->at14C.bytes[1] = 0;
         pEm->at14C.word = 0x70000;
         pEm->Spd_x = 0x32;
-        gStatusFlag[0] |= 0x40;
+        gGameStatusFlag[0] |= 0x40;
         pEm->Be_flg |= 4;
     case 1:
         advanceAnimationFrame((unsigned char *)pEm, pEm->field_180, pEm->field_184, 0x200);
@@ -150,7 +150,7 @@ void updateEnemyWalkAction(ENEMY_WORK_3E8DC *pEm) {
         pEm->unk_05 = 0;
         pEm->unk_06 = 0;
         pEm->Routine_3 = 0;
-        gStatusFlag[0] &= ~0x40;
+        gGameStatusFlag[0] &= ~0x40;
         return;
     default:
         break;

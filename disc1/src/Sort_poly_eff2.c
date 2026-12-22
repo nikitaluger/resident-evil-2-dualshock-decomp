@@ -1,5 +1,5 @@
 extern u8 gCbufId[];
-extern u8 D_800DCE30[];
+extern u8 gPolyEff2[];
 extern s32 GsWSMATRIX[];
 typedef struct { u8 b[52]; } Poly52;
 typedef struct {
@@ -21,7 +21,7 @@ void Sort_poly_eff2(void) {
     u8 *p2;
     u32 *pOT;
     count = 0x20;
-    pEff = D_800DCE30;
+    pEff = gPolyEff2;
     pTbl = gCbufId - 0x23B4 + gCbufId[0] * 0x1000;
     gte_SetRotMatrix(GsWSMATRIX);
     maskFF = 0xFF000000;

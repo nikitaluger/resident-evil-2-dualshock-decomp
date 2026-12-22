@@ -1,5 +1,5 @@
 /* identical to func_8008F31C in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
-extern s16 D_800B1E68[];
+extern s16 g_atanTable[];
 
 /* atan2(y, x) using a fixed-point lookup table; returns angle in 4096-angle units where 0x1000 = 360 degrees. */ s32 ratan2(s32 y, s32 x) {
     s32 var_v0;
@@ -32,14 +32,14 @@ extern s16 D_800B1E68[];
         } else {
             yOverX = (ax << 0xA) / ay;
         }
-        angle = D_800B1E68[yOverX];
+        angle = g_atanTable[yOverX];
     } else {
         if (ay & 0x7FE00000) {
             xOverY = ay / (ax >> 0xA);
         } else {
             xOverY = (ay << 0xA) / ax;
         }
-        angle = 0x400 - D_800B1E68[xOverY];
+        angle = 0x400 - g_atanTable[xOverY];
     }
     if (yNeg != 0) {
         angle = 0x800 - angle;

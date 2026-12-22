@@ -20,8 +20,8 @@ s32 xaPlaySegment();
 s32 padVibSet0();
 s32 padVibFadeSet();
 extern s32 gSysFlag;
-extern s32 gStatusFlag;
-extern s32 gSystemFlags[];
+extern s32 gGameStatusFlag;
+extern s32 gSysFlags[];
 extern s8 gCurCutId;
 extern void *gPlayerPtr;
 extern u16 gViewIndex;
@@ -88,18 +88,18 @@ void initDiedemoCamera(void) {
         gDiedemoCamera.m1EC = M2C_FIELD(&gDiedemoCutTableBase, u16 *, 0x44 + idIndex * 2);
     }
 
-    (*(s32 *)((0 << 2) + (u8 *)gSystemFlags)) |= 0x02000000;
-    gStatusFlag |= 0x140;
+    (*(s32 *)((0 << 2) + (u8 *)gSysFlags)) |= 0x02000000;
+    gGameStatusFlag |= 0x140;
     gCurCutId = (s8)gViewIndex;
     if ((gSysFlag & 4) != 0) {
         xaPlaySegment(1, 0);
-        gStatusFlag |= 0x20;
+        gGameStatusFlag |= 0x20;
         padVibSet0(5, 5);
         padVibSet0(5, 0xF);
         padVibSet0(0xA, 0x19);
         padVibFadeSet(40, 200, 250, 5);
     } else {
-        gStatusFlag &= ~0x8000000;
+        gGameStatusFlag &= ~0x8000000;
     }
 
     sysFlags = gSysFlag;

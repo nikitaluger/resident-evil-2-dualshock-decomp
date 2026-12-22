@@ -2,7 +2,7 @@ extern s8 *gCdReg0;
 extern s8 *gCdReg2;
 extern u8 *gCdReg3;
 extern volatile s32 *gComDelay;
-extern volatile s8 gCdIntrSyncStatus[];
+extern volatile s8 gCdIntr[];
 extern volatile u8 gCdIntrReadyStatus;
 extern u8 gCdIntrCommandStatus;
 
@@ -21,7 +21,7 @@ void cdReset(void) {
     }
     *(volatile u8 *)&gCdIntrCommandStatus = 0;
     gCdIntrReadyStatus = *(volatile u8 *)&gCdIntrCommandStatus;
-    gCdIntrSyncStatus[0] = 2;
+    gCdIntr[0] = 2;
     *gCdReg0 = 0;
     *gCdReg3 = 0;
     *gComDelay = 0x1325;

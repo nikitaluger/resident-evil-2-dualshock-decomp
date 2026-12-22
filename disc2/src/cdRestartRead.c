@@ -19,20 +19,25 @@ extern f32 m2c_fbits;
 
 u8 cdGetStatus(void); /* matched callee */
 void * cdGetPos(void); /* matched callee */
-u8 func_8008B11C(void); /* matched callee */
-s32 dsPosToSector(void *); /* matched callee */
+u8 cdGetTransferCom(void); /* matched callee */
+s32 cdBcdPosToSector(void *); /* matched callee */
 M2C_UNK dsEnqueueCommand(s32, void *, s32, M2C_UNK *, s32); /* extern */
 M2C_UNK cdSetSyncCallback(M2C_UNK);                     /* extern */
-extern s32 cdReadSector;
-extern M2C_UNK func_8008CBFC;
+extern s32 sCdReadSector;
+extern M2C_UNK cdReadSyncCbWrapper;
 
+/**
+ * Restarts a CD read: disables the sync callback, computes the target sector from the current BCD
+ * position, then enqueues a read command at that sector with the current transfer command and the
+ * read-sync callback wrapper.
+ */
 void cdRestartRead(void) {
-    s32 temp_s0;
-    void *temp_s1;
+    s32 status;
+    void *pos;
 
     cdSetSyncCallback(0);
-    cdReadSector = dsPosToSector(cdGetPos());
-    temp_s0 = cdGetStatus() & 0xFF;
-    temp_s1 = cdGetPos();
-    dsEnqueueCommand(temp_s0, temp_s1, func_8008B11C() & 0xFF, &func_8008CBFC, -1);
+    sCdReadSector = cdBcdPosToSector(cdGetPos());
+    status = cdGetStatus() & 0xFF;
+    pos = cdGetPos();
+    dsEnqueueCommand(status, pos, cdGetTransferCom() & 0xFF, &cdReadSyncCbWrapper, -1);
 }

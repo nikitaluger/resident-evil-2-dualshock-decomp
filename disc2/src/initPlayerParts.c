@@ -1,16 +1,16 @@
 /* identical to func_800532D8 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 extern u8 gPlayerWork[];
-extern s32 gStatusFlag;
+extern s32 gGameStatusFlag;
 extern void *gPartsTable;
-extern s32 D_800D77F8;
-extern s32 D_800D8CA4;
-extern s32 D_800D7618;
-extern s32 D_800D7810;
+extern s32 gPlTmdPtr;
+extern s32 gPlTmd2Ptr;
+extern s32 gPlPacPtr;
+extern s32 gPlPac2Ptr;
 extern s32 gWorkAllocPtr;
-void func_80041038(u8 *arg0);
+void removeWeaponPartsCount(u8 *arg0);
 s32 copyEnemyPartsWork(u8 *arg0, s32 arg1);
 void loadPlayerWeaponModel(u8 *arg0);
-s32 func_8002E514(u8 *arg0, s32 arg1);
+s32 initPlayerWeaponWork(u8 *arg0, s32 arg1);
 void buildPlayerWeaponParts(u8 *arg0);
 
 /**
@@ -26,20 +26,20 @@ void initPlayerParts(void) {
     s32 t4;
 
     player = gPlayerWork;
-    if ((gStatusFlag & 0x10000) != 0) {
-        func_80041038(player);
+    if ((gGameStatusFlag & 0x10000) != 0) {
+        removeWeaponPartsCount(player);
         parts = (u8 *)gPartsTable;
-        t1 = D_800D77F8;
-        t2 = D_800D8CA4;
-        t3 = D_800D7618;
-        t4 = D_800D7810;
+        t1 = gPlTmdPtr;
+        t2 = gPlTmd2Ptr;
+        t3 = gPlPacPtr;
+        t4 = gPlPac2Ptr;
         *(s32 *)(parts + 0x76C) = t1;
         *(s32 *)(parts + 0x774) = t2;
         *(s32 *)(parts + 0x770) = t3;
         *(s32 *)(parts + 0x778) = t4;
         gWorkAllocPtr = copyEnemyPartsWork(player, gWorkAllocPtr);
         loadPlayerWeaponModel(player);
-        gWorkAllocPtr = func_8002E514(player, gWorkAllocPtr);
+        gWorkAllocPtr = initPlayerWeaponWork(player, gWorkAllocPtr);
         buildPlayerWeaponParts(player);
     }
 }

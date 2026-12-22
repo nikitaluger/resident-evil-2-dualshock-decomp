@@ -3,9 +3,9 @@ typedef struct { short left; short right; } SpuVolume;
 typedef struct { SpuVolume volume; int reverb; int mix; } SpuExtAttr;
 typedef struct SpuCommonAttr { u32 mask; SpuVolume mvol; SpuVolume mvolmode; SpuVolume mvolx; SpuExtAttr cd; SpuExtAttr ext; } SpuCommonAttr;
 typedef struct { u8 pad0[0x180]; SpuVolume main_vol; u8 pad1[0x26]; u16 spucnt; u8 pad2[4]; SpuVolume cd_vol; SpuVolume ex_vol; } SPU_RXX;
-extern SPU_RXX *gSpuRegisters;
-#define SPUR(field) (gSpuRegisters->field)
-#define SPUW(field, val) gSpuRegisters->field = (val)
+extern SPU_RXX *gSpuRegisterBase;
+#define SPUR(field) (gSpuRegisterBase->field)
+#define SPUW(field, val) gSpuRegisterBase->field = (val)
 #define SPU_VOL_MODE_MASK (1 << 15)
 #define SPU_VOL_MAX 0x7F
 #define SPU_CTRL_MASK_CD_AUDIO_ENABLE (1 << 0)

@@ -225,9 +225,9 @@ typedef struct GLOBAL {
 
 extern GLOBAL gGpuWork;
 #define G gGpuWork
-extern ATTACK_WEAPON_EM* D_800A6A44[48];
+extern ATTACK_WEAPON_EM* gAttackWeaponTblById[48];
 #define PLD_COUNT 0x10
-#define pEnemy_damage_tbl ((ATTACK_WEAPON_EM**)D_800A6A44 + PLD_COUNT)
+#define pEnemy_damage_tbl ((ATTACK_WEAPON_EM**)gAttackWeaponTblById + PLD_COUNT)
 extern UCHAR D_800A6DB4[3][9];
 #define W_at_ck D_800A6DB4
 

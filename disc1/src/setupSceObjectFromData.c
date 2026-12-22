@@ -15,10 +15,10 @@ void setFlagBit(s32 *pFlg, u32 No);
 s32 Rnd(void);
 u32 getRoomId(s16 Stage_no, s16 Room_no);
 
-extern s32 D_800A78E8;
-extern s32 D_800A7950;
-extern s32 D_800A7958;
-extern s32 D_800A795C;
+extern s32 gSceFlagBlocks;
+extern s32 pStage4EventFlags;
+extern s32 pEarlyStageEventFlags;
+extern s32 pStage4ChanceFlags;
 extern u8 gGame[];
 
 /**
@@ -52,11 +52,11 @@ s32 setupSceObjectFromData(void *sce) {
     *(void **)((u8 *)game + 0x2370 + scratch * 4) = cmd + 2;
 
     if (*(s16 *)((u8 *)game + 0x8634) >= 4) {
-        flagsA = D_800A7950;
-        flagsB = D_800A795C;
+        flagsA = pStage4EventFlags;
+        flagsB = pStage4ChanceFlags;
     } else {
-        flagsA = D_800A78E8;
-        flagsB = D_800A7958;
+        flagsA = gSceFlagBlocks;
+        flagsB = pEarlyStageEventFlags;
     }
 
     if (!isEventFlagSet((u8 *)game + 0x8724, getRoomId(*(s16 *)((u8 *)game + 0x8634), *(s16 *)((u8 *)game + 0x8636)))) {

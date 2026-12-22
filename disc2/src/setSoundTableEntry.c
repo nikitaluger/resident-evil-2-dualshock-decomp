@@ -4,9 +4,14 @@ typedef struct { unsigned char pad[2]; } BGMCTR;
 extern unsigned char gSoundTableBankOfs[];
 extern BGMCTR gSoundTable[];
 
-void setSoundTableEntry(unsigned int code) {
-    unsigned char *pTbl;
+/**
+ * Writes one 16-bit entry in the sound table: the top byte of the sound code selects the bank via
+ * gSoundTableBankOfs, bits 15-23 give the entry offset within the bank, and the low half of the code
+ * is the value stored.
+ */
+void setSoundTableEntry(unsigned int soundCode) {
+    unsigned char *entry;
 
-    pTbl = (unsigned char *) &gSoundTable[gSoundTableBankOfs[code >> 0x18]];
-    *(short *) (pTbl + ((code >> 0xF) & 0x1FE)) = (short) code;
+    entry = (unsigned char *) &gSoundTable[gSoundTableBankOfs[soundCode >> 0x18]];
+    *(short *) (entry + ((soundCode >> 0xF) & 0x1FE)) = (short) soundCode;
 }

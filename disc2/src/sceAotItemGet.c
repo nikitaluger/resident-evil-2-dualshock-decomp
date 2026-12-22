@@ -7,9 +7,9 @@ s32 findItemSlotById(u8);
 s32 processItemUseFront(void);
 
 extern s32 gGpuWork;
-extern void *gInDoorWork;
-extern s32 gStatusFlag;
-extern s32 gSystemFlags;
+extern void *gDoorWorkPtr;
+extern s32 gGameStatusFlag;
+extern s32 gSysFlags;
 extern s32 D_800CFD94;
 extern void *g_pEnemy;
 extern s8 gDoorDemoFlag;
@@ -34,7 +34,7 @@ s32 sceAotItemGet(void *work) {
     if (D_800CFD94 != 0) {
         return 0;
     }
-    if (((gStatusFlag & 0x90000000) == 0x90000000) && ((*(s32 *)g_pEnemy & 1) != 0) && ((*(u16 *)((u8 *)g_pEnemy + 0x21C) & 0x2000) != 0)) {
+    if (((gGameStatusFlag & 0x90000000) == 0x90000000) && ((*(s32 *)g_pEnemy & 1) != 0) && ((*(u16 *)((u8 *)g_pEnemy + 0x21C) & 0x2000) != 0)) {
         msgNo = 8;
         startMessage(0, 0x100, msgNo, 0xFF000000);
         return 0;
@@ -72,7 +72,7 @@ do_7730c:
         }
     }
     gDoorDemoFlag = 1;
-    gInDoorWork = work;
-    gSystemFlags |= 0xFF000000;
+    gDoorWorkPtr = work;
+    gSysFlags |= 0xFF000000;
     return 0;
 }

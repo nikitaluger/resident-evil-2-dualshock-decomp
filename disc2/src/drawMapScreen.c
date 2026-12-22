@@ -107,10 +107,10 @@ typedef struct STATUS
 
 extern GLOBAL gGpuWork;
 #define G gGpuWork
-extern STATUS g_statusScreenWork;
-#define St g_statusScreenWork
-extern MAP_STAGE_INFO D_800AA9F4[];
-#define Map(no) D_800AA9F4[(no)]
+extern STATUS gStatusWork;
+#define St gStatusWork
+extern MAP_STAGE_INFO gMapStageInfo[];
+#define Map(no) gMapStageInfo[(no)]
 extern UCHAR g_mapDownFloorTable[];
 #define map_down_floor g_mapDownFloorTable
 extern UCHAR g_mapUpFloorTable[];
@@ -144,6 +144,12 @@ extern VOID drawMapFloorLabel(void);
 #define STAT_4TH_SURVIVOR (1UL << 25)
 #define STAT_SCENARIO_B (1UL << 30)
 #define PLD_CLAIRE 0x01
+/**
+ * Draws one frame of the in-game map screen: the player's room marker, the floor up/down arrows, every
+ * room cell of the current map page with its visited/current/changed colours and scenario-dependent
+ * visibility, the draw-mode entries and the floor label. Sprites are linked into the current ordering
+ * table.
+ */
 VOID drawMapScreen(VOID)
 {
     register SPRT* sp;             // cursor in the map sprite pool

@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_801C07F0(void *);
+void initSelectMotionModeE(void *);
 M2C_UNK initSelectMotionWork();
 extern M2C_UNK func_801C2B90;
-extern M2C_UNK D_801C2B0C;
+extern M2C_UNK gSelectSlotTable;
 extern M2C_UNK func_801C394C;
 
 /**
@@ -53,15 +53,15 @@ void initSelectMotion(void *work, u32 motionId) {
         initSelectMotionWork();
     }
     if (M2C_FIELD(work, u8 *, 8) == 0xE) {
-        func_801C07F0(work);
+        initSelectMotionModeE(work);
     }
     tableScale = motionId * 4;
     tableOfs = (tableScale + motionId) * 4;
-    M2C_FIELD(work, s32 *, 0x38) = (s32) *((M2C_UNK *)((s8 *)&D_801C2B0C + 0x74 + tableOfs));
-    M2C_FIELD(work, s32 *, 0x3C) = (s32) *((M2C_UNK *)((s8 *)&D_801C2B0C + 0x78 + tableOfs));
-    M2C_FIELD(work, s32 *, 0x40) = (s32) *((M2C_UNK *)((s8 *)&D_801C2B0C + 0x7C + tableOfs));
-    M2C_FIELD(work, u16 *, 0x74) = *(u16 *)((s8 *)&D_801C2B0C + 0x80 + tableOfs);
-    M2C_FIELD(work, u16 *, 0x76) = *(u16 *)((s8 *)&D_801C2B0C + 0x82 + tableOfs);
+    M2C_FIELD(work, s32 *, 0x38) = (s32) *((M2C_UNK *)((s8 *)&gSelectSlotTable + 0x74 + tableOfs));
+    M2C_FIELD(work, s32 *, 0x3C) = (s32) *((M2C_UNK *)((s8 *)&gSelectSlotTable + 0x78 + tableOfs));
+    M2C_FIELD(work, s32 *, 0x40) = (s32) *((M2C_UNK *)((s8 *)&gSelectSlotTable + 0x7C + tableOfs));
+    M2C_FIELD(work, u16 *, 0x74) = *(u16 *)((s8 *)&gSelectSlotTable + 0x80 + tableOfs);
+    M2C_FIELD(work, u16 *, 0x76) = *(u16 *)((s8 *)&gSelectSlotTable + 0x82 + tableOfs);
     M2C_FIELD(work, u16 *, 0x78) = *(u16 *)((s8 *)&func_801C2B90 + tableOfs);
     M2C_FIELD(work, s8 *, 4) = motionId;
     M2C_FIELD(work, s8 *, 5) = 0;

@@ -16,10 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void padPollPort(void *arg0) {
-    u8 temp_v0;
+/**
+ * Latches the pad port's pending command byte into the previous-command slot and clears the pending
+ * byte.
+ */
+void padPollPort(void *port) {
+    u8 pendingCmd;
 
-    temp_v0 = M2C_FIELD(arg0, u8 *, 0x36);
-    M2C_FIELD(arg0, u8 *, 0x36) = 0U;
-    M2C_FIELD(arg0, u8 *, 0x37) = temp_v0;
+    pendingCmd = M2C_FIELD(port, u8 *, 0x36);
+    M2C_FIELD(port, u8 *, 0x36) = 0U;
+    M2C_FIELD(port, u8 *, 0x37) = pendingCmd;
 }

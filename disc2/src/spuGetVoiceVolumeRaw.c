@@ -1,28 +1,32 @@
-/* identical to func_80081714 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
-extern s32 gSpuRegisters;
+extern s32 gSpuRegisterBase;
 
-void spuGetVoiceVolumeRaw(s32 arg0, u16 *arg1, u16 *arg2) {
+/**
+ * Reads the two 16-bit volume words of an SPU voice and writes them to leftOut
+ * and rightOut with the 0x8000 sweep-enable flag removed, so callers see the
+ * plain volume values instead of the raw register contents.
+ */
+void spuGetVoiceVolumeRaw(s32 voice, u16 *leftOut, u16 *rightOut) {
     u16 temp_a0_2;
     u16 temp_v1;
     u32 temp_a3;
     u32 temp_v1_2;
     u16 *temp_a0;
 
-    temp_a0 = (u16 *)((arg0 * 0x10) + gSpuRegisters);
+    temp_a0 = (u16 *)((voice * 0x10) + gSpuRegisterBase);
     temp_v1 = temp_a0[0];
     temp_a0_2 = temp_a0[1];
     temp_a3 = temp_v1 & 0xFFFF;
     if (temp_a3 >= 0x4000U) {
         u32 k = 0x8000;
-        *arg1 = temp_a3 - k;
+        *leftOut = temp_a3 - k;
     } else {
-        *arg1 = temp_v1;
+        *leftOut = temp_v1;
     }
     temp_v1_2 = temp_a0_2 & 0xFFFF;
     if (temp_v1_2 >= 0x4000U) {
         u32 k = 0x8000;
-        *arg2 = temp_v1_2 - k;
+        *rightOut = temp_v1_2 - k;
         return;
     }
-    *arg2 = temp_a0_2;
+    *rightOut = temp_a0_2;
 }

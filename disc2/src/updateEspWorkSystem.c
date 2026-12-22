@@ -18,7 +18,7 @@ typedef struct EspWorkBeFlgSlot {
 extern ESP_WORK gEspWorkArray[];
 extern EspWorkBeFlgSlot D_800D8CC0[];
 extern ESP_WORK *gEspWork;
-extern s32 gSystemFlags;
+extern s32 gSysFlags;
 extern void (*gEspRoutineTable[])(void);
 void stepEspWorkMotion(s32 arg0);
 
@@ -45,7 +45,7 @@ void updateEspWorkSystem(void) {
 
     espBase = gEspWorkArray;
     espEnd = (u8 *)espBase + 0x2E80;
-    if (gSystemFlags & 0x10000000) {
+    if (gSysFlags & 0x10000000) {
         gEspWork = espBase;
         do {
             kindValue = gEspWork->WorkKind;

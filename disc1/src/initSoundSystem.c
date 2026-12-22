@@ -26,9 +26,9 @@ M2C_UNK seqSetTempoMode(M2C_UNK);                     /* extern */
 M2C_UNK setSpuReverbDepth(s16, s16);                    /* extern */
 M2C_UNK spuSetReverbType(M2C_UNK);                     /* extern */
 M2C_UNK setMaxVoice(M2C_UNK);                     /* extern */
-extern s16 D_800D8CE4;
+extern s16 gSpuReverbDepth;
 extern s16 D_800D8CE6;
-extern M2C_UNK D_800E8770;
+extern M2C_UNK gSeqChannelWork;
 
 /**
  * Boot-time sound system setup: initializes the sound work area and sequencer channels, sets tempo and
@@ -38,14 +38,14 @@ extern M2C_UNK D_800E8770;
 void initSoundSystem(void) {
     initSoundWork();
     initSpuSystem();
-    initSeqChannels(&D_800E8770, 3, 1);
+    initSeqChannels(&gSeqChannelWork, 3, 1);
     seqSetTempoMode(1);
     spuSetReverbType(3);
     do {
 
     } while (spuClearReverbWorkArea(3) == -1);
     setReverbOn();
-    setSpuReverbDepth(D_800D8CE4, D_800D8CE6);
+    setSpuReverbDepth(gSpuReverbDepth, D_800D8CE6);
     setMaxVoice(0x16);
     applySoundSettings(1);
 }

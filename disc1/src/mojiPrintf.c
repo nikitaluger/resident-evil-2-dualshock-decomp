@@ -56,8 +56,8 @@ extern ULONG gKeyTrigger;
 extern ULONG gKeyHeld;
 extern ULONG gStopFlags;
 extern UCHAR gMainVloop;
-extern UCHAR D_800A1F64[220];
-extern USHORT D_800A2040[42];
+extern UCHAR gBranchMessageText[220];
+extern USHORT gBranchMessageOffsetTable[42];
 extern UCHAR D_80010A40[4];
 #define MojiSelStr D_80010A40
 #define Main_Vloop gMainVloop
@@ -89,14 +89,14 @@ extern UCHAR D_80010A40[4];
 #define SE_NO(no) ((no) << 16)
 #define SE_STAD(bank, no, mode) (SE_BANK(bank) | SE_NO(no) | (mode))
 #define SoundEffect(bank, no, mode, pVec) stageSoundEffect(SE_STAD(bank, no, mode), pVec)
-#define BranchMessage(Msg) (&D_800A1F64[D_800A2040[Msg]])
+#define BranchMessage(Msg) (&gBranchMessageText[gBranchMessageOffsetTable[Msg]])
 #define BRANCH_STR(idx, i, mode) ((idx) + (i) * 2 + (mode))
 #define pMessageFlag(mask) (pMoji->Mess_flg & (mask))
 LONG printText();
 void MessPrint();
 INT stageSoundEffect(ULONG bits, void* pVec);
-extern UCHAR D_800A2094[2][17];
-#define ascii_tbl D_800A2094
+extern UCHAR gAsciiHexTable[2][17];
+#define ascii_tbl gAsciiHexTable
 /**
  * Formats a printf-style string (%%s, %%c, %%d with optional field width) into the Moji text packet
  * buffer, writing the x/y position and attribute header first. Returns the number of characters

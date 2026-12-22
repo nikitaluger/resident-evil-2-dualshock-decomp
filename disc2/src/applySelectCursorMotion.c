@@ -2,7 +2,7 @@
 extern u8 D_801C394C[];
 extern u8 gSelectCameraData[];
 extern u8 *gMotionWork;
-extern s8 g_selectCursor;
+extern s8 gSelectCursor;
 extern u8 g_motionFlags;
 
 /**
@@ -16,7 +16,7 @@ void applySelectCursorMotion(void) {
     u8 *cameraTable;
 
     i = 0;
-    cursorPtr = &g_selectCursor;
+    cursorPtr = &gSelectCursor;
     motionTable = D_801C394C + 0xDC;
     motionWork = gMotionWork;
     cameraTable = gSelectCameraData - 0xE8;

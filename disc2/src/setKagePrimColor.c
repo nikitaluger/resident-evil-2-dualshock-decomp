@@ -10,16 +10,20 @@ typedef struct {
     unsigned char tail[0x68 - 0x50];
 } KAGE_WORK;
 
-void setKagePrimColor(unsigned int *pK, unsigned int Color) {
-    KAGE_WORK *pPrim;
-    unsigned char cnt;
+/**
+ * Sets the RGB color on all 9 shadow (kage) primitive pairs in a kage work object, preserving each
+ * primitive's GPU code byte.
+ */
+void setKagePrimColor(unsigned int *kageWork, unsigned int color) {
+    KAGE_WORK *prim;
+    unsigned char count;
 
-    cnt = 9;
-    pPrim = (KAGE_WORK *) pK[6];
+    count = 9;
+    prim = (KAGE_WORK *) kageWork[6];
     do {
-        cnt = cnt - 1;
-        *(unsigned int *) &pPrim->Prim[0].r0 = (*(unsigned int *) &pPrim->Prim[0].r0 & 0xFF000000) | Color;
-        *(unsigned int *) &pPrim->Prim[1].r0 = (*(unsigned int *) &pPrim->Prim[1].r0 & 0xFF000000) | Color;
-        pPrim++;
-    } while (cnt != 0);
+        count = count - 1;
+        *(unsigned int *) &prim->Prim[0].r0 = (*(unsigned int *) &prim->Prim[0].r0 & 0xFF000000) | color;
+        *(unsigned int *) &prim->Prim[1].r0 = (*(unsigned int *) &prim->Prim[1].r0 & 0xFF000000) | color;
+        prim++;
+    } while (count != 0);
 }

@@ -5,17 +5,17 @@ typedef char *va_list;
 #define va_end(__AP) ((void)0)
 typedef struct { u8 pad[0x1A6]; u16 trans_addr; u8 pad1[2]; u16 spucnt; } SPU_RXX;
 union SpuUnion { volatile SPU_RXX rxx; };
-extern union SpuUnion *gSpuRegisters;
+extern union SpuUnion *gSpuRegisterBase;
 extern volatile s32 *g_spuDmaMadr;
 extern volatile s32 *g_spuDmaBcr;
 extern volatile s32 *g_spuDmaChcr;
 extern u16 g_spuMemAddr;
-extern s32 g_spuAddrShift;
+extern s32 gSpuAddrShift;
 extern s32 gSpuTransferDir;
 extern s32 g_spuTransferAddr;
 extern s32 g_spuTransferBlocks;
-extern void func_800790EC(void);
-extern void func_80079118(void);
+extern void spuPrepareDmaWrite(void);
+extern void spuPrepareDmaRead(void);
 #define SPU_CTRL_MASK_SRAM_TRANSFER_MODE ((1 << 4) | (1 << 5))
 #define SPU_CTRL_MASK_TRANSFER_DMA_WRITE (2 << 4)
 #define SPU_CTRL_MASK_TRANSFER_DMA_READ (3 << 4)
@@ -38,34 +38,34 @@ s32 spuTransfer(s32 command, ...) {
     switch (command) {
     case 2:
         argValue = va_arg(args, unsigned);
-        g_spuMemAddr = argValue >> g_spuAddrShift;
-        gSpuRegisters->rxx.trans_addr = g_spuMemAddr;
+        g_spuMemAddr = argValue >> gSpuAddrShift;
+        gSpuRegisterBase->rxx.trans_addr = g_spuMemAddr;
         break;
     case 1:
         gSpuTransferDir = 0;
         waitCount = 0;
-        while (gSpuRegisters->rxx.trans_addr != g_spuMemAddr) {
+        while (gSpuRegisterBase->rxx.trans_addr != g_spuMemAddr) {
             if (++waitCount > 0xF00) {
                 return -2;
             }
         }
-        spuCnt = gSpuRegisters->rxx.spucnt;
+        spuCnt = gSpuRegisterBase->rxx.spucnt;
         spuCnt &= ~SPU_CTRL_MASK_SRAM_TRANSFER_MODE;
         spuCnt |= SPU_CTRL_MASK_TRANSFER_DMA_WRITE;
-        gSpuRegisters->rxx.spucnt = spuCnt;
+        gSpuRegisterBase->rxx.spucnt = spuCnt;
         break;
     case 0:
         gSpuTransferDir = 1;
         waitCount = 0;
-        while (gSpuRegisters->rxx.trans_addr != g_spuMemAddr) {
+        while (gSpuRegisterBase->rxx.trans_addr != g_spuMemAddr) {
             if (++waitCount > 0xF00) {
                 return -2;
             }
         }
-        spuCnt = gSpuRegisters->rxx.spucnt;
+        spuCnt = gSpuRegisterBase->rxx.spucnt;
         spuCnt &= ~SPU_CTRL_MASK_SRAM_TRANSFER_MODE;
         spuCnt |= SPU_CTRL_MASK_TRANSFER_DMA_READ;
-        gSpuRegisters->rxx.spucnt = spuCnt;
+        gSpuRegisterBase->rxx.spucnt = spuCnt;
         break;
     case 3:
         if (gSpuTransferDir == 1) {
@@ -75,15 +75,15 @@ s32 spuTransfer(s32 command, ...) {
         }
         waitCount = 0;
         while (
-            (gSpuRegisters->rxx.spucnt & SPU_CTRL_MASK_SRAM_TRANSFER_MODE) != transferMode) {
+            (gSpuRegisterBase->rxx.spucnt & SPU_CTRL_MASK_SRAM_TRANSFER_MODE) != transferMode) {
             if (++waitCount > 0xF00) {
                 return -2;
             }
         }
         if (gSpuTransferDir == 1) {
-            func_80079118();
+            spuPrepareDmaRead();
         } else {
-            func_800790EC();
+            spuPrepareDmaWrite();
         }
         argValue = va_arg(args, unsigned);
         g_spuTransferAddr = argValue;

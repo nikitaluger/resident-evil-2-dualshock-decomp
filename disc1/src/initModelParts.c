@@ -20,7 +20,7 @@ s32 isEventFlagSet();
 s32 buildHeadParts();
 extern s32 gRodemBufPtr;
 extern s32 gGameStatusFlags;
-extern char D_800D4834[];
+extern char gSysEventFlg[];
 extern u16 gEnemy1Life;
 extern s32 runAidaJointMatrices;
 extern s32 noopCallback;
@@ -84,7 +84,7 @@ void initModelParts(void *pEm) {
     M2C_FIELD(pParts, s16 *, 0xB2C) = 0;
     M2C_FIELD(pParts, s16 *, 0xB58) = 0;
     M2C_FIELD(pParts, s16 *, 0xB5A) = 0;
-    if (isEventFlagSet((s32) &D_800D4834, 0x50U) != 0) {
+    if (isEventFlagSet((s32) &gSysEventFlg, 0x50U) != 0) {
         M2C_FIELD(pParts, s32 *, 0xAC0) = 1;
     }
     pPartsC = M2C_FIELD(pEm, s32 **, 0x198);
@@ -96,7 +96,7 @@ void initModelParts(void *pEm) {
     }
     M2C_FIELD(pEm, u16 *, 0x10E) |= 0x80;
     if (gGameStatusFlags & 0x10000000) {
-        M2C_FIELD(pEm, s32 **, 0x1B8) = (void *) (D_800D4834 - 0x4C3C);
+        M2C_FIELD(pEm, s32 **, 0x1B8) = (void *) (gSysEventFlg - 0x4C3C);
         M2C_FIELD(pEm, s8 *, 0x1C0) = 0;
         M2C_FIELD(pEm, s8 *, 4) = 1;
         M2C_FIELD(pEm, s8 *, 5) = 0;

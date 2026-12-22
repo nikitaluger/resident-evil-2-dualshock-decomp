@@ -12,14 +12,14 @@ extern char D_80012138[];
 extern char D_80012154[];
 extern char D_80012168[];
 extern s32 D_80012174[];
-extern s32 D_800ACE70[];
-extern s32 D_800ACDB4;
-extern s32 D_800ACDB8;
-extern s32 D_800ACDBC;
-extern s32 D_800ACDC0;
+extern s32 g_cdCmdInt3Ack[];
+extern s32 gCdDebugLevel;
+extern s32 g_cdLastStatus;
+extern s32 g_cdLastResult;
+extern s32 g_cdStatEdgeCount;
 extern u8 gCdCommand;
 extern s32 gCdCommandNames[];
-extern s32 D_800ACF70[];
+extern s32 g_cdInt3LatchStatus[];
 extern volatile u8 gCdIntrStatus[];
 extern volatile u8 g_cdStatBlock;
 extern volatile u8 g_cdStatCode;
@@ -85,22 +85,22 @@ s32 cdInterruptHandler(void) {
 
     *gCdParamReg = 0x7;
 
-    if ((irqType != 3) || (D_800ACF70[gCdCommand] != 0)) {
-        if ((D_800ACDB8 & 0x10) == 0 && (response[0] & 0x10) != 0) {
-            D_800ACDC0++;
+    if ((irqType != 3) || (g_cdInt3LatchStatus[gCdCommand] != 0)) {
+        if ((g_cdLastStatus & 0x10) == 0 && (response[0] & 0x10) != 0) {
+            g_cdStatEdgeCount++;
         }
 
-        D_800ACDB8 = response[0];
-        D_800ACDBC = response[1];
+        g_cdLastStatus = response[0];
+        g_cdLastResult = response[1];
 
-        hasError = D_800ACDB8;
+        hasError = g_cdLastStatus;
         hasError &= (0x1 | 0x4 | 0x8 | 0x10);
     }
 
-    if ((irqType == 5) && (0 < D_800ACDB4)) {
+    if ((irqType == 5) && (0 < gCdDebugLevel)) {
         biosPrintf(D_8001212C);
-        if (D_800ACDB4 > 0) {
-            biosPrintf(D_80012138, gCdCommandNames[gCdCommand], D_800ACDB8, D_800ACDBC);
+        if (gCdDebugLevel > 0) {
+            biosPrintf(D_80012138, gCdCommandNames[gCdCommand], g_cdLastStatus, g_cdLastResult);
         }
     }
 
@@ -112,7 +112,7 @@ s32 cdInterruptHandler(void) {
             return 2;
         }
 
-        if (D_800ACE70[gCdCommand] != 0) {
+        if (g_cdCmdInt3Ack[gCdCommand] != 0) {
             gCdIntrStatus[0] = 3;
             rescpy(&g_cdResult[0], response, sizeof(Result_t));
             return 1;

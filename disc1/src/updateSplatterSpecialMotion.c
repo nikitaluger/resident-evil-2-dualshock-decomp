@@ -62,7 +62,7 @@ extern T0 D_80011A58;
 extern T1 D_80011A7C;
 extern T2 D_80011A88;
 extern T3 D_80011A98;
-extern SMain *D_800CFE20;
+extern SMain *gSplatterMain;
 
 void applyShapeAnimationBlend(SMain *s, void *p);
 s32 espCall(s32 a0, s32 a1, void *a2, void *a3);
@@ -198,7 +198,7 @@ void updateSplatterSpecialMotion(SMain *s) {
             espCall(0x21770, s->f76, anim->f48, 0);
         }
         if (s->f14C.b[1] == 0x46) {
-            D_800CFE20->f6 = 5;
+            gSplatterMain->f6 = 5;
         }
         s->f6 += updateMotionSequence((u8 *)s, seqA, seqB, 0x100);
         break;
@@ -208,7 +208,7 @@ void updateSplatterSpecialMotion(SMain *s) {
         s->f6 = 3;
     case 3: {
         if (s->f158 == 0x82) {
-            D_800CFE20->f6++;
+            gSplatterMain->f6++;
         }
         if ((u32)(*(u16 *)((u8 *)s + 0x158) - 0x78) < 0xA) {
             anim = s->f198;
@@ -253,7 +253,7 @@ void updateSplatterSpecialMotion(SMain *s) {
             s->f158 = flag - 1;
             if (flag == 0) {
                 s->f6 = 4;
-                D_800CFE20->f6++;
+                gSplatterMain->f6++;
             }
         }
         break;

@@ -18,7 +18,7 @@ typedef struct {
 
 extern u8 *g_pAotData;
 extern GStruct gCurPickedItem;
-extern ITEM D_800A9DD8[];
+extern ITEM gItemDataTable[];
 extern INV g_itemIdBySlot[];
 extern u8 gItemGetSequenceStep;
 extern u8 fileScreenStep;
@@ -27,7 +27,7 @@ extern u8 D_800D5BBF;
 
 
 s32 findInventorySlot(s32 n);
-s32 func_80069590(u32 id);
+s32 requiresMoreThanOneFreeSlot(u32 id);
 s32 startMessage(u32 a, u32 b, s32 c, s32 d);
 
 /**
@@ -61,14 +61,14 @@ void initItemGetSequence(void) {
     } else {
         if (itemId >= 20 && itemId <= 31) {
             do {
-                if ((itemId == g_itemIdBySlot[slot].Id) && ((s32)g_itemIdBySlot[slot].Num <= (s32)((u32)D_800A9DD8[itemId].Item_max - (u32)*(u16 *)(pItemData + 2)))) {
+                if ((itemId == g_itemIdBySlot[slot].Id) && ((s32)g_itemIdBySlot[slot].Num <= (s32)((u32)gItemDataTable[itemId].Item_max - (u32)*(u16 *)(pItemData + 2)))) {
                     goto found;
                 }
                 slot++;
             } while (slot < gCurPickedItem.Max_item_num);
         }
         if (freeSlots > 0) {
-            if (freeSlots != 1 || func_80069590((u32)gCurPickedItem.Get_item_id) == 0) {
+            if (freeSlots != 1 || requiresMoreThanOneFreeSlot((u32)gCurPickedItem.Get_item_id) == 0) {
                 goto get;
             }
             startMessage(0xAF0010, 0xE400, 4, 0);

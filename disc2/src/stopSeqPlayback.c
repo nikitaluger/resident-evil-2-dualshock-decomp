@@ -19,6 +19,11 @@ extern f32 m2c_fbits;
 
 M2C_UNK startSeqTrack(s16, M2C_UNK);                /* extern */
 
-void stopSeqPlayback(s16 arg0) {
-    startSeqTrack(arg0, 0);
+/**
+ * Stops one sequence: it reinitialises the sequence's track 0 through startSeqTrack, which clears the
+ * playback state flags, reassigns the voice and resets the channel fields. Used by the BGM stop path
+ * and before loading a new BGM.
+ */
+void stopSeqPlayback(s16 seqId) {
+    startSeqTrack(seqId, 0);
 }

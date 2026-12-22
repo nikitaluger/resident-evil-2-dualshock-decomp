@@ -2,8 +2,8 @@
 void cdReadSectors(s32, s32, s32, s32);
 
 extern s32 gSysFlag;
-extern s32 gStatusFlag;
-extern u8 D_800CFBB8;
+extern s32 gGameStatusFlag;
+extern u8 gSelectedOption;
 extern u8 *g_pEnemy;
 extern u8 D_801938A4;
 extern char diedemoFile00[];
@@ -16,7 +16,7 @@ extern char diedemoFile0B[];
 
 /**
  * Loads the DIEDxx.DIE death-demo camera file into 0x80198000. Maps the current scene number
- * (D_800CFBB8) to a CD file number and debug file name, forcing scene 14/15 when the dying enemy's
+ * (gSelectedOption) to a CD file number and debug file name, forcing scene 14/15 when the dying enemy's
  * field at 4 is 3 and the death status flag is set, then reads the file from the CD with waitMode 1.
  */
 void loadDiedemoFile(void) {
@@ -27,8 +27,8 @@ void loadDiedemoFile(void) {
     s32 waitMode;
     s32 fileName;
 
-    demoNo = D_800CFBB8;
-    if (((gSysFlag & 0x100) == 0) && ((gStatusFlag & 0x10000000) != 0)) {
+    demoNo = gSelectedOption;
+    if (((gSysFlag & 0x100) == 0) && ((gGameStatusFlag & 0x10000000) != 0)) {
         pEnemy = g_pEnemy;
         if (pEnemy[4] == 3) {
             D_801938A4 = 1;

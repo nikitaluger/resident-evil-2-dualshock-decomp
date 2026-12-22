@@ -1,7 +1,7 @@
 extern volatile s32 *gGpuStatusReg;
 extern volatile s32 *gDma2ChcrReg;
 extern s32 gGpuTimeoutQueueA;
-extern s32 gGpuTimeoutQueueB;
+extern s32 gGpuTimeoutQueueReadIndex;
 void gpuResetTimeout(void);
 s32 processCdCommandQueue(void);
 s32 gpuCheckTimeout(void);
@@ -26,7 +26,7 @@ loop_3:
             return timeout;
         }
 loop_3_test:
-        if (gGpuTimeoutQueueA != gGpuTimeoutQueueB) {
+        if (gGpuTimeoutQueueA != gGpuTimeoutQueueReadIndex) {
             goto loop_3;
         }
         goto loop_6_test;
@@ -41,7 +41,7 @@ loop_6_test:
         }
         goto loop_6;
     }
-    pending = (gGpuTimeoutQueueA - gGpuTimeoutQueueB) & 0x3F;
+    pending = (gGpuTimeoutQueueA - gGpuTimeoutQueueReadIndex) & 0x3F;
     if (pending != 0) {
         processCdCommandQueue();
     }

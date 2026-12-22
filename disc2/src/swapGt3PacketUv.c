@@ -16,17 +16,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void swapGt3PacketUv(void *arg0, u8 *arg1) {
-    s32 n;
-    u16 tmp;
-    u8 *gt3;
+/**
+ * Swaps the second and third UV coordinates in each GT3 GPU packet for a TMD object's packet buffer,
+ * iterating over the TMD's polygon count times two.
+ */
+void swapGt3PacketUv(void *tmdTop, u8 *packetData) {
+    s32 count;
+    u16 tmpUv;
+    u8 *packet;
 
-    n = M2C_FIELD(arg0, s32 *, 0x14) * 2;
-    gt3 = arg1;
-    while (n-- != 0) {
-        tmp = *(u16 *) (gt3 + 0x18);
-        *(u16 *) (gt3 + 0x18) = *(u16 *) (gt3 + 0x24);
-        *(u16 *) (gt3 + 0x24) = tmp;
-        gt3 += 0x28;
+    count = M2C_FIELD(tmdTop, s32 *, 0x14) * 2;
+    packet = packetData;
+    while (count-- != 0) {
+        tmpUv = *(u16 *) (packet + 0x18);
+        *(u16 *) (packet + 0x18) = *(u16 *) (packet + 0x24);
+        *(u16 *) (packet + 0x24) = tmpUv;
+        packet += 0x28;
     }
 }

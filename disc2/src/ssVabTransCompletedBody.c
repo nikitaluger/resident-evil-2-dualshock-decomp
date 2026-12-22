@@ -1,7 +1,7 @@
 /* identical to func_80085DF8 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 extern s32 gSpuTransferBusy;
-extern s32 D_800AB23C;
-extern s32 D_800AB244;
+extern s32 gSpuDmaChannel;
+extern s32 g_spuTransferMode;
 s32 TestEvent(s32 arg0);
 
 /**
@@ -15,13 +15,13 @@ s32 ssVabTransCompletedBody(s32 immediate) {
     s32 result;
 
     complete = 1;
-    if ((D_800AB244 == complete) || (gSpuTransferBusy == complete)) {
+    if ((g_spuTransferMode == complete) || (gSpuTransferBusy == complete)) {
         return 1;
     }
-    result = TestEvent(D_800AB23C);
+    result = TestEvent(gSpuDmaChannel);
     if (immediate == complete) {
         while (result == 0) {
-            result = TestEvent(D_800AB23C);
+            result = TestEvent(gSpuDmaChannel);
         }
         result = 1;
         goto block_8;

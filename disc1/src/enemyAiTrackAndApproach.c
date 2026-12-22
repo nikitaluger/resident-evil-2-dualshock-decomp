@@ -7,7 +7,7 @@ s32 isTargetInFrontCone(void *, void *);
 extern u8 *gNearEnemies;
 extern u16 gNearEnemyDist;
 extern u8 enemyRoutineIndex[];
-extern void (*D_800A895C[])(u8 *, u16);
+extern void (*gEnemyLatchTargetHandlers[])(u8 *, u16);
 extern u8 gPlayerWork[];
 
 typedef struct {
@@ -99,10 +99,10 @@ block_8:
 block_11:
         if (nearEnemy != NULL) {
             if (((A *)arg0)->m151 != 0) {
-                D_800A895C[enemyRoutineIndex[nearEnemy->f8]](arg0, ((A *)arg0)->m10E);
+                gEnemyLatchTargetHandlers[enemyRoutineIndex[nearEnemy->f8]](arg0, ((A *)arg0)->m10E);
             }
             if ((distToPlayer < 0x7D0U) && (distToPlayer < ((A *)arg0)->m1F0)) {
-                D_800A895C[enemyRoutineIndex[nearEnemy->f8]](arg0, ((A *)arg0)->m10E);
+                gEnemyLatchTargetHandlers[enemyRoutineIndex[nearEnemy->f8]](arg0, ((A *)arg0)->m10E);
             }
         }
         if ((u16)((A *)arg0)->m21E < 0x12CU) {

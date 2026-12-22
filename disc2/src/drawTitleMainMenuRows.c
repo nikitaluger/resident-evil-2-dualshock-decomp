@@ -72,8 +72,8 @@ extern LONG D_80196F08;
 #define Ti titleWork
 
 typedef struct { SHORT y; UCHAR pad[12]; } MOJI_Y_TBL;
-extern MOJI_Y_TBL D_80196AF6[];
-#define Moji_work_tbl_y(i) (D_80196AF6[(i)].y)
+extern MOJI_Y_TBL gTitleMojiYTable[];
+#define Moji_work_tbl_y(i) (gTitleMojiYTable[(i)].y)
 
 #define CELL_EX_MODE 54
 #define GpOt1 (*(ULONG **)(gDrawBufferId - 0x3B4))

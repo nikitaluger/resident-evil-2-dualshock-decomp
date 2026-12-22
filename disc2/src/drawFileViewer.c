@@ -43,8 +43,8 @@ typedef struct STATUS
     UCHAR pad3[0xE08 - 0x60];
     DR_MODE Dmode[24][2];
 } STATUS;
-extern STATUS g_statusScreenWork;
-#define St g_statusScreenWork
+extern STATUS gStatusWork;
+#define St gStatusWork
 typedef struct SAVE_DATA
 {
     UCHAR File_tag_bk[64];

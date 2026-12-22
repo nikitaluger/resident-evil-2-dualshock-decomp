@@ -1,6 +1,6 @@
 extern u8 dispMaskFmt[];
 extern u8 gDebugPrintLevel[];
-extern u8 *pGpuJumpTable;
+extern u8 *pGpuDevice;
 extern s32 (*gGpuPrintf)(u8 *, s32);
 void fillBytes(u8 *arg0, s32 arg1, s32 arg2);
 
@@ -21,7 +21,7 @@ void SetDispMask(s32 mask) {
     if (mask == 0) {
         fillBytes(pClear, -1, 0x14);
     }
-    register u8 *pJumpTbl = pGpuJumpTable;
+    register u8 *pJumpTbl = pGpuDevice;
     gpuCmd = 0x03000001;
     if (mask != 0) {
         gpuCmd = 0x03000000;

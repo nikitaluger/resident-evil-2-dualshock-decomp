@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK gGpuFmtGraphReverse;
 extern void *gGpuJumpTable;
-extern M2C_UNK (*g_printf)(M2C_UNK *, s32);
+extern M2C_UNK (*g_gpuDebugPrintf)(M2C_UNK *, s32);
 extern u8 gGpuEnv[];
 extern u8 gGpuDebugReverse;
 
@@ -30,7 +30,7 @@ extern u8 gGpuDebugReverse;
 
     temp_s2 = gGpuEnv[3];
     if ((u8) gGpuEnv[2] >= 2U) {
-        g_printf(&gGpuFmtGraphReverse, graph);
+        g_gpuDebugPrintf(&gGpuFmtGraphReverse, graph);
     }
     gGpuEnv[3] = graph;
     cmd = M2C_FIELD(gGpuJumpTable, s32 (**)(M2C_UNK), 0x28)(8);

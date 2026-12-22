@@ -17,15 +17,15 @@ extern f32 m2c_fbits;
 #endif
 
 extern s32 pPadPorts;
-extern s32 D_800C39E8;
+extern s32 gPadMultitapFlag;
 
 /**
  * Returns true when the pad port selected by the high nibble of padId reports controller type 8
- * (multitap), but only while the pad driver's multitap flag D_800C39E8 is set; otherwise returns
+ * (multitap), but only while the pad driver's multitap flag gPadMultitapFlag is set; otherwise returns
  * false. The type byte lives at offset 0xE8 of the 0xF0-byte pad port block.
  */
 s32 padIsMultitap(s32 padId) {
-    if (D_800C39E8 != 0) {
+    if (gPadMultitapFlag != 0) {
     return M2C_FIELD((((padId >> 4) * 0xF0) + pPadPorts), u8 *, 0xE8) == 8;
     }
     return 0;

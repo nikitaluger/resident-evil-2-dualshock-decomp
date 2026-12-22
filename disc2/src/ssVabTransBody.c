@@ -4,7 +4,7 @@ extern s32 gVabSpuAddr[];
 extern s32 gVabSize[];
 void spuSetTransferMode(s32 arg0);
 s32 spuSetSpuAddr(s32 arg0);
-s32 func_80085AE4(s32 arg0, u32 arg1);
+s32 spuWriteBlock(s32 arg0, u32 arg1);
 void spuSetTransferBusy(s32 arg0);
 
 /** Transfers a VAB body image to the SPU for the given VAB slot when that slot is ready, then marks the slot as transferred; returns the VAB id on success or -1 on invalid/failure. */
@@ -18,7 +18,7 @@ s16 ssVabTransBody(s32 vabBody, s16 vabId) {
             spuAddr = *(s32 *)((u8 *)gVabSpuAddr + idx);
             spuSetTransferMode(0);
             spuSetSpuAddr(spuAddr);
-            func_80085AE4(vabBody, *(s32 *)((u8 *)gVabSize + idx));
+            spuWriteBlock(vabBody, *(s32 *)((u8 *)gVabSize + idx));
             gVabLoadState[vabId] = 1;
             return vabId;
         }

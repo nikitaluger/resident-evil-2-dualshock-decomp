@@ -1,7 +1,7 @@
 /* identical to func_80192AC8 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 extern s32 padTrigger;
 extern u16 gItemGetSequenceActive;
-extern s32 keyTrigger[];
+extern s32 gKeyTrigger[];
 extern s32 gSysFlag;
 extern s32 D_80196FB0;
 extern u8 titleWork[];
@@ -9,8 +9,8 @@ extern s8 g_titleFadeState;
 extern u8 g_titleState;
 extern s8 D_8019701C;
 extern u8 g_titleSelect;
-extern s8 D_80197020;
-extern s8 D_80197021;
+extern s8 gTitleAnimCounter;
+extern s8 gTitleAnimStep;
 extern u8 D_80197022;
 extern u8 g_titleLogoColorA;
 extern u8 g_titleLogoColorB;
@@ -21,7 +21,7 @@ void padVibFadeSet(s32, s32, s32, s32);
 void soundEffect(s32, s32);
 void drawTitleMainMenuRows(s32, s32, s32, s32);
 void drawTitleGameModeRows(u8);
-void func_8019640C(void);
+void updateTitleAnimCounter(void);
 
 /**
  * Handles the title-screen game mode selection subtask, fading the menu in, processing left/right and
@@ -35,10 +35,10 @@ void titleGameModeTask(void) {
     switch (g_titleState) {
     case 0:
         g_titleLogoColorA = 0x80;
-        D_80197021 = 2;
+        gTitleAnimStep = 2;
         D_80197022 = 0;
         g_titleLogoColorB = 0;
-        D_80197020 = 0;
+        gTitleAnimCounter = 0;
         D_80196FB0 = 0;
         g_titleState = 1;
         /* fallthrough */
@@ -72,12 +72,12 @@ void titleGameModeTask(void) {
                 soundEffect(0x04040000, 0);
             }
         }
-        func_8019640C();
-        if (keyTrigger[0] & 0x2000) {
+        updateTitleAnimCounter();
+        if (gKeyTrigger[0] & 0x2000) {
             soundEffect(0x04050000, 0);
             pWork[3] = 3;
         }
-        if ((keyTrigger[0] & 0x1000) || (padTrigger & 0x800)) {
+        if ((gKeyTrigger[0] & 0x1000) || (padTrigger & 0x800)) {
             if (pWork[7] == 0) {
                 s32 mask = 0x80020;
                 *(s8 *)(pWork + 6) = 1;
@@ -94,7 +94,7 @@ void titleGameModeTask(void) {
         break;
     case 3:
         D_80196FB0 = 1;
-        D_80197020 = 0;
+        gTitleAnimCounter = 0;
         fadeCount = D_80197022 - 1;
         D_80197022 = fadeCount;
         g_titleLogoColorA += 0x10;

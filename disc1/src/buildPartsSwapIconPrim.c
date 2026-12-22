@@ -1,4 +1,4 @@
-extern s32 D_800C3BB8[];
+extern s32 gPartsSwapIconPrim[];
 extern u8 gCbufId[];
 void buildMoveImagePrim(s32 *arg0, s16 *arg1, s32 arg2, s32 arg3);
 /**
@@ -14,7 +14,7 @@ void buildPartsSwapIconPrim(u8 *work) {
     u32 icon;
     s32 vOffset;
     s32 tagWord;
-    prim = D_800C3BB8;
+    prim = gPartsSwapIconPrim;
     flags = *(u16 *)(work + 0x10E);
     if (flags & 0x100) {
         icon = work[0x104];

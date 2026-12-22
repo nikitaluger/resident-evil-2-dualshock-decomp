@@ -1,4 +1,3 @@
-/* identical to func_80097580 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,12 +18,17 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK (*gPadSendCommand)();
 
-s32 padPortCmdDone(void *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0x53) != 0) {
-        if (M2C_FIELD(arg0, u8 *, 0x46) == 2) {
+/**
+ * Completion callback for a pad-port command exchange.  Returns 1 once the
+ * exchange has finished (state 2), parks the port in state 0xFE until then,
+ * and otherwise keeps the exchange going by pushing the next command.
+ */
+s32 padPortCmdDone(void *port) {
+    if (M2C_FIELD(port, u8 *, 0x53) != 0) {
+        if (M2C_FIELD(port, u8 *, 0x46) == 2) {
             return 1;
         }
-        M2C_FIELD(arg0, u8 *, 0x46) = 0xFEU;
+        M2C_FIELD(port, u8 *, 0x46) = 0xFEU;
         goto block_5;
     }
     gPadSendCommand();

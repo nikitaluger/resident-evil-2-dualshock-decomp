@@ -178,12 +178,12 @@ extern GLOBAL gGpuWork;
 #define OMA_CK_HIT_ONLY 2
 #define EM_BE_ENABLED 1
 VOID updateCcParts(VOID);
-VOID func_80038BA0(ENEMY_WORK* pEm);
+VOID unusedObjectModelInteraction(ENEMY_WORK* pEm);
 VOID updateObjectModelFall(OBJ_MODEL_WORK* pOm);
 VOID omaSetAt(OBJ_MODEL_WORK* pOm);
 ULONG checkObjectModelCollision(ENEMY_WORK* pEm, OBJ_MODEL_WORK* pOm, ULONG Flg);
 ULONG checkPlayerObjectOverlap(ENEMY_WORK* pEm, OBJ_MODEL_WORK* pOm);
-VOID func_80037F7C(ENEMY_WORK* pEm, OBJ_MODEL_WORK* pOm);
+VOID objEnemySlideCorrection(ENEMY_WORK* pEm, OBJ_MODEL_WORK* pOm);
 ULONG scaCheckHitObjectModel(OBJ_MODEL_WORK* pOm, ULONG Att, ULONG Exclude);
 VOID setupBoxFallDirection(OBJ_MODEL_WORK* pOm);
 ULONG resolveObjectOverlap(OBJ_MODEL_WORK* pOm, OBJ_MODEL_WORK* pOm2);
@@ -211,7 +211,7 @@ VOID updateObjectModelInteractions(VOID)
     G.Status_flg &= ~STAT_OM_MOVE;
     pHit_om = NULL;
     updateCcParts();
-    func_80038BA0((ENEMY_WORK*)&pG->Player);
+    unusedObjectModelInteraction((ENEMY_WORK*)&pG->Player);
 
     for (pOm = pG->Ob_model; pOm != pG->pObj_work_end; pOm++)
     {
@@ -253,7 +253,7 @@ VOID updateObjectModelInteractions(VOID)
             }
             else
             {
-                func_80037F7C((ENEMY_WORK*)&pG->Player, pOm);
+                objEnemySlideCorrection((ENEMY_WORK*)&pG->Player, pOm);
             }
 
             // an idle box starts to fall when Sca_ck_hit_om reports SCA_HIT_DROP

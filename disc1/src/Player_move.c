@@ -56,11 +56,11 @@ typedef struct GLOBAL
 } GLOBAL;
 extern GLOBAL gGame;
 #define G gGame
-extern UCHAR D_800A4005;
-#define Pl_poison_tint D_800A4005
+extern UCHAR gPlayerPoisonTint;
+#define Pl_poison_tint gPlayerPoisonTint
 typedef VOID (*PL_FUNC)(ENEMY_WORK*, ULONG, ULONG);
-extern PL_FUNC D_800A4030[];
-#define Pl_routine_0 D_800A4030
+extern PL_FUNC gPlayerRoutine0Tbl[];
+#define Pl_routine_0 gPlayerRoutine0Tbl
 #define PL_TBL_FN(tbl, idx) (((PL_FUNC*)&(tbl))[idx])
 #define StopFlag(mask) (G.Stop_flg & (mask))
 #define STOP_PL (1UL << 31)

@@ -1,8 +1,8 @@
-extern u8 D_800CFB34;
+extern u8 gMessageRequest;
 
 void taskSuspend(s32 arg0);
 void stopFade(s32 arg0);
-void func_8003AA10(void);
+void runDoorLockServiceMessage(void);
 void updateMessageWindow(void);
 void taskSleep(s32 arg0);
 void taskSignal(s32 arg0);
@@ -19,12 +19,12 @@ void messageTaskLoop(void) {
     one = 1;
 loop_1:
     {
-        s32 mode = D_800CFB34 & 3;
+        s32 mode = gMessageRequest & 3;
         if (mode == 0) goto L80039860;
         if (mode == one) goto L80039870;
         goto L80039888;
     L80039860:
-        func_8003AA10();
+        runDoorLockServiceMessage();
         goto L80039878;
     L80039870:
         updateMessageWindow();

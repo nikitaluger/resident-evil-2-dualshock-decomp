@@ -3,7 +3,7 @@ extern char g_statusListU[];
 extern char g_statusListV[];
 extern char g_statusListW[];
 extern char g_statusListH[];
-extern char g_statusScreenWork[];
+extern char gStatusWork[];
 s32 computeClut(s32 arg0, s32 arg1);
 
 /**
@@ -21,7 +21,7 @@ void initStatusListSprtPrims(void) {
     u8 *sprt;
 
     sprtBase = 0x8019B800;
-    status = (u8 *)g_statusScreenWork;
+    status = (u8 *)gStatusWork;
     clut = computeClut(0, 0x1E4) & 0xFFFF;
     tabIndex = 0x20;
     do {

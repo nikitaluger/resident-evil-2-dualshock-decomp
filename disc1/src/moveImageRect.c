@@ -6,10 +6,10 @@ typedef struct {
     s32 driverArg;
 } GpuDriverEntry;
 
-extern GpuDriverEntry *pGpuJumpTable;
+extern GpuDriverEntry *pGpuDevice;
 /* Aliases of gGpuWorkArea.srcXY/dstXY/wh, kept from the original layout. */
 extern s32 D_800B27B0;
-extern s32 D_800B27B4;
+extern s32 gGpuImageDstXY;
 extern s32 D_800B27B8;
 
 void checkRect(s32 *name, void *rect);
@@ -41,7 +41,7 @@ s32 moveImageRect(RECT *rect, s32 dstX, s32 dstY) {
         gGpuWorkArea.srcXY = *(s32 *)rect;
         gGpuWorkArea.dstXY = (dstY << 16) | (dstX & 0xFFFF);
         gGpuWorkArea.wh = *(s32 *)&rect->w;
-        return pGpuJumpTable->func(pGpuJumpTable->driverArg, &gGpuWorkArea.cmd0, 0x14, 0);
+        return pGpuDevice->func(pGpuDevice->driverArg, &gGpuWorkArea.cmd0, 0x14, 0);
     }
     return -1;
 }

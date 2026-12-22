@@ -6,16 +6,16 @@ extern s32 *gSpuDmaCtrl;
 extern u16 spuTransferAddr;
 extern s32 spuTransferLock;
 extern s32 D_800AB23C;
-extern s32 D_800AB240;
+extern s32 gSpuAddrAlignEnable;
 extern s32 gSpuAddrShift;
-extern s32 D_800AB248;
-extern s32 D_800AB24C;
-extern s32 gSpuTransferState;
+extern s32 gSpuAddrAlignBoundary;
+extern s32 gSpuMemAlignMask;
+extern s32 _spu_inTransfer;
 extern volatile s32 gSpuTransferCallback;
-extern volatile s32 D_800AB258;
+extern volatile s32 gSpuTransferStatus;
 extern s32 spuTimeoutFmt;
 extern s32 spuWaitResetStr;
-extern u8 D_800AB25C[16];
+extern u8 gSpuInitTransferData[16];
 extern s16 gSpuKeyOnShadowLo[];
 
 typedef struct {
@@ -77,10 +77,10 @@ s32 spuInitHardware(s32 mode) {
     }
     i = 0;
     voicePtr = gSpuKeyOnShadowLo;
-    D_800AB240 = 2;
+    gSpuAddrAlignEnable = 2;
     gSpuAddrShift = 3;
-    D_800AB248 = 8;
-    D_800AB24C = 7;
+    gSpuAddrAlignBoundary = 8;
+    gSpuMemAlignMask = 7;
     ((SBase *)spuRegs)->f1AC = 4;
     ((SBase *)spuRegs)->f184 = 0;
     ((SBase *)spuRegs)->f186 = 0;
@@ -104,7 +104,7 @@ s32 spuInitHardware(s32 mode) {
         ((SBase *)spuRegs)->f1B4 = 0;
         ((SBase *)spuRegs)->f1B6 = 0;
         spuTransferAddr = 0x200;
-        spuDmaWrite(D_800AB25C, 0x10);
+        spuDmaWrite(gSpuInitTransferData, 0x10);
         i = 0;
         voice = (SRow *)spuRegs;
         do {
@@ -131,9 +131,9 @@ s32 spuInitHardware(s32 mode) {
         result = spuDelay();
         result = 0;
     }
-    gSpuTransferState = 1;
+    _spu_inTransfer = 1;
     ((SBase *)spuRegs)->f1AA = 0xC000;
     gSpuTransferCallback = 0;
-    D_800AB258 = 0;
+    gSpuTransferStatus = 0;
     return result;
 }

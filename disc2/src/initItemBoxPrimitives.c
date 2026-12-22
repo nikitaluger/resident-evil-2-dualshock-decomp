@@ -44,14 +44,14 @@ typedef struct
 
 #define setSprt(p) do { ((SPRT*)(p))->tag[3] = 4; ((SPRT*)(p))->code = 0x64; } while (0)
 
-extern UCHAR D_800A9B80[25][4];
-#define Ibox_char_tbl D_800A9B80
+extern UCHAR gItemBoxCharTable[25][4];
+#define Ibox_char_tbl gItemBoxCharTable
 extern SHORT D_800D5BF8;
 extern SHORT D_800D5BFA;
 
 USHORT computeClut(ULONG, ULONG);
 ULONG getTPage(ULONG, ULONG, ULONG, ULONG);
-VOID func_8008FA24(POLY_F4*);
+VOID setPolyF4(POLY_F4*);
 VOID setPolyFt4(POLY_FT4*);
 
 #define ST_PRIM_A ((POLY_FT4*)0x80198000)
@@ -127,7 +127,7 @@ VOID initItemBoxPrimitives(VOID)
         i--;
         for (j = 2; j != 0; j--)
         {
-            func_8008FA24(pf4);
+            setPolyF4(pf4);
             pf4->code |= 0x02;
             pf4->r0 = 0x20;
             pf4->g0 = 0x20;

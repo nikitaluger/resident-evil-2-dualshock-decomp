@@ -65,10 +65,10 @@ typedef struct MEMO_ST { SHORT Page_max; } MEMO_ST;
 
 extern GLOBAL gGpuWork;
 #define G gGpuWork
-extern STATUS g_statusScreenWork;
-#define St g_statusScreenWork
-extern MEMO_ST D_800AA160;
-#define Memo(n) D_800AA160
+extern STATUS gStatusWork;
+#define St gStatusWork
+extern MEMO_ST gStatusMode;
+#define Memo(n) gStatusMode
 
 #define SysFlag(m) ((G.System_flg & (m)) != 0)
 #define StatFlag(m) ((G.Status_flg & (m)) != 0)

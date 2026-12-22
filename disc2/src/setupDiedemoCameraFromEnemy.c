@@ -74,7 +74,7 @@ extern Enemy_8019070C *gPlayerPtr;
 extern Enemy_8019070C *g_pEnemy;
 extern u16 gPlayerCdirY[];
 
-s32 func_80015910(void *arg0, void *arg1);
+s32 isFacingDirection(void *arg0, void *arg1);
 void initDiedemoVcutArea(void);
 s32 prepareDiedemoActorFlags();
 s32 setupDiedemoCutState();
@@ -115,7 +115,7 @@ void setupDiedemoCameraFromEnemy(void) {
     gDiedemoCamera.s.dec = cut->dec;
     gDiedemoCamera.s.ang = (*gPlayerCdirY) & 0xFFF;
 
-    if (func_80015910((void *)((u8 *)gPlayerCdirY - 0x76), gPlayerPtr) != 0) {
+    if (isFacingDirection((void *)((u8 *)gPlayerCdirY - 0x76), gPlayerPtr) != 0) {
         gDiedemoCamera.s.ang += cut->ang_a;
         gDiedemoCamera.s.angStep = cut->step_a;
     } else {

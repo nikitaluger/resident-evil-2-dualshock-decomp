@@ -22,7 +22,7 @@ typedef struct T800AA144 {
     u16 f2;
 } T800AA144;
 
-extern P8007274C g_statusScreenWork;
+extern P8007274C gStatusWork;
 extern u8 gGpuWork;
 extern u8 fileScreenStep;
 extern s32 gSysFlag;
@@ -32,7 +32,7 @@ extern u8 *g_pAotData;
 extern u8 gStageNo[];
 extern u8 g_fileSlot[];
 extern T800AA144 gFileData[];
-extern u8 D_800A9C98[];
+extern u8 gFileViewerSlideOffsets[];
 extern u8 D_800A9CA3[];
 extern u8 D_800D0300[];
 
@@ -41,7 +41,7 @@ void setBitFlag(s32 arg0, u32 arg1);
 void drawFileViewer(void);
 void startMessage(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
 void soundEffect(u32 arg0, u32 arg1);
-void func_80031F88(u32 arg0, void *arg1);
+void startTaskSlot(u32 arg0, void *arg1);
 void loadTimImage(void *arg0);
 void espKillWorkById(u32 arg0, u32 arg1, void *arg2);
 void readFilePage(void);
@@ -66,7 +66,7 @@ void updateFileViewer(void) {
     u32 st408;
 
     globalWork = &gGpuWork;
-    status = &g_statusScreenWork;
+    status = &gStatusWork;
     switch (fileScreenStep) {
     case 0:
         pageMax = gFileData[g_fileSlot[status->f11 * 8 + status->f12]].f0;
@@ -115,7 +115,7 @@ void updateFileViewer(void) {
     shared408:
         soundEffect(0x4080000, 0);
         status->f15 = 1;
-        func_80031F88(2, (void *)readFilePage);
+        startTaskSlot(2, (void *)readFilePage);
         goto end724;
     case 1:
         if (gSysFlag < 0) {
@@ -152,7 +152,7 @@ void updateFileViewer(void) {
         goto reset;
     less2:
         if (status->f02 == 2) {
-            fadeDelta = D_800A9C98[step & 0xFF];
+            fadeDelta = gFileViewerSlideOffsets[step & 0xFF];
         } else {
             fadeDelta = *(u8 *)((u8 *)D_800A9CA3 - (step & 0xFF));
         }
@@ -190,7 +190,7 @@ void updateFileViewer(void) {
         goto end724;
     less4:
         if (status->f02 == 4) {
-            status->f5C = status->f5C + D_800A9C98[step & 0xFF];
+            status->f5C = status->f5C + gFileViewerSlideOffsets[step & 0xFF];
         } else {
             status->f5C = status->f5C + *(u8 *)((u8 *)D_800A9CA3 - (step & 0xFF));
         }

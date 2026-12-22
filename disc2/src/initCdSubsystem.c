@@ -2,13 +2,13 @@
 extern void cdInit(void);
 extern void cdAudioInit(void);
 extern void cdResetDriverState(void);
-extern void func_8008C6E8(u32);
-extern void func_80086100(s32, void (*)(void));
+extern void setCdReadAsyncMode(u32);
+extern void setVblankCallback(s32, void (*)(void));
 extern void cdSyncIntrHandler(void);
 extern void cdProcessReadyIntr(void);
 extern void updateCdCommandHandler(void);
-extern s32 D_800ACDCC;
-extern s32 D_800AD1F4;
+extern s32 gCdActive;
+extern s32 gCdCommandQueue;
 extern volatile s32 g_cdVsyncCallbacks;
 extern volatile s32 g_cdResultCallback;
 extern volatile s32 g_cdReadyCallbacks;
@@ -26,10 +26,10 @@ void initCdSubsystem(void) {
     g_cdResultCallback = g_cdReadyCallbacks;
     g_cdVsyncCallbacks = 0;
     cdResetDriverState();
-    func_8008C6E8(0);
+    setCdReadAsyncMode(0);
     g_cdSyncCallback = cdSyncIntrHandler;
     g_cdReadyCallback = cdProcessReadyIntr;
-    func_80086100(0, updateCdCommandHandler);
-    D_800ACDCC = 1;
-    D_800AD1F4 = 1;
+    setVblankCallback(0, updateCdCommandHandler);
+    gCdActive = 1;
+    gCdCommandQueue = 1;
 }

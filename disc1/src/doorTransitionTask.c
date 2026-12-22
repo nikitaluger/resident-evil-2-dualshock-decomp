@@ -28,7 +28,7 @@ typedef struct {
 
 extern ENEMY_WORK *pEnemy;
 extern void *gPlayerEm;
-extern s32 D_800D48D8;
+extern s32 gExBattleRandomMask;
 extern DOOR_EX_WORK Dworkext;
 extern DOOR_LINE Door_line0[];
 extern u8 gSystemFlg[];
@@ -75,7 +75,7 @@ void doorTransitionTask(void) {
         *(s32 *) pSys &= ~0x02000000;
         clearFlagBit((s32) (pSys + 0x4EB8), 0x3F);
         pEx->rno = 4;
-        D_800D48D8 ^= 0xFF;
+        gExBattleRandomMask ^= 0xFF;
         bgSetMode(2, 0);
     } else {
         Door_line0[0].X = 0x36;

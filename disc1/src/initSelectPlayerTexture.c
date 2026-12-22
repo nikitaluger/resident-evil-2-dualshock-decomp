@@ -17,7 +17,7 @@ s32 OpenTIM(s32);
 TIM_IMAGE *ReadTIM(TIM_IMAGE *);
 void CdRead(u16, s32 *, s32, void *);
 void LoadImage(RECT *, u32 *);
-extern s32 D_801BFA1C;
+extern s32 gMemCardSearchPattern;
 extern s8 gSelectMenuState;
 extern u8 checkMemoryCard[];
 
@@ -31,7 +31,7 @@ void initSelectPlayerTexture(SelectPlayerWorkView *pEm, s32 *pFile) {
     TIM_IMAGE *pTim;
 
     /* file id comes from a u16 table indexed by the current select-menu state */
-    CdRead(*(u16 *)(&checkMemoryCard[0x98 + gSelectMenuState * 2]), pFile, 0, &D_801BFA1C);
+    CdRead(*(u16 *)(&checkMemoryCard[0x98 + gSelectMenuState * 2]), pFile, 0, &gMemCardSearchPattern);
     OpenTIM((s32)pFile + *(s32 *)((u8 *)pFile + *pFile + 0xC));
     pTim = ReadTIM(&timImage);
 

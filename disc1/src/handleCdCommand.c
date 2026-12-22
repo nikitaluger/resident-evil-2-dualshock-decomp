@@ -1,5 +1,5 @@
 extern s32 gCdReadyCallbackEnabled;
-extern u8 cdStatus;
+extern u8 cdCommandStatusCode;
 extern u8 cdStatusDetail;
 extern u8 gCdPosition;
 extern s32 cdMode;
@@ -28,7 +28,7 @@ s32 handleCdCommand(s32 arg0, u8 *arg1) {
     buf = arg1;
     commandCopy = arg0;
     if ((commandCopy & 0xFF) == 2) {
-        status = cdStatus;
+        status = cdCommandStatusCode;
         statusCode = status & 0xFF;
         if (statusCode == 0xE) {
             if ((cdPrevStatusDetail ^ cdStatusDetail) & 0x80) {
@@ -55,12 +55,12 @@ s32 handleCdCommand(s32 arg0, u8 *arg1) {
                 break;
             case 21:
             case 22:
-                gCdStatusByte = cdStatus;
+                gCdStatusByte = cdCommandStatusCode;
                 break;
             case 3:
             case 6:
             case 27:
-                gCdQueuedCommand = cdStatus;
+                gCdQueuedCommand = cdCommandStatusCode;
                 break;
             default:
                 break;

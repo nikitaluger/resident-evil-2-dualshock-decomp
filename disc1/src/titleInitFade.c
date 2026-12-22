@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 
 M2C_UNK loadCdModule(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK TaskSleep(M2C_UNK);                     /* extern */
-extern s8 gTitleMainRoutine;
+extern s8 gTitleWork;
 extern s16 gTitleTileKido;
 extern s32 gTitleBgCount;
 
 /* Title fade init: loads CD module, sleeps one frame, then resets title main routine, tile kido and bg count to zero. */ void titleInitFade(void) {
     loadCdModule(2, 7);
     TaskSleep(1);
-    gTitleMainRoutine = 5;
+    gTitleWork = 5;
     gTitleTileKido = 0;
     gTitleBgCount = 0;
 }

@@ -22,7 +22,7 @@ typedef struct padPort {
     u8 actCount;
 } padPort;
 
-extern s32 D_800C39A0;
+extern s32 gPadActuatorTotal;
 
 /**
  * Computes the Dual Shock motor output levels for one pad port: clears the output levels, then for an
@@ -63,7 +63,7 @@ void updatePadActuators(padPort *port)
             }
 
             if (found) {
-                int curr = D_800C39A0 + ((u8 *)port->actTable)[off + 3];
+                int curr = gPadActuatorTotal + ((u8 *)port->actTable)[off + 3];
 
                 if (curr <= 0x3C) {
                     store_total_at_dep(curr);
@@ -93,10 +93,10 @@ void updatePadActuators(padPort *port)
     if ((port->curId == 4 || port->curId == 5 || port->curId == 7) && port->curExId == 0
         && port->unk34 >= 2) {
         if ((port->unk28[0] & 0xC0) == 0x40 && (port->unk28[1] & 1)
-            && D_800C39A0 + 0xA <= 0x3C) {
+            && gPadActuatorTotal + 0xA <= 0x3C) {
             port->unk57[1] = 1;
             port->unk57[0] = 1;
-            store_total_at_dep(D_800C39A0 + 0xA);
+            store_total_at_dep(gPadActuatorTotal + 0xA);
         }
         return;
     }

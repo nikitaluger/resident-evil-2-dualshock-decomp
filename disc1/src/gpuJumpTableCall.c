@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *pGpuJumpTable;
+extern void *pGpuDevice;
 
-/* Calls pGpuJumpTable entry 0x3C with argument 0, then entry 0x14 with (prim+4, byte at prim+3) — a GPU primitive dispatch through the gpu jump table. */ void gpuJumpTableCall(void *prim) {
+/* Calls pGpuDevice entry 0x3C with argument 0, then entry 0x14 with (prim+4, byte at prim+3) — a GPU primitive dispatch through the gpu jump table. */ void gpuJumpTableCall(void *prim) {
     u8 byte3;
 
     byte3 = M2C_FIELD(prim, u8 *, 3);
-    M2C_FIELD(pGpuJumpTable, M2C_UNK (**)(M2C_UNK), 0x3C)(0);
-    M2C_FIELD(pGpuJumpTable, M2C_UNK (**)(void *, u8), 0x14)(prim + 4, byte3);
+    M2C_FIELD(pGpuDevice, M2C_UNK (**)(M2C_UNK), 0x3C)(0);
+    M2C_FIELD(pGpuDevice, M2C_UNK (**)(void *, u8), 0x14)(prim + 4, byte3);
 }

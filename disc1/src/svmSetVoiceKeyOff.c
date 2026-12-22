@@ -1,4 +1,4 @@
-extern u8 gSpuVoices[];
+extern u8 gSvmVoices[];
 extern u8 gSvmVoiceVolL[];
 extern u8 gSvmVoiceVolR[];
 extern u16 gSvKeyOnMask0;
@@ -35,7 +35,7 @@ void svmSetVoiceKeyOff(s32 arg0) {
     keyOffLo = gSvKeyOffMask0;
     keyOffHi = gSvKeyOffMask1;
     *(s16 *)(gSvmVoiceVolL + offset) = 0;
-    *(s16 *)(gSpuVoices + offset) = 0;
+    *(s16 *)(gSvmVoices + offset) = 0;
     gSvKeyOffMask0 = keyOffLo | bitLo;
     gSvKeyOffMask1 = keyOffHi | bitHi;
     gSvKeyOnMask0 &= ~gSvKeyOffMask0;

@@ -1,8 +1,8 @@
-extern u8 D_800AB19C[];
+extern u8 gItemIconSprtTable[];
 extern u8 D_800AB19D[];
 extern u8 D_800AB19E[];
 extern u8 D_800AB19F[];
-extern s8 D_800CBC28;
+extern s8 gItemIconTimer;
 extern s16 Item_icon_w;
 extern s16 Item_icon_h;
 extern s16 Item_icon_x;
@@ -93,7 +93,7 @@ loop3i:
         *(u8 *)(p - 0xA) = v3;
         *(u8 *)(p - 9) = v3;
         *(u8 *)(p - 8) = v3;
-        *(u8 *)(p - 2) = D_800AB19C[base_b1];
+        *(u8 *)(p - 2) = gItemIconSprtTable[base_b1];
         *(u8 *)(p - 1) = D_800AB19D[base_b1];
         *(s16 *)(p + 2) = D_800AB19E[base_b1];
         *(s16 *)(p + 4) = D_800AB19F[base_b1];
@@ -109,6 +109,6 @@ loop3i:
         Item_icon_y = 0xA;
         Item_icon_w = 0x70;
         Item_icon_h = 0x48;
-        D_800CBC28 = 0;
+        gItemIconTimer = 0;
     }
 }

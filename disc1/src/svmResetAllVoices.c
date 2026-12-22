@@ -3,7 +3,7 @@ void svmSetVoiceKeyOff(s32 arg0);
 extern char D_800CBCD2[];
 extern char gSpuVoiceUnk6[];
 extern char gSvmVoiceSeqSepNo[];
-extern char D_800CBCE2[];
+extern char gSvmVoiceToneBank[];
 extern char gSvmVoiceProg[];
 extern char gSvmVoiceTone[];
 extern s16 gCurrentSvmVoice;
@@ -45,7 +45,7 @@ void svmResetAllVoices(s32 arg0) {
             *(s16 *)(D_800CBCD2 + voiceOffset) = 0x18;
             *(s16 *)(gSpuVoiceUnk6 + voiceOffset) = 0;
             *(s16 *)(gSvmVoiceSeqSepNo + voiceOffset) = 0xFF;
-            *(s16 *)(D_800CBCE2 + voiceOffset) = 0;
+            *(s16 *)(gSvmVoiceToneBank + voiceOffset) = 0;
             *(s16 *)(gSvmVoiceProg + voiceOffset) = 0;
             *(s16 *)(gSvmVoiceTone + voiceOffset) = 0xFF;
             sp.sp10 = 1 << voice;

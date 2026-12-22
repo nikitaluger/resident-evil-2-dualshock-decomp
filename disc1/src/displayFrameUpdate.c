@@ -1,10 +1,10 @@
 extern u8 gCbufId;
 extern unsigned short gVmFrame;
-extern signed short D_800DFAEA;
-extern signed int D_800CE2FC;
+extern signed short gVmDispBufInvert;
+extern signed int gPadPress;
 extern signed int gSystemFlg;
 extern unsigned char gMovieId;
-extern signed char D_800DFD5B;
+extern signed char gSkipState;
 extern char gBgWork[];
 extern char gVmWork[];
 extern char gVmDisp[];
@@ -69,7 +69,7 @@ void displayFrameUpdate(void) {
     q = (SQ *)gVmDisp;
     if (gVmFrame < 2U) {
         mask = 0xF00000;
-        if (D_800DFAEA == 0) {
+        if (gVmDispBufInvert == 0) {
             var_v0 = (*p1) != 0;
         } else {
             var_v0 = (*p1) == 0;
@@ -100,21 +100,21 @@ void displayFrameUpdate(void) {
     if (temp_v1 != 0) {
         if (temp_v1 == 1) {
             ((SP *)p)->f16 = 1;
-            D_800DFD5B = 0;
+            gSkipState = 0;
         } else {
             signed int f5a;
             f5a = q->f5A;
             ((SP *)p)->f16 = 2;
-            D_800DFD5B = 2;
+            gSkipState = 2;
             q->f5A = (unsigned short)((f5a & 0xFF7F) | 0x40);
         }
     } else if ((((q->f5A & 2) || ((unsigned short)((SP *)p)->f18 >= 0x3DU)) && (((SP *)p)->f20 != 0))) {
         updatePadInput(temp_a0);
-        if (D_800CE2FC & 0x800) {
+        if (gPadPress & 0x800) {
             signed int f5a;
             f5a = q->f5A;
             ((SP *)p)->f16 = 2;
-            D_800DFD5B = 2;
+            gSkipState = 2;
             q->f5A = (unsigned short)((f5a & 0xFF7F) | 0x40);
         }
     }

@@ -1,11 +1,11 @@
 /* identical to func_801924C8 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 extern s32 padTrigger;
 extern u16 gItemGetSequenceActive;
-extern s32 keyTrigger;
+extern s32 gKeyTrigger;
 extern s32 gSysFlag;
 extern u8 g_titleState;
-extern u8 D_80197020;
-extern u8 D_80197021;
+extern u8 gTitleAnimCounter;
+extern u8 gTitleAnimStep;
 extern u8 D_80197022;
 typedef struct { u8 pad0[2]; u8 m2; u8 m3; u8 pad4[2]; u8 m6; u8 m7; u8 pad8[5]; u8 mD; } TitleStruct;
 extern TitleStruct titleWork;
@@ -14,7 +14,7 @@ void padVibSet1(s32 arg0, s32 arg1, s32 arg2);
 void padVibFadeSet(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void soundEffect(u32 arg0, void *arg1);
 void drawTitleMainMenuRows(u8 arg0, u8 arg1, s32 arg2, s32 arg3);
-void func_8019640C(void);
+void updateTitleAnimCounter(void);
 /**
  * Per-frame update of the main title menu: initializes the menu state on first entry, moves the
  * highlighted row up/down with the d-pad (with a sound cue), and on confirm or cancel switches to the
@@ -33,9 +33,9 @@ void titleMainMenuTask(void) {
         }
         goto main_block;
     }
-    D_80197021 = 2;
+    gTitleAnimStep = 2;
     D_80197022 = 0;
-    D_80197020 = 0;
+    gTitleAnimCounter = 0;
     g_titleState = 1;
 main_block:
     if (gSysFlag < 0) {
@@ -48,9 +48,9 @@ main_block:
             soundEffect(0x04040000, NULL);
         }
     }
-    func_8019640C();
+    updateTitleAnimCounter();
     drawTitleMainMenuRows(work->m7, 0, 0, 0);
-    if ((keyTrigger & 0x1000) || (padTrigger & 0x800)) {
+    if ((gKeyTrigger & 0x1000) || (padTrigger & 0x800)) {
         selectedRow = work->m7;
         switch (selectedRow) {
         case 0:

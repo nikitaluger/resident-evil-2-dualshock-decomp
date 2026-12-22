@@ -15,7 +15,7 @@ typedef struct {
 typedef struct { s16 h[5]; } T10;
 
 extern s16 pl_aim_motion_tbl[];
-extern u16 gKeyPressed;
+extern u16 gPadTrigger1;
 extern s32 gKeyTrigger;
 extern s32 gSystemFlg;
 extern s32 gEventFlags;
@@ -68,7 +68,7 @@ void updatePlayerWeaponAimReady(PlayerWork *pEm, u32 motionParam1, u32 motionPar
     }
     if (!(gEventFlags & 1)) {
         if ((gSystemFlg & 0x840) != 0x840) {
-            if (gKeyPressed & 4) {
+            if (gPadTrigger1 & 4) {
                 pEm->routine23 = 5;
             }
         }

@@ -1,13 +1,16 @@
 /* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
-void clearWordBuffer(s32 *arg0, s32 arg1) {
-    char *var_a0;
-    s32 var_a1;
+/**
+ * Clears a buffer by writing zero to count consecutive 32-bit words.
+ */
+void clearWordBuffer(s32 *dst, s32 count) {
+    char *ptr;
+    s32 remaining;
 
-    var_a0 = arg0;
-    var_a1 = arg1;
+    ptr = dst;
+    remaining = count;
     do {
-        *(s32 *)var_a0 = 0;
-        var_a1 -= 1;
-        var_a0 += 4;
-    } while (var_a1 > 0);
+        *(s32 *)ptr = 0;
+        remaining -= 1;
+        ptr += 4;
+    } while (remaining > 0);
 }

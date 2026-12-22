@@ -1,16 +1,20 @@
-/* identical to func_8007A4BC in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
+/* One 0xB0-byte sequence channel work block; byte 0x14 is the play flag. */
 typedef struct {
     unsigned char pad[0x14];
-    unsigned char f14;
+    unsigned char playing;  /* 0x14: non-zero while the channel is playing */
     unsigned char rest[0xB0 - 0x15];
-} ESP_WORK;
+} SeqTrackWork;
 
-extern ESP_WORK *gSeqTrackWork[];
+extern SeqTrackWork *gSeqTrackWork[];
 
-unsigned char isSeqTrackPlaying(short arg0, short arg1) {
-    ESP_WORK *p;
+/**
+ * Returns the play flag of channel channelIndex on sequence track trackIndex.
+ * The BGM control code uses it to tell whether a track is still sounding.
+ */
+unsigned char isSeqTrackPlaying(short trackIndex, short channelIndex) {
+    SeqTrackWork *p;
 
-    p = gSeqTrackWork[arg0];
-    p += arg1;
-    return p->f14;
+    p = gSeqTrackWork[trackIndex];
+    p += channelIndex;
+    return p->playing;
 }

@@ -11,7 +11,7 @@ typedef struct {
     char padC[0xC];
     s32 dmaSendPacket; /* sends a packet to GP0 through DMA2 */
 } GpuDispatchTable;
-extern GpuDispatchTable *pGpuJumpTable;
+extern GpuDispatchTable *pGpuDevice;
 
 /* 0x5C-byte environment copy: five 16-byte units plus a 12-byte tail. */
 typedef struct {
@@ -54,7 +54,7 @@ void DrawOTagEnv(s32 ot, DrawEnvPacketView *env) {
     packet = &env->tag;
     PutDrawEnvPacket(packet, env);
     env->tag = (env->tag & 0xFF000000) | (ot & 0xFFFFFF);
-    pGpuJumpTable->enqueueCommand(pGpuJumpTable->dmaSendPacket, packet, 0x40, 0);
+    pGpuDevice->enqueueCommand(pGpuDevice->dmaSendPacket, packet, 0x40, 0);
     debugWork += 0xE;
     dst = (CopyUnit16 *)debugWork;
     src = (CopyUnit16 *)env;

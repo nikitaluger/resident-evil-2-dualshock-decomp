@@ -15,7 +15,7 @@ typedef struct {
     u8 pad[7];
 } ItemInfo;
 
-extern u8 *pAot_data;
+extern u8 *gAotRecordPtr;
 extern ItemGetWork gItemGet;
 extern ItemInfo Item_info[];
 extern ItemSlot Inventory[];
@@ -30,7 +30,7 @@ s32 isItemBlockedOnLastSlot(u32 id);
 s32 mojiSetMessage(u32 a, u32 b, s32 c, s32 d);
 
 /**
- * Prepares an item pickup: pAot_data is the SCE_AOT of the item being taken and
+ * Prepares an item pickup: gAotRecordPtr is the SCE_AOT of the item being taken and
  * gItemGet.Get_item_id its id. It counts free inventory slots, looks for an
  * existing stack with room, and sets the status screen's item-get step
  * (Sub_rtn0/Sub_rtn1/Sub_rtn2, Same_id_work_no) plus the message to display.
@@ -45,7 +45,7 @@ void initItemGetSequence(void) {
 
     emptySlotCount = getEmptyItemSlot(1);
     slot = 0;
-    pAot = (u8 *)pAot_data;
+    pAot = (u8 *)gAotRecordPtr;
 
     /* SCE_AOT.Type at +1: bit 0x80 selects the extended data block at +0x14. */
     if (((u8 *)((s8 *)pAot + 1))[0] & 0x80) {

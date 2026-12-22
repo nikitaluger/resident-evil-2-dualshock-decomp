@@ -18,10 +18,10 @@ extern s8 *gCdReg0;
 extern s8 *gCdReg2;
 extern u8 *gCdReg3;
 extern s32 *gComDelay;
-extern volatile s8 gCdIntrSyncStatus;
+extern volatile s8 gCdIntr;
 extern volatile u8 gCdIntrReadyStatus;
 extern volatile u8 gCdIntrCommandStatus;
-extern u8 D_800AD0D0[];
+extern u8 gCdDebugInfoTable[];
 
 /**
  * Initializes the CD subsystem: prints the CD debug banner, clears the driver state and callbacks,
@@ -30,7 +30,7 @@ extern u8 D_800AD0D0[];
  */
 s32 cdInit(void) {
     biosB0Printf(D_800121F0);
-    biosA0Printf(D_800121FC, D_800AD0D0);
+    biosA0Printf(D_800121FC, gCdDebugInfoTable);
     gCdCommand = 0;
     gCdMode = 0;
     gCdCallbackReady = 0;
@@ -49,7 +49,7 @@ s32 cdInit(void) {
     }
     gCdIntrCommandStatus = 0;
     gCdIntrReadyStatus = gCdIntrCommandStatus;
-    (*(volatile s8 *)((char *)D_800AD0D0 - 0x4)) = 2;
+    (*(volatile s8 *)((char *)gCdDebugInfoTable - 0x4)) = 2;
     *gCdReg0 = 0;
     *(volatile u8 *)gCdReg3 = 0;
     *(volatile s32 *)gComDelay = 0x1325;

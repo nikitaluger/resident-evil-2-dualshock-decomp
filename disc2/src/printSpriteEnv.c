@@ -23,16 +23,16 @@ extern M2C_UNK gSpriteEnvFmtOfs;
 extern M2C_UNK gSpriteEnvFmtTw;
 extern M2C_UNK gSpriteEnvFmtDtd;
 extern M2C_UNK gSpriteEnvFmtDfe;
-extern M2C_UNK (*g_printf)(M2C_UNK *, s16, s16, s16, s32);
+extern M2C_UNK (*g_gpuDebugPrintf)(M2C_UNK *, s16, s16, s16, s32);
 
 /* Debug-prints a sprite environment struct: clip rectangle, offsets, texture window, dither/draw flags and display state. */ void printSpriteEnv(void *env) {
     u32 disp;
 
-    g_printf(&gSpriteEnvFmtClip, M2C_FIELD(env, s16 *, 0), M2C_FIELD(env, s16 *, 2), M2C_FIELD(env, s16 *, 4), (s32) M2C_FIELD(env, s16 *, 6));
-    ((s32 (*)())g_printf)(&gSpriteEnvFmtOfs, M2C_FIELD(env, s16 *, 8), M2C_FIELD(env, s16 *, 0xA));
-    g_printf(&gSpriteEnvFmtTw, M2C_FIELD(env, s16 *, 0xC), M2C_FIELD(env, s16 *, 0xE), M2C_FIELD(env, s16 *, 0x10), (s32) M2C_FIELD(env, s16 *, 0x12));
-    ((s32 (*)())g_printf)(&gSpriteEnvFmtDtd, (s16) M2C_FIELD(env, u8 *, 0x16));
-    ((s32 (*)())g_printf)(&gSpriteEnvFmtDfe, (s16) M2C_FIELD(env, u8 *, 0x17));
+    g_gpuDebugPrintf(&gSpriteEnvFmtClip, M2C_FIELD(env, s16 *, 0), M2C_FIELD(env, s16 *, 2), M2C_FIELD(env, s16 *, 4), (s32) M2C_FIELD(env, s16 *, 6));
+    ((s32 (*)())g_gpuDebugPrintf)(&gSpriteEnvFmtOfs, M2C_FIELD(env, s16 *, 8), M2C_FIELD(env, s16 *, 0xA));
+    g_gpuDebugPrintf(&gSpriteEnvFmtTw, M2C_FIELD(env, s16 *, 0xC), M2C_FIELD(env, s16 *, 0xE), M2C_FIELD(env, s16 *, 0x10), (s32) M2C_FIELD(env, s16 *, 0x12));
+    ((s32 (*)())g_gpuDebugPrintf)(&gSpriteEnvFmtDtd, (s16) M2C_FIELD(env, u8 *, 0x16));
+    ((s32 (*)())g_gpuDebugPrintf)(&gSpriteEnvFmtDfe, (s16) M2C_FIELD(env, u8 *, 0x17));
     disp = M2C_FIELD(env, u16 *, 0x14);
-    g_printf(&gSpriteEnvFmtTpage, (disp >> 7) & 3, (disp >> 5) & 3, (disp << 6) & 0x7C0, ((disp * 0x10) & 0x100) + ((disp >> 2) & 0x200));
+    g_gpuDebugPrintf(&gSpriteEnvFmtTpage, (disp >> 7) & 3, (disp >> 5) & 3, (disp << 6) & 0x7C0, ((disp * 0x10) & 0x100) + ((disp >> 2) & 0x200));
 }

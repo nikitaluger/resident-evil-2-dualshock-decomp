@@ -81,14 +81,14 @@ extern GLOBAL gGame;
 #define G gGame
 extern STATUS gStatus;
 #define St gStatus
-extern SHORT D_800D4CD0;
-#define Move_x D_800D4CD0
-extern USHORT D_800D766C;
-#define sw D_800D766C
-extern UCHAR D_800A9C28[4][4];
-#define f4_tbl D_800A9C28
-extern USHORT D_800A9C38[25][2];
-#define Ibox_pos_tbl D_800A9C38
+extern SHORT gIboxCursorColor;
+#define Move_x gIboxCursorColor
+extern USHORT gIboxCursorDir;
+#define sw gIboxCursorDir
+extern UCHAR gIboxPanelTbl[4][4];
+#define f4_tbl gIboxPanelTbl
+extern USHORT gIboxPosTbl[25][2];
+#define Ibox_pos_tbl gIboxPosTbl
 
 #define pStorage(i) (pG->SaveData.Item_boxwork[(i)])
 

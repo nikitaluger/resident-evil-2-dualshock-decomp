@@ -1,9 +1,9 @@
 extern u8 enemyRoutineIndex[];
-extern void (*D_800A8944[])(u8 *, s32);
+extern void (*gEnemyChaseActionHandlers[])(u8 *, s32);
 extern u8 D_800CFBFD[];
 extern s32 Player_Pos_x;
 extern s32 Player_Pos_z;
-extern u8 gEnemy1Flag;
+extern u8 gEnemy1HitFlag;
 extern u8 *gNearEnemies;
 
 s32 getTurnDirection(u8 *pEm, s32 Vec_x, s32 Vec_z, s16 Add_dir);
@@ -22,7 +22,7 @@ void enemyAiDecideChaseAction(u8 *enemy) {
     if (enemy[6] == 0) {
         *(s8 *)(enemy + 0x151) = 0;
         distScaled = (*(s16 *)(enemy + 0x156) << 0xC) / *(s16 *)(enemy + 0x162);
-        if (gEnemy1Flag & 1) {
+        if (gEnemy1HitFlag & 1) {
             *(s8 *)(enemy + 0x151) = 1;
         }
         if (distScaled < 0x7D0) {
@@ -34,7 +34,7 @@ void enemyAiDecideChaseAction(u8 *enemy) {
     }
     nearEnemy = gNearEnemies;
     if ((nearEnemy != NULL) && (Room_player_flg[0] & 1)) {
-        D_800A8944[enemyRoutineIndex[nearEnemy[8]]](enemy, *(u16 *)(enemy + 0x10E));
+        gEnemyChaseActionHandlers[enemyRoutineIndex[nearEnemy[8]]](enemy, *(u16 *)(enemy + 0x10E));
     }
     canReachTarget = getTurnDirection(enemy, *(s16 *)(enemy + 0x218), *(s16 *)(enemy + 0x21A), 0x400);
     if (*(u16 *)(enemy + 0x21C) & 0x8000) {

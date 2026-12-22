@@ -21,8 +21,8 @@ typedef struct {
     void *pEnemy[1];
 } GLOBAL;
 
-extern GLOBAL gEnemyList;
-extern int gSystemFlags[];
+extern GLOBAL gCurrentActor;
+extern int gSysFlags[];
 
 /* Walks the enemy-work array; for each active enemy clears the type high bit, runs its routine function, optionally re-runs it with a saved timer routine, then restores the type high bit; temporarily disables the system pause flag around the pass */ void runEnemyRoutines(void) {
     ENEMY_WORK **ppEm;
@@ -35,15 +35,15 @@ extern int gSystemFlags[];
     unsigned int Routine;
     ENEMY_WORK *pEm;
 
-    if ((gSystemFlags[0] & 0x20000000) != 0) {
-        gSystemFlags[0] &= 0xDFFFFFFF;
+    if ((gSysFlags[0] & 0x20000000) != 0) {
+        gSysFlags[0] &= 0xDFFFFFFF;
         Stop_save = 1;
     } else {
         Stop_save = 0;
     }
-    ppEm = (ENEMY_WORK **) gEnemyList.pEnemy + 1;
-    if (gEnemyList.ppEnemy_end != (void **)ppEm) {
-        ppEm_cur = (ENEMY_WORK **) &gEnemyList.pEm;
+    ppEm = (ENEMY_WORK **) gCurrentActor.pEnemy + 1;
+    if (gCurrentActor.ppEnemy_end != (void **)ppEm) {
+        ppEm_cur = (ENEMY_WORK **) &gCurrentActor.pEm;
         tbl = (void **)ppEm + 0x11;
         do {
             pEm = *ppEm;
@@ -64,9 +64,9 @@ extern int gSystemFlags[];
                 pEm->Type |= Type_hi;
             }
             ppEm++;
-        } while (ppEm != (ENEMY_WORK **) gEnemyList.ppEnemy_end);
+        } while (ppEm != (ENEMY_WORK **) gCurrentActor.ppEnemy_end);
     }
     if (Stop_save) {
-        gSystemFlags[0] |= 0x20000000;
+        gSysFlags[0] |= 0x20000000;
     }
 }

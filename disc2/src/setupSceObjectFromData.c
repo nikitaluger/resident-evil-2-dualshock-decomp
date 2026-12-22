@@ -18,8 +18,8 @@ u32 stageRoomToIndex(s16 Stage_no, s16 Room_no);
 
 extern s32 gStageBitFlags0;
 extern s32 gStageBitFlags1;
-extern s32 D_800A7914;
-extern s32 D_800A7918;
+extern s32 gSceSpawnBitFlags0;
+extern s32 gSceSpawnFlagTbl;
 extern u8 gGpuWork[];
 
 /**
@@ -55,10 +55,10 @@ s32 setupSceObjectFromData(void *pSce) {
 
     if (*(s16 *)((u8 *)pGame + 0x8634) >= 4) {
         hideFlags = gStageBitFlags1;
-        spawnFlags = D_800A7918;
+        spawnFlags = gSceSpawnFlagTbl;
     } else {
         hideFlags = gStageBitFlags0;
-        spawnFlags = D_800A7914;
+        spawnFlags = gSceSpawnBitFlags0;
     }
 
     if (!checkBitFlag((u8 *)pGame + 0x8724, stageRoomToIndex(*(s16 *)((u8 *)pGame + 0x8634), *(s16 *)((u8 *)pGame + 0x8636)))) {

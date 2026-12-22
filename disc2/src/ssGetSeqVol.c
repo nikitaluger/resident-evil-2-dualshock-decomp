@@ -2,15 +2,20 @@
 extern s16 g_svmSeqSepNo;
 extern u32 gSeqTrackWork[];
 
-s16 ssGetSeqVol(s16 arg0, u16 *arg1, u16 *arg2) {
-    u8 *p;
-    s16 *g;
+/**
+ * Reads the current left/right volume of a sequence track into the two out parameters and returns the
+ * track id. The track id is packed: its low byte selects a work block from gSeqTrackWork and its high
+ * byte selects one 0xB0-byte track inside that block; the id is also kept in g_svmSeqSepNo.
+ */
+s16 ssGetSeqVol(s16 trackId, u16 *pVolLeft, u16 *pVolRight) {
+    u8 *pTrack;
+    s16 *pSepNo;
 
-    p = (u8 *)gSeqTrackWork[(u8)arg0];
-    do { g = &g_svmSeqSepNo; } while (0);
-    *g = arg0;
-    p += ((arg0 & 0xFF00) >> 8) * 0xB0;
-    *arg1 = *(u16 *)(p + 0x58);
-    *arg2 = *(u16 *)(p + 0x5A);
-    return *g;
+    pTrack = (u8 *)gSeqTrackWork[(u8)trackId];
+    do { pSepNo = &g_svmSeqSepNo; } while (0);
+    *pSepNo = trackId;
+    pTrack += ((trackId & 0xFF00) >> 8) * 0xB0;
+    *pVolLeft = *(u16 *)(pTrack + 0x58);
+    *pVolRight = *(u16 *)(pTrack + 0x5A);
+    return *pSepNo;
 }

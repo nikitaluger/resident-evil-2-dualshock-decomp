@@ -1,6 +1,6 @@
 /* identical to cdRingSyncCallback in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 s32 cdReadData(u8 *arg0, s32 arg1);
-s32 dsPosToSector(u8 *arg0);
+s32 cdBcdPosToSector(u8 *arg0);
 void memCopyBytes(u8 *dst, u8 *src, s32 size);
 void cdSetReadyCallback(s32 arg0);
 void cdSetSyncCallback(s32 arg0);
@@ -56,7 +56,7 @@ void cdRingSyncCallback(s32 arg0) {
     if ((arg0 & 0xFF) == 1) {
         while (cdReadData(g->buf, 3) == 0) {
         }
-        if (g->unk_28 != dsPosToSector(g->buf)) {
+        if (g->unk_28 != cdBcdPosToSector(g->buf)) {
             g->state = 3;
             return;
         }

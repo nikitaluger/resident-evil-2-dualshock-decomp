@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 
 extern u8 gDrawBufferId[];
 extern s32 *gMessageWork;
-void func_8008FB00(void *);
+void setLineF2(void *);
 void addPrimitive(void *, void *);
 
 typedef struct {
@@ -71,7 +71,7 @@ void drawWindowFrame(s16 x0, s16 y0, s16 x1, s16 y1) {
     pLine[3].y0 = y0;
     pLine[3].y1 = y1;
     for (i = 3; i >= 0; i--) {
-        func_8008FB00(&pCom->Line_work[gDrawBufferId[0]][i]);
+        setLineF2(&pCom->Line_work[gDrawBufferId[0]][i]);
         addPrimitive((void *) ((u8 *) gDrawBufferId - 0x23B4 + (gDrawBufferId[0] << 12)), &pCom->Line_work[gDrawBufferId[0]][i]);
     }
 }

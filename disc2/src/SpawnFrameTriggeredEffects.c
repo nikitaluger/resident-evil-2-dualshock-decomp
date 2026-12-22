@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80042878(void *); /* matched callee */
+void clearEntityAttackState(void *); /* matched callee */
 M2C_UNK espCall(M2C_UNK, s16, s32, s16 *);    /* extern */
 M2C_UNK padVibSet0(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK padVibSet1(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
@@ -55,7 +55,7 @@ void SpawnFrameTriggeredEffects(void *entity) {
         var_a0 = 9;
     }
     if (M2C_FIELD(entity, u8 *, 0x14D) == var_a0) {
-        func_80042878(entity);
+        clearEntityAttackState(entity);
         padVibSet0(3, 0);
         padVibSet1(5, 0x96, 0x11);
     }

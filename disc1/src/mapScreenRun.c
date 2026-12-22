@@ -24,19 +24,19 @@ typedef struct {
 } MapScreenStatus;
 
 extern MapScreenStatus gStatus;
-extern u8 D_800AAA3E[];
+extern u8 gMapStageLoadTbl[];
 extern u8 D_800A9414[];
 extern u8 D_800A9418[];
 extern u8 D_800A941A[];
 extern u8 D_800A941B[];
 extern u32 cdMsgMapFile;
-extern u16 D_80098E00;
-extern u8 D_80098E02;
+extern u16 gMapSectionSectorLo;
+extern u8 gMapSectionSectorHi;
 extern s32 Cd_Fsize;
 extern s32 Cd_Fsector;
-extern s16 D_800D531C;
+extern s16 Cd_file_no;
 extern u8 Cd_Fsum;
-extern u8 D_800D69F2;
+extern u8 gMapId;
 
 /**
  * Opens and runs the map screen. It resets the map-screen status, picks the
@@ -58,7 +58,7 @@ s32 mapScreenRun(void) {
     status->m58 = 0;
     status->m5A = 0;
     status->m28 = 0xA;
-    mapId = D_800D69F2;
+    mapId = gMapId;
     if (mapId < 5) {
         switch (mapId) {
         case 0:
@@ -78,9 +78,9 @@ s32 mapScreenRun(void) {
             break;
         }
     }
-    filePos = (D_80098E02 << 0x10) + D_80098E00;
-    tblOfs = *(u16 *)(&D_800AAA3E[status->m1A * 8]) * 8;
-    D_800D531C = 0xAB;
+    filePos = (gMapSectionSectorHi << 0x10) + gMapSectionSectorLo;
+    tblOfs = *(u16 *)(&gMapStageLoadTbl[status->m1A * 8]) * 8;
+    Cd_file_no = 0xAB;
     Cd_Fsector = filePos;
     Cd_Fsize = *(s32 *)(&D_800A9414[tblOfs]);
     Cd_Fsum = *(u8 *)(&D_800A941B[tblOfs]);

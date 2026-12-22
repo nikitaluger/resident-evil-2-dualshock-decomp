@@ -73,12 +73,12 @@ typedef struct {
 
 extern GLOBAL_MIN gGpuWork;
 extern TITLE_WORK titleWork;
-extern MOJI_Y_TBL D_80196AF6[];
+extern MOJI_Y_TBL gTitleMojiYTable[];
 
 #define G gGpuWork
 #define Ti titleWork
 #define GCbuf G.Cbuf_id
-#define Moji_work_tbl D_80196AF6
+#define Moji_work_tbl gTitleMojiYTable
 #define CELL_EX_MENU 42
 #define CELL_EX_SLIDE 50
 
@@ -91,6 +91,11 @@ extern MOJI_Y_TBL D_80196AF6[];
 #define AddPrim(ot, p) addPrimitive((ot), (void *)(p))
 void addPrimitive(ULONG *ot, void *p);
 
+/**
+ * Draws the title-screen text sprites: the sliding EX caption when Pass_mask bit 0 is set, and the
+ * animated menu characters when bit 1 is set, applying each cell's fade colour, position offset and
+ * CLUT before linking it into the title ordering table.
+ */
 VOID drawTitleMoji(ULONG Cur, ULONG Pass_mask, LONG Disp_dist, LONG Disp_dir)
 {
     register ULONG i;

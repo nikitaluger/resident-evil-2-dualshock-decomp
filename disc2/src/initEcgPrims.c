@@ -2,7 +2,7 @@ extern u8 g_ecgPrimU[];
 extern u8 g_ecgPrimV[];
 extern u8 g_ecgPrimW[];
 extern u8 g_ecgPrimH[];
-extern u8 g_statusScreenWork[];
+extern u8 gStatusWork[];
 
 s32 computeClut(s32, s32);
 
@@ -12,7 +12,7 @@ s32 computeClut(s32, s32);
  * Four 0x14-byte textured sprites at 0x80198100 are filled from the ECG
  * attribute table (UV, CLUT and size) and 64 short entries at 0x80198180 get
  * the default colour/attribute.  Finally the ECG window position is stored in
- * g_statusScreenWork.
+ * gStatusWork.
  */
 void initEcgPrims(void) {
     StatusSprt *sprt;
@@ -28,7 +28,7 @@ void initEcgPrims(void) {
 
     sprt = (StatusSprt *)0x80198100;
     cell = (StatusCell8 *)0x80198180;
-    status = g_statusScreenWork;
+    status = gStatusWork;
     clut = computeClut(0, 0x1E4) & 0xFFFF;
     code = 4;
     attr = 0x66;

@@ -9,9 +9,9 @@ void SpuSetTransferMode(s32);
 void SsVabClose(s8);
 extern s32 D_80011578;
 extern s32 D_80011590;
-extern u16 D_800A8118[];
-extern u16 D_800A8140[];
-extern s8 D_800D4C49[];
+extern u16 gArmsVabFileNo[];
+extern u16 gArmsVbdFileNo[];
+extern s8 gArmsVabId[];
 extern u8 * volatile pVab_data;
 extern s32 Snd_cd_on;
 extern u8 D_801FA9F8[];
@@ -41,12 +41,12 @@ void sndSysArmsSet(u8 arms_type_no) {
 retry:
     TaskSleep(1);
     SpuSetTransferMode(0);
-    if ((s8) D_800D4C49[0] != -1) {
-        SsVabClose((s8) D_800D4C49[0]);
-        D_800D4C49[0] = -1;
+    if ((s8) gArmsVabId[0] != -1) {
+        SsVabClose((s8) gArmsVabId[0]);
+        gArmsVabId[0] = -1;
     }
     pEdtData = (u8 *) 0x801FAA00;
-    vabOfs = *(s32 *) (CdRead(D_800A8118[arms_type_no], (s32) pEdtData, 1, &D_80011578) + 0x801FA9F8);
+    vabOfs = *(s32 *) (CdRead(gArmsVabFileNo[arms_type_no], (s32) pEdtData, 1, &D_80011578) + 0x801FA9F8);
     pVab_data = (u8 *) (pEdtData + vabOfs);
     pVabHdr = (VabHdr *) pVab_data;
     vbSize = pVabHdr->fsize;
@@ -65,8 +65,8 @@ retry:
         vabId = vabWaitTransferComplete(0);
     } while (vabId == 0);
     vabId = SsVabOpenHeadSticky((s32) pVab_data, 1, 0xB7A0);
-    D_800D4C49[0] = (s8) vabId;
-    if ((s32) (s8) D_800D4C49[0] == -1) {
+    gArmsVabId[0] = (s8) vabId;
+    if ((s32) (s8) gArmsVabId[0] == -1) {
         retryCount++;
         Snd_vab_close(1, 0);
         if (retryCount == 8) {
@@ -76,7 +76,7 @@ retry:
         goto retry;
     }
     retryCount = 0;
-    readResult = Cd_read_s(D_800A8140[arms_type_no], 0, 0x801BFA14, (s8) D_800D4C49[0], &D_80011590);
+    readResult = Cd_read_s(gArmsVbdFileNo[arms_type_no], 0, 0x801BFA14, (s8) gArmsVabId[0], &D_80011590);
     if (readResult != 0xFFFFFFFF) {
         Pl_set_packet();
         TaskSleep(1);

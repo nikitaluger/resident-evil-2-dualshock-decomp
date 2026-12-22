@@ -1,26 +1,26 @@
 /* identical to func_8007A4FC in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 typedef unsigned long u_long; typedef unsigned char u_char; typedef void (*sCb)();
 typedef struct { sCb noteon, programchange, pitchbend, metaevent; sCb control[13]; sCb ccentry[20]; } _SsFCALL;
-extern u8 D_800CBBF0;
-#define SSFCALL (*(_SsFCALL *)&D_800CBBF0)
+extern u8 gSsCallbackTable;
+#define SSFCALL (*(_SsFCALL *)&gSsCallbackTable)
 extern s32 g_seqTrackMask;
 extern char D_80011E20[];
 extern void biosPrintf();
 extern s16 initSeqTrack();
 extern void seqTriggerNoteEvent();
-extern void func_8007C580();
+extern void seqTrackSetProgram();
 extern void seqSetTempo();
 extern void seqHandlePitchBend();
 extern void ssSeqHandleEvent();
-extern void func_8007A7D4();
+extern void seqChannelReadEvent();
 extern void seqTrackSetMainVol();
 extern void seqTrackSetPanPot();
 extern void seqTrackSetVoice();
 extern void seqTrackSetDamper();
 extern void seqHandleNrpn1();
 extern void seqHandleNrpn2();
-extern void func_8007B288();
-extern void func_8007B2F8();
+extern void seqTrackSetRpn1();
+extern void seqTrackSetRpn2();
 extern void seqTrackResetAllControllers();
 extern void seqSetTonePrio();
 extern void setSvmToneAttrReverb();
@@ -37,11 +37,11 @@ extern void seqSetAdsrReleaseRateExp();
 extern void svmUpdateToneAtr();
 extern void svmSetToneVibTime();
 extern void svmSetTonePortaDepth();
-extern void func_8007BF3C();
-extern void func_8007BF60();
-extern void func_8007BF88();
-extern void func_8007BFAC();
-extern void func_8007BFD0();
+extern void seqSetReverbType();
+extern void seqSetReverbDepth();
+extern void seqSetEchoFeedback();
+extern void seqSetEchoDelay();
+extern void seqSetDelay();
 extern void handleDataEntry();
 extern void seqTrackSetReverbAndDelta();
 #define CC_NUMBER 0
@@ -110,19 +110,19 @@ s16 SsSeqOpen(u_long* addr, short vab_id) {
     g_seqTrackMask |= 1 << trackNo;
     initResult = initSeqTrack(trackNo, vab_id, seqData);
     SSFCALL.noteon = (sCb)seqTriggerNoteEvent;
-    SSFCALL.programchange = (sCb)func_8007C580;
+    SSFCALL.programchange = (sCb)seqTrackSetProgram;
     SSFCALL.metaevent = (sCb)seqSetTempo;
     SSFCALL.pitchbend = (sCb)seqHandlePitchBend;
     SSFCALL.control[CC_NUMBER] = (sCb)ssSeqHandleEvent;
-    SSFCALL.control[CC_BANKCHANGE] = (sCb)func_8007A7D4;
+    SSFCALL.control[CC_BANKCHANGE] = (sCb)seqChannelReadEvent;
     SSFCALL.control[CC_MAINVOL] = (sCb)seqTrackSetMainVol;
     SSFCALL.control[CC_PANPOT] = (sCb)seqTrackSetPanPot;
     SSFCALL.control[CC_EXPRESSION] = (sCb)seqTrackSetVoice;
     SSFCALL.control[CC_DAMPER] = (sCb)seqTrackSetDamper;
     SSFCALL.control[CC_NRPN1] = (sCb)seqHandleNrpn1;
     SSFCALL.control[CC_NRPN2] = (sCb)seqHandleNrpn2;
-    SSFCALL.control[CC_RPN1] = (sCb)func_8007B288;
-    SSFCALL.control[CC_RPN2] = (sCb)func_8007B2F8;
+    SSFCALL.control[CC_RPN1] = (sCb)seqTrackSetRpn1;
+    SSFCALL.control[CC_RPN2] = (sCb)seqTrackSetRpn2;
     SSFCALL.control[CC_EXTERNAL] = (sCb)seqTrackSetReverbAndDelta;
     SSFCALL.control[CC_RESETALL] = (sCb)seqTrackResetAllControllers;
     SSFCALL.control[CC_DATAENTRY] = (sCb)handleDataEntry;
@@ -141,11 +141,11 @@ s16 SsSeqOpen(u_long* addr, short vab_id) {
     SSFCALL.ccentry[DE_ADSR_SR] = (sCb)svmUpdateToneAtr;
     SSFCALL.ccentry[DE_VIB_TIME] = (sCb)svmSetToneVibTime;
     SSFCALL.ccentry[DE_PORTA_DEPTH] = (sCb)svmSetTonePortaDepth;
-    SSFCALL.ccentry[DE_REV_TYPE] = (sCb)func_8007BF3C;
-    SSFCALL.ccentry[DE_REV_DEPTH] = (sCb)func_8007BF60;
-    SSFCALL.ccentry[DE_ECHO_FB] = (sCb)func_8007BF88;
-    SSFCALL.ccentry[DE_ECHO_DELAY] = (sCb)func_8007BFAC;
-    SSFCALL.ccentry[DE_DELAY] = (sCb)func_8007BFD0;
+    SSFCALL.ccentry[DE_REV_TYPE] = (sCb)seqSetReverbType;
+    SSFCALL.ccentry[DE_REV_DEPTH] = (sCb)seqSetReverbDepth;
+    SSFCALL.ccentry[DE_ECHO_FB] = (sCb)seqSetEchoFeedback;
+    SSFCALL.ccentry[DE_ECHO_DELAY] = (sCb)seqSetEchoDelay;
+    SSFCALL.ccentry[DE_DELAY] = (sCb)seqSetDelay;
     if (initResult == -1) {
         return -1;
     }

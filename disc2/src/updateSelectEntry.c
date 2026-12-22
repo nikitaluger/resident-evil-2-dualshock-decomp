@@ -21,7 +21,7 @@ typedef struct {
     /* 0x0E */ u16 radius;
 } SelectEntry;
 
-extern u8 gSaveDirTable[];
+extern u8 gSaveScreenWork[];
 
 void buildSelectEntryMatrices(s32 arg0, s32 arg1, u8 *arg2);
 s32 isqrt(s32 arg0);
@@ -43,7 +43,7 @@ void updateSelectEntry(Vec3 *pos, SelectArg *arg) {
     s32 dz;
     s32 range;
 
-    entry = (SelectEntry *)(gSaveDirTable + arg->idx * 0x10);
+    entry = (SelectEntry *)(gSaveScreenWork + arg->idx * 0x10);
     dx = (pos->x - entry->x) >> 4;
     offset[0] = dx;
     dy = (pos->y - entry->y) >> 4;

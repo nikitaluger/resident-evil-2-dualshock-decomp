@@ -1,4 +1,4 @@
-extern s32 D_800C40AC[];
+extern s32 gPadCallbackTable[];
 extern void checkVblankInterrupt(void);
 extern void func_800962E0(void);
 
@@ -7,8 +7,8 @@ extern void func_800962E0(void);
  * clearing unused slots.
  */
 void initPadCallbackTable(void) {
-    do { s32 *table = D_800C40AC; table[0] = (s32)func_800962E0; } while (0);
-    D_800C40AC[1] = (s32)checkVblankInterrupt;
-    D_800C40AC[-1] = 0;
-    D_800C40AC[2] = 0;
+    do { s32 *table = gPadCallbackTable; table[0] = (s32)func_800962E0; } while (0);
+    gPadCallbackTable[1] = (s32)checkVblankInterrupt;
+    gPadCallbackTable[-1] = 0;
+    gPadCallbackTable[2] = 0;
 }

@@ -2,11 +2,15 @@
 /* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
 extern char gTaskList[];
 
-void taskSuspend(s32 arg0) {
-    s32 temp_a0;
+/**
+ * Suspends the task in slot taskIndex by setting bit 0x40 in the slot's status word. The scheduler
+ * skips a suspended task until the bit is cleared (taskSignal).
+ */
+void taskSuspend(s32 taskIndex) {
+    s32 offset;
 
-    temp_a0 = arg0 << 7;
-    *(u16 *) (gTaskList + temp_a0) = *(u16 *) (gTaskList + temp_a0) | 0x40;
+    offset = taskIndex << 7;
+    *(u16 *) (gTaskList + offset) = *(u16 *) (gTaskList + offset) | 0x40;
 }
 
 

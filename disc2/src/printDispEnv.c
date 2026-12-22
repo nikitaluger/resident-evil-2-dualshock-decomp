@@ -21,14 +21,14 @@ extern M2C_UNK gDispEnvFmtDisp;
 extern M2C_UNK gDispEnvFmtScreen;
 extern M2C_UNK gDispEnvFmtIsinter;
 extern M2C_UNK gDispEnvFmtIsrgb24;
-extern M2C_UNK (*g_printf)(M2C_UNK *, s16, s16, s16, s32);
+extern M2C_UNK (*g_gpuDebugPrintf)(M2C_UNK *, s16, s16, s16, s32);
 
 /**
  * Debug-prints a DISPENV struct's display and screen rectangles and interlace/RGB24 flags.
  */
 void printDispEnv(void *env) {
-    g_printf(&gDispEnvFmtDisp, M2C_FIELD(env, s16 *, 0), M2C_FIELD(env, s16 *, 2), M2C_FIELD(env, s16 *, 4), (s32) M2C_FIELD(env, s16 *, 6));
-    g_printf(&gDispEnvFmtScreen, M2C_FIELD(env, s16 *, 8), M2C_FIELD(env, s16 *, 0xA), M2C_FIELD(env, s16 *, 0xC), (s32) M2C_FIELD(env, s16 *, 0xE));
-    ((s32 (*)())g_printf)(&gDispEnvFmtIsinter, (s16) M2C_FIELD(env, u8 *, 0x10));
-    ((s32 (*)())g_printf)(&gDispEnvFmtIsrgb24, (s16) M2C_FIELD(env, u8 *, 0x11));
+    g_gpuDebugPrintf(&gDispEnvFmtDisp, M2C_FIELD(env, s16 *, 0), M2C_FIELD(env, s16 *, 2), M2C_FIELD(env, s16 *, 4), (s32) M2C_FIELD(env, s16 *, 6));
+    g_gpuDebugPrintf(&gDispEnvFmtScreen, M2C_FIELD(env, s16 *, 8), M2C_FIELD(env, s16 *, 0xA), M2C_FIELD(env, s16 *, 0xC), (s32) M2C_FIELD(env, s16 *, 0xE));
+    ((s32 (*)())g_gpuDebugPrintf)(&gDispEnvFmtIsinter, (s16) M2C_FIELD(env, u8 *, 0x10));
+    ((s32 (*)())g_gpuDebugPrintf)(&gDispEnvFmtIsrgb24, (s16) M2C_FIELD(env, u8 *, 0x11));
 }

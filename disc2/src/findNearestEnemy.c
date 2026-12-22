@@ -64,7 +64,7 @@ extern GLOBAL gGpuWork;
 s32 isqrt(s32);
 s32 scaCheckLine(void *a, void *b, s32 c, s32 d);
 s32 getTurnDirection(void *a, s32 b, s32 c, s16 d);
-s32 func_80015910(void *a, void *b);
+s32 isFacingDirection(void *a, void *b);
 
 /**
  * Scans the active enemy list for the nearest enemy in front of pEm that is alive, has line of sight
@@ -110,7 +110,7 @@ s32 findNearestEnemy(ENEMY_WORK *self, u32 range, s16 dir) {
                                        (void *)other->pSin_parts_ptr[other->Neck_no].Workm.t,
                                        0x2080, 1), lineResult == 0) &&
              (turnResult = getTurnDirection(self, other->Pos_x, other->Pos_z, dir), turnResult == 0))) {
-            cdirResult = func_80015910(self, other);
+            cdirResult = isFacingDirection(self, other);
             if ((cdirResult == 0) && (dist < bestDist)) {
                 bestDist = dist;
                 nearest = other;

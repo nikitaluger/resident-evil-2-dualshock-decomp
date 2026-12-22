@@ -2,6 +2,9 @@
 /* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
 s32 cdStartDmaRead();                                /* extern */
 
+/**
+ * Starts a CD DMA read and returns nonzero when cdStartDmaRead reports success (zero).
+ */
 s32 cdReadDataAsync(void) {
     return cdStartDmaRead() == 0;
 }

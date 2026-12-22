@@ -1,14 +1,14 @@
 /* identical to func_800791F4 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
-void func_800792A4();
+void initSpuDmaTransfer();
 void resetCallback();
 s32 spuInit();
 s32 spuSetReverbReg();
 extern s32 g_spuDmaDirect;
 extern s32 g_spuKonState;
-extern s32 D_800AB244;
+extern s32 g_spuTransferMode;
 extern s32 gSpuReverbEnabled;
-extern s32 gSpuReverbChannel;
+extern s32 gSpuReverbReserveWa;
 extern s32 gSpuReverbOffsetAddr;
 extern s32 D_800AB258;
 extern s16 gSpuVolumeLeft;
@@ -19,9 +19,9 @@ extern s32 g_spuKeyQueue;
 extern s32 spuRegisterQueueMask;
 extern s16 D_800AB29E;
 extern s32 spuEnv;
-extern s32 D_800AB6A8;
+extern s32 g_spuMemListBlocks;
 extern s32 g_spuAllocLastNum;
-extern s32 g_spuMemList;
+extern s32 sSpuMemList;
 extern s32 g_spuReverbWorkAreaSizes;
 
 /**
@@ -45,9 +45,9 @@ void spuReset(s32 mode) {
             volPtr -= 2;
         } while (--count >= 0);
     }
-    func_800792A4();
+    initSpuDmaTransfer();
     gSpuReverbEnabled = 0;
-    gSpuReverbChannel = 0;
+    gSpuReverbReserveWa = 0;
     D_800AB258 = 0;
     gSpuVolumeLeft = 0;
     gSpuVolumeRight = 0;
@@ -55,10 +55,10 @@ void spuReset(s32 mode) {
     gSpuReverbOffsetAddr = g_spuReverbWorkAreaSizes;
     D_800AB264 = 0;
     spuSetReverbReg(0xD1, g_spuReverbWorkAreaSizes, 0);
-    D_800AB6A8 = 0;
+    g_spuMemListBlocks = 0;
     g_spuAllocLastNum = 0;
-    g_spuMemList = 0;
-    D_800AB244 = 0;
+    sSpuMemList = 0;
+    g_spuTransferMode = 0;
     g_spuDmaDirect = 0;
     g_spuKonState = 0;
     spuRegisterQueueMask = 0;

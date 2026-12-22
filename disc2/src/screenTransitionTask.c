@@ -1,30 +1,30 @@
 /* identical to screenTransitionTask in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 void allocTexDisplayBuffers();
 void initSoundSystem();
-void func_8007697C();
+void clearImageRectBlack();
 void setSemiTrans();
 void setTile();
 void mdecInitOrRestart();
 s32 cdReadSectors();
 s32 bgSetMode();
-s32 func_80031F1C();
-s32 func_80031F88();
+s32 taskLoadChain();
+s32 startTaskSlot();
 s32 taskSleep();
-s32 func_80059964();
+s32 applySoundOutputMode();
 s32 loadTimImage();
-s32 func_8008D224();
+s32 initGteRegisters();
 s32 setDisplayMask();
-s32 func_80096054();
+s32 padSetCurrentMainMode();
 extern char D_80010A08[];
-extern char D_8009DB68[];
-extern char D_8009DBA8[];
-extern s32 D_800CE2D0;
-extern s8 D_800CE599;
+extern char gFadeOverlayTileBuf[];
+extern char gPauseOverlayTiles[];
+extern s32 gRandSeed;
+extern s8 sCdVolumeHalfFlag;
 extern s32 gSysFlag;
 extern s8 D_800CFB3D;
 extern s16 gSpriteTexPage;
 extern char dispEnvTable[];
-extern u8 D_800DFD11[];
+extern u8 g_screenTransitionPhase[];
 extern s32 screenTransitionFadeTask;
 
 /**
@@ -55,8 +55,8 @@ char * __repair_loop_constant;
     initSoundSystem();
     __repair_loop_constant = dispEnvTable;
 entry = 0;
-    func_8008D224();
-    func_8007697C(0, 0, 0x400, 0x200);
+    initGteRegisters();
+    clearImageRectBlack(0, 0, 0x400, 0x200);
     setDisplayMask(1);
     bgSetMode(2, 0);
     workPtr = dispEnvTable;
@@ -94,17 +94,17 @@ loop_2:
         entryOff += 0x4C;
     } while (entry < 4);
     taskSleep(1);
-    D_800DFD11[0] = 0;
-    func_80031F88(1, &screenTransitionFadeTask);
-    if (D_800DFD11[0] == 0) {
+    g_screenTransitionPhase[0] = 0;
+    startTaskSlot(1, &screenTransitionFadeTask);
+    if (g_screenTransitionPhase[0] == 0) {
         do {
             taskSleep(1);
-        } while (D_800DFD11[0] == 0);
+        } while (g_screenTransitionPhase[0] == 0);
     }
     entry = 0;
     allocTexDisplayBuffers();
     mdecInitOrRestart(0);
-    colorBase = D_8009DB68;
+    colorBase = gFadeOverlayTileBuf;
     do {
         i = 0;
         rowOff = entry << 5;
@@ -120,7 +120,7 @@ loop_8:
             goto loop_8;
         }
         tile2 = (void *)(entry << 4);
-        var_s2 = (s32)D_8009DBA8;
+        var_s2 = (s32)gPauseOverlayTiles;
         tile2 += var_s2;
         setTile(tile2);
         setSemiTrans(tile2, 1);
@@ -130,10 +130,10 @@ loop_8:
     gSpriteTexPage = 0x1C;
     loadTimImage(0x8011A000);
     D_800CFB3D = 0;
-    D_800CE599 = 0;
-    func_80059964(0);
-    func_80096054(0, 1, 2);
-    D_800CE2D0 = 0xD2706CA4;
+    sCdVolumeHalfFlag = 0;
+    applySoundOutputMode(0);
+    padSetCurrentMainMode(0, 1, 2);
+    gRandSeed = 0xD2706CA4;
     gSysFlag |= 2;
-    func_80031F1C(0);
+    taskLoadChain(0);
 }

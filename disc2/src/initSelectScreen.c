@@ -125,10 +125,10 @@ void stopAllSeqAndCloseVabs(void);
 void loadMainBgm(void);
 void bgmControl(s32);
 void loadSeCoreVab(s32, s32);
-void func_801C0674(void);
+void loadSelectScreenTexture(void);
 void initSelectScreenSprites(void);
-void func_801BFDF0(void);
-void func_801BFDCC(ENEMY_WORK *);
+void initSelectCameraParams(void);
+void resetEnemyPartsState(ENEMY_WORK *);
 UCHAR *loadSelectModel(ENEMY_WORK *, UCHAR *, UCHAR, UCHAR);
 void initSelectMotion(ENEMY_WORK *, s32);
 void initSelectEntryFromMotion(ENEMY_WORK *);
@@ -170,7 +170,7 @@ VOID initSelectScreen(VOID)
 
     SndBgmCtr(BGM_MAIN, BGM_START);
     loadSeCoreVab(0x15, CORE_VB_READ);
-    func_801C0674();
+    loadSelectScreenTexture();
     Main.Scrl_type = 1;
     initSelectScreenSprites();
 
@@ -200,7 +200,7 @@ VOID initSelectScreen(VOID)
         initSelectEntryFromMotion(pG->pEnemy[k]);
     }
 
-    func_801BFDF0();
+    initSelectCameraParams();
 
     pWk->Cursor_no = 1;
     pWk->Blink_cnt = 0;
@@ -210,12 +210,12 @@ VOID initSelectScreen(VOID)
     {
     case 0:
         pWk->Flg = SELECT_FLG_LOCK_CURSOR0 | SELECT_FLG_LOCK_CURSOR3;
-        func_801BFDCC(G.pEnemy[0]);
-        func_801BFDCC(G.pEnemy[3]);
+        resetEnemyPartsState(G.pEnemy[0]);
+        resetEnemyPartsState(G.pEnemy[3]);
         break;
     case 1:
         pWk->Flg = SELECT_FLG_LOCK_CURSOR3;
-        func_801BFDCC(G.pEnemy[3]);
+        resetEnemyPartsState(G.pEnemy[3]);
         break;
     }
 

@@ -11,20 +11,24 @@ typedef struct {
 
 extern COM_WORK *gMessageWork;
 
+/**
+ * Clears the message console text and color buffers (12x30 cells) to spaces/zero and resets the cursor
+ * position and text color.
+ */
 void clearMessageText(void) {
-    COM_WORK *pCom;
-    unsigned char *pCon;
-    unsigned char *pCol;
-    unsigned int i;
+    COM_WORK *msg;
+    unsigned char *textPtr;
+    unsigned char *colorPtr;
+    unsigned int index;
 
-    pCom = gMessageWork;
-    pCon = &pCom->Con_buf[0][0];
-    pCol = &pCom->Con_col_buf[0][0];
-    for (i = 0; i < 360; i++) {
-        *pCon++ = ' ';
-        *pCol++ = 0;
+    msg = gMessageWork;
+    textPtr = &msg->Con_buf[0][0];
+    colorPtr = &msg->Con_col_buf[0][0];
+    for (index = 0; index < 360; index++) {
+        *textPtr++ = ' ';
+        *colorPtr++ = 0;
     }
-    pCom->Ccol = 0;
-    pCom->Cy = 0;
-    pCom->Cx = 0;
+    msg->Ccol = 0;
+    msg->Cy = 0;
+    msg->Cx = 0;
 }

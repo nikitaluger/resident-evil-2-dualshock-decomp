@@ -1,12 +1,12 @@
 s32 getClut();
 s32 buildMapScreenSprites();
-extern char D_800A9B8C[];
+extern char gMapSpriteAttrTable[];
 extern char D_800A9B8D[];
 extern char D_800A9B8E[];
 extern char D_800A9B8F[];
 extern char gMapStageInfo[];
 extern char D_800AAA3C[];
-extern u8 D_800D5C0A;
+extern u8 gStatusMapNo;
 
 #define s8 u8
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
@@ -52,7 +52,7 @@ void initMapScreenSprtBlocks(void) {
     color80 = 0x80;
     size0C = 0xC;
     prim = (void *)0x8019D00E;
-    mapIndex = D_800D5C0A;
+    mapIndex = gStatusMapNo;
     do {
         M2C_FIELD(prim, s8 *, -0xB) = code4A;
         M2C_FIELD(prim, s8 *, -7) = sprtCode;
@@ -105,7 +105,7 @@ loop_8:
         M2C_FIELD(prim3, s8 *, -0xA) = 0x80;
         M2C_FIELD(prim3, s8 *, -9) = 0x80;
         M2C_FIELD(prim3, s8 *, -8) = 0x80;
-        M2C_FIELD(prim3, u8 *, -2) = (u8) *(D_800A9B8C + __repair_entry_var_s1_2);
+        M2C_FIELD(prim3, u8 *, -2) = (u8) *(gMapSpriteAttrTable + __repair_entry_var_s1_2);
         M2C_FIELD(prim3, u8 *, -1) = (u8) *(D_800A9B8D + __repair_entry_var_s1_2);
         M2C_FIELD(prim3, s16 *, 2) = (s16) *(D_800A9B8E + __repair_entry_var_s1_2);
         M2C_FIELD(prim3, s16 *, 4) = (s16) *(D_800A9B8F + __repair_entry_var_s1_2);

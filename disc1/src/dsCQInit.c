@@ -22,7 +22,7 @@ M2C_UNK cdDisableSystem();                            /* extern */
 M2C_UNK dsRestoreEventHook(M2C_UNK *, s32);              /* extern */
 extern M2C_UNK gDsQueue;
 extern s32 gDsQueueHead;
-extern s32 gDsQueueCurrent;
+extern s32 gDsQueueCurrentSlot;
 extern s32 gDsQueueCount;
 
 /**
@@ -39,7 +39,7 @@ void dsCQInit(void) {
     i = 0;
     pEntry = &gDsQueue;
     gDsQueueCount = 0;
-    gDsQueueCurrent = 0;
+    gDsQueueCurrentSlot = 0;
     gDsQueueHead = 0;
     do {
         n = 3;

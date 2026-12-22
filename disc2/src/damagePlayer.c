@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 
 extern s32 gSysFlag[];
 extern s16 gPlayerLife;
-extern s16 D_800D47E2;
+extern s16 gSceTimer;
 
 /* Player character entity work. Only the fields used below are named; the
  * rest is still padding. gPlayerLife is another name for hp. */
@@ -42,7 +42,7 @@ u32 damagePlayer(s32 damage, u32 mode) {
     if (((gSysFlag[0] & 0x40) || (gPlayerLife > 120)) && damage < 41) {
         damage += damage >> 1;
     }
-    if (D_800D47E2 == 3) {
+    if (gSceTimer == 3) {
         if (damage < 30) {
             damage *= 5;
         } else if (damage < 60) {

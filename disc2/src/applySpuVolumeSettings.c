@@ -17,24 +17,24 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8007D608(void); /* matched callee */
+void restartSeqTickTimer(void); /* matched callee */
 M2C_UNK setSpuCdExtReverbMix(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK setSpuMainVolume(s16, s16);                    /* extern */
 M2C_UNK setSpuStereoVolume(s16, s16);                    /* extern */
 M2C_UNK setSpuCommonVolume(M2C_UNK, s16, s16);           /* extern */
-extern s16 D_800D4C30;
-extern s16 D_800D4C32;
-extern s16 D_800D7614;
-extern s16 D_800D7616;
+extern s16 gSpuCommonVolL;
+extern s16 gSpuCommonVolR;
+extern s16 gSpuStereoVolL;
+extern s16 gSpuStereoVolR;
 extern s16 gMainSpuVol;
-extern s16 D_800DCB56;
+extern s16 gMainSpuVolAux;
 
-void applySpuVolumeSettings(s32 arg0) {
-    if (arg0 & 0xFF) {
-        func_8007D608();
+/* Pushes all SPU volume settings to the sound hardware, reloading external reverb registers when the low byte of the command word is non-zero */ void applySpuVolumeSettings(s32 flags) {
+    if (flags & 0xFF) {
+        restartSeqTickTimer();
     }
-    setSpuMainVolume(gMainSpuVol, D_800DCB56);
-    setSpuStereoVolume(D_800D7614, D_800D7616);
+    setSpuMainVolume(gMainSpuVol, gMainSpuVolAux);
+    setSpuStereoVolume(gSpuStereoVolL, gSpuStereoVolR);
     setSpuCdExtReverbMix(0, 0, 0);
-    setSpuCommonVolume(0, D_800D4C30, D_800D4C32);
+    setSpuCommonVolume(0, gSpuCommonVolL, gSpuCommonVolR);
 }

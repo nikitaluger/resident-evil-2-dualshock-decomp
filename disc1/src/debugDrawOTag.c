@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK D_80012614;
-extern void *pGpuJumpTable;
+extern void *pGpuDevice;
 extern M2C_UNK (*gGpuPrintf)(M2C_UNK *, s32);
 extern u8 gDebugPrintLevel;
 
@@ -30,5 +30,5 @@ void debugDrawOTag(s32 otAddr) {
     if ((u8) gDebugPrintLevel >= 2U) {
         gGpuPrintf(&D_80012614, otAddr);
     }
-    M2C_FIELD(pGpuJumpTable, M2C_UNK (**)(s32, s32, M2C_UNK, M2C_UNK), 8)(M2C_FIELD(pGpuJumpTable, s32 *, 0x18), otAddr, 0, 0);
+    M2C_FIELD(pGpuDevice, M2C_UNK (**)(s32, s32, M2C_UNK, M2C_UNK), 8)(M2C_FIELD(pGpuDevice, s32 *, 0x18), otAddr, 0, 0);
 }

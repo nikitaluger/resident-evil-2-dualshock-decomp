@@ -15,7 +15,7 @@ extern u8 gCdReadingFlag;
 extern u8 cdMotorOn;
 extern s32 cdCmdTimeout;
 extern s32 cdWaitTimer;
-extern s32 D_800AD300;
+extern s32 gCdPhaseCToggleFlag;
 extern void (*volatile gCdIssueCallback)(void);
 
 /**
@@ -33,23 +33,23 @@ void updateCdControlState(void) {
     }
     if ((cdMode != 1) && (cdMode == 2) && (cdPhase != 0xB)) {
         if (cdPhase == 0xC) {
-            if (D_800AD300 != 0) {
+            if (gCdPhaseCToggleFlag != 0) {
                 s8 *p10 = &param;
                 param = 0;
                 if (cdCommandBusy == 0) {
                     cdControlState = 0x20;
                     issueCdCommand(0xE, p10);
                 }
-                D_800AD300 = 0;
+                gCdPhaseCToggleFlag = 0;
             } else {
                 if (cdCommandBusy == 0) {
                     cdControlState = 0x20;
                     issueCdCommand(1, NULL);
                 }
-                D_800AD300 = 1;
+                gCdPhaseCToggleFlag = 1;
             }
         } else if (cdPhase == 0xD) {
-            D_800AD300 = 0;
+            gCdPhaseCToggleFlag = 0;
             if (cdCommandBusy == 0) {
                 cdControlState = 0x20;
                 issueCdCommand(1, NULL);

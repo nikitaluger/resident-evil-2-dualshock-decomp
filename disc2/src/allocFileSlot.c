@@ -18,13 +18,17 @@ extern f32 m2c_fbits;
 
 extern u8 g_fileSlot;
 
-u32 allocFileSlot(u8 file_no) {
-    u32 i;
+/**
+ * Allocates the first free file slot (0xFF) in the 24-entry file-slot table for the given file number
+ * and returns its index.
+ */
+u32 allocFileSlot(u8 fileNo) {
+    u32 slotIndex;
 
-    for (i = 0; i < 0x18; i++) {
-        if (M2C_FIELD(&g_fileSlot, u8 *, i) == 0xFF) {
-            M2C_FIELD(&g_fileSlot, u8 *, i) = file_no;
-            return i;
+    for (slotIndex = 0; slotIndex < 0x18; slotIndex++) {
+        if (M2C_FIELD(&g_fileSlot, u8 *, slotIndex) == 0xFF) {
+            M2C_FIELD(&g_fileSlot, u8 *, slotIndex) = fileNo;
+            return slotIndex;
         }
     }
 }

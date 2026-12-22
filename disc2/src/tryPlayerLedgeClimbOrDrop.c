@@ -125,12 +125,12 @@ typedef struct ENEMY_WORK
 } ENEMY_WORK;
 extern OBJ_MODEL_WORK gObjectModelWork[32];
 extern OBJ_MODEL_WORK* g_objModelWorkTop;
-extern ULONG gStatusFlag;
+extern ULONG gGameStatusFlag;
 extern ENEMY_WORK* g_pEnemy;
-extern USHORT D_800A25E8[32];
-extern SHORT D_800A2548[4];
-extern USHORT D_800A2628[16];
-extern SHORT D_800A2588[48];
+extern USHORT gClimbSpeedById[32];
+extern SHORT gEnemyClimbTable[4];
+extern USHORT gDropProbeOfsByPlId[16];
+extern SHORT gDropProbeOfsById[48];
 extern LONG gScaCollisionFlg;
 #define Ground_in_flg gScaCollisionFlg
 #define ANGLE_45 512
@@ -183,11 +183,11 @@ ULONG tryPlayerLedgeClimbOrDrop(ENEMY_WORK* pEm)
     // climb up
     if (pEm->Id < PLD_COUNT)
     {
-        probeOffset.vx = D_800A25E8[pEm->Id];
+        probeOffset.vx = gClimbSpeedById[pEm->Id];
     }
     else
     {
-        probeOffset.vx = D_800A2548[pEm->Id];
+        probeOffset.vx = gEnemyClimbTable[pEm->Id];
     }
     probeOffset.vz = 0;
     rotateVectorByDir(Cdir_y, &probeOffset, &probeOffset);
@@ -206,7 +206,7 @@ ULONG tryPlayerLedgeClimbOrDrop(ENEMY_WORK* pEm)
 
     if (((Hit & SCA_HIT_CLIMB_BIT) != 0) && (pEm->nFloor < 0x1F) && (probePos.vy >= (SHORT)scaCheckCollision(&probePos, pEm->Atd[0].At_w, SCA_GROUND(pEm->Sc_id), SCA_GROUND_OM)) && ((Ground_in_flg & GROUND_IN_SOLID) == 0) && (checkEnemyOverlapAtPos(&probePos, pEm) == 0))
     {
-        if ((gStatusFlag & STAT_SUB_PLAYER) && (pEm == g_pEnemy))
+        if ((gGameStatusFlag & STAT_SUB_PLAYER) && (pEm == g_pEnemy))
         {
             pEm->Routine_1 = PL_R1_MV_CLIMB;
         }
@@ -226,11 +226,11 @@ ULONG tryPlayerLedgeClimbOrDrop(ENEMY_WORK* pEm)
         // jump down
         if (pEm->Id < PLD_COUNT)
         {
-            probeOffset.vx = D_800A2628[pEm->Id];
+            probeOffset.vx = gDropProbeOfsByPlId[pEm->Id];
         }
         else
         {
-            probeOffset.vx = D_800A2588[pEm->Id];
+            probeOffset.vx = gDropProbeOfsById[pEm->Id];
         }
         probeOffset.vz = 0;
         rotateVectorByDir(Cdir_y, &probeOffset, &probeOffset);
@@ -285,7 +285,7 @@ ULONG tryPlayerLedgeClimbOrDrop(ENEMY_WORK* pEm)
             goto Fail;
         }
 
-        if ((gStatusFlag & STAT_SUB_PLAYER) && (pEm == g_pEnemy))
+        if ((gGameStatusFlag & STAT_SUB_PLAYER) && (pEm == g_pEnemy))
         {
             pEm->Routine_1 = PL_R1_MV_CLIMB;
         }

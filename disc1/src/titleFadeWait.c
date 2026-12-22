@@ -2,7 +2,7 @@ s32 setFadeMode(s32, s32, s32, s32);
 s32 setFadeEntry(s32, s32, s32, s32);
 u32 isFadeDone(s32);
 s32 stageSoundEffect(s32, s32);
-extern u8 gTitleMainRoutine[];
+extern u8 gTitleWork[];
 extern u8 gTitleFadePhase;
 
 /**
@@ -13,7 +13,7 @@ extern u8 gTitleFadePhase;
  */
 s32 titleFadeWait(s32 start) {
     s32 var_a1;
-    u8 *titleWork = (u8 *)&gTitleMainRoutine;
+    u8 *titleWork = (u8 *)&gTitleWork;
 
     if (start == 0) {
         switch (gTitleFadePhase) {

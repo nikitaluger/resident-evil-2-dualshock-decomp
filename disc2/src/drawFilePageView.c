@@ -55,8 +55,8 @@ typedef struct {
 
 extern GLOBAL gGpuWork;
 #define G gGpuWork
-extern STATUS g_statusScreenWork;
-#define St g_statusScreenWork
+extern STATUS gStatusWork;
+#define St gStatusWork
 extern FILE_DATA gFileData[];
 #define File_data gFileData
 #define Memo(no) (File_data[(no)])

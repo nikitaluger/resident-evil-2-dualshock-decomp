@@ -145,22 +145,22 @@ typedef struct STATUS
 
 extern GLOBAL gGpuWork;
 #define G gGpuWork
-extern STATUS g_statusScreenWork;
-#define St g_statusScreenWork
+extern STATUS gStatusWork;
+#define St gStatusWork
 extern UCHAR gItemUseFlags;
 #define MessageFlag(mask) (gItemUseFlags & (mask))
 extern SHORT g_itemIconX;
 extern SHORT g_itemIconY;
-extern LONG D_800C43C0;
+extern LONG gItemIconAddY;
 extern SHORT g_itemIconW;
 extern SHORT g_itemIconH;
-extern UCHAR D_800CBBE0;
+extern UCHAR g_itemIconTimer;
 #define f_x g_itemIconX
 #define f_y g_itemIconY
-#define add_y D_800C43C0
+#define add_y gItemIconAddY
 #define xx g_itemIconW
 #define yy g_itemIconH
-#define timer D_800CBBE0
+#define timer g_itemIconTimer
 
 #define STAGE_5 4
 #define ITEM_82 78

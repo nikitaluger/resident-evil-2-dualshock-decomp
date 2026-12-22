@@ -5,12 +5,12 @@ extern u16 *g_pIntStatusReg;
 extern u16 *gInterruptMaskReg;
 extern volatile s32 *gDmaControlReg;
 
-void func_80086720(s32 *arg0, s32 arg1);
+void zeroWordArray(s32 *arg0, s32 arg1);
 s32 func_800987EC(u16 *arg0);
 void interruptDispatch(void);
 void setupInterruptEnvEntry(s32 *arg0);
-void *func_8008674C(void);
-void *func_80086874(void);
+void *initVblankTick(void);
+void *initDmaInterrupt(void);
 void func_80095674(void *arg0);
 void ExitCriticalSection(void);
 
@@ -31,15 +31,15 @@ void *initInterruptEnv(void) {
         *intMask = 0;
         *intStatus = *intMask;
         *gDmaControlReg = 0x33333333;
-        func_80086720((s32 *)intrEnv, 0x41A);
+        zeroWordArray((s32 *)intrEnv, 0x41A);
         if (func_800987EC(intrEnv + 0x1C) != 0) {
             interruptDispatch();
         }
         *(s32 *)D_800ABC3C = (s32)(D_800ABC3C + 0xFDC);
         setupInterruptEnvEntry((s32 *)(D_800ABC3C - 4));
         *(s16 *)(D_800ABC3C - 0x3C) = 1;
-        *(s32 *)(g_pIntrHandlerTable + 0x14) = (s32)func_8008674C();
-        *(s32 *)(g_pIntrHandlerTable + 4) = (s32)func_80086874();
+        *(s32 *)(g_pIntrHandlerTable + 0x14) = (s32)initVblankTick();
+        *(s32 *)(g_pIntrHandlerTable + 4) = (s32)initDmaInterrupt();
         func_80095674(g_pIntrHandlerTable);
         ExitCriticalSection();
         return D_800ABC3C - 0x3C;

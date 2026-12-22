@@ -1,5 +1,5 @@
 /* identical to updateRyuPartMotion in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
-extern void *gEnemyList;
+extern void *gCurrentActor;
 
 /**
  * Advances a timed Ryu part motion: decrements the motion timer, steps two offset fields by signed
@@ -22,7 +22,7 @@ void updateRyuPartMotion(void *part) {
             *(s8 *)((u8 *)part + 0x79) = 0x1E;
             *(s16 *)((u8 *)part + 0x3E) = 0;
             *(s32 *)part |= 0x1062;
-            *(u16 *)((u8 *)part + 0x40) = *(u16 *)((u8 *)gEnemyList + 0x76);
+            *(u16 *)((u8 *)part + 0x40) = *(u16 *)((u8 *)gCurrentActor + 0x76);
             *(s16 *)((u8 *)part + 0x42) = 0x400;
         }
     }

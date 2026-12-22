@@ -16,9 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 checkPointInBox(void *pV, void *pPxzhw) {
-    if (((u32) (M2C_FIELD(pV, s32 *, 0) - M2C_FIELD(pPxzhw, s16 *, 0)) > (u32) M2C_FIELD(pPxzhw, u16 *, 4))
-        || ((u32) (M2C_FIELD(pV, s32 *, 8) - M2C_FIELD(pPxzhw, s16 *, 2)) > (u32) M2C_FIELD(pPxzhw, u16 *, 6))) {
+/**
+ * Returns 1 when a point's X/Z position lies within an axis-aligned XZ box's origin and width/depth
+ * bounds.
+ */
+s32 checkPointInBox(void *point, void *box) {
+    if (((u32) (M2C_FIELD(point, s32 *, 0) - M2C_FIELD(box, s16 *, 0)) > (u32) M2C_FIELD(box, u16 *, 4))
+        || ((u32) (M2C_FIELD(point, s32 *, 8) - M2C_FIELD(box, s16 *, 2)) > (u32) M2C_FIELD(box, u16 *, 6))) {
         return 0;
     }
     return 1;

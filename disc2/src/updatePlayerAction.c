@@ -4,7 +4,7 @@ s32 getTurnDirection(u8 *, s32, s32, s16);
 void stepTurnTowardAngle(u8 *, s16, s16);
 s32 randByte(void);
 void tryPlayerLedgeClimbOrDrop(u8 *);
-s32 func_80015930(void *, void *);
+s32 isFacingAwayFrom(void *, void *);
 extern u8 *gNearestEnemy;
 extern u16 gNearestEnemyDist;
 extern u8 gEnemyAiIndex[];
@@ -116,7 +116,7 @@ block_11:
         }
         if ((u16)((A *)arg0)->m21E < 0x7D0U) {
             if (gPlayerWork[5] == 2) {
-                if (func_80015930(arg0, gPlayerWork) == 0) {
+                if (isFacingAwayFrom(arg0, gPlayerWork) == 0) {
                     ((A *)arg0)->m4 = 0x301;
                     return;
                 }

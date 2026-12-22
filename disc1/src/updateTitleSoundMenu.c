@@ -22,11 +22,11 @@ M2C_UNK drawTitleMainMenuRows(M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK drawTitleSoundMenuRows(u8);                          /* extern */
 M2C_UNK updateTitleMenuBlink();                            /* extern */
 extern s32 gPadTrigger;
-extern u16 gKeyPressed;
+extern u16 gPadTrigger1;
 extern s32 gKeyTrigger[];
 extern u8 gSoundOutputMode;
 extern s32 D_80196F9C;
-extern M2C_UNK gTitleMainRoutine;
+extern M2C_UNK gTitleWork;
 extern s8 gTitleNextSubRoutine;
 extern u8 gTitleSubPhase;
 extern u8 gTitleCursor;
@@ -41,7 +41,7 @@ extern u8 gTitleSlideShade2;
  * selection, confirm/cancel input, and fade-out.
  */
 void updateTitleSoundMenu(void) {
-    M2C_UNK *held_D_80197000 = &gTitleMainRoutine;
+    M2C_UNK *held_D_80197000 = &gTitleWork;
     M2C_UNK var_a0;
     u8 temp_a0;
     u8 temp_v0;
@@ -69,11 +69,11 @@ void updateTitleSoundMenu(void) {
         break;
 
     case 2:
-        if ((gKeyPressed & 0x4000) && (gTitleCursor == 0)) {
+        if ((gPadTrigger1 & 0x4000) && (gTitleCursor == 0)) {
             gTitleCursor += 1;
             stageSoundEffect(0x04040000, 0);
         }
-        if (gKeyPressed & 0x1000) {
+        if (gPadTrigger1 & 0x1000) {
             if (M2C_FIELD(held_D_80197000, u8 *, 7) != 0) {
                 M2C_FIELD(held_D_80197000, u8 *, 7) = (u8) (M2C_FIELD(held_D_80197000, u8 *, 7) - 1);
                 stageSoundEffect(0x04040000, 0);
@@ -84,11 +84,11 @@ void updateTitleSoundMenu(void) {
 block_16:
         if (M2C_FIELD(held_D_80197000, u8 *, 7) == 0) {
 block_17:
-            if ((gKeyPressed & 0x8000) && (gSoundOutputMode & 1)) {
+            if ((gPadTrigger1 & 0x8000) && (gSoundOutputMode & 1)) {
                 gSoundOutputMode &= 0xFE;
                 stageSoundEffect(0x04040000, 0);
             }
-            if ((gKeyPressed & 0x2000) && !(gSoundOutputMode & 1)) {
+            if ((gPadTrigger1 & 0x2000) && !(gSoundOutputMode & 1)) {
                 gSoundOutputMode |= 1;
                 stageSoundEffect(0x04040000, 0);
             }

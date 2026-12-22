@@ -4,7 +4,7 @@
 #define STATUS_READY_TO_RECEIVE_CMD (1 << 26)
 
 extern volatile s32 *gpuDataPort;
-extern volatile s32 *gGpuRegs;
+extern volatile s32 *gpuControlPort;
 extern volatile s32 **dma2Madr;
 extern volatile s32 *dma2Bcr;
 extern volatile s32 *gDma2Chcr;
@@ -14,7 +14,7 @@ extern s16 g_screenWidth;
 extern s16 g_screenHeight;
 
 #define GPU_DATA gpuDataPort
-#define GPU_STATUS gGpuRegs
+#define GPU_STATUS gpuControlPort
 #define DMA2_MADR dma2Madr
 #define DMA2_BCR dma2Bcr
 #define DMA2_CHCR gDma2Chcr

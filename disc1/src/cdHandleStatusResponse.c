@@ -1,5 +1,5 @@
 extern s32 gCdReadyCallbackEnabled;
-extern u8 cdStatus;
+extern u8 cdCommandStatusCode;
 extern u8 cdStatusDetail;
 extern s32 cdMode;
 extern s32 cdPhase;
@@ -18,7 +18,7 @@ void cdHandleStatusResponse(s32 code, u8 *pStatus) {
 
     codeByte = code & 0xFF;
     if (codeByte == 2) {
-        if (cdStatus == 0xE) {
+        if (cdCommandStatusCode == 0xE) {
             if ((cdPrevStatusDetail ^ cdStatusDetail) & 0x80) {
                 cdPhase = 0xF;
                 cdMode = codeByte;

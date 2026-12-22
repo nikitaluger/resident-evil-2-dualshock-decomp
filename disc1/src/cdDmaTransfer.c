@@ -1,7 +1,7 @@
 extern u8 *gCdReg0;
 extern u8 *gCdReg3;
 extern s32 *gComDelay;
-extern s32 *D_800AD0E8;
+extern s32 *gCdDmaCtrlRegPtr;
 extern s32 *gDmaDpcr;
 extern s32 *gDma3Madr;
 extern s32 *gDma3Bcr;
@@ -17,7 +17,7 @@ s32 cdDmaTransfer(s32 madr, s32 bcr) {
 
     *gCdReg0 = 0;
     *gCdReg3 = 0x80;
-    *D_800AD0E8 = 0x20943;
+    *gCdDmaCtrlRegPtr = 0x20943;
     *gComDelay = 0x1323;
     *gDmaDpcr |= 0x8000;
     *gDma3Madr = madr;

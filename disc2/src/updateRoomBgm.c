@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8007CB10();
-void func_8007EFD0();
+void seqTrackPlay();
+void setSeqVolume();
 s32 taskSleep();
 s32 loadMainBgm();
 s32 loadSubBgm();
@@ -90,9 +90,9 @@ void updateRoomBgm(void) {
                 }
             } else if (gSeqCounter[0] == 2) {
                 if (gSeqTrack0Id >= 0) {
-                    func_8007CB10((s16) gSeqTrack0Id, 0, 1);
+                    seqTrackPlay((s16) gSeqTrack0Id, 0, 1);
                     vol = (D_800D757C * gBgmVolume) / 100;
-                    func_8007EFD0((s16) gSeqTrack0Id, vol, vol);
+                    setSeqVolume((s16) gSeqTrack0Id, vol, vol);
                 }
                 (*(u8 *)&gSeqReq0) = 0;
             }

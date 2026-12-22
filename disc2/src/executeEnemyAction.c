@@ -34,9 +34,9 @@ M2C_UNK ApplyMatrix(M2C_UNK *, s16 *, s16 *);     /* extern */
 M2C_UNK RotMatrix(void *, M2C_UNK *);           /* extern */
 extern _B10 D_80011010;
 extern _B8 D_8001101C;
-extern M2C_UNK D_800A6D36;
-extern M2C_UNK D_800A6F4C;
-extern M2C_UNK D_800A6F98;
+extern M2C_UNK gPlWeaponAimParamTbl;
+extern M2C_UNK gItemIdActionRoutineTable;
+extern M2C_UNK gItemIdAttackEffectRoutineTable;
 extern s32 gScaCollisionFlg;
 
 /**
@@ -64,7 +64,7 @@ void executeEnemyAction(void *pEm, M2C_UNK animSeq, M2C_UNK animData, s32 flags)
     if (M2C_FIELD(pEm, u8 *, 7) == 0) {
         M2C_FIELD(pEm, u8 *, 7) = 1U;
         M2C_FIELD(pEm, s32 *, 0x14C) = (s32) ((&sp10[0])[(u16) M2C_FIELD(pEm, u16 *, 0x154) >> 0xD] + 0x70000);
-        ((void (*)()) *((M2C_UNK *)((s8 *)&D_800A6F4C + ((M2C_FIELD(pEm, u16 *, 0x10E) & 0xFFF) * 4))))(pEm);
+        ((void (*)()) *((M2C_UNK *)((s8 *)&gItemIdActionRoutineTable + ((M2C_FIELD(pEm, u16 *, 0x10E) & 0xFFF) * 4))))(pEm);
         M2C_FIELD(pEm, s8 *, 0x16B) = 0;
         M2C_FIELD(pEm, s8 *, 0x16A) = 0;
         M2C_FIELD(pEm, s16 *, 0x15A) = 0;
@@ -74,7 +74,7 @@ void executeEnemyAction(void *pEm, M2C_UNK animSeq, M2C_UNK animData, s32 flags)
     }
     if (!(flags & 0x100)) {
         s32 hitIdx = (M2C_FIELD(pEm, u16 *, 0x10E) & 0xFFF) - 1;
-        if (((u32) (*((u8 *)((s8 *)&D_800A6D36 + (hitIdx * 3))) & 0x7F) < (u8) M2C_FIELD(pEm, u8 *, 0x14D))) {
+        if (((u32) (*((u8 *)((s8 *)&gPlWeaponAimParamTbl + (hitIdx * 3))) & 0x7F) < (u8) M2C_FIELD(pEm, u8 *, 0x14D))) {
             M2C_FIELD(pEm, s16 *, 6) = 1;
             return;
         }
@@ -164,5 +164,5 @@ block_11:
         sp40[2] = 0x100 - (randByte() * 2);
         { s32 t2 = (randByte() * 2) - 0x900; espCall(0x01262000, (s16) ((u16) M2C_FIELD(pEm, s16 *, 0x76) - t2), pParts2 + 0x48, sp40); }
     }
-    ((void (*)()) *((M2C_UNK *)((s8 *)&D_800A6F98 + ((M2C_FIELD(pEm, u16 *, 0x10E) & 0xFFF) * 4))))(pEm);
+    ((void (*)()) *((M2C_UNK *)((s8 *)&gItemIdAttackEffectRoutineTable + ((M2C_FIELD(pEm, u16 *, 0x10E) & 0xFFF) * 4))))(pEm);
 }

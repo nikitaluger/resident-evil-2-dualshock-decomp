@@ -33,21 +33,21 @@ extern char D_80010B04[];
 extern char D_80010B10[];
 extern void *gPlayerEm;
 extern s32 gLastVsync;
-extern s32 D_800CFBCC;
-extern s32 D_800CFBD0;
-extern s32 D_800CFBD4;
+extern s32 gDoorTransitionTimeStage5;
+extern s32 gDoorTransitionTimeOtherStage;
+extern s32 gDoorTransitionTimeExBattle;
 extern s32 gTimVramXCursor;
 extern void *pEnemy;
 extern s32 gGamePlayTime;
-extern s32 D_800D46A8;
+extern s32 gClearTimeStart;
 extern s16 Save_stage_no[];
-extern u8 D_800D48D8;
-extern s32 D_800D4C28;
-extern s32 D_800D4C2C;
-extern s32 D_800D4C30;
-extern s8 D_800DCC1C;
-extern s8 D_800DCC1D;
-extern u8 D_800DCC1F;
+extern u8 gExBattleRandomMask;
+extern s32 gDoorTransitionTimeStage5Copy;
+extern s32 gDoorTransitionTimeOtherStageCopy;
+extern s32 gDoorTransitionTimeExBattleCopy;
+extern s8 gDoorTransitionCur;
+extern s8 gDoorTransitionMax;
+extern u8 gDoorTransitionFlg;
 extern s32 D_800DCC28;
 extern char Door_ex_mark[];
 extern u8 D_800DCC84;
@@ -60,7 +60,7 @@ extern u8 D_800DCC94;
 extern u8 D_800DCC95;
 extern u8 D_800DCC9C;
 extern u8 D_800DCC9D;
-extern s16 D_800DCCA0;
+extern s16 gDoorFadeLevel;
 extern s32 D_800DCC7C;
 extern char Dworkext[];
 
@@ -79,34 +79,34 @@ void initDoorTransitionScene(void) {
 
     pEx = (s8 *)Dworkext;
     M2C_FIELD(pEx, u8 *, 0x3F) = 0;
-    M2C_FIELD(pEx, s32 *, 0x48) = (gGamePlayTime - D_800D46A8) + vsyncService(-1) - gLastVsync;
+    M2C_FIELD(pEx, s32 *, 0x48) = (gGamePlayTime - gClearTimeStart) + vsyncService(-1) - gLastVsync;
     pEm = (s8 *)pEnemy;
     gPlayerEm = pEm;
 
-    if (D_800D48D8 == 0xFF) {
+    if (gExBattleRandomMask == 0xFF) {
         M2C_FIELD(pEx, u8 *, 0x3F) |= 0x40;
         M2C_FIELD(pEm, s32 *, 0x14C) = 0x70001;
         updateMotionSequence(pEm, M2C_FIELD(pEm, s32 *, 0x180), M2C_FIELD(pEm, s32 *, 0x184), 0x200);
         M2C_FIELD(pEx, s8 *, 0x3D) = 0x78;
         M2C_FIELD(pEx, u8 *, 0x3C) = 0x78;
         temp_v0 = (M2C_FIELD(pEx, u32 *, 0x48) / 60) * 60;
-        D_800D4C30 = temp_v0;
-        D_800CFBD4 = temp_v0;
+        gDoorTransitionTimeExBattleCopy = temp_v0;
+        gDoorTransitionTimeExBattle = temp_v0;
     } else {
         Snd_bgm_fade(0x5A, 0x10);
         if ((M2C_FIELD(pEx, u8 *, 0x3F) = (Save_stage_no[0] != 5)) != 0) {
             sndNo = 0x8C;
             pSnd = (M2C_UNK *)D_80010AF8;
             temp_v0 = (M2C_FIELD(pEx, u32 *, 0x48) / 60) * 60;
-            D_800D4C2C = temp_v0;
-            D_800CFBD0 = temp_v0;
+            gDoorTransitionTimeOtherStageCopy = temp_v0;
+            gDoorTransitionTimeOtherStage = temp_v0;
             CdRead(sndNo, 0x80198000, 0, pSnd);
         } else {
             sndNo = 0x8D;
             pSnd = (M2C_UNK *)D_80010B04;
             temp_v0 = (M2C_FIELD(pEx, u32 *, 0x48) / 60) * 60;
-            D_800D4C28 = temp_v0;
-            D_800CFBCC = temp_v0;
+            gDoorTransitionTimeStage5Copy = temp_v0;
+            gDoorTransitionTimeStage5 = temp_v0;
             CdRead(sndNo, 0x80198000, 0, pSnd);
         }
         M2C_FIELD(pEm, s32 *, 0x14C) = 2;
@@ -131,7 +131,7 @@ void initDoorTransitionScene(void) {
         D_800DCC9D = 0x28;
         (*(u16 *)&D_800DCC8E) = 0x95;
         (*(u16 *)&D_800DCC86) = 0x7FC0;
-        (*(u16 *)&D_800DCCA0) = 0x36;
+        (*(u16 *)&gDoorFadeLevel) = 0x36;
         D_800DCC8D = 0;
         D_800DCC94 = 0;
         D_800DCC9C = 0xD4;

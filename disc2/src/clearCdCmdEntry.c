@@ -17,20 +17,25 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void clearCdCmdEntry(void *arg0) {
-    s32 var_v1;
-    void *var_v0;
+/**
+ * Clears one 0x18-byte CD command queue entry: zeroes the first word, the command bytes at +4..+8 and
+ * the three words at +0xC, +0x10 and +0x14. The queue (dsCmdQueue) has 8 such entries and this runs on
+ * each of them when it is initialised or reset.
+ */
+void clearCdCmdEntry(void *cmdEntry) {
+    s32 remaining;
+    void *clearPtr;
 
-    var_v1 = 3;
-    var_v0 = arg0 + 3;
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s8 *, 4) = 0;
+    remaining = 3;
+    clearPtr = cmdEntry + 3;
+    M2C_FIELD(cmdEntry, s32 *, 0) = 0;
+    M2C_FIELD(cmdEntry, s8 *, 4) = 0;
     do {
-        M2C_FIELD(var_v0, s8 *, 5) = 0;
-        var_v1 -= 1;
-        var_v0 -= 1;
-    } while (var_v1 >= 0);
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+        M2C_FIELD(clearPtr, s8 *, 5) = 0;
+        remaining -= 1;
+        clearPtr -= 1;
+    } while (remaining >= 0);
+    M2C_FIELD(cmdEntry, s32 *, 0xC) = 0;
+    M2C_FIELD(cmdEntry, s32 *, 0x10) = 0;
+    M2C_FIELD(cmdEntry, s32 *, 0x14) = 0;
 }

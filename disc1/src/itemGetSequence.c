@@ -54,7 +54,7 @@ typedef struct SAVE_DATA
 typedef struct GLOBAL
 {
     UCHAR pad0a[0x23F0];
-    SCE_AOT* pAot_data;
+    SCE_AOT* gAotRecordPtr;
     UCHAR pad0b[0x413C - 0x23F4];
     OBJ_MODEL_WORK Ob_model[32];
     UCHAR pad1[0x8049 - 0x803C];
@@ -150,16 +150,16 @@ extern UCHAR gMessageFlags;
 #define MessageFlag(mask) (gMessageFlags & (mask))
 extern SHORT Item_icon_x;
 extern SHORT Item_icon_y;
-extern LONG D_800C4408;
+extern LONG Item_icon_add_y;
 extern SHORT Item_icon_w;
 extern SHORT Item_icon_h;
-extern UCHAR D_800CBC28;
+extern UCHAR gItemIconTimer;
 #define f_x Item_icon_x
 #define f_y Item_icon_y
-#define add_y D_800C4408
+#define add_y Item_icon_add_y
 #define xx Item_icon_w
 #define yy Item_icon_h
-#define timer D_800CBC28
+#define timer gItemIconTimer
 
 #define STAGE_5 4
 #define ITEM_82 0x52
@@ -330,7 +330,7 @@ VOID itemGetSequence(VOID)
         pSt->Sub_rtn1++;
         break;
     case GET_STEP_STORE:
-        pAot = G.pAot_data;
+        pAot = G.gAotRecordPtr;
         pAot->Id = SCE_NOTHING;
         if (AotType(pAot, SAT_POINT4))
         {

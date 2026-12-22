@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 isEventFlagSet();
 s32 Texture_Move();
-extern char D_800D4A2C[];
+extern char gEnemyModelVariantFlags[];
 
 /**
  * Applies a pending model texture move: when the gating event flags are clear and the model's
@@ -28,7 +28,7 @@ extern char D_800D4A2C[];
 void updateModelTexture(void *model) {
     u16 flags;
 
-    if ((isEventFlagSet((s32) &D_800D4A2C, 5U) == 0) && (isEventFlagSet((s32) &D_800D4A2C, 0xFU) == 0)) {
+    if ((isEventFlagSet((s32) &gEnemyModelVariantFlags, 5U) == 0) && (isEventFlagSet((s32) &gEnemyModelVariantFlags, 0xFU) == 0)) {
         flags = M2C_FIELD(model, u16 *, 0x10E);
         if (flags & 0x100) {
             M2C_FIELD(model, u16 *, 0x10E) = (u16) (flags & 0xFEFF);

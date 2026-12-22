@@ -1,7 +1,10 @@
-/* identical to func_8008BEFC in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
-/* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
-s32 cdDmaTransfer();                                /* extern */
+s32 cdDmaTransfer(s32 dst, s32 wordCount); /* extern */
 
-s32 cdReadData(void) {
-    return cdDmaTransfer() == 0;
+/**
+ * Reads one block of CD data into `dst` by running a CD DMA transfer of
+ * `wordCount` words.  Returns non-zero (1) when the transfer finished without
+ * error, so callers retry while it returns 0.
+ */
+s32 cdReadData(s32 dst, s32 wordCount) {
+    return cdDmaTransfer(dst, wordCount) == 0;
 }

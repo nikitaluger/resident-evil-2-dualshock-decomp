@@ -3,7 +3,7 @@ s32 spuTransferWrite();
 u16 spuSetTransferAddress();
 extern u16 spuTransferAddr;
 extern s32 gSpuAddrShift;
-extern s32 gSpuTransferState;
+extern s32 _spu_inTransfer;
 extern s32 gSpuTransferCallback;
 
 /**
@@ -23,7 +23,7 @@ u32 spuWriteVabDataPartly(s32 dataAddr, u32 size) {
     spuTransferWrite(dataAddr, transferSize);
     spuTransferAddr = spuSetTransferAddress(-1, spuAddr + transferSize);
     if (gSpuTransferCallback == 0) {
-        gSpuTransferState = 0;
+        _spu_inTransfer = 0;
     }
     return transferSize;
 }

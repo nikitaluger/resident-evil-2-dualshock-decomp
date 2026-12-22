@@ -19,6 +19,9 @@ extern f32 m2c_fbits;
 
 M2C_UNK resetSeqChannels(s16);                         /* extern */
 
-void resetSeqChannel(s16 arg0) {
-    resetSeqChannels(arg0);
+/**
+ * Wrapper that resets one sequencer track by delegating to resetSeqChannels.
+ */
+void resetSeqChannel(s16 track) {
+    resetSeqChannels(track);
 }

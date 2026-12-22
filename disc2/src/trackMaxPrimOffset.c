@@ -5,7 +5,7 @@ struct SVECTOR {
     s16 vz;
     s16 pad;
 };
-extern u8 gPrimBufferPtr[];
+extern u8 gPrimBufferSlot[];
 extern u8 gDrawBufferId;
 extern u32 gMaxPrimOffset;
 void sortPrimitives(void);
@@ -18,8 +18,8 @@ void sortPrimitives(void);
 
     (void)unusedVec;
     sortPrimitives();
-    primPtr = *(u32 *)gPrimBufferPtr;
-    bufBase = (u32)((u8 *)gPrimBufferPtr - 0x7800) + (u32)gDrawBufferId * 0x3C00;
+    primPtr = *(u32 *)gPrimBufferSlot;
+    bufBase = (u32)((u8 *)gPrimBufferSlot - 0x7800) + (u32)gDrawBufferId * 0x3C00;
     primEntrySize = 40;
     primPtr = (primPtr - bufBase) / primEntrySize;
     if (gMaxPrimOffset < primPtr) {

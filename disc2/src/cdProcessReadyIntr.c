@@ -1,5 +1,5 @@
 /* identical to func_8008BB70 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
-extern s32 D_800AD1F4;
+extern s32 gCdCommandQueue;
 extern u8 g_cdCommand;
 extern s32 g_cdState;
 extern s32 g_cdResultCode;
@@ -24,7 +24,7 @@ void cdProcessReadyIntr(s32 status, u8 *result) {
         g_cdState = 2;
         g_cdResultCode = 0xC;
     }
-    if ((g_cdReadyCallbacks != NULL) && (D_800AD1F4 != 0)) {
+    if ((g_cdReadyCallbacks != NULL) && (gCdCommandQueue != 0)) {
         g_cdReadyCallbacks(statusCode & 0xFF, resultPtr);
     }
 }

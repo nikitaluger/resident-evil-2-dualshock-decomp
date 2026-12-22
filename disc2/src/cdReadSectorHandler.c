@@ -6,7 +6,7 @@ void cdReadStop(void);
 extern s32 cdReadSectorWords;
 extern s32 cdReadBuffer;
 extern s32 cdReadSectorsLeft;
-extern s32 cdReadAsync;
+extern s32 gCdReadAsync;
 extern s32 cdReadResultPtr;
 extern s32 cdReadStartTick;
 extern s32 cdReadNowTick;
@@ -14,7 +14,7 @@ extern s32 (*cdReadDoneCallback)(s32 arg0, s32 arg1);
 
 /**
  * Handles one CD read event for the streaming read engine: transfers the sector
- * just read into the read buffer (asynchronously when cdReadAsync is set),
+ * just read into the read buffer (asynchronously when gCdReadAsync is set),
  * advances the buffer and the sectors-left count, and treats a read that has
  * made no progress within CD_READ_TIMEOUT ticks as failed.  When the read
  * completes or fails it stops the drive and reports status 2 (done) or
@@ -26,7 +26,7 @@ void cdReadSectorHandler(s32 intr, s32 result) {
 
     status = intr;
     cdReadNowTick = vblankTimer(-1);
-    if (cdReadAsync & 1) {
+    if (gCdReadAsync & 1) {
         if (cdReadSectorsLeft > 0) {
             cdReadDataAsync(cdReadBuffer, cdReadSectorWords);
             cdReadResultPtr = result;

@@ -132,7 +132,7 @@ extern VabHdr *gSvVabHdr;
 extern struct VagAtr *gSvVagAtr;
 extern unsigned char gSvMaxVoice;
 extern struct struct_svm gSvCurrent;
-extern struct SpuVoice gSpuVoices[];
+extern struct SpuVoice gSvmVoices[];
 extern struct SeqStruct *gSeqChannelTable[];
 
 #define _snd_ev_flag gSoundEventFlag
@@ -140,7 +140,7 @@ extern struct SeqStruct *gSeqChannelTable[];
 #define _svm_vh gSvVabHdr
 #define _svm_tn gSvVagAtr
 #define _svm_cur gSvCurrent
-#define _svm_voice gSpuVoices
+#define _svm_voice gSvmVoices
 #define _ss_score gSeqChannelTable
 #define _SsVmMaxVoice gSvMaxVoice
 

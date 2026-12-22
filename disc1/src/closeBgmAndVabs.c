@@ -8,7 +8,7 @@ extern u8 Vab_id[];
 extern u8 gBgmChannel[];
 extern s8 gBgmSeqId;
 extern s32 D_800D75DA;
-extern s32 gBgmVabId;
+extern s32 gBgmVabSize;
 extern s32 RoomVbSize;
 
 /**
@@ -27,7 +27,7 @@ void closeBgmAndVabs(void) {
     pSeqId = &gBgmSeqId;
     slotOffset = 0;
     RoomVbSize = 0;
-    gBgmVabId = 0;
+    gBgmVabSize = 0;
     Reverb_flg = 0;
     do {
         if (gBgmChannel[slotOffset] != 0) {

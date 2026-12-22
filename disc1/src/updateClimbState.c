@@ -1,5 +1,5 @@
-extern u8 D_800A8D00[];
-extern u8 D_800D4874;
+extern u8 gClimbRotTable[];
+extern u8 gCharClimbFlags;
 void setFlagBit(s32 arg0, u32 arg1);
 s32 updateClimbMove(u8 *arg0);
 
@@ -31,7 +31,7 @@ void updateClimbState(u8 *work) {
       value = angle + 0x10;
     }
     do { value = value * 2; } while (0);
-    value = -*(D_800A8D00 + (value));
+    value = -*(gClimbRotTable + (value));
     *(s32 *)(work + 0x144) = value;
     value = 0x70001;
     *(s32 *)(work + 0x14C) = value;
@@ -40,7 +40,7 @@ void updateClimbState(u8 *work) {
 block_6:
     if (updateClimbMove(work) & 0xFF)
     {
-        setFlagBit((s32)&D_800D4874, work[0x1CB]);
+        setFlagBit((s32)&gCharClimbFlags, work[0x1CB]);
         work[5] = 6;
         work[6] = 0;
         if (*(u16 *)(work + 0x1CC) & 4)

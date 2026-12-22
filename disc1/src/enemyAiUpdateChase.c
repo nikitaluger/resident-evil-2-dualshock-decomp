@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #endif
 
 s32 turnTowardPoint();
-extern s16 D_800CFD3C;
+extern s16 gAiTimer;
 
 /**
  * One AI tick for an enemy that keeps its distance from the target: while the state flag at 0x06 is
  * clear it reloads a 0x3C-frame timer and counts it down, then selects the next routine from the
  * target distance - 0xB01 when close (< 0xC8), otherwise 0xD01 when the target is far, the timer has
- * run out, or the global D_800CFD3C is at least 0x65. When no switch is made it turns toward the
+ * run out, or the global gAiTimer is at least 0x65. When no switch is made it turns toward the
  * stored target point (0x1C4/0x1C6) with a -0x30 step.
  */
 void enemyAiUpdateChase(void *pEnemy) {
@@ -46,7 +46,7 @@ void enemyAiUpdateChase(void *pEnemy) {
         M2C_FIELD(pEnemy, s32 *, 4) = 0xD01;
         return;
     }
-    if (((u16) M2C_FIELD(pEnemy, u16 *, 0x21E) >= 0x2BDU) && (D_800CFD3C >= 0x65)) {
+    if (((u16) M2C_FIELD(pEnemy, u16 *, 0x21E) >= 0x2BDU) && (gAiTimer >= 0x65)) {
         M2C_FIELD(pEnemy, s32 *, 4) = 0xD01;
     }
     if (M2C_FIELD(pEnemy, s16 *, 0x158) == 0) {

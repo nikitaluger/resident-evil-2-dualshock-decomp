@@ -1,6 +1,6 @@
 extern u8 *g_pEnemy;
 extern u16 gEnemyNeckLife;
-s32 func_80015910(u8 *arg0, u8 *arg1);
+s32 isFacingDirection(u8 *arg0, u8 *arg1);
 
 /**
  * Applies knockdown ("down") damage to the current enemy: subtracts the damage
@@ -22,7 +22,7 @@ u32 applyEnemyDownDamage(register u8 *attacker, register s32 damage, register u3
     if (mode & 2) {
         *(s8 *)(victim + 5) = 2;
     }
-    *(u8 *)(victim + 5) += func_80015910(attacker, victim);
+    *(u8 *)(victim + 5) += isFacingDirection(attacker, victim);
     if (mode & 1) {
         if (*(s16 *)(victim + 0x156) < 0) {
             *(s16 *)(victim + 0x156) = 0;

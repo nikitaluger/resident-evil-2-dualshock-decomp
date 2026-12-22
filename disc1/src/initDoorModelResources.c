@@ -1,5 +1,5 @@
 extern void *pDoor;
-extern s32 D_800C3A84;
+extern s32 gDoorResourceLoadFlag;
 extern void *pSce_aot_on;
 extern s32 gSystemFlg[];
 extern s16 gTimVramXCursor;
@@ -36,7 +36,7 @@ void initDoorModelResources(void) {
     void *pX;
     void *pY;
     buf = D_8001082C;
-    D_800C3A84 = 1;
+    gDoorResourceLoadFlag = 1;
     loadDoorTexture();
     pDoor = (void *)0x801BD000;
     var_a2 = 9;
@@ -80,7 +80,7 @@ void initDoorModelResources(void) {
     var_a2 = 0xA;
     var_a3 = -1;
     var_a1 = (s32)&D_800D86E8;
-    D_800C3A84 = 0;
+    gDoorResourceLoadFlag = 0;
     ((RecC3A80 *)pDoor)->mC = 3;
     ((RecC3A80 *)pDoor)->m10 = 0x140;
     ((RecC3A80 *)pDoor)->m14 = 0xF0;

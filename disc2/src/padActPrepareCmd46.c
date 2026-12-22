@@ -17,9 +17,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void padActPrepareCmd46(void *arg0, s8 arg1) {
-    M2C_FIELD(arg0, s8 *, 0x36) = 0x46;
-    M2C_FIELD(arg0, M2C_UNK **, 0x2C) = (void *) (arg0 + 0x24);
-    M2C_FIELD(arg0, s8 *, 0x24) = arg1;
-    M2C_FIELD(arg0, s8 *, 0x35) = 1;
+/**
+ * Prepares pad actuator command 0x46 by storing the parameter byte and pointing the command buffer at
+ * it.
+ */
+void padActPrepareCmd46(void *pad, s8 param) {
+    M2C_FIELD(pad, s8 *, 0x36) = 0x46;
+    M2C_FIELD(pad, M2C_UNK **, 0x2C) = (void *) (pad + 0x24);
+    M2C_FIELD(pad, s8 *, 0x24) = param;
+    M2C_FIELD(pad, s8 *, 0x35) = 1;
 }

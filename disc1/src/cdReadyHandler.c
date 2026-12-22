@@ -1,5 +1,5 @@
 extern s32 gCdReadyCallbackEnabled;
-extern u8 cdStatus;
+extern u8 cdCommandStatusCode;
 extern s32 cdMode;
 extern s32 cdPhase;
 extern s32 gCdCommandPending[];
@@ -16,7 +16,7 @@ void cdReadyHandler(s32 event, u8 *data) {
 
     statusPtr = data;
     eventCode = event;
-    if ((gCdCommandPending[cdStatus] != 0) || ((eventCode & 0xFF) == 5)) {
+    if ((gCdCommandPending[cdCommandStatusCode] != 0) || ((eventCode & 0xFF) == 5)) {
         cdDecodeStatus(statusPtr);
     }
     if (*statusPtr & 0x10) {

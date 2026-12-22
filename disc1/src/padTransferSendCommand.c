@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_80096A24(void *, u8);                  /* extern */
 extern M2C_UNK (*gPadTransferCallback)(s32);
-extern M2C_UNK (*D_800C39C8)();
-extern M2C_UNK (*D_800C39CC)();
-extern s32 D_800C39D8;
-extern s32 D_800C39DC;
-extern s32 D_800C39EC;
+extern M2C_UNK (*pPadTransferDoneCallback)();
+extern M2C_UNK (*pPadTransferCleanupCallback)();
+extern s32 gPadTransferCompletionFlag;
+extern s32 gPadPortIndex;
+extern s32 gPadPortIndexLimit;
 extern s32 gPadTransferStatus;
 
 /**
@@ -32,9 +32,9 @@ extern s32 gPadTransferStatus;
  */
 void padTransferSendCommand(void *work) {
 
-    if ((D_800C39DC == D_800C39EC) && (D_800C39D8 != 0)) {
-        D_800C39CC();
-        D_800C39C8();
+    if ((gPadPortIndex == gPadPortIndexLimit) && (gPadTransferCompletionFlag != 0)) {
+        pPadTransferCleanupCallback();
+        pPadTransferDoneCallback();
     }
     if (gPadTransferStatus != 0) {
         gPadTransferCallback(M2C_FIELD(work, s32 *, 0xC));

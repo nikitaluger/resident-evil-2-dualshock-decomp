@@ -68,9 +68,9 @@ struct struct_svm
 
 #define NUM_VOICES 24
 
-extern struct SpuVoice gSpuVoices[NUM_VOICES];
+extern struct SpuVoice gSvmVoices[NUM_VOICES];
 extern struct struct_svm gSvCurrent;
-#define _svm_voice gSpuVoices
+#define _svm_voice gSvmVoices
 #define _svm_cur gSvCurrent
 #define _SsVmMaxVoice gSvMaxVoice
 

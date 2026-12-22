@@ -1,29 +1,34 @@
 /* identical to func_800534C4 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
-s32 stageRoomToIndex(s32 Stage_no, s32 Room_no) {
-    s32 Base;
+/**
+ * Maps a stage number and room number to a global room index: each stage has a base index in the room
+ * table (from the switch) and the room number is added to it. Used to look up rooms when a scene is
+ * initialised.
+ */
+s32 stageRoomToIndex(s32 stageNo, s32 roomNo) {
+    s32 roomBase;
 
-    switch (Stage_no) {
+    switch (stageNo) {
         case 0:
-            Base = 0;
+            roomBase = 0;
             break;
         case 1:
-            Base = 0x1E;
+            roomBase = 0x1E;
             break;
         case 2:
-            Base = 0x3A;
+            roomBase = 0x3A;
             break;
         case 3:
-            Base = 0x48;
+            roomBase = 0x48;
             break;
         case 4:
-            Base = 0x59;
+            roomBase = 0x59;
             break;
         case 5:
-            Base = 0x63;
+            roomBase = 0x63;
             break;
         case 6:
-            Base = 0x7B;
+            roomBase = 0x7B;
             break;
     }
-    return Base + Room_no;
+    return roomBase + roomNo;
 }

@@ -1,8 +1,11 @@
 /* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
-extern s32 D_800DFBCC;
-extern s16 D_800DFBD0;
+extern s32 gPadButtonMask;
+extern s16 gPadRepeatParam;
 
-void setPadState(s32 arg0, s16 arg1) {
-    D_800DFBCC = arg0;
-    D_800DFBD0 = arg1;
+/**
+ * Sets the pad button mask and repeat/timing parameter used by menu and screen input handlers.
+ */
+void setPadState(s32 buttonMask, s16 repeatParam) {
+    gPadButtonMask = buttonMask;
+    gPadRepeatParam = repeatParam;
 }

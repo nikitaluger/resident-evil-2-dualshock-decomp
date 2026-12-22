@@ -12,10 +12,10 @@ typedef char CHAR;
 typedef void VOID;
 #define NUM_VOICES 24
 union SpuUnion { volatile unsigned short raw[0x100]; };
-extern union SpuUnion* gSpuRegisters;
-#define _spu_RXX gSpuRegisters
-extern USHORT D_800AB270[];
-#define _spu_voice_centerNote D_800AB270
+extern union SpuUnion* gSpuRegisterBase;
+#define _spu_RXX gSpuRegisterBase
+extern USHORT _spu_voice_centerNote[];
+#define _spu_voice_centerNote _spu_voice_centerNote
 SHORT spuCalcPitch(LONG a0, LONG a1, LONG a2, LONG a3);
 ULONG spuEncodeAddress(ULONG a0, ULONG a1);
 typedef struct

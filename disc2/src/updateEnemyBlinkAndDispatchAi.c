@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void UpdateEnemyAiDispatch(void *arg0, u32 arg1, u32 arg2);
-void updateEnemyAiDispatchAlt(void *arg0, u32 arg1, u32 arg2);
+void updateEnemyAlternateAiDispatch(void *arg0, u32 arg1, u32 arg2);
 
 /**
  * Updates an enemy's blink and cooldown timers, then dispatches to the normal or alternate AI
@@ -41,7 +41,7 @@ void updateEnemyBlinkAndDispatchAi(void *pEm, u32 kan, u32 seq) {
         M2C_FIELD(pEm, u8 *, 0x22A) = (u8)(coolDown - 1);
     }
     if ((M2C_FIELD(pEm, u8 *, 8) == 0x45) || (M2C_FIELD(pEm, u8 *, 8) == 0x4F)) {
-        updateEnemyAiDispatchAlt(pEm, kan, seq);
+        updateEnemyAlternateAiDispatch(pEm, kan, seq);
     } else {
         UpdateEnemyAiDispatch(pEm, kan, seq);
     }

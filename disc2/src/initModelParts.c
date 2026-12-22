@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 s32 checkBitFlag();
 s32 buildPartsVertices();
 extern s32 gWorkAllocPtr;
-extern s32 gStatusFlag;
+extern s32 gGameStatusFlag;
 extern char D_800D47EC[];
 extern u16 gEnemyNeckLife;
 extern s32 drawPartsModel;
@@ -95,7 +95,7 @@ void initModelParts(void *pWork) {
         gWorkAllocPtr = buildPartsVertices(pWork, gWorkAllocPtr);
     }
     M2C_FIELD(pWork, u16 *, 0x10E) |= 0x80;
-    if (gStatusFlag & 0x10000000) {
+    if (gGameStatusFlag & 0x10000000) {
         M2C_FIELD(pWork, s32 **, 0x1B8) = (void *) (D_800D47EC - 0x4C3C);
         M2C_FIELD(pWork, s8 *, 0x1C0) = 0;
         M2C_FIELD(pWork, s8 *, 4) = 1;

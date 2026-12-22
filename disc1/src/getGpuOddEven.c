@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *pGpuJumpTable;
+extern void *pGpuDevice;
 
 /**
  * Returns the GPU status odd/even interlace field bit by calling the GPU jump-table status getter.
  */
 u32 getGpuOddEven(void) {
-    return M2C_FIELD(pGpuJumpTable, u32 (**)(), 0x38)() >> 0x1F;
+    return M2C_FIELD(pGpuDevice, u32 (**)(), 0x38)() >> 0x1F;
 }

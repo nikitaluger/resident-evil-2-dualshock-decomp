@@ -25,7 +25,7 @@ extern s32 gSysFlag;
 
 void buildLookAtMatrix(Vec3_8019162C *arg0, Vec3_8019162C *arg1);
 void setGeomScreen(s32 arg0);
-void func_80192A00(void);
+void renderDieDemoBloodEffect(void);
 
 /* Renders one diedemo cutscene frame: builds the look-at matrix from the stored eye/target, sets the screen geometry, applies the camera matrix, runs the current camera-cut function, and optionally draws the transition overlay. */ void renderDieDemoFrame(void) {
     buildLookAtMatrix(&initDieDemoDisplay.eye, &initDieDemoDisplay.tgt);
@@ -34,6 +34,6 @@ void func_80192A00(void);
     gte_SetTransMatrix(gCameraMatrix);
     gDiedemoCamera.table[*(u16 *)gDiedemoCamera.p208]();
     if (gSysFlag & 0x100) {
-        func_80192A00();
+        renderDieDemoBloodEffect();
     }
 }

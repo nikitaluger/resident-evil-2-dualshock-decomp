@@ -71,10 +71,10 @@ extern MATRIX gIdentityMatrix;
 extern MATRIX gCameraMatrix;
 #define GsWSMATRIX gCameraMatrix
 extern UCHAR mizuU0[13][8];
-extern UCHAR D_8009DC7C[];
-extern USHORT D_8009DC8C[];
-#define Mizu_tbl D_8009DC7C
-#define Mizu_struct_tbl D_8009DC8C
+extern UCHAR gMizuTypeRowOfs[];
+extern USHORT gMizuCellMaskRows[];
+#define Mizu_tbl gMizuTypeRowOfs
+#define Mizu_struct_tbl gMizuCellMaskRows
 #define Div_prim_coord mizuU0
 #define ANGLE_MASK 0xFFF
 #define MIZU_VX(n, k) *(LONG*)&Svec[n].vx = Dx + A1[k] * 100

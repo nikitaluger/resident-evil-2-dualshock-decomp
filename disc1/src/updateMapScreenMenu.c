@@ -6,25 +6,25 @@ void DrawSync(s32 arg0);
 void initMapScreenSprtBlocks(void);
 extern u8 gStatus;
 extern u8 gStatus_Sub_rtn1;
-extern u8 D_800D5C0A;
-extern u8 D_800D5C18;
-extern u8 D_800D5C19;
+extern u8 gStatusMapNo;
+extern u8 gStatusBlinkTimer;
+extern u8 gStatusBlinkSw;
 extern u8 gGame[];
 extern s32 gSystemFlg;
 extern s32 gKeyTrigger;
 extern u8 gMapUpFloorTable[];
 extern u8 gMapDownFloorTable[];
-extern u8 D_800AAA3E[];
+extern u8 gMapStageLoadTbl[];
 extern u8 D_800A9414[];
 extern u8 D_800A9418[];
 extern u8 D_800A941A[];
 extern u8 D_800A941B[];
-extern u8 D_800D4908;
-extern u16 D_80098E00;
-extern u8 D_80098E02;
+extern u8 gMapDownFloorFlags;
+extern u16 gMapSectionSectorLo;
+extern u8 gMapSectionSectorHi;
 extern s32 Cd_Fsize;
 extern s32 Cd_Fsector;
-extern s16 D_800D531C;
+extern s16 Cd_file_no;
 extern u8 Cd_Fsum;
 extern u8 cdMsgMapFile[];
 
@@ -51,17 +51,17 @@ void updateMapScreenMenu(void) {
     pCC = gGame;
     switch (gStatus_Sub_rtn1) {
     case 0:
-        temp_s2 = D_800D5C0A;
-        if (D_800D5C19 != 0) {
-            if (D_800D5C18 < 0xA) {
-                D_800D5C19 = 0;
+        temp_s2 = gStatusMapNo;
+        if (gStatusBlinkSw != 0) {
+            if (gStatusBlinkTimer < 0xA) {
+                gStatusBlinkSw = 0;
             }
-            D_800D5C18 -= 2;
+            gStatusBlinkTimer -= 2;
         } else {
-            if (D_800D5C18 >= 0x51) {
-                D_800D5C19 = 1;
+            if (gStatusBlinkTimer >= 0x51) {
+                gStatusBlinkSw = 1;
             }
-            D_800D5C18 += 2;
+            gStatusBlinkTimer += 2;
         }
         pCF = &gSystemFlg;
         if ((*pCF < 0) && (*(pBF0 + 0x1A) >= 2)) {
@@ -73,7 +73,7 @@ void updateMapScreenMenu(void) {
             }
             if (*(u16 *)(pCC + 0x211C) & 0x4000) {
                 temp_a1 = *(gMapDownFloorTable + *(pBF0 + 0x1A));
-                if ((temp_a1 >= 2) && (isEventFlagSet((s32)&D_800D4908, (u32)temp_a1) != 0)) {
+                if ((temp_a1 >= 2) && (isEventFlagSet((s32)&gMapDownFloorFlags, (u32)temp_a1) != 0)) {
                     *(pBF0 + 0x1A) = *(gMapDownFloorTable + *(pBF0 + 0x1A));
                 }
             }
@@ -89,9 +89,9 @@ void updateMapScreenMenu(void) {
         }
         break;
     case 1:
-        temp_a2 = *(u16 *)(D_800AAA3E + (D_800D5C0A << 3)) * 8;
-        temp_v1 = (D_80098E02 << 0x10) + D_80098E00;
-        D_800D531C = 0xAB;
+        temp_a2 = *(u16 *)(gMapStageLoadTbl + (gStatusMapNo << 3)) * 8;
+        temp_v1 = (gMapSectionSectorHi << 0x10) + gMapSectionSectorLo;
+        Cd_file_no = 0xAB;
         Cd_Fsector = temp_v1;
         Cd_Fsize = *(s32 *)(D_800A9414 + temp_a2);
         Cd_Fsum = *(D_800A941B + temp_a2);
@@ -104,8 +104,8 @@ void updateMapScreenMenu(void) {
         LoadImage(&sp, 0x801A0000);
         DrawSync(0);
         initMapScreenSprtBlocks();
-        D_800D5C19 = 0;
-        D_800D5C18 = 2;
+        gStatusBlinkSw = 0;
+        gStatusBlinkTimer = 2;
         gStatus_Sub_rtn1 = 0;
         break;
     }

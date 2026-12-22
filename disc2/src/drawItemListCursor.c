@@ -27,7 +27,7 @@ typedef struct {
     u16 clut;
 } Sprt;
 
-extern FileStatus g_statusScreenWork;
+extern FileStatus gStatusWork;
 extern s16 itemListCursorOfs[][2];
 extern u8 gDrawBufferId[];
 extern u8 fileStatusDmode9[];
@@ -52,7 +52,7 @@ void drawItemListCursor(u32 type) {
     sp = (Sprt *) 0x8019BD00;
     i = 2;
     ot = (u32 *) ((gDrawBufferId[0] << 5) + (gDrawBufferId - 0x23F0));
-    pSt = &g_statusScreenWork;
+    pSt = &gStatusWork;
     x = pSt->listPosX + pSt->listOfsX;
     y = pSt->listPosY + pSt->listOfsY;
     type *= 3;

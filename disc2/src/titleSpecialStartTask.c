@@ -74,14 +74,14 @@ extern TITLE_WORK titleWork;
 extern ULONG padTrigger;
 extern USHORT pad1State;
 extern USHORT pad1Trigger;
-extern ULONG keyTrigger;
+extern ULONG gKeyTrigger;
 
 #define G D_800CC1E8
 #define Ti titleWork
 #define GpOt0 padTrigger
 #define Padd1 pad1State
 #define Padd1_trg pad1Trigger
-#define Key_trg keyTrigger
+#define Key_trg gKeyTrigger
 
 #define KeyPressPad1(mask) (Padd1 & (mask))
 #define KeyTrgPad1(mask) (Padd1_trg & (mask))
@@ -122,8 +122,8 @@ extern ULONG keyTrigger;
 #define Pad_vib_fade_set(a, b, c, d) padVibFadeSet((a), (b), (c), (d))
 #define Title_logo_disp(a, b, c) drawTitleLogo((a), (b), (c))
 #define Moji_spy_disp() drawTitleSelectSprites()
-#define Title_disp_flicker() func_8019640C()
-#define Title_bg_reload() func_80191B28()
+#define Title_disp_flicker() updateTitleAnimCounter()
+#define Title_bg_reload() copyTitleAssets()
 #define Task_sleep(x) taskSleep((x))
 #define Fade_status(slot) fadeGetStatus((slot))
 
@@ -138,8 +138,8 @@ void loadSeCoreVab(s32, s32);
 void soundEffect(s32, s32);
 void drawTitleLogo(ULONG, ULONG, LONG);
 void drawTitleSelectSprites(void);
-void func_8019640C(void);
-void func_80191B28(void);
+void updateTitleAnimCounter(void);
+void copyTitleAssets(void);
 
 /**
  * Handles the title special-mode start/back submenu (4th Survivor/Tofu): fades the menu, starts a new

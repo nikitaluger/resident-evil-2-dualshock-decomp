@@ -1,17 +1,17 @@
 /* identical to func_8006E7F0 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 s32 checkBitFlag(s32 arg0, u32 arg1);
-extern u8 D_800CFCB6;
-extern s16 D_800D47DA;
+extern u8 gCurrentFloorNo;
+extern s16 gOldRoomId;
 extern u8 g_savedCutNo;
 typedef struct GStruct { s32 Status_flg; u8 pad04[0x4C78]; char Common_flg[0x100]; } GStruct;
-extern GStruct gStatusFlag;
+extern GStruct gGameStatusFlag;
 /**
  * Returns the map page index for the given stage and room, taking floor, scenario flags, and key-item
  * progression into account.
  */
 s32 getMapPageForRoom(u32 arg0, u32 room) {
     u32 floorNo;
-    floorNo = D_800CFCB6;
+    floorNo = gCurrentFloorNo;
     switch (arg0) {
     case 0:
         if (room == 0x11 || room == 0x17 || (room == 0x12 && floorNo == 3)) {
@@ -64,21 +64,21 @@ s32 getMapPageForRoom(u32 arg0, u32 room) {
         if (room < 3 || room == 8) {
             return 9;
         }
-        if ((gStatusFlag.Status_flg & 0x40000000) && room == 3) {
-            if (checkBitFlag((s32)gStatusFlag.Common_flg, 98)) {
+        if ((gGameStatusFlag.Status_flg & 0x40000000) && room == 3) {
+            if (checkBitFlag((s32)gGameStatusFlag.Common_flg, 98)) {
                 return 10;
             }
             return 11;
         }
         if (room == 5) {
-            if (gStatusFlag.Status_flg & 0x40000000) {
-                if (checkBitFlag((s32)gStatusFlag.Common_flg, 190)) {
+            if (gGameStatusFlag.Status_flg & 0x40000000) {
+                if (checkBitFlag((s32)gGameStatusFlag.Common_flg, 190)) {
                     return 13;
                 }
-            } else if (checkBitFlag((s32)gStatusFlag.Common_flg, 190)) {
+            } else if (checkBitFlag((s32)gGameStatusFlag.Common_flg, 190)) {
                 return 16;
             }
-            if (checkBitFlag((s32)gStatusFlag.Common_flg, 99)) {
+            if (checkBitFlag((s32)gGameStatusFlag.Common_flg, 99)) {
                 return 12;
             }
         }
@@ -91,7 +91,7 @@ s32 getMapPageForRoom(u32 arg0, u32 room) {
         return 10;
     case 5:
         if (room == 1) {
-            if (D_800D47DA == 0x602) {
+            if (gOldRoomId == 0x602) {
                 return 13;
             }
             return 16;
@@ -113,7 +113,7 @@ s32 getMapPageForRoom(u32 arg0, u32 room) {
         }
         return 17;
     case 6:
-        if (checkBitFlag((s32)gStatusFlag.Common_flg, 137)) {
+        if (checkBitFlag((s32)gGameStatusFlag.Common_flg, 137)) {
             return 19;
         }
         return 18;

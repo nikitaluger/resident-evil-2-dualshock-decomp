@@ -1,8 +1,8 @@
 /* identical to func_8006C2B0 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
-extern u8 g_statusScreenWork[];
+extern u8 gStatusWork[];
 extern u8 D_800D5BAC;
 extern u8 gItemGetSequenceFlag;
-extern u8 D_800D5BBE;
+extern u8 gStatusExitFlag;
 typedef struct { u8 val; u8 pad[3]; } SD4A3C;
 extern SD4A3C g_itemIdBySlot[];
 extern s32 D_80011BE8[];
@@ -39,10 +39,10 @@ void inventoryExamineFile(void) {
     s32 messageId;
     s32 unused;
 
-    st = g_statusScreenWork;
+    st = gStatusWork;
     fileId = g_itemIdBySlot[gItemGetSequenceFlag].val;
     messageId = fileId + 0x10;
-    D_800D5BBE = 0;
+    gStatusExitFlag = 0;
     switch (D_800D5BAC) {
     case 0:
         gCdReadFileNo = 0xAA;

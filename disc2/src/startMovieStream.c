@@ -20,19 +20,19 @@ extern f32 m2c_fbits;
 extern u8 gMovieWork[];
 extern u8 gDrawParams[];
 extern u16 *gMovieCtrl;
-extern u8 D_800A2128[];
+extern u8 gMovieInfoTable[];
 extern u8 D_800A212C[];
 extern u8 D_800A213E[];
 extern u8 D_800A2144[];
 extern u8 gCdFileLocTable[];
 extern u8 gCdPosBuffer[];
-extern u8 D_800D5B38[];
-extern u8 D_800D5B39;
-extern u16 D_800D41F0;
-extern u32 *D_800E8938;
+extern u8 gCdStreamChannel[];
+extern u8 gCdFilterChannel;
+extern u16 gMovieRgbMode;
+extern u32 *sCdVolume;
 extern s32 stepMovieFrameDisplay;
-void func_8003338C(void);
-void func_80086B44(u32 *arg0, s32 arg1);
+void fadeOutCdVolume(void);
+void initMovieSlots(u32 *arg0, s32 arg1);
 void startMovieJob(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 u8 *cdIntToPos(u32 arg0, u8 *arg1);
 void CdIssueCommand(s32 arg0, u8 *arg1, s32 arg2, s32 arg3);
@@ -40,7 +40,7 @@ void dsStartStream(u8 *arg0, s32 arg1);
 s32 acquireMovieFrameSlot(s32 *arg0, void **arg1);
 s32 vblankTimer(s32 arg0);
 void mdecInitOrRestart(s32 arg0);
-void func_80094ACC(u32 arg0);
+void installMdecOutDmaIntrHandler(u32 arg0);
 void setupSpritePacket(u32 *arg0, u32 arg1);
 void releaseMovieFrameSlot(u32 *arg0);
 
@@ -105,7 +105,7 @@ u32 startMovieStream(u32 arg0) {
 
     (((Rec_func_80032CE8_pWork *) pWork)->mC) = M2C_FIELD(D_800A212C + (arg0 << 5), u16 *, 0);
     (((Rec_func_80032CE8_pWork *) pWork)->m11) = 0;
-    (((Rec_func_80032CE8_pWork *) pWork)->m0) = (u32)D_800E8938 + 4 + 0xB000;
+    (((Rec_func_80032CE8_pWork *) pWork)->m0) = (u32)sCdVolume + 4 + 0xB000;
     if (((((Rec_func_80032CE8_pDisp *) pDisp)->m5A) & 0x100) != 0) {
         (((Rec_func_80032CE8_pWork *) pWork)->m4) = (((Rec_func_80032CE8_pWork *) pWork)->m0) + M2C_FIELD(D_800A213E + (arg0 << 5), u16 *, 0);
     } else {
@@ -115,12 +115,12 @@ u32 startMovieStream(u32 arg0) {
     (((Rec_func_80032CE8_D_800D763C *) gMovieCtrl)->m2) = 0;
     (((Rec_func_80032CE8_D_800D763C *) gMovieCtrl)->m0) = 0;
 
-    func_8003338C();
-    func_80086B44(D_800E8938 + 1, 0x16);
+    fadeOutCdVolume();
+    initMovieSlots(sCdVolume + 1, 0x16);
     startMovieJob(1, 0, 0xFFFFFFF, 0, 0);
 
     Sector = M2C_FIELD(D_800A2144 + (arg0 << 5), u16 *, 0);
-    pFpos = gCdFileLocTable + M2C_FIELD(D_800A2128 + (arg0 << 5), u32 *, 0) * 8;
+    pFpos = gCdFileLocTable + M2C_FIELD(gMovieInfoTable + (arg0 << 5), u32 *, 0) * 8;
     Start = ((u32)(((Rec_func_80032CE8_pFpos *) pFpos)->m6) << 16) + (((Rec_func_80032CE8_pFpos *) pFpos)->m4);
     if (Sector != 0) {
         Start += Sector * 5;
@@ -129,8 +129,8 @@ u32 startMovieStream(u32 arg0) {
     pLoc = gCdPosBuffer;
     cdIntToPos(Start, pLoc);
 
-    pChannel = D_800D5B38;
-    D_800D5B39 = 1;
+    pChannel = gCdStreamChannel;
+    gCdFilterChannel = 1;
     (((Rec_func_80032CE8_pChannel *) pChannel)->m0) = 1;
     Param[0] = 0xA8;
     CdIssueCommand(9, (u8 *)0, 0, -1);
@@ -146,11 +146,11 @@ u32 startMovieStream(u32 arg0) {
     }
 
     mdecInitOrRestart(0);
-    func_80094ACC((u32)&stepMovieFrameDisplay);
+    installMdecOutDmaIntrHandler((u32)&stepMovieFrameDisplay);
     setupSpritePacket(pBs_buff, M2C_FIELD(pWork, u32 *, (((Rec_func_80032CE8_pWork *) pWork)->m11) * 4));
 
     (((Rec_func_80032CE8_pDisp *) pDisp)->m6) = (((Rec_func_80032CE8_D_800D763C *) gMovieCtrl)->m4) = ((((Rec_func_80032CE8_pRead_header *) pRead_header)->m12) + 8) & 0xFFF0;
-    (((Rec_func_80032CE8_pDisp *) pDisp)->m54) = (((Rec_func_80032CE8_D_800D763C *) gMovieCtrl)->m4) * ((D_800D41F0 == 1) ? 12 : 8);
+    (((Rec_func_80032CE8_pDisp *) pDisp)->m54) = (((Rec_func_80032CE8_D_800D763C *) gMovieCtrl)->m4) * ((gMovieRgbMode == 1) ? 12 : 8);
     (((Rec_func_80032CE8_pDisp *) pDisp)->m4C) = ((((Rec_func_80032CE8_pRead_header *) pRead_header)->m10) != 320) ? 0x30 : 0;
     (((Rec_func_80032CE8_pDisp *) pDisp)->m58) = ((u32)(((Rec_func_80032CE8_pRead_header *) pRead_header)->m10) + 8) >> 4;
     (((Rec_func_80032CE8_D_800D763C *) gMovieCtrl)->m0) = (((Rec_func_80032CE8_D_800D763C *) gMovieCtrl)->m2) = (((Rec_func_80032CE8_pRead_header *) pRead_header)->m8);

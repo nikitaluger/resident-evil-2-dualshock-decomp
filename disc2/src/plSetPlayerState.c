@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern u16 gPlayerDamageFlag;
-extern s32 gStatusFlag[];
+extern s32 gGameStatusFlag[];
 extern s32 gScaHitData;
 s32 checkPlayerClimb(s32 arg0);
 void plSetupLedgeClimb(void *arg0, s32 arg1, void *arg2);
@@ -71,7 +71,7 @@ void plSetPlayerState(void *pPlayer, u32 p1, u32 p2) {
             return;
         }
         if ((p2 & 0x80) != 0) {
-            gStatusFlag[0] |= 0x200000;
+            gGameStatusFlag[0] |= 0x200000;
         }
     }
     if (((p1 & 0x100) != 0) && ((M2C_FIELD(pPlayer, u16 *, 0x10E) & 0xFFF) != 0)) {

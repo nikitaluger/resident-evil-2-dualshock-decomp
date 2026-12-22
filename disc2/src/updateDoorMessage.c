@@ -22,7 +22,7 @@ M2C_UNK updateDoorModels();                            /* extern */
 M2C_UNK drawMessageText(M2C_UNK, M2C_UNK, void *, M2C_UNK); /* extern */
 M2C_UNK taskSleep(M2C_UNK);                     /* extern */
 extern s8 g_messageText[];
-extern u16 D_8009A424;
+extern u16 g_doorMsgLine1Ofs;
 extern void *gDoor;
 extern s32 gSysFlag;
 extern void *g_pDoorWork;
@@ -40,7 +40,7 @@ typedef struct {
     char pad4C30[0x2];
     s16 m4C32;
 } Rec_func_80013EB4_D_800CFBD8;
-extern Rec_func_80013EB4_D_800CFBD8 gStatusFlag;
+extern Rec_func_80013EB4_D_800CFBD8 gGameStatusFlag;
 typedef struct {
     char pad0[0x22E];
     u16 m22E;
@@ -49,7 +49,7 @@ typedef struct {
     u16 m0;
     u16 m2;
 } Rec_func_80013EB4_D_8009A46A;
-extern Rec_func_80013EB4_D_8009A46A D_8009A426;
+extern Rec_func_80013EB4_D_8009A46A gDoorMsgOfs;
 
 /**
  * Per-frame door-message task: waits while the game is paused, keeps the status background flag in
@@ -70,18 +70,18 @@ void updateDoorMessage(void) {
     }
     if (g_doorMsgActive != 0) {
         do {
-            if (!(gStatusFlag.m0 & 0x20000)) {
-                gStatusFlag.m4C2E = 0;
+            if (!(gGameStatusFlag.m0 & 0x20000)) {
+                gGameStatusFlag.m4C2E = 0;
             }
             runSceneTaskUpdates();
             updateDoorModels();
             if ((u32) ((((Rec_func_80013EB4_D_800C3A80 *) gDoor)->m22E) - 0x29) < 0xDBU) {
-                if (gStatusFlag.m4C32 == 0x32) {
-                    drawMessageText(0x20, 0xC8, D_8009A424 + g_messageText, 0x4000);
+                if (gGameStatusFlag.m4C32 == 0x32) {
+                    drawMessageText(0x20, 0xC8, g_doorMsgLine1Ofs + g_messageText, 0x4000);
                 }
-                if (gStatusFlag.m4C32 == 0x34) {
-                    drawMessageText(0x20, 0xB8, D_8009A426.m0 + g_messageText, 0x4000);
-                    drawMessageText(0x20, 0xC8, D_8009A426.m2 + g_messageText, 0x4000);
+                if (gGameStatusFlag.m4C32 == 0x34) {
+                    drawMessageText(0x20, 0xB8, gDoorMsgOfs.m0 + g_messageText, 0x4000);
+                    drawMessageText(0x20, 0xC8, gDoorMsgOfs.m2 + g_messageText, 0x4000);
                 }
             }
             (((Rec_func_80013EB4_D_800C3A80 *) gDoor)->m22E) = (u16) ((((Rec_func_80013EB4_D_800C3A80 *) gDoor)->m22E) + 1);

@@ -176,10 +176,10 @@ typedef struct GLOBAL {
 
 extern GLOBAL gGpuWork;
 #define G gGpuWork
-extern SCENARIO gSceneCurrentTaskPtr;
-#define Sce gSceneCurrentTaskPtr
-extern SCE_EM_SET* D_800D5BA0;
-#define pSce_em D_800D5BA0
+extern SCENARIO gSceneTaskCursor;
+#define Sce gSceneTaskCursor
+extern SCE_EM_SET* gSceEmSet;
+#define pSce_em gSceEmSet
 
 #define STAGE_4 3
 #define STAT_4TH_SURVIVOR (1UL << 25)
@@ -204,8 +204,8 @@ extern ULONG checkBitFlag(ULONG* p, ULONG x);
 #define Flg_ck checkBitFlag
 extern VOID loadEnemyOverlay(ULONG Id);
 #define Em_bin_load loadEnemyOverlay
-extern ULONG func_80052ACC(ULONG Id);
-#define Em_kind_search func_80052ACC
+extern ULONG lookupEnemyKind(ULONG Id);
+#define Em_kind_search lookupEnemyKind
 extern ULONG initEnemyModel(ULONG Id, ENEMY_WORK* pEm, ULONG Mem_top);
 #define Emd_load initEnemyModel
 extern ULONG setupEnemyPartsWork(ENEMY_WORK* pEm, ULONG Mem_top);

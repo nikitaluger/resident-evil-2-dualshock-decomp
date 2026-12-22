@@ -56,19 +56,19 @@ typedef struct {
 } TITLE_WORK;
 
 extern UCHAR gCbufId[];
-extern TITLE_WORK gTitleMainRoutine;
+extern TITLE_WORK gTitleWork;
 extern ULONG gPadTrigger;
 extern USHORT gPadHeld;
-extern USHORT gKeyPressed;
+extern USHORT gPadTrigger1;
 extern ULONG gKeyTrigger;
 extern ULONG gSystemFlg[];
-extern UCHAR D_800CFB99;
+extern UCHAR gTitleOpenLevel;
 extern LONG D_80196F08;
 
 
 #define GCbuf gCbufId[0]
 #define GpOt1 (*(ULONG **)(gCbufId - 0x3B4))
-#define Ti gTitleMainRoutine
+#define Ti gTitleWork
 #define CELL_EX_MODE 54
 #define PAD_LEFT 0x8000
 #define PAD_RIGHT 0x2000

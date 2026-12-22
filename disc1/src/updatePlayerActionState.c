@@ -5,7 +5,7 @@ typedef struct {
 } S10;
 
 extern S10 D_80011024;
-extern u16 gKeyPressed;
+extern u16 gPadTrigger1;
 extern s32 gKeyTrigger;
 extern s32 gSystemFlg;
 extern s32 gGameStatusFlags[];
@@ -68,7 +68,7 @@ u16 *__repair_phase_var_a1;
     }
     if (!(gEventFlags & 1)) {
         if ((gSystemFlg & 0x840) != 0x840) {
-            if (gKeyPressed & 4) {
+            if (gPadTrigger1 & 4) {
                 *(s16 *)(((u8 *)work) + 6) = 5;
             }
         }

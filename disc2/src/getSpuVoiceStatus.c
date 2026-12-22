@@ -1,5 +1,5 @@
 /* identical to func_80079694 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
-extern u8 *gSpuRegisters;
+extern u8 *gSpuRegisterBase;
 extern u32 g_spuKonState;
 
 /**
@@ -21,7 +21,7 @@ s32 getSpuVoiceStatus(u32 voiceMask) {
     if (voice == -1) {
         return -1;
     }
-    adsrVol = *(u16 *)(gSpuRegisters + ((voice << 4) + 0xC));
+    adsrVol = *(u16 *)(gSpuRegisterBase + ((voice << 4) + 0xC));
     if (g_spuKonState & (1 << voice)) {
         if (adsrVol != 0) {
             return 1;

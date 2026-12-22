@@ -34,12 +34,12 @@ extern SCHAR Vab_id[7];
 #define Vab_id Vab_id
 extern ULONG* pVh_tbl[8];
 #define pVh_tbl pVh_tbl
-extern USHORT D_800A8168[64];
-#define Main_bgm D_800A8168
+extern USHORT gBgmFileNo[64];
+#define Main_bgm gBgmFileNo
 extern BGMCTR* pBgm;
 #define pBgm pBgm
-extern ULONG gBgmVabId;
-#define MainVbSize gBgmVabId
+extern ULONG gBgmVabSize;
+#define MainVbSize gBgmVabSize
 extern ULONG Snd_cd_on;
 #define Snd_cd_on Snd_cd_on
 extern UCHAR gVolumeBgm;

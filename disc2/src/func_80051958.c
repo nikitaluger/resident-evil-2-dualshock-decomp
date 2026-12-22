@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK initSceneTask(u16, u8);                     /* extern */
-extern s32 gSystemFlags;
+extern s32 gSysFlags;
 
 s32 func_80051958(void *arg0) {
-    if (!(gSystemFlags & 0x02000000)) {
+    if (!(gSysFlags & 0x02000000)) {
         initSceneTask(M2C_FIELD(arg0, u16 *, 0), M2C_FIELD(arg0, u8 *, 3));
     }
     return 0;

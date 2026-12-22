@@ -16,8 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK cdPos;
+extern M2C_UNK gCdPos;
 
+/**
+ * Returns a pointer to the current CD drive position (BCD minute/second/sector).
+ */
 M2C_UNK *cdGetPos(void) {
-    return &cdPos;
+    return &gCdPos;
 }

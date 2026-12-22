@@ -1,17 +1,17 @@
 /* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
 extern s8 Vab_id;
-extern s8 D_800D4C49;
+extern s8 gArmsVabId;
 extern s8 gRoomVabId;
-extern s8 Vab_id_enemy;
+extern s8 gEnemyVabId;
 extern s8 gVabId;
-extern s8 D_800D4C4D;
-extern s8 D_800D4C4E;
+extern s8 gMainBgmVabId;
+extern s8 gSndVabId;
 extern s32 gSerialVolumeL;
-extern s16 D_800D4CD0;
+extern s16 gIboxCursorColor;
 extern char gSpuVoiceTable[];
 extern s32 gReverbDepthL;
 extern s16 D_800D783C;
-extern s32 D_800D8CE4;
+extern s32 gSpuReverbDepth;
 extern s8 gBgmFadeActive;
 extern s32 pEdt_adr;
 extern s32 D_800DBB7C;
@@ -26,7 +26,7 @@ extern s32 Snd_cd_on;
  * Resets the sound system state before it is re-initialised: stops CD sound,
  * clears the VAB ids and the sound flags, installs the default stereo volume
  * values (0x7F007F max, 0x400040 mid) and zeroes the 0x300-byte SPU/sequence
- * work buffer at gSpuVoiceTable plus the 24 halfwords below D_800D4CD0. Finally it
+ * work buffer at gSpuVoiceTable plus the 24 halfwords below gIboxCursorColor. Finally it
  * points the two sequence-edit areas at their heap buffers.
  */
 void initSoundWork(void) {
@@ -55,7 +55,7 @@ void initSoundWork(void) {
     clear2 = work + 0x308;
     clear1 = work + 0x304;
     clear0 = work + 0x300;
-    volume = (char *)&D_800D4CD0;
+    volume = (char *)&gIboxCursorColor;
     {
         gBgmFadeActive = 0;
         gBgmFadeFrames = 0;
@@ -64,14 +64,14 @@ void initSoundWork(void) {
         gMasterVolumeL = maxVolume;
         gReverbDepthL = halfVolume;
     }
-    D_800D8CE4 = halfVolume;
+    gSpuReverbDepth = halfVolume;
     gSerialVolumeL = maxVolume;
-    Vab_id_enemy = -1;
+    gEnemyVabId = -1;
     gRoomVabId = -1;
-    D_800D4C49 = -1;
+    gArmsVabId = -1;
     Vab_id = -1;
-    D_800D4C4E = -1;
-    D_800D4C4D = -1;
+    gSndVabId = -1;
+    gMainBgmVabId = -1;
     gVabId = -1;
     do {
         clear7 -= 0x20;

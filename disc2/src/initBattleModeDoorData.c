@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 void setBitFlag(s32, u32); /* matched callee */
 s32 checkBitFlag(s32, u32); /* matched callee */
 M2C_UNK setSoundTableEntry(s32);                         /* extern */
-extern M2C_UNK D_800D480C;
+extern M2C_UNK gCommonFlags;
 extern M2C_UNK D_800D4874;
 
 /**
@@ -36,7 +36,7 @@ void initBattleModeDoorData(void) {
     u32 itemFlagCount;
 
     itemFlagCount = 0;
-    if (checkBitFlag((s32) &D_800D480C, 0xFCU) == 0) {
+    if (checkBitFlag((s32) &gCommonFlags, 0xFCU) == 0) {
         itemBit = 0xF8;
         do {
             if (checkBitFlag((s32) &D_800D4874, itemBit) != 0) {
@@ -45,7 +45,7 @@ void initBattleModeDoorData(void) {
             itemBit += 1;
         } while (itemBit < 0x100U);
         if (itemFlagCount >= 7U) {
-            setBitFlag((s32) &D_800D480C, 0xFCU);
+            setBitFlag((s32) &gCommonFlags, 0xFCU);
             setSoundTableEntry(0x0105FF34);
             bank1Slot = 7;
             do {

@@ -1,6 +1,6 @@
 /**
  * Advances the parts-swap transition of a jointed entity model.
- * For each of the seven part pairs in gPartsSwapOld/gPartsSwapNew, the old
+ * For each of the seven part pairs in gPartsSwapPairs/gPartsSwapNew, the old
  * part's colour is stepped up (and the new part's down) until the old part
  * reaches mid grey 0x404040, at which point their mesh pointers (TMD and
  * packet, for both mesh slots) are exchanged.  The colours then step back the
@@ -28,8 +28,8 @@ typedef struct PartsWork {
     PartsEntry *parts; /* 0x198: part array */
 } PartsWork;
 
-extern u8 gPartsSwapOld[]; /* seven part indices: the old part of each pair */
-extern u8 gPartsSwapNew[]; /* gPartsSwapOld + 1: the new part of each pair */
+extern u8 gPartsSwapPairs[]; /* seven part indices: the old part of each pair */
+extern u8 gPartsSwapNew[]; /* gPartsSwapPairs + 1: the new part of each pair */
 
 void updatePartsSwap(PartsWork *pWork) {
     s32 tmpTmd;
@@ -58,7 +58,7 @@ void updatePartsSwap(PartsWork *pWork) {
         pairOffset = 0xC;
         do {
             pParts = pWork->parts;
-            pOld = (PartsEntry *)((u8 *)pParts + (*(gPartsSwapOld + pairOffset) * 0xAC));
+            pOld = (PartsEntry *)((u8 *)pParts + (*(gPartsSwapPairs + pairOffset) * 0xAC));
             pNew = (PartsEntry *)((u8 *)pParts + (*(gPartsSwapNew + pairOffset) * 0xAC));
             if (pOld->swapPhase == 0) {
                 pOld->rgb += colorStep;

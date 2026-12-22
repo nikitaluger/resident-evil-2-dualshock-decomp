@@ -42,9 +42,9 @@ typedef void (*ESP_FN)(void);
 extern ESP_WORK *gEspWork;
 extern u8 gEspAttackBox[];
 extern ESP_FN gEspRoutineTable[];
-extern s32 D_800CFB40;
-extern s32 D_800CFB44;
-extern s32 D_800CFB48;
+extern s32 gEspHitPosX;
+extern s32 gEspHitPosY;
+extern s32 gEspHitPosZ;
 extern s32 gScaCollisionFlg;
 
 s32 CheckEnemyWeaponHit(VECTOR *v, s16 dir, ATTACK_WORK *pAw, s32 flg);
@@ -80,9 +80,9 @@ void updateEspProjectileMotion(void) {
     pos.vz = gEspWork->Pos_z;
 
     if (CheckEnemyWeaponHit(&pos, gEspWork->DirY, (ATTACK_WORK *)attackBox, 0x30011) != 0) {
-        ((VECTOR *)&D_800CFB40)->vx = gEspWork->Pos_x;
-        ((VECTOR *)&D_800CFB40)->vy = gEspWork->Pos_y;
-        ((VECTOR *)&D_800CFB40)->vz = gEspWork->Pos_z;
+        ((VECTOR *)&gEspHitPosX)->vx = gEspWork->Pos_x;
+        ((VECTOR *)&gEspHitPosX)->vy = gEspWork->Pos_y;
+        ((VECTOR *)&gEspHitPosX)->vz = gEspWork->Pos_z;
         gEspRoutineTable[gEspWork->Free0]();
     } else {
         pos.vy = scaCheckCollision(&pos, 2, 0x2000, 0);

@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #endif
 
 extern u16 gPlayerDamageFlag;
-extern s8 D_800E8944;
-extern s8 D_800D7814;
-extern u8 D_800A2650[];
-extern s32 gStatusFlag[];
+extern s8 gPlStkIn;
+extern s8 gAnaMode;
+extern u8 gAnaTurnSpeedTbl[];
+extern s32 gGameStatusFlag[];
 extern s32 gScaHitData;
 s32 checkPlayerClimb(s32 arg0);
 void plSetupLedgeClimb(void *arg0, s32 arg1, void *arg2);
@@ -71,12 +71,12 @@ void plMoveForwardWalk(void *pEm, u32 key, u32 keyTrg) {
 
     if (M2C_FIELD(pEm, s16 *, 0x144) >= 0x33) {
         if ((key & 2) != 0) {
-            turnAmount = (s32)rotSpdTbl[M2C_FIELD(pEm, s8 *, 0x151)] * (s32)*(D_800A2650 + D_800D7814);
-            M2C_FIELD(pEm, s16 *, 0x76) = ((D_800E8944 != 0) ? turnAmount / 0x69 : turnAmount / 0x50) + M2C_FIELD(pEm, s16 *, 0x76);
+            turnAmount = (s32)rotSpdTbl[M2C_FIELD(pEm, s8 *, 0x151)] * (s32)*(gAnaTurnSpeedTbl + gAnaMode);
+            M2C_FIELD(pEm, s16 *, 0x76) = ((gPlStkIn != 0) ? turnAmount / 0x69 : turnAmount / 0x50) + M2C_FIELD(pEm, s16 *, 0x76);
         }
         if ((key & 8) != 0) {
-            turnAmount = (s32)rotSpdTbl[M2C_FIELD(pEm, s8 *, 0x151)] * (s32)*(D_800A2650 + D_800D7814);
-            M2C_FIELD(pEm, s16 *, 0x76) = M2C_FIELD(pEm, s16 *, 0x76) - ((D_800E8944 != 0) ? turnAmount / 0x69 : turnAmount / 0x50);
+            turnAmount = (s32)rotSpdTbl[M2C_FIELD(pEm, s8 *, 0x151)] * (s32)*(gAnaTurnSpeedTbl + gAnaMode);
+            M2C_FIELD(pEm, s16 *, 0x76) = M2C_FIELD(pEm, s16 *, 0x76) - ((gPlStkIn != 0) ? turnAmount / 0x69 : turnAmount / 0x50);
         }
     }
 
@@ -90,7 +90,7 @@ void plMoveForwardWalk(void *pEm, u32 key, u32 keyTrg) {
             return;
         }
         if ((keyTrg & 0x80) != 0) {
-            gStatusFlag[0] |= 0x200000;
+            gGameStatusFlag[0] |= 0x200000;
         }
     }
     if (((key & 0x100) != 0) && ((M2C_FIELD(pEm, u16 *, 0x10E) & 0xFFF) != 0)) {

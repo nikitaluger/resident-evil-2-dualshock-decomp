@@ -118,7 +118,7 @@ struct struct_svm {
     short field_0x1e;
 };
 extern struct SeqStruct* gSeqChannelTable[32];
-extern struct SpuVoice gSpuVoices[];
+extern struct SpuVoice gSvmVoices[];
 extern struct struct_svm gSvCurrent;
 extern VabHdr* gSvVabHdr;
 extern ProgAtr* gSvProgAtr;
@@ -127,7 +127,7 @@ extern short svStereoMono;
 extern short gSregBuffer[];
 extern u8 gSvSregDirty[];
 #define _ss_score gSeqChannelTable
-#define _svm_voice gSpuVoices
+#define _svm_voice gSvmVoices
 #define _svm_cur gSvCurrent
 #define _svm_vh gSvVabHdr
 #define _svm_pg gSvProgAtr

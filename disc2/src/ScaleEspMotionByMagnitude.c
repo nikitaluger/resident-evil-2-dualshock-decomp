@@ -1,5 +1,5 @@
 /* identical to ScaleEspMotionByMagnitude in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800241C8 (matched), with its names changed by decompdecomp */
+/* identical to scaleEspMotionVectors (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;

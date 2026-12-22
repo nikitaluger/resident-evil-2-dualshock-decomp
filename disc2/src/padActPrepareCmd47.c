@@ -17,9 +17,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void padActPrepareCmd47(void *arg0, s8 arg1) {
-    M2C_FIELD(arg0, s8 *, 0x36) = 0x47;
-    M2C_FIELD(arg0, M2C_UNK **, 0x2C) = (void *) (arg0 + 0x24);
-    M2C_FIELD(arg0, s8 *, 0x24) = arg1;
-    M2C_FIELD(arg0, s8 *, 0x35) = 1;
+/**
+ * Queues pad actuator command 0x47 in the pad work block: stores the command code and parameter byte,
+ * points the transfer pointer at the parameter buffer and marks one byte pending. Called by the pad
+ * command dispatchers.
+ */
+void padActPrepareCmd47(void *padWork, s8 param) {
+    M2C_FIELD(padWork, s8 *, 0x36) = 0x47;
+    M2C_FIELD(padWork, M2C_UNK **, 0x2C) = (void *) (padWork + 0x24);
+    M2C_FIELD(padWork, s8 *, 0x24) = param;
+    M2C_FIELD(padWork, s8 *, 0x35) = 1;
 }

@@ -17,22 +17,22 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80059964(u8);                          /* extern */
+M2C_UNK applySoundOutputMode(u8);                          /* extern */
 M2C_UNK soundEffect(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK drawTitleMainMenuRows(M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK drawTitleSoundMenuRows(u8);                          /* extern */
-M2C_UNK func_8019640C();                            /* extern */
+M2C_UNK updateTitleAnimCounter();                            /* extern */
 extern s32 padTrigger;
 extern u16 pad1Trigger;
-extern s32 keyTrigger[];
-extern u8 D_800CE599;
+extern s32 gKeyTrigger[];
+extern u8 sCdVolumeHalfFlag;
 extern s32 D_80196FB4;
 extern M2C_UNK titleWork;
 extern s8 g_titleFadeState;
 extern u8 g_titleState;
 extern u8 g_titleSelect;
-extern s8 D_80197020;
-extern s8 D_80197021;
+extern s8 gTitleAnimCounter;
+extern s8 gTitleAnimStep;
 extern u8 D_80197022;
 extern u8 g_titleLogoColorA;
 extern u8 g_titleLogoColorB;
@@ -50,10 +50,10 @@ void titleSoundMenuTask(void) {
     switch (g_titleState) {
     case 0:
         g_titleLogoColorA = 0x80;
-        D_80197021 = 2;
+        gTitleAnimStep = 2;
         D_80197022 = 0;
         g_titleLogoColorB = 0;
-        D_80197020 = 0;
+        gTitleAnimCounter = 0;
         D_80196FB4 = 0;
         g_titleState = 1;
         /* fallthrough */
@@ -85,23 +85,23 @@ void titleSoundMenuTask(void) {
 block_16:
         if (M2C_FIELD(work, u8 *, 7) == 0) {
 block_17:
-            if ((pad1Trigger & 0x8000) && (D_800CE599 & 1)) {
-                D_800CE599 &= 0xFE;
+            if ((pad1Trigger & 0x8000) && (sCdVolumeHalfFlag & 1)) {
+                sCdVolumeHalfFlag &= 0xFE;
                 soundEffect(0x04040000, 0);
             }
-            if ((pad1Trigger & 0x2000) && !(D_800CE599 & 1)) {
-                D_800CE599 |= 1;
+            if ((pad1Trigger & 0x2000) && !(sCdVolumeHalfFlag & 1)) {
+                sCdVolumeHalfFlag |= 1;
                 soundEffect(0x04040000, 0);
             }
         }
-        func_8019640C();
-        if (keyTrigger[0] & 0x2000) {
+        updateTitleAnimCounter();
+        if (gKeyTrigger[0] & 0x2000) {
             soundEffect(0x04050000, 0);
             M2C_FIELD(work, u8 *, 3) = 3U;
-            D_800CE599 = M2C_FIELD(work, u8 *, 5);
+            sCdVolumeHalfFlag = M2C_FIELD(work, u8 *, 5);
         }
-        if ((keyTrigger[0] & 0x1000) || (padTrigger & 0x800)) {
-            func_80059964(D_800CE599);
+        if ((gKeyTrigger[0] & 0x1000) || (padTrigger & 0x800)) {
+            applySoundOutputMode(sCdVolumeHalfFlag);
             sfxId = 0x04050000;
             if (M2C_FIELD(work, u8 *, 7) == 0) {
                 sfxId = 0x04060000;
@@ -113,8 +113,8 @@ block_17:
 
     case 3:
         D_80196FB4 = 1;
-        D_80197020 = 0;
-        D_80197021 = 2;
+        gTitleAnimCounter = 0;
+        gTitleAnimStep = 2;
         fadeTimer = D_80197022 - 1;
         D_80197022 = fadeTimer;
         g_titleLogoColorA += 0x10;

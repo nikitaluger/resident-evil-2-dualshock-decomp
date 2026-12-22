@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 
 extern u16 gPlayerPoison;
 extern s32 gGameStatusFlags[];
-extern s32 D_800D7694;
+extern s32 gStairDataPtr;
 s32 plCheckLedgeMove(s32 arg0);
 void plSetupLedgeClimb(void *arg0, s32 arg1, void *arg2);
 
@@ -63,7 +63,7 @@ void plUpdateMotionFromInput(void *arg0, u32 arg1, u32 arg2) {
     }
     if (((arg1 & 0x80) != 0) || ((arg2 & 0x80) != 0)) {
         if ((M2C_FIELD(arg0, u16 *, 0x112) & 0x10) != 0) {
-            plSetupLedgeClimb(arg0, 0x1C2, (void *)D_800D7694);
+            plSetupLedgeClimb(arg0, 0x1C2, (void *)gStairDataPtr);
             return;
         }
         ledgeResult = plCheckLedgeMove(M2C_FIELD(arg0, u8 *, 8) + 4);

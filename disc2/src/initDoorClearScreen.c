@@ -26,21 +26,21 @@ M2C_UNK advanceAnimationFrame(void *arg0, s32 arg1, s32 arg2, M2C_UNK arg3);
 M2C_UNK bgSetMode(M2C_UNK arg0, M2C_UNK arg1);
 M2C_UNK initDoorCamera();
 M2C_UNK updateCameraOrbitView();
-M2C_UNK func_800348EC();
+M2C_UNK initVcutArea();
 M2C_UNK initViewEntry();
 M2C_UNK loadVabSoundBank();
 s32 vblankTimer(M2C_UNK arg0);
 extern char D_80010AF8[];
 extern char D_80010B04[];
 extern char D_80010B10[];
-extern void *gEnemyList;
-extern s32 D_800CE594;
+extern void *gCurrentActor;
+extern s32 gGameTimeOffset;
 extern s32 D_800CFB84;
 extern s32 D_800CFB88;
 extern s32 D_800CFB8C;
 extern s32 gSpriteTexPage;
 extern void *gMotionWork;
-extern s32 D_800D465C;
+extern s32 gPlayTimeAccum;
 extern s32 D_800D4660;
 extern s16 gStageNo[];
 extern u8 gDoorExMode;
@@ -51,7 +51,7 @@ extern s8 gDoorTransitionCnt;
 extern s8 gDoorTransitionLen;
 extern u8 gDoorFlags;
 extern s32 D_800DCBE0;
-extern char D_800DCC30[];
+extern char gDoorTransitionWork[];
 extern u8 D_800DCC3C;
 extern u8 D_800DCC3D;
 extern s16 D_800DCC3E;
@@ -81,9 +81,9 @@ void initDoorClearScreen(void) {
 
     pEx = (s8 *)g_doorWork;
     M2C_FIELD(pEx, u8 *, 0x3F) = 0;
-    M2C_FIELD(pEx, s32 *, 0x48) = (D_800D465C - D_800D4660) + vblankTimer(-1) - D_800CE594;
+    M2C_FIELD(pEx, s32 *, 0x48) = (gPlayTimeAccum - D_800D4660) + vblankTimer(-1) - gGameTimeOffset;
     pEm = (s8 *)gMotionWork;
-    gEnemyList = pEm;
+    gCurrentActor = pEm;
 
     if (gDoorExMode == 0xFF) {
         M2C_FIELD(pEx, u8 *, 0x3F) |= 0x40;
@@ -124,7 +124,7 @@ void initDoorClearScreen(void) {
         *(u16 *)&gSpriteTexPage = 0x1F15;
         *pStage = Stage_no;
         loadTimImage((void *)0x80190000);
-        setPolyFt4(D_800DCC30);
+        setPolyFt4(gDoorTransitionWork);
 
         D_800DCC3C = 0;
         D_800DCC3D = 0;
@@ -143,7 +143,7 @@ void initDoorClearScreen(void) {
     }
 
     initDoorCamera();
-    func_800348EC();
+    initVcutArea();
     updateCameraOrbitView();
     initViewEntry();
     bgSetMode(1, 0);

@@ -22,7 +22,7 @@ s32 spawnEspEffect(s32 arg0, s16 arg1, void *arg2, void *arg3);
 extern void *gIdentityMatrix;
 extern s16 gPlayerPoison;
 extern s8 gPlayerPoisonDown;
-extern u8 gEnemy1Flag[];
+extern u8 gEnemy1HitFlag[];
 
 /* Current ESP effect slot, viewed up to its position. */
 typedef struct {
@@ -57,7 +57,7 @@ void espHitCheckSpawn(void) {
             padVibSet0(8, 0);
             padVibFadeSet(0xE, 0xB4, 0x3C, 0);
         } else {
-            hitFlag = gEnemy1Flag;
+            hitFlag = gEnemy1HitFlag;
             *hitFlag |= 1;
         }
         spawnEspEffect(0x030F2000, gEspCurrent->dirY, &gIdentityMatrix, (s8 *)gEspCurrent + 0x34);

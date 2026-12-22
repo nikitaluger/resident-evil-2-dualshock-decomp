@@ -23,7 +23,7 @@ typedef struct {
 extern u8 gDrawBufferId;
 extern LINE_SCR gLineScreenScratch;
 
-void setSpritePrim(void *pMove, s16 *rect, s32 a, s32 b);
+void buildDrMovePrim(void *pMove, s16 *rect, s32 a, s32 b);
 
 void scrollLineSprites(s32 Line_no, s32 Slide_ofs, s32 Copy_ofs, s32 Draw_ofs) {
     DR_MOVE *pMove;
@@ -49,7 +49,7 @@ void scrollLineSprites(s32 Line_no, s32 Slide_ofs, s32 Copy_ofs, s32 Draw_ofs) {
         } else {
             Rect.y = D0 + Copy_ofs;
         }
-        setSpritePrim(pMove, (s16 *)&Rect, 0, D0);
+        buildDrMovePrim(pMove, (s16 *)&Rect, 0, D0);
         if (Copy_ofs < 0) {
             pMove->tag = (pMove->tag & 0xFF000000) | (*pLine->pOt & 0xFFFFFF);
             *pLine->pOt = (*pLine->pOt & 0xFF000000) | ((u32)pMove & 0xFFFFFF);

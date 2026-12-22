@@ -21,6 +21,11 @@ s32 vblankTimer(M2C_UNK);                         /* extern */
 extern s32 gpuTimeoutDeadline;
 extern s32 gpuTimeoutCount;
 
+/**
+ * Starts the GPU timeout window by recording a deadline 240 VBlanks from now and resetting the
+ * expired-poll counter. Called before GPU DMA transfers and CD command waits so stuck operations can
+ * be detected.
+ */
 void beginGpuTimeout(void) {
     gpuTimeoutDeadline = vblankTimer(-1) + 0xF0;
     gpuTimeoutCount = 0;

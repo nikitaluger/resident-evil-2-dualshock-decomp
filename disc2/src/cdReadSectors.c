@@ -28,9 +28,9 @@ s32 cdSetSyncCallback();
 extern char gCdFileLocTable[];
 extern char gDoorSectorLo[];
 extern char gDoorSectorHi[];
-extern char D_80098863[];
+extern char gCdFileLocSum[];
 extern s32 D_8009A3C8;
-extern s32 D_8009A3CC;
+extern s32 gCdReadTimeoutCnt;
 extern char cdPollToggle[];
 extern char gCd[];
 extern char D_800D52BC[];
@@ -58,14 +58,14 @@ retry:
     waitMode = oldMode;
 
     if (waitMode < 2) {
-        ((CdRingRec *) pCd)->f1E = (u8)*(D_80098863 + (fileNo << 3));
+        ((CdRingRec *) pCd)->f1E = (u8)*(gCdFileLocSum + (fileNo << 3));
         ((CdRingRec *) pCd)->f8 = M2C_FIELD(gCdFileLocTable + (fileNo << 3), u32 *, 0);
         ((CdRingRec *) pCd)->f14 = (M2C_FIELD(gDoorSectorHi + (fileNo << 3), u8 *, 0) << 16) + M2C_FIELD(gDoorSectorLo + (fileNo << 3), u16 *, 0);
     } else {
         waitMode -= 2;
     }
 
-    D_8009A3CC = 0;
+    gCdReadTimeoutCnt = 0;
 
     ((CdRingRec *) pCd)->f0 = 1;
     ((CdRingRec *) pCd)->f3 = 1;
@@ -109,8 +109,8 @@ retry:
                 do { ret = CdIssueCommand(9, 0, 0, -1); } while (ret == 0);
             }
         } else {
-            D_8009A3CC++;
-            if (D_8009A3CC > 600) {
+            gCdReadTimeoutCnt++;
+            if (gCdReadTimeoutCnt > 600) {
                 D_8009A3C8 = 0;
                 ((CdRingRec *) pCd)->f0 = 6;
             }

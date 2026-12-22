@@ -207,8 +207,8 @@ typedef struct GLOBAL
     UCHAR pad6[0x8400 - 0x39F4];
     SAVE_DATA_PART SaveData;
 } GLOBAL;
-extern TRANS D_800C43D0;
-#define Trans D_800C43D0
+extern TRANS gPolyFt4Pool;
+#define Trans gPolyFt4Pool
 extern GLOBAL gGpuWork;
 #define G gGpuWork
 extern MATRIX gCameraMatrix;

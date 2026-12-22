@@ -17,17 +17,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void svmUnpackAdsr(s32 arg0, u32 arg1, void *arg2) {
-    u32 temp_v1;
+/**
+ * Unpacks the two 16-bit SPU ADSR register words into the nine s16 fields of the envelope record at
+ * out (level, shift and exponential-mode values used by the SEQ/SVM ADSR setters).
+ */
+void svmUnpackAdsr(s32 adsr1, u32 adsr2, void *out) {
+    u32 word;
 
-    M2C_FIELD(arg2, s16 *, 0xA) = (s16) (arg0 & 0x8000);
-    M2C_FIELD(arg2, s16 *, 0xC) = (s16) (arg1 & 0x8000);
-    M2C_FIELD(arg2, s16 *, 0x10) = (s16) (arg1 & 0x4000);
-    temp_v1 = arg0 & 0xFFFF;
-    M2C_FIELD(arg2, s16 *, 0xE) = (s16) (arg1 & 0x20);
-    M2C_FIELD(arg2, s16 *, 0) = (s16) ((temp_v1 >> 8) & 0x7F);
-    M2C_FIELD(arg2, s16 *, 2) = (s16) ((temp_v1 >> 4) & 0xF);
-    M2C_FIELD(arg2, s16 *, 4) = (s16) (arg0 & 0xF);
-    M2C_FIELD(arg2, s16 *, 6) = (s16) ((arg1 >> 6) & 0x7F);
-    M2C_FIELD(arg2, s16 *, 8) = (s16) (arg1 & 0x1F);
+    M2C_FIELD(out, s16 *, 0xA) = (s16) (adsr1 & 0x8000);
+    M2C_FIELD(out, s16 *, 0xC) = (s16) (adsr2 & 0x8000);
+    M2C_FIELD(out, s16 *, 0x10) = (s16) (adsr2 & 0x4000);
+    word = adsr1 & 0xFFFF;
+    M2C_FIELD(out, s16 *, 0xE) = (s16) (adsr2 & 0x20);
+    M2C_FIELD(out, s16 *, 0) = (s16) ((word >> 8) & 0x7F);
+    M2C_FIELD(out, s16 *, 2) = (s16) ((word >> 4) & 0xF);
+    M2C_FIELD(out, s16 *, 4) = (s16) (adsr1 & 0xF);
+    M2C_FIELD(out, s16 *, 6) = (s16) ((adsr2 >> 6) & 0x7F);
+    M2C_FIELD(out, s16 *, 8) = (s16) (adsr2 & 0x1F);
 }

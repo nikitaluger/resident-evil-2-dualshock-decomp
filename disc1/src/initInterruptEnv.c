@@ -1,5 +1,5 @@
 extern u16 gInterruptEnv[];
-extern u8 D_800ABC80[];
+extern u8 gInterruptEnvFrame[];
 extern u8 *pIntrEnv;
 extern u16 *gIntStatusPtr;
 extern u16 *gIntMaskPtr;
@@ -34,14 +34,14 @@ void *initInterruptEnv(void) {
         if (biosSetJmp(env + 0x1C) != 0) {
             interruptDispatch();
         }
-        *(s32 *)D_800ABC80 = (s32)(D_800ABC80 + 0xFDC);
-        HookEntryInt((s32 *)(D_800ABC80 - 4));
-        *(s16 *)(D_800ABC80 - 0x3C) = 1;
+        *(s32 *)gInterruptEnvFrame = (s32)(gInterruptEnvFrame + 0xFDC);
+        HookEntryInt((s32 *)(gInterruptEnvFrame - 4));
+        *(s16 *)(gInterruptEnvFrame - 0x3C) = 1;
         *(s32 *)(pIntrEnv + 0x14) = (s32)initVsync();
         *(s32 *)(pIntrEnv + 4) = (s32)initDmaInterrupt();
         func_800956BC(pIntrEnv);
         ExitCriticalSection();
-        return D_800ABC80 - 0x3C;
+        return gInterruptEnvFrame - 0x3C;
     }
     return 0;
 }

@@ -33,7 +33,7 @@ void updateMotionVelocity(u8 *pEm, u8 *Kan, u8 *Seq, u32 R_flg);
 u32 updateMotionSequence(u8 *arg0, u32 arg1, u32 arg2, u32 arg3);
 void setFlagBit(s32 arg0, u32 arg1);
 void playFootstepSE(s32 arg0, s32 arg1, void *arg2);
-extern u8 D_800D4874[];
+extern u8 gCharClimbFlags[];
 
 /**
  * Runs an enemy movement routine that turns toward a target heading, advances through a counted step
@@ -95,7 +95,7 @@ s32 updateEnemyTurnStepRoutine(EM_WORK *pEm) {
         if (updateMotionSequence((u8 *)pEm, (u32)pEm->p190, (u32)pEm->p194, 0x200) != 0) {
             pEm->f0 &= ~8;
             pEm->f1D3 &= 0x7F;
-            setFlagBit((s32)D_800D4874, pEm->f1CB);
+            setFlagBit((s32)gCharClimbFlags, pEm->f1CB);
             pEm->f5 = 6;
             pEm->state = 0;
         }

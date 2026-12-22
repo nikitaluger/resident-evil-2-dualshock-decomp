@@ -15,14 +15,14 @@ s32 initDrawModePrim(s32 *, s32, s32, s32, s32);
 extern char D_80011D34[];
 extern u8 gGame[];
 extern u8 D_800D0428[];
-extern u8 D_800D4A68[];
-extern s16 D_800D4CD0;
+extern u8 gItemBoxWork[];
+extern s16 gIboxCursorColor;
 extern u8 gStatus[];
 extern s8 gStatusSubRoutine;
 extern u8 gHikidashiItemObjNo;
-extern u8 D_800D5C14;
+extern u8 gItemBoxSel;
 extern s8 gStatusIboxScrollOffset;
-extern s16 D_800D766C;
+extern s16 gIboxCursorDir;
 
 /**
  * Initializes status-screen state, loads item graphics from CD, and runs the status-screen update/draw
@@ -41,17 +41,17 @@ void St_init01(void) {
     status[0] = 1;
     gStatusSubRoutine = 3;
     gStatusIboxScrollOffset = 0;
-    D_800D5C14 = 0;
+    gItemBoxSel = 0;
     i = 5;
     initIboxPrimitives();
     game = gGame;
     initDrawModePrim((s32 *) (status + 0xFE8), 0, 0, (D_800D0428[gHikidashiItemObjNo * 0x1F8] & 0xF) | 0x80, 0);
     initDrawModePrim((s32 *) (status + 0xFF4), 0, 0, (D_800D0428[gHikidashiItemObjNo * 0x1F8] & 0xF) | 0x80, 0);
-    slotPtr = game + D_800D5C14 * 4;
+    slotPtr = game + gItemBoxSel * 4;
     itemId = slotPtr[0x8880];
     loadImageTile(7, itemId, (itemId * 0x4B0) + 0x8019C000);
-    D_800D4CD0 = 1;
-    D_800D766C = 0;
+    gIboxCursorColor = 1;
+    gIboxCursorDir = 0;
     game = gGame;
     do {
         i -= 1;

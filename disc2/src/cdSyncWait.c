@@ -3,7 +3,7 @@ s32 vblankTimer(s32 arg0);
 s32 cdPrintError(char *);
 s32 biosPrintf(char *, ...);
 s32 vblankTimer(s32);
-s32 func_80086190(void);
+s32 cdGetIntrEventFlag(void);
 void cdResetIntr(void);
 s32 cdInterruptHandler(void);
 
@@ -101,7 +101,7 @@ s32 cdSyncWait(s32 arg0, char *resultOut) {
             return -1;
         }
 
-        if (func_80086190() != 0) {
+        if (cdGetIntrEventFlag() != 0) {
             callback();
         }
 

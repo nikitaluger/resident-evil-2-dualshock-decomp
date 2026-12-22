@@ -19,6 +19,10 @@ extern f32 m2c_fbits;
 
 M2C_UNK setSeqTrackVolume(s16, M2C_UNK, s16, M2C_UNK);  /* extern */
 
-void seqTrackFadeOut(s16 arg0, s16 arg1, M2C_UNK arg2) {
-    setSeqTrackVolume(arg0, 0, arg1, arg2);
+/**
+ * Starts a fade-out on a sequence track: forwards the track id (with a zero high byte), the target
+ * volume and the fade time to setSeqTrackVolume.
+ */
+void seqTrackFadeOut(s16 track, s16 volume, M2C_UNK fadeTime) {
+    setSeqTrackVolume(track, 0, volume, fadeTime);
 }

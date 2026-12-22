@@ -1,5 +1,5 @@
 /* identical to func_8007EE20 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
-extern s32 D_800AB9E4;
+extern s32 gSndSeqTickEnv;
 extern s32 gSsEndLock;
 extern s32 gSeqTickRate;
 s32 getVideoMode(void);
@@ -17,21 +17,21 @@ s32 setSeqTickMode(s32 mode) {
     rateMode = getVideoMode();
     if (mode & 0x1000) {
         gSsEndLock = 1;
-        D_800AB9E4 = mode & 0xFFF;
+        gSndSeqTickEnv = mode & 0xFFF;
     } else {
         gSsEndLock = 0;
-        D_800AB9E4 = mode;
+        gSndSeqTickEnv = mode;
     }
-    if (D_800AB9E4 < 6) {
-        switch (D_800AB9E4) {
+    if (gSndSeqTickEnv < 6) {
+        switch (gSndSeqTickEnv) {
         case 4:
             gSeqTickRate = 0x32;
             if (rateMode != 1) {
-                D_800AB9E4 = 0x32;
+                gSndSeqTickEnv = 0x32;
                 return 5;
             }
             rate = 5;
-            D_800AB9E4 = rate;
+            gSndSeqTickEnv = rate;
             return rate;
         case 1:
             rate = 0x3C;
@@ -39,7 +39,7 @@ s32 setSeqTickMode(s32 mode) {
             if (rateMode == 0) {
                 do { rate = 5; } while (0);
             }
-            D_800AB9E4 = rate;
+            gSndSeqTickEnv = rate;
             return rate;
         case 3:
             gSeqTickRate = 0x78;
@@ -81,5 +81,5 @@ s32 setSeqTickMode(s32 mode) {
             return rate;
         }
     }
-    gSeqTickRate = D_800AB9E4;
+    gSeqTickRate = gSndSeqTickEnv;
 }

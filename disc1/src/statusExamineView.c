@@ -27,19 +27,19 @@ s32 initFilePagePrims();
 s32 drawFilePageNavigation();
 s32 Mapping_tim();
 extern char D_80011D5C[];
-extern u16 D_80098DF8;
-extern u8 D_80098DFA;
-extern char D_800A7AB8[];
+extern u16 gItemDataSectorLo;
+extern u8 gItemDataSectorHi;
+extern char gCdFsumTable[];
 extern s16 gTimVramXCursor;
 extern u8 gItemGet;
 extern s32 Cd_Fsize;
 extern s32 Cd_Fsector;
-extern s16 D_800D531C;
+extern s16 Cd_file_no;
 extern u8 Cd_Fsum;
 extern s8 gStatusSelBook;
 extern s8 gStatusSelFile;
-extern s8 D_800D5C03;
-extern s8 D_800D5C05;
+extern s8 gFileMojiSkipOffset;
+extern s8 gFileMojiSkipFlag;
 extern s8 gStatusViewMode;
 extern s32 fileMojiLoad;
 /**
@@ -55,11 +55,11 @@ void statusExamineView(void) {
     if ((u8) gItemGet < 0x68U) {
         status[0] = 1;
         gStatusSubRoutine = 2;
-        D_800D531C = 0xAA;
+        Cd_file_no = 0xAA;
         Cd_Fsize = 0x3000;
         gStatusViewMode = 0;
-        Cd_Fsector = (D_80098DFA << 0x10) + D_80098DF8 + (gItemGet * 6);
-        Cd_Fsum = *(D_800A7AB8 + gItemGet);
+        Cd_Fsector = (gItemDataSectorHi << 0x10) + gItemDataSectorLo + (gItemGet * 6);
+        Cd_Fsum = *(gCdFsumTable + gItemGet);
         CdRead(0xAA, 0x801A0000, 2, D_80011D5C);
         gTimVramXCursor = 0x817;
         Mapping_tim(0x801A0000);
@@ -83,9 +83,9 @@ void statusExamineView(void) {
     fileInfo = allocFileTag(gItemGet - 0x68);
     gStatusSelBook = (s8) (fileInfo >> 3);
     gStatusSelFile = fileInfo & 7;
-    D_800D5C03 = 0;
+    gFileMojiSkipOffset = 0;
     gStatusViewMode = 1;
-    D_800D5C05 = 0;
+    gFileMojiSkipFlag = 0;
     setCdAsyncSlotEntry(2, (s32) &fileMojiLoad);
     do {
         TaskSleep(1);

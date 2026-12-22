@@ -17,11 +17,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 padCalcActTotal(void *arg0) {
-    s32 a;
-    s32 b;
+/**
+ * Calculates the total pad actuator payload size from the actuator header fields.
+ * Returns the combined size used to reject oversized actuator data.
+ */
+s32 padCalcActTotal(void *pad) {
+    s32 actOutBytes;
+    s32 actTypeBytes;
 
-    a = ((s32) (M2C_FIELD(arg0, u8 *, 0xE3) + 1) >> 1) * 4;
-    b = (((M2C_FIELD(arg0, u8 *, 0xE9) * 5) + 3) & 0xFFC) + 4;
-    return a + b + M2C_FIELD(arg0, s32 *, 0xEC);
+    actOutBytes = ((s32) (M2C_FIELD(pad, u8 *, 0xE3) + 1) >> 1) * 4;
+    actTypeBytes = (((M2C_FIELD(pad, u8 *, 0xE9) * 5) + 3) & 0xFFC) + 4;
+    return actOutBytes + actTypeBytes + M2C_FIELD(pad, s32 *, 0xEC);
 }

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #endif
 
 typedef struct { u8 *pRoom; u32 pad; u8 *pFree_work; } GLOBAL_T;
-s32 func_80019440(void *, s32); /* matched callee */
+s32 buildJointVertexArrays(void *, s32); /* matched callee */
 extern GLOBAL_T gRoomWork;
 extern M2C_UNK renderJointPart;
 extern M2C_UNK noopCallback;
@@ -35,7 +35,7 @@ void initJointModelParts(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0x204) = &renderJointPart;
     M2C_FIELD(arg0, M2C_UNK **, 0x208) = &noopCallback;
     if (!(M2C_FIELD(arg0, u16 *, 0x10E) & 0x80)) {
-        gRoomWork.pFree_work = (u8 *)func_80019440(arg0, (s32)gRoomWork.pFree_work);
+        gRoomWork.pFree_work = (u8 *)buildJointVertexArrays(arg0, (s32)gRoomWork.pFree_work);
     }
     M2C_FIELD(arg0, s16 *, 0x21C) = 0;
     M2C_FIELD(arg0, s16 *, 0x224) = 0;

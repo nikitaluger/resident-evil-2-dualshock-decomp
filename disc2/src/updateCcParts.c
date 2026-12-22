@@ -2,7 +2,7 @@ extern CcWork g_ccWork;
 extern CcRenderWork g_ccRenderWork;
 void updateCcFrameCounter(void *, void *, unsigned int);
 void updateCcTextureFrame(void *, void *, unsigned int);
-void setSpritePrim(void *, void *, unsigned int, unsigned int);
+void buildDrMovePrim(void *, void *, unsigned int, unsigned int);
 void addPrimitive(void *, void *);
 
 /** Draws the active CC sprite parts: for each part, advances its frame counter
@@ -37,12 +37,12 @@ void updateCcParts(void) {
             updateCcFrameCounter(pPart, pRect, ctrl & 0x7F);
             x = 0x130;
             y = i + 0x1E0;
-            setSpritePrim(pPacket, pRect, x, y);
+            buildDrMovePrim(pPacket, pRect, x, y);
         } else if ((ctrl & 0x40) != 0) {
             updateCcTextureFrame(pPart, pRect, ctrl & 0xBF);
             x = pPart->posX;
             y = pPart->posY;
-            setSpritePrim(pPacket, pRect, x, y);
+            buildDrMovePrim(pPacket, pRect, x, y);
         }
         addPrimitive(pOt, pPacket);
         pPart++;

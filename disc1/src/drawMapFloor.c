@@ -1,13 +1,13 @@
 s32 isEventFlagSet();
 s32 addPrimToList();
-extern u8 D_800A9B1C[];
+extern u8 gMapRoomTable[];
 extern u8 D_800A9B1D[];
 extern u8 D_800A9B1E[];
 extern u8 gCbufId[];
 extern s32 gGameStatusFlags;
-extern char D_800D4924[];
-extern u8 D_800D5C0A[];
-extern u8 D_800D5C19;
+extern char gMapObtainedFlags[];
+extern u8 gStatusMapNo[];
+extern u8 gStatusBlinkSw;
 extern char D_800D6BC0[];
 
 /**
@@ -32,7 +32,7 @@ void drawMapFloor(void) {
     pCbufId = gCbufId;
     do {
         roomIdx--;
-        if (D_800D5C19 != 0) {
+        if (gStatusBlinkSw != 0) {
             *(u8 *) ((s8 *) sprite + 4) = 0x80;
             *(u8 *) ((s8 *) sprite + 5) = 0x80;
             *(u8 *) ((s8 *) sprite + 6) = 0x80;
@@ -41,9 +41,9 @@ void drawMapFloor(void) {
             *(u8 *) ((s8 *) sprite + 5) = 0x50;
             *(u8 *) ((s8 *) sprite + 6) = 0x50;
         }
-        if (isEventFlagSet((s32) &D_800D4924, (u32) D_800D5C0A[0]) != 0) {
+        if (isEventFlagSet((s32) &gMapObtainedFlags, (u32) gStatusMapNo[0]) != 0) {
             tableIdx = roomIdx * 8;
-            if ((D_800A9B1D[tableIdx] == D_800D5C0A[0]) && (isEventFlagSet((s32) (D_800D4924 + 0x110), (u32) D_800A9B1C[tableIdx]) == 0)) {
+            if ((D_800A9B1D[tableIdx] == gStatusMapNo[0]) && (isEventFlagSet((s32) (gMapObtainedFlags + 0x110), (u32) gMapRoomTable[tableIdx]) == 0)) {
                 if ((gGameStatusFlags & 0x40000000) == 0) {
                     if ((D_800A9B1E[tableIdx] & 0x40) == 0) {
                         addPrimToList(ot, sprite);

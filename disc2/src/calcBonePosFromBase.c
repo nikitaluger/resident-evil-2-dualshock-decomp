@@ -8,7 +8,7 @@ struct SVECTOR {
     s16 vz;
     s16 pad;
 };
-extern u8 *gEnemyList;
+extern u8 *gCurrentActor;
 extern s32 gIdentityMatrix[];
 void getBoneLocalOffset(struct SVECTOR *arg0, u32 arg1, u32 arg2, u32 arg3);
 void RotMatrixY(s32 arg0, struct MATRIX8 *arg1);
@@ -26,7 +26,7 @@ void calcBonePosFromBase(u8 *pEnemy, u32 Kan, u32 Seq, u32 R_flg) {
     struct MATRIX8 *pMatrix;
     u8 *pActor;
 
-    pActor = gEnemyList;
+    pActor = gCurrentActor;
     pBoneVec = &boneVec;
     pMatrix = &matrix;
     getBoneLocalOffset(pBoneVec, R_flg, Kan, Seq);

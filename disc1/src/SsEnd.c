@@ -5,7 +5,7 @@ void ExitCriticalSection(void);
 extern s32 gSeqManualTick;
 extern s32 gSeqVsyncCb;
 extern u8 gSeqVsyncTick;
-extern u8 gSeqUnk11;
+extern u8 gSeqHalfRateTick;
 extern u8 gSeqAlarmTick;
 
 /**
@@ -14,7 +14,7 @@ extern u8 gSeqAlarmTick;
  */
 void SsEnd(void) {
     if (gSeqManualTick == 0) {
-        gSeqUnk11 = 0;
+        gSeqHalfRateTick = 0;
         if (gSeqAlarmTick != 0x7F) {
             EnterCriticalSection();
             if (gSeqVsyncTick != 0) {

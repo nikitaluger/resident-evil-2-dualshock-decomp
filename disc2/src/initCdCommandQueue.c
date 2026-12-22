@@ -1,19 +1,19 @@
 /* identical to func_8008A110 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 void clearCdCmdEntry(void *arg0);
-void func_8008B094(s32 arg0);
-void func_8008B0A4(s32 arg0);
-void func_8008B0B4(s32 arg0);
-s32 func_8008BCE8(void);
+void setCdVsyncCallback(s32 arg0);
+void setCdResultCallback(s32 arg0);
+void setCdReadyCallbacks(s32 arg0);
+s32 getCdCommandQueue(void);
 void initCdSubsystem(void);
 extern s32 gCdResultData;
-extern s8 D_800C3D44;
-extern char D_800C3D45[];
-extern s32 D_800C3D50;
-extern s8 D_800C3D54;
-extern char D_800C3D55[];
-extern s32 D_800C3D60;
-extern s8 D_800C3D64;
-extern char D_800C3D65[];
+extern s8 gCdResultCode;
+extern char gCdResultPayload[];
+extern s32 gCdPrimaryCmdStatus;
+extern s8 gCdPrimaryCmdCode;
+extern char gCdPrimaryCmdPayload[];
+extern s32 gCdSecondaryCmdStatus;
+extern s8 gCdSecondaryCmdCode;
+extern char gCdSecondaryCmdPayload[];
 extern char dsCmdQueue[];
 extern s32 dsCmdHead;
 extern s32 dsCmdIndex;
@@ -21,7 +21,7 @@ extern s32 dsCmdCount;
 extern char dsCmdIds[];
 extern s32 dsCmdQueueIdx;
 extern s32 dsCmdCallback;
-extern s32 D_800DCC64;
+extern s32 gCdSyncCallback;
 extern void dsCmdExec(void);
 extern void cdDispatchPendingCommand(void);
 extern void cdEnqueueCommand(void);
@@ -32,22 +32,22 @@ extern void cdEnqueueCommand(void);
     s32 clear_off;
     s32 clear_idx;
 
-    if (func_8008BCE8() != 0) {
+    if (getCdCommandQueue() != 0) {
         return 0;
     }
     clear_idx = 0;
     dsCmdCallback = 0;
-    D_800DCC64 = 0;
-    D_800C3D60 = 0;
-    D_800C3D50 = 0;
+    gCdSyncCallback = 0;
+    gCdSecondaryCmdStatus = 0;
+    gCdPrimaryCmdStatus = 0;
     gCdResultData = 0;
-    D_800C3D64 = 0;
-    D_800C3D54 = 0;
-    D_800C3D44 = 0;
+    gCdSecondaryCmdCode = 0;
+    gCdPrimaryCmdCode = 0;
+    gCdResultCode = 0;
     do {
-        D_800C3D45[clear_idx] = 0;
-        D_800C3D55[clear_idx] = 0;
-        D_800C3D65[clear_idx] = 0;
+        gCdResultPayload[clear_idx] = 0;
+        gCdPrimaryCmdPayload[clear_idx] = 0;
+        gCdSecondaryCmdPayload[clear_idx] = 0;
         clear_idx += 1;
     } while (clear_idx < 8);
     entry_idx = 0;
@@ -67,8 +67,8 @@ extern void cdEnqueueCommand(void);
     } while (clear_off >= 0);
     dsCmdQueueIdx = 0;
     initCdSubsystem();
-    func_8008B0A4((s32)dsCmdExec);
-    func_8008B0B4((s32)cdEnqueueCommand);
-    func_8008B094((s32)cdDispatchPendingCommand);
+    setCdResultCallback((s32)dsCmdExec);
+    setCdReadyCallbacks((s32)cdEnqueueCommand);
+    setCdVsyncCallback((s32)cdDispatchPendingCommand);
     return 1;
 }

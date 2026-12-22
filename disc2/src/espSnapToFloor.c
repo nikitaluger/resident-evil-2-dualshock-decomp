@@ -20,13 +20,17 @@ extern f32 m2c_fbits;
 s32 scaCheckCollision(s32 *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 extern void *gEspWork;
 
+/**
+ * Snaps the current ESP effect to the floor by collision-testing its position, stores the floor
+ * result, and advances the effect to state 5.
+ */
 void espSnapToFloor(void) {
-    s32 sp10[3];
+    s32 pos[3];
 
-    sp10[0] = (s32) M2C_FIELD(gEspWork, s16 *, 0x34);
-    sp10[1] = (s32) M2C_FIELD(gEspWork, s16 *, 0x36);
-    sp10[2] = (s32) M2C_FIELD(gEspWork, s16 *, 0x38);
-    M2C_FIELD(gEspWork, s32 *, 0x14) = scaCheckCollision(sp10, 2, 0x2000, 0);
+    pos[0] = (s32) M2C_FIELD(gEspWork, s16 *, 0x34);
+    pos[1] = (s32) M2C_FIELD(gEspWork, s16 *, 0x36);
+    pos[2] = (s32) M2C_FIELD(gEspWork, s16 *, 0x38);
+    M2C_FIELD(gEspWork, s32 *, 0x14) = scaCheckCollision(pos, 2, 0x2000, 0);
     M2C_FIELD(gEspWork, u8 *, 0) = (u8) M2C_FIELD(gEspWork, u8 *, 0xB);
     M2C_FIELD(gEspWork, s8 *, 1) = 5;
 }

@@ -1,6 +1,6 @@
 /* identical to func_80053528 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 void selectRoomEnemyVab(void);
-void func_80052C78(void);
+void updateRandomByte(void);
 void resetRoomState(void);
 void initGameWork(void);
 void initSceneTask(s32 arg0, s32 arg1);
@@ -18,7 +18,7 @@ extern void *gRoomWork;
 extern s32 gSysFlag[];
 extern s16 gStageNo;
 extern s16 gRoomNo;
-extern s32 gSceneCurrentTaskPtr;
+extern s32 gSceneTaskCursor;
 extern s8 gSceneUpdateActive;
 
 /**
@@ -35,13 +35,13 @@ void initRoomScene(void) {
         }
     }
     copyWords16(0x1F800000, (s32 *)gSceneRoutineTable, 0x400);
-    func_80052C78();
+    updateRandomByte();
     resetRoomState();
     initGameWork();
     gSceneUpdateActive = 0;
-    gSceneCurrentTaskPtr = *(s32 *)((u8 *)gRoomWork + 0x48);
+    gSceneTaskCursor = *(s32 *)((u8 *)gRoomWork + 0x48);
     initSceneTask(0, 0);
-    gSceneCurrentTaskPtr = *(s32 *)((u8 *)gRoomWork + 0x4C);
+    gSceneTaskCursor = *(s32 *)((u8 *)gRoomWork + 0x4C);
     initSceneTask(1, 0);
     runSceneTasks();
     selectRoomEnemyVab();

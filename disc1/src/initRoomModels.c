@@ -1,5 +1,5 @@
 extern u8 gGame[];
-extern s32 D_800CE548;
+extern s32 gRoomModelCount;
 extern s32 gCurrentModelId;
 void Mapping_tim(s32 arg0);
 
@@ -22,7 +22,7 @@ void initRoomModels(void) {
     game = gGame;
     model = game + 0x413C;
     count = 0x20;
-    D_800CE548 = 0;
+    gRoomModelCount = 0;
     gCurrentModelId = 0;
     do {
         *(s32 *)model = 0;

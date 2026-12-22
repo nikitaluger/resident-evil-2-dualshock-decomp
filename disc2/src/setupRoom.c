@@ -150,10 +150,10 @@ typedef struct GLOBAL
 extern GLOBAL gGpuWork;
 #define G gGpuWork
 extern UCHAR D_800D5BC3;
-extern UCHAR D_800DFA8F;
-extern SHORT* D_800A71CC[7];
-#define Room_set_task_wait D_800DFA8F
-#define RoomFile(stage, room) (D_800A71CC[(stage)][(room)])
+extern UCHAR gRoomSetTaskWait;
+extern SHORT* gRdtFileNoTbl[7];
+#define Room_set_task_wait gRoomSetTaskWait
+#define RoomFile(stage, room) (gRdtFileNoTbl[(stage)][(room)])
 #define CTPAGE(g) (*(USHORT*)&(g).Ctpage)
 #define CLUT_PAGE(tpage, clut) ((tpage) | ((clut) << 8))
 #define SetTexturePage(tpage, clut) (CTPAGE(G) = CLUT_PAGE(tpage, clut))
@@ -189,10 +189,10 @@ VOID updatePlayerMain(ENEMY_WORK* pEm);
 VOID initRoomScene(VOID);
 VOID sndSysEnemSet(VOID);
 VOID setRbjHitTargets(VOID);
-VOID func_80049A74(VOID);
-VOID func_8001AAA0(VOID);
+VOID allocRoomSpriteWork(VOID);
+VOID roomSetupPlaceholder(VOID);
 VOID runEnemyRoutines(VOID);
-VOID func_80049AA8(VOID);
+VOID allocRoomSpriteBuffers(VOID);
 VOID markCurrentRoomOnMap(VOID);
 /**
  * Loads the current room's RDT and font assets, relocates room pointers, handles player-character
@@ -352,10 +352,10 @@ VOID setupRoom(VOID)
     initRoomScene();
     sndSysEnemSet();
     setRbjHitTargets();
-    func_80049A74();
-    func_8001AAA0();
+    allocRoomSpriteWork();
+    roomSetupPlaceholder();
     runEnemyRoutines();
-    func_80049AA8();
+    allocRoomSpriteBuffers();
 
     while (Room_set_task_wait != 0)
     {

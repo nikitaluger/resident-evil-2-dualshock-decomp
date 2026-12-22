@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u32 keyHeld;
+extern u32 gKeyHeld;
 
 s32 sceKeyHeldCheck(void *pSce) {
     u8 *pCmd;
@@ -30,7 +30,7 @@ s32 sceKeyHeldCheck(void *pSce) {
     Value = pCmd[1];
     KeyMask = M2C_FIELD(pCmd, u16 *, 2);
     M2C_FIELD(pSce, u8 **, 0x1C) = pCmd + 4;
-    if ((keyHeld & KeyMask) != 0) {
+    if ((gKeyHeld & KeyMask) != 0) {
         Result = Value;
     } else {
         Result = Value ^ 1;

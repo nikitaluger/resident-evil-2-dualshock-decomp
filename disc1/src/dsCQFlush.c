@@ -2,7 +2,7 @@ s32 dsCQPush();
 extern u8 gDsQueue[];
 extern char gDsQueueEntryCallback[];
 extern s32 gDsQueueHead;
-extern s32 gDsQueueCurrent;
+extern s32 gDsQueueCurrentSlot;
 extern s32 gDsQueueCount;
 
 /**
@@ -71,7 +71,7 @@ void dsCQFlush(u8 command, s32 param) {
     }
     var_a0 = (char *)gDsQueue;
     gDsQueueCount = 0;
-    gDsQueueCurrent = 0;
+    gDsQueueCurrentSlot = 0;
     gDsQueueHead = 0;
     loop_2: {
         j = 3;

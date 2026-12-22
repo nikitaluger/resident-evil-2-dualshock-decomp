@@ -1,6 +1,6 @@
 s32 scaGetFloorY(void *pSca);
 s32 scaGetLowestFloorY(void *pSca);
-extern s32 gStatusFlag[];
+extern s32 gGameStatusFlag[];
 
 /* Partial view of the player work used while starting a ledge climb. */
 typedef struct PlLedgeWork {
@@ -87,6 +87,6 @@ s32 plSetupLedgeClimb(PlLedgeWork *pPl, s32 radius, ScaArea *pSca) {
         }
     }
     pPl->flags |= 8;
-    gStatusFlag[0] |= 0x40;
+    gGameStatusFlag[0] |= 0x40;
     return 1;
 }

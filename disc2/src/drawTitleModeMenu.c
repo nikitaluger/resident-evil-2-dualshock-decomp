@@ -91,7 +91,7 @@ extern LONG D_80196F08;
 #define Pad_vib_set0(a, b) func_8003947C((a), (b))
 #define Pad_vib_set1(a, b, c) func_80039514((a), (b), (c))
 #define Pad_vib_fade_set(a, b, c, d) func_800395B8((a), (b), (c), (d))
-#define Title_disp_flicker() func_8019640C()
+#define Title_disp_flicker() updateTitleAnimCounter()
 #define Title_fade_wait(x) func_80191670((x))
 #define Title_mode_disp(a, b) drawTitleModeMenu((a), (b))
 #define Title_moji_disp(a, b, c, d) func_80190D34((a), (b), (c), (d))
@@ -102,7 +102,7 @@ void func_800395B8(s32, s32, s32, s32);
 s32 func_8005BA28(s32, s32);
 void drawTitleModeMenu(s32, s32);
 void func_80190D34(s32, s32, s32, s32);
-void func_8019640C(void);
+void updateTitleAnimCounter(void);
 s32 func_80191670(s32);
 
 #define TI_EX_MODE_FLG D_80196F08

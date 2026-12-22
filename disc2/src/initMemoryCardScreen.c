@@ -24,12 +24,12 @@ M2C_UNK fadeSet(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK fadeAdjust(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 s32 fadeGetStatus(M2C_UNK);                         /* extern */
 M2C_UNK taskSleep(M2C_UNK);                     /* extern */
-M2C_UNK setSpritePrim(s32 *, s16 *, s16, M2C_UNK);  /* extern */
+M2C_UNK buildDrMovePrim(s32 *, s16 *, s16, M2C_UNK);  /* extern */
 s32 getMessageCenterX(M2C_UNK, M2C_UNK);                /* extern */
 s16 getMessageWidth(M2C_UNK);                         /* extern */
 extern s32 gSysFlag;
 extern s8 gStatusScreenBgFlag;
-extern s32 *gSaveDirTable;
+extern s32 *gSaveScreenWork;
 
 /**
  * Initializes the memory card screen by fading out, loading the memory card background, building UI
@@ -40,7 +40,7 @@ void initMemoryCardScreen(s32 cardFlag) {
     s16 textX;
     s32 *work;
 
-    work = gSaveDirTable;
+    work = gSaveScreenWork;
     fadeSet(0x101, 0, 7, 3);
     fadeAdjust(1, 0, 0, 0);
     fadeSet(0x102, 0, 7, 3);
@@ -61,16 +61,16 @@ loop_1:
     sp10[2] = 0x140 - (((s32) (0x68 - getMessageWidth(0x22)) / 2) * 2);
     sp10[1] = 0x114;
     sp10[3] = 0xE;
-    setSpritePrim((s8 *) (s8 *) work + 0x9F4, sp10, sp10[0], 0x24);
+    buildDrMovePrim((s8 *) (s8 *) work + 0x9F4, sp10, sp10[0], 0x24);
     sp10[1] = 0x18C;
     sp10[3] = 0x14;
-    setSpritePrim((s8 *) work + 0xA24, sp10, sp10[0], 0x9C);
+    buildDrMovePrim((s8 *) work + 0xA24, sp10, sp10[0], 0x9C);
     sp10[1] = 0x24;
     sp10[3] = 0xE;
-    setSpritePrim((s8 *) work + 0xA0C, sp10, sp10[0], 0x114);
+    buildDrMovePrim((s8 *) work + 0xA0C, sp10, sp10[0], 0x114);
     sp10[1] = 0x9C;
     sp10[3] = 0x14;
-    setSpritePrim((s8 *) work + 0xA3C, sp10, sp10[0], 0x18C);
+    buildDrMovePrim((s8 *) work + 0xA3C, sp10, sp10[0], 0x18C);
     M2C_FIELD(work, s16 *, 0x18) = 0;
     M2C_FIELD(work, s16 *, 0x24) = (s16) (((s32) (0x68 - getMessageWidth(0x22)) / 2) - 4);
     M2C_FIELD(work, s16 *, 0x26) = 0x32;

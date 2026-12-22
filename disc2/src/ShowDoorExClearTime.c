@@ -62,18 +62,18 @@ extern GLOBAL gGpuWork;
 #define G gGpuWork
 DOOR_EX g_doorWork;
 #define Dworkext g_doorWork
-UCHAR D_800C3A78[0x18];
-UCHAR D_800C3A90[0x20];
-UCHAR D_800DCC30[0x2C];
+UCHAR gDoorExBuf0[0x18];
+UCHAR gDoorExBuf1[0x20];
+UCHAR gDoorTransitionWork[0x2C];
 DOOR_EX_LINE gDoorLines[1];
 DOOR_EX_LINE D_800EAD40[1];
-DOOR_EX_MESS D_800A237C;
-#define Door_ex_buf0 D_800C3A78
-#define Door_ex_buf1 D_800C3A90
+DOOR_EX_MESS gDoorExMessage;
+#define Door_ex_buf0 gDoorExBuf0
+#define Door_ex_buf1 gDoorExBuf1
 #define Door_line0 gDoorLines
 #define Door_line1 D_800EAD40
-#define Door_ex_mess D_800A237C
-#define Door_ex_mark_state (*(DOOR_EX_LOGO*)D_800DCC30)
+#define Door_ex_mess gDoorExMessage
+#define Door_ex_mark_state (*(DOOR_EX_LOGO*)gDoorTransitionWork)
 
 extern VOID doorExFt4Trans(POLY_FT4* pFt4);
 #define Door_ex_ft4_trans doorExFt4Trans

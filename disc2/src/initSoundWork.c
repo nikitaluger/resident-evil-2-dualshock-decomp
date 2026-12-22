@@ -3,16 +3,16 @@
 extern s8 gVabId;
 extern s8 gVabSlotId;
 extern s8 gRoomSoundBank;
-extern s8 D_800D4C03;
-extern s8 D_800D4C04;
+extern s8 gRoomEnemyVabSlot;
+extern s8 gCoreSeVabId;
 extern s8 D_800D4C05;
 extern s8 D_800D4C06;
-extern s32 D_800D4C30;
-extern s16 D_800D4C88;
+extern s32 gSpuCommonVolL;
+extern s16 g_itemBoxHighlightPulse;
 extern char gSeRequest[];
-extern s32 D_800D7614;
+extern s32 gSpuStereoVolL;
 extern s16 D_800D77F4;
-extern s32 D_800D8C9C;
+extern s32 gSndReverbMixL;
 extern s8 gBgmFadeState;
 extern s32 gEdtTable;
 extern s32 D_800DBB34;
@@ -59,24 +59,24 @@ void initSoundWork(void) {
     req0x308 = seReq + 0x308;
     req0x304 = seReq + 0x304;
     req0x300 = seReq + 0x300;
-    sndWork = &D_800D4C88;
+    sndWork = &g_itemBoxHighlightPulse;
     {
     gBgmFadeState = 0;
     gBgmFadeTimer = 0;
     D_800D77F4 = 0;
     gSndCdOn = 0;
     gMainSpuVol = kMainVol;
-    D_800D7614 = kCdVol;
+    gSpuStereoVolL = kCdVol;
     }
-    D_800D8C9C = kCdVol;
-    D_800D4C30 = kMainVol;
-    D_800D4C03 = -1;
+    gSndReverbMixL = kCdVol;
+    gSpuCommonVolL = kMainVol;
+    gRoomEnemyVabSlot = -1;
     gRoomSoundBank = -1;
     gVabSlotId = -1;
     gVabId = -1;
     D_800D4C06 = -1;
     D_800D4C05 = -1;
-    D_800D4C04 = -1;
+    gCoreSeVabId = -1;
     do {
         req0x31C -= 0x20;
         req0x318 -= 0x20;

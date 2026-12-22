@@ -15,10 +15,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void prepareSpritePrimitive(s32); /* matched callee */
+void drawSync(s32); /* matched callee */
 s32 loadSelectSpritePrimitive(s32); /* matched callee */
 s32 getSelectSpritePrimitive(s32); /* matched callee */
-M2C_UNK setupGpuPrimitive(void *, s32);                 /* extern */
+M2C_UNK loadImage(void *, s32);                 /* extern */
 extern u8 gSpriteTexPage[];
 extern u8 gSpriteTexClut;
 
@@ -48,7 +48,7 @@ void loadTimImage(s32 primBase) {
     }
     M2C_FIELD(pTpage, s16 *, 0) = tpageX;
     M2C_FIELD(M2C_FIELD(pDesc, M2C_UNK **, 0xC), s16 *, 2) = (s16) (((u8) gSpriteTexPage[0] >= 0x10U) << 8);
-    setupGpuPrimitive(M2C_FIELD(pDesc, M2C_UNK **, 0xC), M2C_FIELD(pDesc, s32 *, 0x10));
+    loadImage(M2C_FIELD(pDesc, M2C_UNK **, 0xC), M2C_FIELD(pDesc, s32 *, 0x10));
     primWidth = M2C_FIELD(M2C_FIELD(pDesc, M2C_UNK **, 0xC), s16 *, 4);
     pageAdvance = primWidth + 0x3F;
     if (pageAdvance < 0) {
@@ -57,8 +57,8 @@ void loadTimImage(s32 primBase) {
     gSpriteTexPage[0] += pageAdvance >> 6;
     if (M2C_FIELD(pDesc, s32 *, 8) != 0) {
         M2C_FIELD(M2C_FIELD(pDesc, M2C_UNK **, 4), s16 *, 2) = (s16) (gSpriteTexClut + 0x1E0);
-        setupGpuPrimitive(M2C_FIELD(pDesc, M2C_UNK **, 4), M2C_FIELD(pDesc, s32 *, 8));
+        loadImage(M2C_FIELD(pDesc, M2C_UNK **, 4), M2C_FIELD(pDesc, s32 *, 8));
         gSpriteTexClut += M2C_FIELD(M2C_FIELD(pDesc, M2C_UNK **, 4), u8 *, 6);
     }
-    prepareSpritePrimitive(0);
+    drawSync(0);
 }

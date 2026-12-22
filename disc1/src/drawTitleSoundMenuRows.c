@@ -66,10 +66,10 @@ typedef struct {
 } GLOBAL_MIN;
 
 extern GLOBAL_MIN gGame;
-extern TITLE_WORK gTitleMainRoutine;
+extern TITLE_WORK gTitleWork;
 
 #define G gGame
-#define Ti gTitleMainRoutine
+#define Ti gTitleWork
 #define GCbuf G.Cbuf_id
 #define CELL_SOUND 18
 #define TI_SOUND_ROW_MODE 0

@@ -10,11 +10,11 @@ typedef struct {
     int head;
 } DsRing;
 extern DsRing dsCmdIds;
-extern DsResult D_800C3D30;
+extern DsResult gCdSyncResultTmp;
 extern int cdWaitSync(void *p);
 extern void copy8(void *dst, void *src);
 #define dsRing dsCmdIds
-#define dsResultTmp D_800C3D30
+#define dsResultTmp gCdSyncResultTmp
 #define DS_sync cdWaitSync
 #define rescpy copy8
 static inline int ringHead(void) { return dsRing.head; }

@@ -66,8 +66,8 @@ extern GLOBAL gGame;
 #define G gGame
 extern STATUS gStatus;
 #define St gStatus
-extern MEMO_ST D_800AA1A0;
-#define Memo(n) D_800AA1A0
+extern MEMO_ST gStatusScreenMenuKind;
+#define Memo(n) gStatusScreenMenuKind
 
 #define SysFlag(m) ((G.System_flg & (m)) != 0)
 #define StatFlag(m) ((G.Status_flg & (m)) != 0)

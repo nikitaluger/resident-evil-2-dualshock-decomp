@@ -1,11 +1,11 @@
 /* identical to func_8006DCC0 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 s32 checkBitFlag();
 s32 addPrimitive();
-extern u8 D_800A9AD8[];
+extern u8 gMapFloorLabelTable[];
 extern u8 D_800A9AD9[];
 extern u8 D_800A9ADA[];
 extern u8 gDrawBufferId[];
-extern s32 gStatusFlag;
+extern s32 gGameStatusFlag;
 extern char D_800D48DC[];
 extern u8 D_800D5BC2[];
 extern u8 D_800D5BD1;
@@ -44,13 +44,13 @@ void drawMapFloorLabel(void) {
         }
         if (checkBitFlag((s32) &D_800D48DC, (u32) D_800D5BC2[0]) != 0) {
             entryOfs = rowsLeft * 8;
-            if ((D_800A9AD9[entryOfs] == D_800D5BC2[0]) && (checkBitFlag((s32) (D_800D48DC + 0x110), (u32) D_800A9AD8[entryOfs]) == 0)) {
-                if ((gStatusFlag & 0x40000000) == 0) {
+            if ((D_800A9AD9[entryOfs] == D_800D5BC2[0]) && (checkBitFlag((s32) (D_800D48DC + 0x110), (u32) gMapFloorLabelTable[entryOfs]) == 0)) {
+                if ((gGameStatusFlag & 0x40000000) == 0) {
                     if ((D_800A9ADA[entryOfs] & 0x40) == 0) {
                         addPrimitive(ot, prim);
                     }
                 } else {
-                    if (((s32) gStatusFlag < 0) && ((D_800A9ADA[entryOfs] & 0x40) != 0)) {
+                    if (((s32) gGameStatusFlag < 0) && ((D_800A9ADA[entryOfs] & 0x40) != 0)) {
                         goto next_row;
                     }
                     if ((D_800A9ADA[entryOfs] & 0x80) == 0) {

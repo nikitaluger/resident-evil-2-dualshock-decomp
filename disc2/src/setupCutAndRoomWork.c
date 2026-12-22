@@ -4,7 +4,12 @@ s32 roomWorkEntryForCut();                                /* extern */
 extern s32 g_vcutEntry;
 extern s8 gCurCutId;
 
-void setupCutAndRoomWork(s8 arg0) {
-    gCurCutId = arg0;
+/**
+ * Records the current cut id and caches the VCUT entry belonging to that cut in g_vcutEntry, so the
+ * trigger scan and camera/door transitions can use it. The cut id reaches roomWorkEntryForCut through
+ * the untouched first argument register.
+ */
+void setupCutAndRoomWork(s8 cutId) {
+    gCurCutId = cutId;
     g_vcutEntry = roomWorkEntryForCut();
 }

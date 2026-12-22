@@ -24,7 +24,7 @@ M2C_UNK drawSelectScreenModels();                            /* extern */
 M2C_UNK updateMotionWorks();                            /* extern */
 M2C_UNK updateSelectScreenTextSequence();                            /* extern */
 extern M2C_UNK gMotionWork;
-extern s8 g_selectCursor;
+extern s8 gSelectCursor;
 extern M2C_UNK gSelectCameraData;
 
 /**
@@ -36,8 +36,8 @@ void runSelectConfirmSequence(void) {
     s8 mode;
     void *motionWork;
 
-    motionWork = *(&gMotionWork + g_selectCursor);
-    if (g_selectCursor != 0) {
+    motionWork = *(&gMotionWork + gSelectCursor);
+    if (gSelectCursor != 0) {
         M2C_FIELD(motionWork, s32 *, 0x14C) = 2;
         mode = 3;
     } else {

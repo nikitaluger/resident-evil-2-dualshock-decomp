@@ -3,8 +3,8 @@
 s32 ComposeMatrix();
 s32 ApplyMatrix();
 s32 RotMatrix();
-extern u8 D_800A6E33[];
-extern u8 D_800A6E4C[];
+extern u8 gPartsTypeToMagRec[];
+extern u8 gPartsMagTbl[];
 extern s8 D_800A6E4D[];
 extern u8 D_800A6E4E[];
 extern u8 D_800A6E4F[];
@@ -12,7 +12,7 @@ extern u8 D_800A6E50[];
 
 /**
  * Sets up one model part of an actor.  The actor's 0x10E field (12 bits) selects
- * a part kind; D_800A6E33 maps it to a part record (0-based) and the part is
+ * a part kind; gPartsTypeToMagRec maps it to a part record (0-based) and the part is
  * located in the actor's part array at 0x198 (record stride 0xAC), with extra
  * offsets for odd actor types below 0x0A and for types 0x0E/0x41.  It flags the
  * part, stores per-kind angle/scale words from the 6-byte record, builds the
@@ -42,11 +42,11 @@ void setupActorPart(void *actor) {
 
     partKind = M2C_FIELD(actor, u16 *, 0x10E) & 0xFFF;
     if (partKind != 0) {
-        partKind = D_800A6E33[partKind];
+        partKind = gPartsTypeToMagRec[partKind];
         if (partKind != 0) {
             partKind = partKind - 1;
             actorType = M2C_FIELD(actor, u8 *, 8);
-            part = M2C_FIELD(actor, s32 *, 0x198) + D_800A6E4C[partKind * 6] * 0xAC;
+            part = M2C_FIELD(actor, s32 *, 0x198) + gPartsMagTbl[partKind * 6] * 0xAC;
             if ((actorType & 1) && (actorType < 0xA)) {
                 part += 0x2B0;
             }

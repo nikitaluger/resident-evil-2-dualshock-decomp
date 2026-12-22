@@ -1,7 +1,7 @@
 /* identical to func_80051718 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 extern s32 gCurItemSlot;
 extern u8 gGpuWork[];
-extern s32 gSystemFlags;
+extern s32 gSysFlags;
 extern u8 gItemUseDelay;
 extern s32 gItemUsePending;
 extern u8 gItemUseFlags;
@@ -35,7 +35,7 @@ void compactInventoryItems(void);
             *(u8 *)(itemRec + 0x8855) = newNum;
             if (!(newNum & 0xFF)) {
                 startMessage(0, 0x100, 9, 0xFF000000);
-                gSystemFlags |= 0xFF000000;
+                gSysFlags |= 0xFF000000;
             } else {
                 gItemUsePending = 0;
             }

@@ -5,8 +5,8 @@ struct RECT {
     s16 w;
     s16 h;
 };
-void setupGpuPrimitive(struct RECT *rect, u32 *data_addr);
-void prepareSpritePrimitive(s32 arg0);
+void loadImage(struct RECT *rect, u32 *data_addr);
+void drawSync(s32 arg0);
 
 void loadStatusItemIcon(u32 setNo, u32 *dataAddr) {
     struct RECT rect;
@@ -15,6 +15,6 @@ void loadStatusItemIcon(u32 setNo, u32 *dataAddr) {
     rect.h = 0x1E;
     rect.x = (s16)(((setNo % 3) * 0x28 - 0x80) >> 1) + 0x2C0;
     rect.y = (setNo / 3) * 0x1E + 0x100;
-    setupGpuPrimitive(&rect, dataAddr);
-    prepareSpritePrimitive(0);
+    loadImage(&rect, dataAddr);
+    drawSync(0);
 }

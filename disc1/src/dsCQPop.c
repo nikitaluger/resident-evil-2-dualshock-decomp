@@ -1,10 +1,10 @@
 extern s8 gDsQueue[];
 extern s32 gDsQueueHead[];
-extern s32 gDsQueueCurrent;
+extern s32 gDsQueueCurrentSlot;
 
 /**
  * Pops completed DS command-queue entries from the head, clearing each 0x18-byte slot and advancing
- * the head/count until the next queued command differs, then syncs gDsQueueCurrent.
+ * the head/count until the next queued command differs, then syncs gDsQueueCurrentSlot.
  */
 void dsCQPop(void) {
     s32 *headIndexPtr;
@@ -45,5 +45,5 @@ loop_1:
             goto loop_1;
         }
     }
-    gDsQueueCurrent = gDsQueueHead[0];
+    gDsQueueCurrentSlot = gDsQueueHead[0];
 }

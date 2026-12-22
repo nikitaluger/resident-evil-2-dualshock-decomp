@@ -19,6 +19,9 @@ extern f32 m2c_fbits;
 
 M2C_UNK sendCdCommand();                            /* extern */
 
+/**
+ * Issues the pending CD command to apply volume settings and returns success.
+ */
 s32 sendCdVolume(void) {
     sendCdCommand();
     return 1;

@@ -11,7 +11,7 @@ extern u8 gVmDisp[];
 extern s32 gVmFramePtr;
 extern u8 gVmWork[];
 extern void *gMovieResultPtr;
-extern s8 D_800DFD5B;
+extern s8 gSkipState;
 extern u8 gMovieResultBuf[];
 extern s32 gMovieAttrPtr;
 extern s32 gMovieFilePtr;
@@ -65,11 +65,11 @@ void initMovieWork(s32 movieId, s32 frameBuf) {
     if (M2C_FIELD(vmDisp, u16 *, 0x5A) & 2) {
         if (M2C_FIELD(vmWork, u8 *, 0x16) == 2) {
             vmWork[0x16] = 1;
-            D_800DFD5B = 2;
+            gSkipState = 2;
             M2C_FIELD(vmDisp, u16 *, 0x5A) = (M2C_FIELD(vmDisp, u16 *, 0x5A) & 0xFF7F) | 0x40;
         } else {
             vmWork[0x16] = 0;
-            D_800DFD5B = 0;
+            gSkipState = 0;
         }
     } else {
         vmWork[0x16] = 0;

@@ -58,18 +58,18 @@ extern GLOBAL gGame;
 extern MOJIDISP gMojiDispPtr;
 #define Moji gMojiDispPtr
 
-extern UCHAR D_8009ECC4[];
-extern USHORT D_8009EF9C[];
-extern UCHAR D_8009EFCC[];
-extern USHORT D_8009F368[];
-extern UCHAR D_8009F398[];
-extern USHORT D_800A0674[];
-extern UCHAR D_800A075C[];
-extern USHORT D_800A1E7C[];
-#define MainMessageJP(Msg) (&D_8009ECC4[D_8009EF9C[(Msg)]])
-#define MainMessage(Msg) (&D_8009EFCC[D_8009F368[(Msg)]])
-#define SubMessageJP(Msg) (&D_8009F398[D_800A0674[(Msg)]])
-#define SubMessage(Msg) (&D_800A075C[D_800A1E7C[(Msg)]])
+extern UCHAR gMainMessageTextJP[];
+extern USHORT gMainMessageOffsetJP[];
+extern UCHAR gMainMessageTextAlt[];
+extern USHORT gMainMessageOffsetW[];
+extern UCHAR gSubMessageTextJP[];
+extern USHORT gJpSubMessageOffsetTable[];
+extern UCHAR gSubMessageTextAlt[];
+extern USHORT gSubMessageOffsetAlt[];
+#define MainMessageJP(Msg) (&gMainMessageTextJP[gMainMessageOffsetJP[(Msg)]])
+#define MainMessage(Msg) (&gMainMessageTextAlt[gMainMessageOffsetW[(Msg)]])
+#define SubMessageJP(Msg) (&gSubMessageTextJP[gJpSubMessageOffsetTable[(Msg)]])
+#define SubMessage(Msg) (&gSubMessageTextAlt[gSubMessageOffsetAlt[(Msg)]])
 
 #define MessageFlag(mask) (Moji.Mess_flg & (mask))
 #define SysFlag(mask) (G.System_flg & (mask))

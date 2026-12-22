@@ -24,7 +24,7 @@ extern struct S_D_800D5BF0 gStatus;
 extern vu8 gStatusSubRoutine;
 extern vu8 D_800D5C16;
 extern vu8 D_800D5C17;
-extern struct S_D_800AA1A0 D_800AA1A0[];
+extern struct S_D_800AA1A0 gStatusScreenMenuKind[];
 extern struct S_D_800CFBD8 gGameStatusFlags;
 extern u8 Inventory[];
 extern u8 gItemSlotSize[];
@@ -62,7 +62,7 @@ void itemStatusScreenMain(void) {
     D_800D5C17 = 0;
     pFlags = &gGameStatusFlags;
     if (pFlags->f0 & 0x04000000) {
-        pMenuType = D_800AA1A0;
+        pMenuType = gStatusScreenMenuKind;
         pMenuType->v = 2;
         if (isEventFlagSet((s32)&pFlags->f4C7C, 0xF) != 0) {
             pMenuType->v = 3;

@@ -3,14 +3,14 @@ extern char g_itemListRowU[];
 extern u8 g_itemListRowV[];
 extern char g_itemListRowW[];
 extern char g_itemListRowH[];
-extern char g_statusScreenWork[];
-extern u8 D_800CFBB8;
+extern char gStatusWork[];
+extern u8 gSelectedOption;
 s32 computeClut(s32 arg0, s32 arg1);
 
 /**
  * Initialises the item-list row sprites at 0x8019AC00: each of the seven row definitions in the row
  * attribute table is written twice (one packet per draw buffer) with a shared gray colour and CLUT.
- * Also stores the panel's screen origin (220, 70) in g_statusScreenWork for drawItemList.
+ * Also stores the panel's screen origin (220, 70) in gStatusWork for drawItemList.
  */
 void initStatusSprites(void) {
     s32 __repair_entry_var_a0;
@@ -23,10 +23,10 @@ void initStatusSprites(void) {
     u8 *sprt;
 
     sprtBuf = 0x8019AC00;
-    status = (u8 *)g_statusScreenWork;
+    status = (u8 *)gStatusWork;
     clut = computeClut(0, 0x1E4) & 0xFFFF;
     rowCount = 7;
-    if (D_800CFBB8 >= 0xE) {
+    if (gSelectedOption >= 0xE) {
         g_itemListRowV[0] = 0x3C;
     } else {
         g_itemListRowV[0] = 0x1E;

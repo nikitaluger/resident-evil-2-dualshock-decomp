@@ -1,6 +1,6 @@
 static __inline__ int __repair_inline(s32 a, s32 b) { return a > b; }
-extern u16 D_800AB9F8;
-extern u16 D_800ABA08;
+extern u16 gSpuVoiceRegInitTable;
+extern u16 gSpuCtrlInitTable;
 extern s32 gSoundEventFlag;
 extern s32 gSsSeqOpenFlag;
 extern s32 gSeqTempo;
@@ -31,7 +31,7 @@ s32 __repair_phase_var_a1;
 
     voiceRegPtr = (u16 *)0x1F801C00;
     voiceIdx = 0;
-    voiceInitTable = &D_800AB9F8;
+    voiceInitTable = &gSpuVoiceRegInitTable;
     do {
         __repair_phase_var_a1 = 0;
         voiceInitSrc = voiceInitTable;
@@ -48,7 +48,7 @@ loop_2:
     } while (__repair_inline(0x18, voiceIdx));
     ctrlRegPtr = (u16 *)0x1F801D80;
     ctrlIdx = 0;
-    ctrlSrc = &D_800ABA08;
+    ctrlSrc = &gSpuCtrlInitTable;
     do {
         ctrlVal = *ctrlSrc;
         ctrlSrc += 1;

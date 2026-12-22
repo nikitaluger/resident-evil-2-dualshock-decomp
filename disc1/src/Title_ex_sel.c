@@ -54,22 +54,22 @@ typedef struct {
     UCHAR Ex_cur;
 } TITLE_WORK;
 
-extern TITLE_WORK gTitleMainRoutine;
+extern TITLE_WORK gTitleWork;
 extern ULONG gPadTrigger;
 extern USHORT gPadHeld;
-extern USHORT gKeyPressed;
+extern USHORT gPadTrigger1;
 extern ULONG gKeyTrigger;
 extern ULONG gSystemFlg[];
-extern UCHAR D_800CFB99;
+extern UCHAR gTitleOpenLevel;
 extern LONG D_80196F08;
 
-#define Ti gTitleMainRoutine
+#define Ti gTitleWork
 #define GpOt0 gPadTrigger
 #define Padd1 gPadHeld
-#define Padd1_trg gKeyPressed
+#define Padd1_trg gPadTrigger1
 #define Key_trg gKeyTrigger
 #define System_flg gSystemFlg
-#define Open_level D_800CFB99
+#define Open_level gTitleOpenLevel
 
 #define TI_SUB_ROW_START 0
 #define TI_EX_ROW_GAME 1

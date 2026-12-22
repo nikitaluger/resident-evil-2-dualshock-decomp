@@ -113,10 +113,10 @@ typedef struct STATUS
 
 extern GLOBAL gGpuWork;
 #define G gGpuWork
-extern STATUS g_statusScreenWork;
-#define St g_statusScreenWork
-extern MAP_STAGE_INFO D_800AA9F4[];
-#define Map(no) D_800AA9F4[(no)]
+extern STATUS gStatusWork;
+#define St gStatusWork
+extern MAP_STAGE_INFO gMapStageInfo[];
+#define Map(no) gMapStageInfo[(no)]
 
 extern UCHAR D_80011B14[];
 extern UCHAR D_80011B18[];

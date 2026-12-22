@@ -1,11 +1,11 @@
 void padConsumeField36();
 s32 func_80096570();
 s32 updatePadPortState();
-extern s32 D_800C39DC;
-extern s32 D_800C39E0;
-extern s32 D_800C39F0;
-extern char D_800C39F4[];
-extern void *D_800C3A34;
+extern s32 gPadPortIndex;
+extern s32 gPadTransferState;
+extern s32 gPadPortLimit;
+extern char gPadPortState[];
+extern void *gPadSioPtr;
 extern char padPorts[];
 
 typedef struct {
@@ -29,22 +29,22 @@ void initPadPorts(s32 mode) {
     nextMode = mode;
     portsBase = padPorts;
     notReady = -9;
-    portStateBase = D_800C39F4;
+    portStateBase = gPadPortState;
 loop:
-    port = (char *)((D_800C39DC * 0xF0) + (s32)portsBase);
+    port = (char *)((gPadPortIndex * 0xF0) + (s32)portsBase);
     if (nextMode != notReady) {
         if (nextMode == 0) {
-            *(s32 *)(portStateBase + (D_800C39DC * 4)) = 0;
+            *(s32 *)(portStateBase + (gPadPortIndex * 4)) = 0;
         } else {
             updatePadPortState(port, nextMode);
             padConsumeField36(port);
         }
     }
-    D_800C39E0 = 0;
-    ((Rec_func_80097E3C_D_800C3A34 *)D_800C3A34)->mA = 0;
-    portIndex = D_800C39DC + 1;
-    D_800C39DC = portIndex;
-    if (D_800C39F0 >= portIndex) {
+    gPadTransferState = 0;
+    ((Rec_func_80097E3C_D_800C3A34 *)gPadSioPtr)->mA = 0;
+    portIndex = gPadPortIndex + 1;
+    gPadPortIndex = portIndex;
+    if (gPadPortLimit >= portIndex) {
         status = func_80096570((char *)((portIndex * 0xF0) + (s32)portsBase));
     } else {
         status = 1;

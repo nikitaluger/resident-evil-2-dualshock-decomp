@@ -17,26 +17,26 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80059964(u8);                          /* extern */
-extern u8 D_800CE599;
+M2C_UNK applySoundOutputMode(u8);                          /* extern */
+extern u8 sCdVolumeHalfFlag;
 extern s32 gSysFlag;
-extern s32 gStatusFlag;
+extern s32 gGameStatusFlag;
 extern s8 gCurCutId;
 extern u16 gPlayerLife;
 extern u16 gPlayerDamageFlag;
 extern u8 gEspHitTimer;
 extern u8 D_800D4665;
-extern M2C_UNK D_800D4667;
+extern M2C_UNK gAotItemId;
 extern u8 D_800D4669;
-extern u8 D_800D466A;
+extern u8 gSavedKeyConfigIndex;
 extern M2C_UNK D_800D466B;
 extern u8 D_800D4675;
 extern u16 D_800D4676;
 extern u16 gViewIndex;
 extern u8 gEquipItemNo;
-extern u8 g_fileEquipItemId;
-extern u8 D_800DFD0E;
-extern u8 D_800E8720;
+extern u8 gFileEquipItemId;
+extern u8 gKeyConfigIndex;
+extern u8 gSeVolume;
 extern u8 gBgmVolume;
 
 /**
@@ -45,7 +45,7 @@ extern u8 gBgmVolume;
  * when the memory-card screen finishes a load.
  */
 void applySystemOptions(void) {
-    gStatusFlag = M2C_FIELD(&D_800D466B, s32 *, 5);
+    gGameStatusFlag = M2C_FIELD(&D_800D466B, s32 *, 5);
     if (M2C_FIELD(&D_800D466B, s32 *, 5) & 0x04000000) {
         gSysFlag |= 0x20;
     }
@@ -56,14 +56,14 @@ void applySystemOptions(void) {
         gSysFlag |= 0x40;
     }
     gCurCutId = (s8) gViewIndex;
-    func_80059964(D_800D4665);
-    g_fileEquipItemId = M2C_FIELD(&D_800D466B, u8 *, 9);
+    applySoundOutputMode(D_800D4665);
+    gFileEquipItemId = M2C_FIELD(&D_800D466B, u8 *, 9);
     gEquipItemNo = D_800D4675;
     gPlayerLife = D_800D4676;
     gEspHitTimer = M2C_FIELD(&D_800D466B, u8 *, 0);
     gPlayerDamageFlag = M2C_FIELD(&D_800D466B, u16 *, 1);
-    D_800E8720 = M2C_FIELD(&D_800D4667, u8 *, 1);
+    gSeVolume = M2C_FIELD(&gAotItemId, u8 *, 1);
     gBgmVolume = D_800D4669;
-    D_800CE599 = D_800D4665;
-    D_800DFD0E = D_800D466A;
+    sCdVolumeHalfFlag = D_800D4665;
+    gKeyConfigIndex = gSavedKeyConfigIndex;
 }

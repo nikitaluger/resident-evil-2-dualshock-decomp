@@ -12,12 +12,12 @@ extern char D_800115A8[];
 extern char D_800115C0[];
 extern u16 D_80099368;
 extern u8 D_8009936A;
-extern char D_800A7AD8[];
+extern char gEnemyVabCdTable[];
 extern char D_800A7ADC[];
 extern char D_800A7ADE[];
 extern char D_800A7ADF[];
 extern u8 gRoomEnemyVabNo;
-extern s8 D_800D4C03[];
+extern s8 gRoomEnemyVabSlot[];
 extern s32 gCdReadSize;
 extern s32 gCdReadPos;
 extern s16 gCdReadFileNo;
@@ -50,14 +50,14 @@ loop_1:
     vabNo = gRoomEnemyVabNo;
     vabBuf = 0x14440;
     vabBuf = gRoomVabSize + vabBuf;
-    if (D_800D4C03[0] != -1) {
-        releaseVabSlot(D_800D4C03[0]);
-        D_800D4C03[0] = -1;
+    if (gRoomEnemyVabSlot[0] != -1) {
+        releaseVabSlot(gRoomEnemyVabSlot[0]);
+        gRoomEnemyVabSlot[0] = -1;
     }
     if (vabNo != 0xFF) {
         entryOfs = vabNo * 0x10;
         D_800DBB3C = 0x801F8E10;
-        gCdReadSize = *(s32 *)(D_800A7AD8 + entryOfs);
+        gCdReadSize = *(s32 *)(gEnemyVabCdTable + entryOfs);
         gCdReadFileNo = 0x161;
         gCdReadPos = D_80099368 + (D_8009936A << 0x10) + (*(u16 *)(D_800A7ADC + entryOfs) + (*(D_800A7ADE + entryOfs) << 0x10));
         gCdReadCheck = *(D_800A7ADF + entryOfs);
@@ -66,7 +66,7 @@ loop_1:
             taskSleep(1);
         } while ((ssVabTransCompleted(0) << 0x10) == 0);
         vabSlot = ssVabOpenHeadSticky(D_800D7564, 3, vabBuf);
-        D_800D4C03[0] = vabSlot;
+        gRoomEnemyVabSlot[0] = vabSlot;
         if (vabSlot == -1) {
             retryCount += 1;
             closeVabSlot(3, 0);
@@ -78,7 +78,7 @@ loop_1:
         }
         retryCount = 0;
         dataOfs = (vabNo * 0x10) | 8;
-        gCdReadSize = *(s32 *)(D_800A7AD8 + dataOfs);
+        gCdReadSize = *(s32 *)(gEnemyVabCdTable + dataOfs);
         gCdReadFileNo = 0x161;
         gCdReadPos = D_80099368 + (D_8009936A << 0x10) + (*(u16 *)(D_800A7ADC + dataOfs) + (*(D_800A7ADE + dataOfs) << 0x10));
         gCdReadCheck = *(D_800A7ADF + dataOfs);

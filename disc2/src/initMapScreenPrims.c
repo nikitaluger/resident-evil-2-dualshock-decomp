@@ -1,11 +1,11 @@
 /* identical to func_8006DEA0 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 s32 computeClut();
 s32 initMapDownFloorSprites();
-extern char D_800A9B48[];
+extern char gMapScreenTileUvTable[];
 extern char D_800A9B49[];
 extern char D_800A9B4A[];
 extern char D_800A9B4B[];
-extern char D_800AA9F4[];
+extern char gMapStageInfo[];
 extern char D_800AA9F8[];
 extern u8 D_800D5BC2;
 
@@ -106,7 +106,7 @@ loop_8:
         M2C_FIELD(prim3, s8 *, -0xA) = 0x80;
         M2C_FIELD(prim3, s8 *, -9) = 0x80;
         M2C_FIELD(prim3, s8 *, -8) = 0x80;
-        M2C_FIELD(prim3, u8 *, -2) = (u8) *(D_800A9B48 + __repair_entry_var_s1_2);
+        M2C_FIELD(prim3, u8 *, -2) = (u8) *(gMapScreenTileUvTable + __repair_entry_var_s1_2);
         M2C_FIELD(prim3, u8 *, -1) = (u8) *(D_800A9B49 + __repair_entry_var_s1_2);
         M2C_FIELD(prim3, s16 *, 2) = (s16) *(D_800A9B4A + __repair_entry_var_s1_2);
         M2C_FIELD(prim3, s16 *, 4) = (s16) *(D_800A9B4B + __repair_entry_var_s1_2);
@@ -121,7 +121,7 @@ loop_8:
     c80_4 = 0x80;
     tblOfs = mapNo * 8;
     iconCount = *(D_800AA9F8 + tblOfs);
-    iconTbl = *(s32 *)(D_800AA9F4 + tblOfs);
+    iconTbl = *(s32 *)(gMapStageInfo + tblOfs);
     do {
         iconCount -= 1;
         icon = (SrcBytes *)(iconTbl + iconCount * 0x10);

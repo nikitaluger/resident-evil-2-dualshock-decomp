@@ -28,7 +28,7 @@ void releaseVabSlot(s16 arg0);
 s16 ssVabTransBody(s32 arg0, s16 arg1);
 s32 taskSleep();
 
-extern s32 *gInDoorWork[];
+extern s32 *gDoorWorkPtr[];
 extern u16 gDoorSoundFileNo[];
 extern u8 gDoorSoundInfo[];
 extern u16 gDoorSectorLo[];
@@ -36,7 +36,7 @@ extern u8 gDoorSectorHi[];
 extern u8 D_8001084C[];
 extern s32 g_doorBusy;
 extern s32 gSysFlag;
-extern s32 gStatusFlag[];
+extern s32 gGameStatusFlag[];
 extern s8 gVabId[];
 extern u8 gCd[];
 extern s32 gVabHeadTable;
@@ -63,11 +63,11 @@ void loadDoorSound(void) {
 
     bgCleared = 0;
     cdRegs = gCd;
-    doorNo = ((u8 *)gInDoorWork[0])[0xC];
+    doorNo = ((u8 *)gDoorWorkPtr[0])[0xC];
 retry:
     spuSetTransferMode(0);
-    doorInfo = gDoorSoundInfo + ((u8 *)gInDoorWork[0])[0xC] * 12;
-    gStatusFlag[0] |= 0x20000;
+    doorInfo = gDoorSoundInfo + ((u8 *)gDoorWorkPtr[0])[0xC] * 12;
+    gGameStatusFlag[0] |= 0x20000;
     while (g_doorBusy != 0) {
         taskSleep(1);
     }
@@ -123,5 +123,5 @@ retry:
         taskSleep(1);
         vabResult = ssVabTransCompleted(0);
     } while (vabResult == 0);
-    gStatusFlag[0] &= ~0x20000;
+    gGameStatusFlag[0] &= ~0x20000;
 }

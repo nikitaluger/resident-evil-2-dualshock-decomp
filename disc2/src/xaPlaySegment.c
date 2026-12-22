@@ -46,12 +46,12 @@ extern CD gCd;
 #define Cd gCd
 extern SHORT D_80010818[10];
 #define Xa_no D_80010818
-extern USHORT D_8009A32C[][3];
-#define Xa_sector00 D_8009A32C
-extern USHORT D_8009A388[][3];
-#define Xa_sector08 D_8009A388
-extern UCHAR gCdCallbackTable[];
-#define cdmode gCdCallbackTable[1]
+extern USHORT gXaSegTable[][3];
+#define Xa_sector00 gXaSegTable
+extern USHORT gXaSectorTable8[][3];
+#define Xa_sector08 gXaSectorTable8
+extern UCHAR gCdModeTable[];
+#define cdmode gCdModeTable[1]
 typedef struct SAVE_DATA
 {
     SHORT Stage_no;
@@ -99,7 +99,7 @@ extern fpos gCdFileLocTable[];
 INT CdIssueCommand(INT, UCHAR*, UCHAR*, INT);
 VOID cdIntToPos(ULONG, DslLOC*);
 VOID setSpuCdExtReverbMix(INT, INT, INT);
-VOID func_80013B4C(ULONG);
+VOID fadeCdVolume(ULONG);
 VOID cdFlushCommandQueue(VOID);
 VOID cdSetReadyCallback(VOID (*)(UCHAR, UCHAR*));
 VOID xaPlayCommandCallback(UCHAR, UCHAR*);
@@ -156,7 +156,7 @@ VOID xaPlaySegment(ULONG mode, ULONG no)
     Cd.Status = CD_STATUS_FAIL;
     pCd->Use_mode = CD_USE_XA;
 
-    func_80013B4C(CD_RAMP_UP);
+    fadeCdVolume(CD_RAMP_UP);
 
     G.Status_flg |= STAT_VOICE_OVER;
 

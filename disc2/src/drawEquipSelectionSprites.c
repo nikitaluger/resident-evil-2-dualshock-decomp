@@ -24,7 +24,7 @@ extern UCHAR gDoorDemoType;
 extern SHORT D_800D5BDC;
 extern SHORT D_800D5BDE;
 extern UCHAR g_itemCursorBySlot[];
-extern SHORT D_800AB100[7][2];
+extern SHORT g_equipPosTable[7][2];
 extern DR_MODE D_800D69F8[2];
 extern DR_MODE D_800D6B30[2];
 
@@ -34,7 +34,7 @@ extern DR_MODE D_800D6B30[2];
 #define setWH(p, a, b) { (p)->w = (a); (p)->h = (b); }
 #define setUV0(p, u, v) { (p)->u0 = (u); (p)->v0 = (v); }
 #define Inventory(i) ((i))
-#define Equip_pos_tbl D_800AB100
+#define Equip_pos_tbl g_equipPosTable
 
 ULONG computeClut(ULONG, ULONG);
 VOID addPrimitive(void*, void*);

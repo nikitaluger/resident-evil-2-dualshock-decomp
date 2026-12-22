@@ -6,19 +6,19 @@ typedef struct {
     u8 pad[0x54];
 } CdlCmd;
 
-void func_8008609C(s32 arg0, s32 arg1);
+void callDmaCallback(s32 arg0, s32 arg1);
 s32 setIntMask(s32 arg0);
 
-extern volatile s32 *gGpuRegs;
+extern volatile s32 *gpuControlPort;
 extern volatile s32 *gDma2Chcr;
 extern s32 cmdPending[];
-extern void (*pendingCallback)(void);
+extern void (*gDrawSyncCallback)(void);
 extern volatile s32 activeCmd;
-extern volatile s32 D_800B27B4;
-extern volatile s32 D_800B27B8;
+extern volatile s32 activeCmdArg;
+extern volatile s32 activeCmdParam;
 extern volatile s32 gCdCmdWriteIdx;
 extern volatile s32 gCdCmdReadIdx;
-extern s32 D_800B27CC;
+extern s32 cdFlushSavedIntMask;
 extern volatile CdlCmd cdCmdQueue[];
 
 /**
@@ -31,29 +31,29 @@ s32 flushCdQueue(void) {
     if (*gDma2Chcr & 0x01000000) {
         return 1;
     }
-    D_800B27CC = setIntMask(0);
+    cdFlushSavedIntMask = setIntMask(0);
     if ((gCdCmdWriteIdx != gCdCmdReadIdx) && !(*gDma2Chcr & 0x01000000)) {
         queueState = &activeCmd;
         do {
-            if ((((gCdCmdReadIdx + 1) & 0x3F) == gCdCmdWriteIdx) && (pendingCallback == NULL)) {
-                func_8008609C(2, 0);
+            if ((((gCdCmdReadIdx + 1) & 0x3F) == gCdCmdWriteIdx) && (gDrawSyncCallback == NULL)) {
+                callDmaCallback(2, 0);
             }
-            while (!(*gGpuRegs & 0x04000000)) {
+            while (!(*gpuControlPort & 0x04000000)) {
             }
             cdCmdQueue[gCdCmdReadIdx].fn(cdCmdQueue[gCdCmdReadIdx].a1, cdCmdQueue[gCdCmdReadIdx].a2);
             *queueState = (s32)cdCmdQueue[gCdCmdReadIdx].fn;
-            D_800B27B4 = cdCmdQueue[gCdCmdReadIdx].a1;
-            D_800B27B8 = cdCmdQueue[gCdCmdReadIdx].a2;
+            activeCmdArg = cdCmdQueue[gCdCmdReadIdx].a1;
+            activeCmdParam = cdCmdQueue[gCdCmdReadIdx].a2;
             gCdCmdReadIdx = (gCdCmdReadIdx + 1) & 0x3F;
         } while ((gCdCmdWriteIdx != gCdCmdReadIdx) && !(*gDma2Chcr & 0x01000000));
     }
-    setIntMask(D_800B27CC);
-    if ((gCdCmdWriteIdx == gCdCmdReadIdx) && !(*gDma2Chcr & 0x01000000) && (cmdPending[0] != 0) && (pendingCallback != NULL)) {
+    setIntMask(cdFlushSavedIntMask);
+    if ((gCdCmdWriteIdx == gCdCmdReadIdx) && !(*gDma2Chcr & 0x01000000) && (cmdPending[0] != 0) && (gDrawSyncCallback != NULL)) {
         volatile s32 *pendingFlag;
 
         pendingFlag = &cmdPending[0];
         *pendingFlag = 0;
-        pendingCallback();
+        gDrawSyncCallback();
     }
     return (gCdCmdWriteIdx - gCdCmdReadIdx) & 0x3F;
 }

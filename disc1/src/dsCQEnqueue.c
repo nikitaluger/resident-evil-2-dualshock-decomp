@@ -2,10 +2,10 @@ s32 CdSystemStatus(s32 arg0);
 void *DsCQAlloc(void);
 s32 DsCQStart(void);
 void CdMemcpy(u8 *arg0, u8 *arg1);
-extern s32 D_800AD1AC[];
+extern s32 gDsCmdTypeFlags[];
 extern s32 gDsCommandId;
 extern s32 gDsQueue[];
-extern s32 gDsQueueCurrent;
+extern s32 gDsQueueCurrentSlot;
 extern s32 gDsQueueCount;
 
 static inline s32 dsCQEnqueueOne(s32 type, u8 *name, s32 callback, s32 retry) {
@@ -28,7 +28,7 @@ static inline s32 dsCQEnqueueOne(s32 type, u8 *name, s32 callback, s32 retry) {
     *(s32 *)((s8 *)p + 0x14) = retry;
     gDsQueueCount += 1;
     if (CdSystemStatus(0) == 1) {
-        if (*(s32 *)((s8 *)&gDsQueue[gDsQueueCurrent * 6]) == id) {
+        if (*(s32 *)((s8 *)&gDsQueue[gDsQueueCurrentSlot * 6]) == id) {
             DsCQStart();
         }
     }
@@ -37,7 +37,7 @@ static inline s32 dsCQEnqueueOne(s32 type, u8 *name, s32 callback, s32 retry) {
 
 /**
  * Enqueues one Ds command and returns its id (0 when the queue is full). When
- * the command type is flagged in D_800AD1AC and a name is supplied, a type-2
+ * the command type is flagged in gDsCmdTypeFlags and a name is supplied, a type-2
  * entry carrying the name is queued first. If the CD drive is idle the queue
  * is started immediately.
  */
@@ -45,7 +45,7 @@ s32 dsCQEnqueue(s32 type, u8 *name, s32 callback, s32 retry) {
     s32 cmdType;
     s32 result;
     cmdType = type;
-    if (D_800AD1AC[cmdType & 0xFF] != 0 && name != NULL) {
+    if (gDsCmdTypeFlags[cmdType & 0xFF] != 0 && name != NULL) {
         result = dsCQEnqueueOne(2, name, 0, 0);
         if (result == 0) {
             return 0;

@@ -5,11 +5,11 @@ extern u8 g_specialItemSize;
 extern u8 gGpuWork;
 extern u8 D_800CE59A;
 extern u8 D_800CE59B;
-extern u8 D_800D4664;
-extern u8 D_800D480C;
-extern u8 g_statusScreenWork;
+extern u8 g_maxItemSlots;
+extern u8 gCommonFlags;
+extern u8 gStatusWork;
 extern u8 gEquipItemNo;
-extern u8 g_fileEquipItemId;
+extern u8 gFileEquipItemId;
 void setBitFlag(void *arg0, s32 arg1);
 void clearBitFlag(void *arg0, s32 arg1);
 s32 checkBitFlag(void *arg0, s32 arg1);
@@ -29,19 +29,19 @@ u8 *__repair_phase_ptr;
     s32 presetOfs;
     u8 equipNo;
     pG = &gGpuWork;
-    pSt = &g_statusScreenWork;
+    pSt = &gStatusWork;
     itemIdx = 0;
     if ((u32) (plId - 0xE) < 2U) {
         D_800CE59A = gEquipItemNo;
-        D_800CE59B = D_800D4664;
-        setBitFlag(&D_800D480C, 0x7FU);
+        D_800CE59B = g_maxItemSlots;
+        setBitFlag(&gCommonFlags, 0x7FU);
         presetBase = 0xB;
         if (plId == 0xE) {
-            g_fileEquipItemId = 3;
+            gFileEquipItemId = 3;
             gEquipItemNo = 0;
             presetBase = 0;
         } else {
-            g_fileEquipItemId = 0;
+            gFileEquipItemId = 0;
             gEquipItemNo = 0x80;
         }
         pG[0x84C4] = 8;
@@ -56,7 +56,7 @@ u8 *__repair_phase_ptr;
             pItem[0x8856] = *(&g_specialItemSize + presetOfs);
         }
     } else {
-        if (checkBitFlag(&D_800D480C, 0x7FU) != 0) {
+        if (checkBitFlag(&gCommonFlags, 0x7FU) != 0) {
             for (; itemIdx < 10; itemIdx++) {
                 __repair_phase_ptr = pG + itemIdx * 4;
                 __repair_phase_ptr[0x8854] = __repair_phase_ptr[0x23FC];
@@ -75,6 +75,6 @@ u8 *__repair_phase_ptr;
             pG[0x887D] = 1;
             pG[0x887E] = 0;
         }
-        clearBitFlag(&D_800D480C, 0x7FU);
+        clearBitFlag(&gCommonFlags, 0x7FU);
     }
 }

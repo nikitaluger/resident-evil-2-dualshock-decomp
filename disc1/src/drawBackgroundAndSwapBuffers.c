@@ -93,15 +93,15 @@ extern MAIN gBgWork;
 #define Main gBgWork
 extern GLOBAL gGame;
 #define G gGame
-extern LONG D_8009DC0C;
-#define Scrl_h D_8009DC0C
-extern LONG D_8009DC10;
-#define Scrl_ofs_y D_8009DC10
+extern LONG gScrollHeight;
+#define Scrl_h gScrollHeight
+extern LONG gScrlOfsY;
+#define Scrl_ofs_y gScrlOfsY
 typedef struct { SHORT y; SHORT w; SHORT h; } RECT_TAIL;
-extern RECT_TAIL D_8009DC16;
-#define Rect_y D_8009DC16.y
-#define Rect_h D_8009DC16.h
-#define Rect_addr ((RECT*)((SHORT*)&D_8009DC16 - 1))
+extern RECT_TAIL gBgLoadRectTail;
+#define Rect_y gBgLoadRectTail.y
+#define Rect_h gBgLoadRectTail.h
+#define Rect_addr ((RECT*)((SHORT*)&gBgLoadRectTail - 1))
 #define SCREEN_X 320
 #define SCREEN_Y 240
 #define ASPECT_X (SCREEN_X / 2)

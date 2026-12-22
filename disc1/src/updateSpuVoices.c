@@ -61,34 +61,34 @@ typedef struct
 #define SPU_VOICE_ADSR_ADSR1 0x20000
 #define SPU_VOICE_ADSR_ADSR2 0x40000
 
-extern struct SpuVoice gSpuVoices[NUM_VOICES];
-#define _svm_voice gSpuVoices
+extern struct SpuVoice gSvmVoices[NUM_VOICES];
+#define _svm_voice gSvmVoices
 extern unsigned short gSregBuffer[NUM_VOICES * 8];
 #define _svm_sreg_buf gSregBuffer
 extern char gSvSregDirty[NUM_VOICES];
 #define _svm_sreg_dirty gSvSregDirty
 extern unsigned long gSvEnvxHist[16];
 #define _svm_envx_hist gSvEnvxHist
-extern unsigned long D_800E8764;
-#define _svm_envx_ptr D_800E8764
-extern unsigned char D_800DFADE;
-#define _svm_auto_kof_mode D_800DFADE
+extern unsigned long gSvmEnvxPtr;
+#define _svm_envx_ptr gSvmEnvxPtr
+extern unsigned char gSvmAutoKeyOffMode;
+#define _svm_auto_kof_mode gSvmAutoKeyOffMode
 extern unsigned short gSvKeyOffMask0;
 extern unsigned short gSvKeyOffMask1;
 extern unsigned short gSvKeyOnMask0;
 extern unsigned short gSvKeyOnMask1;
-extern unsigned short D_800C4412;
-extern unsigned short D_800C4414;
+extern unsigned short gSvReverbMask0;
+extern unsigned short gSvReverbMask1;
 #define _svm_okof1 gSvKeyOffMask0
 #define _svm_okof2 gSvKeyOffMask1
 #define _svm_okon1 gSvKeyOnMask0
 #define _svm_okon2 gSvKeyOnMask1
-#define _svm_orev1 D_800C4412
-#define _svm_orev2 D_800C4414
-extern void (*D_800DF330)(int);
-extern void (*D_800DCBD8)(int);
-#define _autovol D_800DF330
-#define _autopan D_800DCBD8
+#define _svm_orev1 gSvReverbMask0
+#define _svm_orev2 gSvReverbMask1
+extern void (*gSvAutoVolHook)(int);
+extern void (*gSvAutoPanHook)(int);
+#define _autovol gSvAutoVolHook
+#define _autopan gSvAutoPanHook
 extern u8 gSvMaxVoice;
 #define _SsVmMaxVoice gSvMaxVoice
 

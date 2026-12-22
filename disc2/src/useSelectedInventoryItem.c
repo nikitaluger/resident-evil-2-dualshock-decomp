@@ -21,7 +21,7 @@ void startMessage(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void setInventoryItem();
 void clearItemIcon();
 extern u8 gGpuWork[];
-extern u8 g_statusScreenWork[];
+extern u8 gStatusWork[];
 extern s32 D_800CFB98;
 extern u8 gItemUseFlags;
 
@@ -35,7 +35,7 @@ typedef struct {
  * healing/mixed-herb effects and triggers the corresponding message/state transitions.
  */
 void useSelectedInventoryItem(void) {
-    register s8 *fileSt = (s8 *)g_statusScreenWork;
+    register s8 *fileSt = (s8 *)gStatusWork;
     register s32 itemId;
     s8 *gameWork = (s8 *)gGpuWork;
 

@@ -2,8 +2,8 @@
 s16 ssVabOpenHeadSticky();
 s32 releaseVabSlot();
 s32 ssVabTransBody();
-s32 func_8009882C();
-extern s8 D_800D4C04[];
+s32 biosMemcpy();
+extern s8 gCoreSeVabId[];
 extern s32 D_800D7568;
 extern s32 D_800DBB40;
 extern char D_801FA9F8[];
@@ -18,8 +18,8 @@ void openDieDemoVab(s32 workOffset) {
     s8 *pVabId;
 
     vabBase = 0x801FAA00;
-    func_8009882C(vabBase, 0x801A4220, workOffset);
-    pVabId = D_800D4C04;
+    biosMemcpy(vabBase, 0x801A4220, workOffset);
+    pVabId = gCoreSeVabId;
     D_800D7568 = *(s32 *)(workOffset + 0x801FA9F8) + vabBase;
     if (*pVabId >= 0) {
         releaseVabSlot(*pVabId);
@@ -28,7 +28,7 @@ void openDieDemoVab(s32 workOffset) {
     D_800DBB40 = vabBase;
     do {
         vabId = ssVabOpenHeadSticky(D_800D7568, 4, 0x1020);
-        D_800D4C04[0] = vabId;
+        gCoreSeVabId[0] = vabId;
     } while (vabId == -1);
-    ssVabTransBody(0x801A4E88, D_800D4C04[0]);
+    ssVabTransBody(0x801A4E88, gCoreSeVabId[0]);
 }

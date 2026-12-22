@@ -1,5 +1,5 @@
 s32 checkBitFlag(s32 arg0, u32 arg1);
-void setItemSlotCount(u32 no, u32 num);
+void setItemWorkCount(u32 no, u32 num);
 extern u8 gItemHaveFlags[];
 extern u8 gItemSlotData[];
 extern u8 gEquipItemNo;
@@ -35,7 +35,7 @@ s32 checkItemUsable(u32 itemId, s32 count)
             return 0;
         }
         slotCount--;
-        setItemSlotCount(equipItemNo, slotCount);
+        setItemWorkCount(equipItemNo, slotCount);
     }
     if (itemId == 0x10) {
         u16 *useCount = gItemUseCount;
@@ -49,7 +49,7 @@ s32 checkItemUsable(u32 itemId, s32 count)
             return 0;
         }
         slotCount--;
-        setItemSlotCount(equipItemNo, slotCount);
+        setItemWorkCount(equipItemNo, slotCount);
     }
     if (itemId == 0xE) {
         if (count != 0) {
@@ -57,11 +57,11 @@ s32 checkItemUsable(u32 itemId, s32 count)
         } else {
             slotCount--;
         }
-        setItemSlotCount(equipItemNo, slotCount);
+        setItemWorkCount(equipItemNo, slotCount);
         return 1;
     }
     if (slotCount != 0) {
-        setItemSlotCount(equipItemNo, slotCount - 1);
+        setItemWorkCount(equipItemNo, slotCount - 1);
         return 1;
     }
     return 0;

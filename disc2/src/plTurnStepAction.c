@@ -2,8 +2,8 @@
 extern u16 gActorClimbFlag[];
 typedef struct Vec4S16_8003E31C { s16 x; s16 y; s16 z; s16 pad; } Vec4S16_8003E31C;
 extern Vec4S16_8003E31C D_80010F14;
-extern s32 gStatusFlag[];
-extern s32 D_800A4070;
+extern s32 gGameStatusFlag[];
+extern s32 gTurnStepWorldPos;
 extern s32 D_800A4074;
 extern s32 D_800A4078;
 void moveActorByVelocity(void *, s32);
@@ -23,7 +23,7 @@ void *ApplyMatrix(void *, void *, void *);
     u8 *pParts; \
     ApplyMatrix((u8 *)(p) + 0x24, &(vec), &(vec)); \
     pParts = FIELD(p, u8 **, 0x198); \
-    D_800A4070 = (vec).x + FIELD(pParts, s32 *, 0x5C); \
+    gTurnStepWorldPos = (vec).x + FIELD(pParts, s32 *, 0x5C); \
     D_800A4074 = (vec).y + FIELD(pParts, s32 *, 0x60); \
     D_800A4078 = (vec).z + FIELD(pParts, s32 *, 0x64); \
 }
@@ -50,7 +50,7 @@ s32 plTurnStepAction(void *arg0) {
     case 0:
         FIELD(pEm, s32 *, 0x14C) = 0x70000;
         FIELD(pEm, u8 *, 6) = 1;
-        gStatusFlag[0] |= 0x40;
+        gGameStatusFlag[0] |= 0x40;
         FIELD(pEm, u8 *, 0x1D3) |= 0x80;
         FIELD(pEm, s32 *, 0) |= 4;
         /* fallthrough */
@@ -69,7 +69,7 @@ s32 plTurnStepAction(void *arg0) {
         if (FIELD(pEm, s8 *, 0x16A) != 0) {
             FIELD(pEm, u8 *, 0x106) -= FIELD(pEm, u8 *, 0x15A) * 2;
         }
-        FIELD(FIELD(pEm, u8 **, 0x16C), s32 *, 0x14) = (s32)&D_800A4070;
+        FIELD(FIELD(pEm, u8 **, 0x16C), s32 *, 0x14) = (s32)&gTurnStepWorldPos;
         FIELD(pEm, s16 *, 0x158) = 0;
         /* fallthrough */
     case 3:
@@ -164,7 +164,7 @@ s32 plTurnStepAction(void *arg0) {
             if (FIELD(pEm, u8 *, 0x14D) >= 10) {
                 FIELD(pEm, s32 *, 4) = 1;
                 FIELD(pEm, s32 *, 0) &= ~8;
-                gStatusFlag[0] &= ~0x40;
+                gGameStatusFlag[0] &= ~0x40;
                 FIELD(pEm, u8 *, 0x1D3) &= 0x7F;
                 FIELD(pEm, s32 *, 0) &= ~4;
                 FIELD(FIELD(pEm, u8 **, 0x16C), s32 *, 0x14) = (s32)((u8 *)FIELD(pEm, u8 **, 0x198) + 0x5C);

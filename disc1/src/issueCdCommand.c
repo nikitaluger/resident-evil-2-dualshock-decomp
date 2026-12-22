@@ -3,7 +3,7 @@ s32 cdIssueCommandSync();
 void cdReset();
 void CdMemcpy();
 
-extern u8 cdStatus[];
+extern u8 cdCommandStatusCode[];
 extern u8 *cdParamPtr;
 extern s32 cdCommandBusy;
 extern u8 cdLastCommand;
@@ -20,7 +20,7 @@ s32 issueCdCommand(u8 command, u8 *param) {
     u8 *paramBuf;
 
     cdReset();
-    cmdBuf = cdStatus;
+    cmdBuf = cdCommandStatusCode;
     *cmdBuf = command;
     if (param != 0) {
         paramBuf = cmdBuf + 1;
@@ -30,8 +30,8 @@ s32 issueCdCommand(u8 command, u8 *param) {
         cdParamPtr = 0;
     }
     cdCommandBusy = 1;
-    if (cdStatus[0] == 7) goto case7;
-    if (cdStatus[0] == 8) goto case8;
+    if (cdCommandStatusCode[0] == 7) goto case7;
+    if (cdCommandStatusCode[0] == 8) goto case8;
     goto skip;
 
 case7:
@@ -40,13 +40,13 @@ case7:
 case8:
     if (cdMotorOn == 1) goto skip;
 reset:
-    cdStatus[0] = 1;
+    cdCommandStatusCode[0] = 1;
     cdParamPtr = 0;
 skip:
-    if (cdIssueCommandSync(cdStatus[0], cdParamPtr, 0, 1) != 0) {
+    if (cdIssueCommandSync(cdCommandStatusCode[0], cdParamPtr, 0, 1) != 0) {
         cdCommandBusy = 0;
         return 0;
     }
-    cdLastCommand = cdStatus[0];
+    cdLastCommand = cdCommandStatusCode[0];
     return 1;
 }

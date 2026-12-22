@@ -27,8 +27,8 @@ typedef struct
 extern GLOBAL_WORK gGame;
 #define G gGame
 #define OT_NUM 3
-extern UCHAR D_800C3BD8[16];
-#define num D_800C3BD8
+extern UCHAR gItemIconDigits[16];
+#define num gItemIconDigits
 
 ULONG getClut(INT, INT);
 VOID addPrimToList(ULONG*, SPRT*);

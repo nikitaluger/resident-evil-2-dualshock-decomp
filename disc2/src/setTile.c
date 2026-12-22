@@ -16,7 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setTile(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 3) = 3;
-    M2C_FIELD(arg0, s8 *, 7) = 0x60;
+/**
+ * Initializes a PSX GPU TILE primitive header (packet length 3, code 0x60).
+ */
+void setTile(void *prim) {
+    M2C_FIELD(prim, s8 *, 3) = 3;
+    M2C_FIELD(prim, s8 *, 7) = 0x60;
 }

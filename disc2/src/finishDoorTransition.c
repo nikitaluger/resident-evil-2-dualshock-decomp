@@ -14,7 +14,7 @@ typedef struct MotionWork {
 } MotionWork;
 
 extern MotionWork *gMotionWork;
-extern void *gEnemyList;
+extern void *gCurrentActor;
 extern s32 gDoorExMode;
 extern DoorWork g_doorWork;
 extern DoorExLine gDoorLines[];
@@ -23,7 +23,7 @@ extern u8 gSysFlag[];
 void fadeSet(s32, s32, s32, s32);
 s32 transformEntityParts(MotionWork *, s32, u32, void *);
 void taskSleep(s32);
-void func_80034A20(void);
+void initDoorTransitionWork(void);
 void clearBitFlag(s32, u32);
 void bgSetMode(s32, s32);
 void stopFade(s32);
@@ -43,7 +43,7 @@ void finishDoorTransition(void) {
 
     door = &g_doorWork;
     work = gMotionWork;
-    gEnemyList = work;
+    gCurrentActor = work;
     while (door->cnt != 0) {
         if (door->cnt == 0xF) {
             fadeSet(0x200, 0x800, 7, 3);
@@ -59,7 +59,7 @@ void finishDoorTransition(void) {
         door->cnt--;
     }
     if ((door->flg & 0x40) != 0) {
-        func_80034A20();
+        initDoorTransitionWork();
         sysWork = (u8 *) &gSysFlag;
         *(s32 *) sysWork &= ~0x02000000;
         clearBitFlag((s32) (sysWork + 0x4EB8), 0x3F);

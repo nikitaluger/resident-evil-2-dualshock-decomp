@@ -26,7 +26,7 @@ typedef struct {
     /* 0x1D3 */ u8 flags1D3;
 } ENTITY;
 
-extern s32 gStatusFlag[];
+extern s32 gGameStatusFlag[];
 extern u16 gEnemyNeckLife[];
 
 s32 damagePlayer(s32, s32);
@@ -52,10 +52,10 @@ ENTITY *checkEntityHit(VECTOR *pos, u32 range, s32 damage) {
     found = NULL;
     idx = 0;
     count = 1;
-    if (gStatusFlag[0] & 0x10000000) {
+    if (gGameStatusFlag[0] & 0x10000000) {
         count = 2;
     }
-    slot = (ENTITY **)(gStatusFlag + 0x8F);
+    slot = (ENTITY **)(gGameStatusFlag + 0x8F);
     do {
         ent = *slot;
         if (!(ent->flags & 1)) {

@@ -1,5 +1,5 @@
 /* identical to func_80079498 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
-extern void *gSpuRegisters;
+extern void *gSpuRegisterBase;
 extern volatile s32 g_spuKonState;
 extern volatile s32 g_spuKeyQueue;
 extern volatile s32 spuRegisterQueueMask;
@@ -45,8 +45,8 @@ void spuKeyOnOff(s32 op, s32 voiceMask) {
                 }
             } else {
                 konShadow = g_spuKonState | mask;
-                *(volatile u16 *)((s8 *)gSpuRegisters + 0x188) = maskLo;
-                *(volatile u16 *)((s8 *)gSpuRegisters + 0x18A) = maskHi;
+                *(volatile u16 *)((s8 *)gSpuRegisterBase + 0x188) = maskLo;
+                *(volatile u16 *)((s8 *)gSpuRegisterBase + 0x18A) = maskHi;
                 goto block_14;
             }
         }
@@ -63,8 +63,8 @@ void spuKeyOnOff(s32 op, s32 voiceMask) {
             g_spuKonQueueHi &= ~maskHiWord;
         }
     } else {
-        *(u16 *)((s8 *)gSpuRegisters + 0x18C) = maskLo;
-        *(u16 *)((s8 *)gSpuRegisters + 0x18E) = maskHi;
+        *(u16 *)((s8 *)gSpuRegisterBase + 0x18C) = maskLo;
+        *(u16 *)((s8 *)gSpuRegisterBase + 0x18E) = maskHi;
         spu79498_final284(konShadow, mask);
 block_14:
         g_spuKonState = konShadow;

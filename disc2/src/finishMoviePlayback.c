@@ -110,9 +110,9 @@ extern RECT D_80010AF0;
 #define BG_CHG_REDRAW 2
 #define SYS_MOVIE_UPDATE (1UL << 15)
 #define BgSetMode(mode, r, g, b) bgSetMode((mode), ((r) | ((g) << 8) | ((b) << 16)))
-#define Close_movie func_80033134
+#define Close_movie closeMoviePlayback
 
-extern VOID func_80033134(VOID);
+extern VOID closeMoviePlayback(VOID);
 extern VOID bgSetMode(ULONG, ULONG);
 
 /**

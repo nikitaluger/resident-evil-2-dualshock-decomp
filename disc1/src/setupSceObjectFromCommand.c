@@ -1,6 +1,6 @@
 s32 isEventFlagSet(s32 arg0, u32 arg1);
-extern s32 D_800A78E8;
-extern s32 D_800A7950;
+extern s32 gSceFlagBlocks;
+extern s32 pStage4EventFlags;
 extern u8 gGame[];
 extern u8 nSceAot;
 extern s16 Save_stage_no;
@@ -29,9 +29,9 @@ char __repair_stack_padding[8];
     }
     *(void **)((s8 *)temp_v1 + 0x2370) = (s8 *)cmdData + 2;
     if (Save_stage_no >= 4) {
-        pFlagSet = D_800A7950;
+        pFlagSet = pStage4EventFlags;
     } else {
-        pFlagSet = D_800A78E8;
+        pFlagSet = gSceFlagBlocks;
     }
     if (isEventFlagSet(pFlagSet, flagNo) != 0) {
         *(s8 *)(*(void **)(((temp_s1 * 4) + gameBase) + 0x2370)) = 0;

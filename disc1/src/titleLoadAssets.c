@@ -1,6 +1,6 @@
 extern u8 gSystemFlg[];
 extern s8 gBgLoadActive[];
-extern u8 gTitleMainRoutine;
+extern u8 gTitleWork;
 extern u8 gTitleSubRoutine0;
 void copyTitleDataToWork(void);
 s32 loadCdModule(s32, s32);
@@ -28,15 +28,15 @@ void titleLoadAssets(void) {
         systemFlags = *pSystemFlg & ~0x400;
         *pSystemFlg = systemFlags;
         if (*pSystemFlg & 8) {
-            gTitleMainRoutine = 3;
+            gTitleWork = 3;
             return;
         }
         if (systemFlags & 0x01000000) {
-            gTitleMainRoutine = 5;
+            gTitleWork = 5;
             return;
         }
         copyTitleDataToWork();
-        gTitleMainRoutine = 1;
+        gTitleWork = 1;
         return;
     }
     *pSystemFlg &= 0xFFFDFFFF;

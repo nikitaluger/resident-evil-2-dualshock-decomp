@@ -18,16 +18,20 @@ extern f32 m2c_fbits;
 
 extern char dispEnvTable[];
 
-void bgSetMode(u32 arg0, u32 arg1) {
-    s8 *pMain = (s8 *)dispEnvTable;
-    u32 i;
+/**
+ * Stores the background drawing mode at dispEnvTable+0x274. In mode 2 it also programs both 0x98-byte
+ * display layers: their 0x8C field gets value while 0x90 is cleared and 0x94 is set to 0xF00140.
+ */
+void bgSetMode(u32 mode, u32 value) {
+    s8 *dispEnv = (s8 *)dispEnvTable;
+    u32 layer;
 
-    M2C_FIELD(pMain, u8 *, 0x274) = (u8)arg0;
-    if (arg0 == 2) {
-        for (i = 0; i < 2; i++) {
-            M2C_FIELD(pMain, s32 *, (i * 0x98) + 0x8C) = arg1;
-            M2C_FIELD(pMain, s32 *, (i * 0x98) + 0x90) = 0;
-            M2C_FIELD(pMain, s32 *, (i * 0x98) + 0x94) = 0xF00140;
+    M2C_FIELD(dispEnv, u8 *, 0x274) = (u8)mode;
+    if (mode == 2) {
+        for (layer = 0; layer < 2; layer++) {
+            M2C_FIELD(dispEnv, s32 *, (layer * 0x98) + 0x8C) = value;
+            M2C_FIELD(dispEnv, s32 *, (layer * 0x98) + 0x90) = 0;
+            M2C_FIELD(dispEnv, s32 *, (layer * 0x98) + 0x94) = 0xF00140;
         }
     }
 }

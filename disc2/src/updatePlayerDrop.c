@@ -21,7 +21,7 @@ void moveActorByVelocity(void *arg0, s32 arg1);
 s32 scaCheckCollision(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void checkScaCollision(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void playFootstepSound(s32 arg0, s32 arg1, void *arg2);
-extern s32 gStatusFlag;
+extern s32 gGameStatusFlag;
 extern void *g_pEnemy;
 extern s16 D_800A2608[];
 
@@ -112,7 +112,7 @@ void updatePlayerDrop(register void *arg0) {
         M2C_FIELD(arg0, u8 *, 7) = M2C_FIELD(arg0, u8 *, 7) + (u8)animResult;
         break;
     case 6:
-        if (((gStatusFlag & 0x10000000) == 0) || (arg0 != g_pEnemy)) {
+        if (((gGameStatusFlag & 0x10000000) == 0) || (arg0 != g_pEnemy)) {
             if (M2C_FIELD(arg0, u8 *, 5) == 0x17) {
                 nextState = (M2C_FIELD(arg0, u8 *, 5) = 4);
             } else {

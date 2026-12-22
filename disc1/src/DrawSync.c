@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK drawSyncFormat;
-extern void *pGpuJumpTable;
+extern void *pGpuDevice;
 extern M2C_UNK (*gGpuPrintf)(M2C_UNK *, s32);
 extern u8 gDebugPrintLevel;
 
@@ -30,5 +30,5 @@ void DrawSync(s32 mode) {
     if ((u8) gDebugPrintLevel >= 2U) {
         gGpuPrintf(&drawSyncFormat, mode);
     }
-    M2C_FIELD(pGpuJumpTable, M2C_UNK (**)(s32), 0x3C)(mode);
+    M2C_FIELD(pGpuDevice, M2C_UNK (**)(s32), 0x3C)(mode);
 }

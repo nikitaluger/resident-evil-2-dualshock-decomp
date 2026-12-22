@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s8 D_800CFB7C;
+extern s8 gRodemTerminalConfig;
 extern s8 gDoorDemoFlg;
 
 /**
@@ -29,7 +29,7 @@ s32 sceAotSetDoorDemo(void *aot) {
     nFloor = M2C_FIELD(aot, u8 *, 2);
     id = M2C_FIELD(aot, u8 *, 0);
     gDoorDemoFlg = 7;
-    D_800CFB7C = (nFloor * 0x10) + id;
+    gRodemTerminalConfig = (nFloor * 0x10) + id;
     return 0;
 }
 

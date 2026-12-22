@@ -4,8 +4,12 @@ extern s32 gMovieChannel;
 extern s32 gMovieReleaseFlag;
 extern s32 gMovieActiveFlag;
 
-void setMovieJobParams(s32 arg0, s32 arg1, s32 arg2) {
-    gMovieActiveFlag = arg0;
-    gMovieChannel = arg1;
-    gMovieReleaseFlag = arg2;
+/**
+ * Sets the movie job globals (active flag, movie ID, and channel/release value) used to start movie
+ * playback.
+ */
+void setMovieJobParams(s32 activeFlag, s32 movieId, s32 channel) {
+    gMovieActiveFlag = activeFlag;
+    gMovieChannel = movieId;
+    gMovieReleaseFlag = channel;
 }

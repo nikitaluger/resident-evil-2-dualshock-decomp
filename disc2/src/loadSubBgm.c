@@ -37,8 +37,8 @@ extern ULONG* gVabHeadTable[8];
 #define pVh_tbl gVabHeadTable
 extern USHORT D_800A8168[64];
 #define Main_bgm D_800A8168
-extern USHORT D_800A81A4[64];
-#define Sub_bgm D_800A81A4
+extern USHORT gSubBgmFileTbl[64];
+#define Sub_bgm gSubBgmFileTbl
 extern BGMCTR* gBgmCtrl;
 #define pBgm gBgmCtrl
 extern ULONG gMainVabBodySize;
@@ -89,10 +89,10 @@ extern VOID cdWatchdog(VOID);
 #define Snd_cd_watchdog cdWatchdog
 extern SHORT SsSeqOpen(ULONG*, SHORT);
 #define SsSeqOpen SsSeqOpen
-extern VOID func_8007CB10(SHORT, SHORT, SHORT);
-#define SsSeqPlay func_8007CB10
-extern VOID func_8007EFD0(SHORT, SHORT, SHORT);
-#define SsSeqSetVol func_8007EFD0
+extern VOID seqTrackPlay(SHORT, SHORT, SHORT);
+#define SsSeqPlay seqTrackPlay
+extern VOID setSeqVolume(SHORT, SHORT, SHORT);
+#define SsSeqSetVol setSeqVolume
 
 /**
  * Loads the sub BGM track selected by gBgmCtrl->Sub: reads its file from CD

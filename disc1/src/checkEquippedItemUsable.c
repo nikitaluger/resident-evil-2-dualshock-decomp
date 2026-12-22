@@ -1,7 +1,7 @@
 s32 isEventFlagSet(s32 arg0, u32 arg1);
 extern char gEventFlags[];
 extern s32 gGameStatusFlags[];
-extern s32 D_800CFBD4;
+extern s32 gDoorTransitionTimeExBattle;
 extern char gItemWork[];
 extern u8 gEquipNo;
 
@@ -14,7 +14,7 @@ u32 checkEquippedItemUsable(u32 id) {
     u32 equipNo;
 
     if ((id == 0x12) && (isEventFlagSet((s32)&gEventFlags, 0x12) != 0)) {
-        *(s32 *)((u8 *)&D_800CFBD4 + 4) |= 0x800000;
+        *(s32 *)((u8 *)&gDoorTransitionTimeExBattle + 4) |= 0x800000;
     }
     if ((id == 0xF) && (*(u8 *)(gItemWork + gEquipNo * 4) == 0xFF)) {
         gGameStatusFlags[0] |= 0x800000;

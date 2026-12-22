@@ -1,4 +1,4 @@
-extern u8 g_omLockCount[];
+extern u8 gOmLockCount[];
 void ccSetSpritePolyClut(u32 arg0, u8 *arg1);
 void setCcTexturePage(u32 arg0, u8 *arg1);
 
@@ -14,7 +14,7 @@ void refreshCcSpriteTextures(void) {
     u8 flags;
     u8 *countPtr;
 
-    countPtr = g_omLockCount;
+    countPtr = gOmLockCount;
     count = *countPtr;
     i = 0;
     if (count != 0) {

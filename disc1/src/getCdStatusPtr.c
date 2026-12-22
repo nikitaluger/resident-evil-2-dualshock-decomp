@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800ACE08;
+extern M2C_UNK gCdStatusDword;
 
-/* Returns a pointer to the CD status dword (D_800ACE08) in the CD status block. */ M2C_UNK *getCdStatusPtr(void) {
-    return &D_800ACE08;
+/* Returns a pointer to the CD status dword (gCdStatusDword) in the CD status block. */ M2C_UNK *getCdStatusPtr(void) {
+    return &gCdStatusDword;
 }

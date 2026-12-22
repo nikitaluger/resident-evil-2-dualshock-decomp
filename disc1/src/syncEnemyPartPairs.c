@@ -1,6 +1,6 @@
 s32 setPolyTpage();
-extern u8 D_800A83A8[];
-extern u8 D_800A83A9[];
+extern u8 gEnemyPartPairIdx[];
+extern u8 gEnemyPartPairs[];
 typedef struct { s32 w[8]; } Words8;
 typedef struct Elem {
     s32 f0; s32 f4; s32 f8; s32 fC; s32 f10; s32 f14;
@@ -44,8 +44,8 @@ void syncEnemyPartPairs(Arg *arg) {
         do {
             i -= 1;
             idx = i * 2;
-            p2 = &arg->base[D_800A83A9[idx]];
-            p1 = &arg->base[D_800A83A8[idx]];
+            p2 = &arg->base[gEnemyPartPairs[idx]];
+            p1 = &arg->base[gEnemyPartPairIdx[idx]];
             p1->f8 = p2->f8;
             p1->f10 = p2->f10;
             p1->fC = p2->fC;
@@ -58,8 +58,8 @@ void syncEnemyPartPairs(Arg *arg) {
     do {
         t = i - 1;
         i = t * 2;
-        p1 = &arg->base[D_800A83A8[i]];
-        p2 = &arg->base[D_800A83A9[i]];
+        p1 = &arg->base[gEnemyPartPairIdx[i]];
+        p2 = &arg->base[gEnemyPartPairs[i]];
         setPolyTpage((s32)((char *)p1 + 4), 1, i);
         setPolyTpage((s32)((char *)p2 + 4), 1);
         tmp = p1->f8; p1->f8 = p2->f8; p2->f8 = tmp;

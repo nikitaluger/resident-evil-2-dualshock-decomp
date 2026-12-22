@@ -44,13 +44,13 @@ typedef struct Blk32_t {
 extern S39_Obj *pEnemy;
 extern Blk32_t GsWSMATRIX;
 extern S39_G2 Dworkext;
-extern s32 D_800DCC00;
+extern s32 gDoorTransitionDist;
 extern s16 D_800DCC04;
 extern u16 D_800DCC06;
 extern s32 D_800DCC08;
-extern u8 D_800DCC1C;
-extern u8 D_800DCC1D;
-extern u8 D_800DCC1F;
+extern u8 gDoorTransitionCur;
+extern u8 gDoorTransitionMax;
+extern u8 gDoorTransitionFlg;
 
 s32 rsin(s32 arg0);
 s32 rcos(s32 arg0);
@@ -73,8 +73,8 @@ void updateCameraOrbitView(void) {
     {
         u8 max;
         u8 cur;
-        max = D_800DCC1D;
-        cur = D_800DCC1C;
+        max = gDoorTransitionMax;
+        cur = gDoorTransitionCur;
         angle = (((max - cur) << 11) / max) - 0x400;
     }
 
@@ -86,13 +86,13 @@ void updateCameraOrbitView(void) {
     yaw = D_800DCC04 - ((D_800DCC06 * sinVal) >> 13);
 
     yaw &= 0xFFF;
-    if (D_800DCC1F & 0x40) {
-        if (D_800DCC1C == 0x50) {
+    if (gDoorTransitionFlg & 0x40) {
+        if (gDoorTransitionCur == 0x50) {
             D_800DCC08 = D_800DCC08 / 2;
         }
-        D_800DCC00 = ((D_800DCC08 * (rcos(angle * 3 + 0xC00) + 0x1000)) >> 12) + 0x9C4;
+        gDoorTransitionDist = ((D_800DCC08 * (rcos(angle * 3 + 0xC00) + 0x1000)) >> 12) + 0x9C4;
     } else {
-        D_800DCC00 = D_800DCC00 - D_800DCC08;
+        gDoorTransitionDist = gDoorTransitionDist - D_800DCC08;
     }
 
     cam->f04 = work->f40 + ((work->f20 * rcos(yaw)) >> 12);

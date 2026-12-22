@@ -1,12 +1,12 @@
-extern s32 D_800AD1F4;
+extern s32 gCdCommandQueue;
 extern u8 g_cdCommand;
 extern u8 g_cdParam;
-extern u8 cdPos;
+extern u8 gCdPos;
 extern s32 g_cdState;
 extern s32 g_cdResultCode;
-extern u8 cdDriveStatus;
-extern u8 cdSeekCom;
-extern u8 cdTransferCom;
+extern u8 gCdDriveStatus;
+extern u8 gCdSeekCommand;
+extern u8 gCdTransferCommand;
 extern s32 g_cdErrorTimer;
 extern s32 (*volatile g_cdResultCallback)(s32 intr, u8 *result);
 typedef struct { u8 b[4]; } S4copy;
@@ -31,7 +31,7 @@ s32 cdProcessIntrResult(s32 intr, u8 *result) {
         command = g_cdCommand;
         com = command & 0xFF;
         if (com == 0xE) {
-            if ((cdDriveStatus ^ g_cdParam) & 0x80) {
+            if ((gCdDriveStatus ^ g_cdParam) & 0x80) {
                 g_cdResultCode = 0xF;
                 g_cdState = 2;
                 g_cdErrorTimer = 3;
@@ -39,28 +39,28 @@ s32 cdProcessIntrResult(s32 intr, u8 *result) {
                 g_cdState = 1;
                 g_cdResultCode = 0xB;
             }
-            cdDriveStatus = g_cdParam;
+            gCdDriveStatus = g_cdParam;
         } else if (com == 3) {
             g_cdState = 2;
             g_cdResultCode = 0x10;
-            cdTransferCom = command;
+            gCdTransferCommand = command;
         } else if ((com == 6) || (com == 0x1B)) {
             g_cdState = 2;
             g_cdResultCode = 0x11;
-            cdTransferCom = command;
+            gCdTransferCommand = command;
         } else {
             switch (com) {
             case 2:
-                *(S4copy *)&cdPos = *(S4copy *)&g_cdParam;
+                *(S4copy *)&gCdPos = *(S4copy *)&g_cdParam;
                 break;
             case 21:
             case 22:
-                cdSeekCom = g_cdCommand;
+                gCdSeekCommand = g_cdCommand;
                 break;
             case 3:
             case 6:
             case 27:
-                cdTransferCom = g_cdCommand;
+                gCdTransferCommand = g_cdCommand;
                 break;
             default:
                 break;
@@ -77,7 +77,7 @@ s32 cdProcessIntrResult(s32 intr, u8 *result) {
     }
     callbackResult = (s32)g_cdResultCallback;
     if (callbackResult != 0) {
-        callbackResult = D_800AD1F4;
+        callbackResult = gCdCommandQueue;
         if (callbackResult != 0) {
             callbackResult = g_cdResultCallback(intrCode & 0xFF, resultPtr);
         }

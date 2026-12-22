@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 
 void enableCdCommand(void); /* matched callee */
 M2C_UNK resetCdCommand();                            /* extern */
-M2C_UNK func_8008C890(M2C_UNK *, s32);              /* extern */
+M2C_UNK cdReadReset(M2C_UNK *, s32);              /* extern */
 extern M2C_UNK dsCmdQueue;
 extern s32 dsCmdHead;
 extern s32 dsCmdIndex;
 extern s32 dsCmdCount;
 
-/* Resets the CD command ring: zeroes all 8 entries of 0x18 bytes, the head/index/count, re-issues the pending sync command via func_8008C890, and re-enables the CD command queue. */ void cdFlushCommandQueue(void) {
+/* Resets the CD command ring: zeroes all 8 entries of 0x18 bytes, the head/index/count, re-issues the pending sync command via cdReadReset, and re-enables the CD command queue. */ void cdFlushCommandQueue(void) {
     M2C_UNK *entry;
     s32 count;
     s32 i;
@@ -54,6 +54,6 @@ loop_2:
         count += 1;
         entry += 6;
     } while (count < 8);
-    func_8008C890(entry, count);
+    cdReadReset(entry, count);
     enableCdCommand();
 }

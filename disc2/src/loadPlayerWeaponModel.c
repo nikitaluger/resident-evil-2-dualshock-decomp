@@ -117,8 +117,8 @@ static const CHAR WepDataStr[16] = "WEP DATA\0\0\0\0\0\0\0";
 ULONG cdReadSectors(ULONG fno, ULONG* buf, ULONG mode, UCHAR* name);
 VOID loadSelectSpritePrimitive(ULONG* pTim);
 TIM_IMAGE* getSelectSpritePrimitive(TIM_IMAGE* pTim);
-LONG setupGpuPrimitive(RECT* pRect, ULONG* paddr);
-VOID prepareSpritePrimitive(LONG mode);
+LONG loadImage(RECT* pRect, ULONG* paddr);
+VOID drawSync(LONG mode);
 VOID setTmdTexture(LONG mode, ULONG* pTmd, LONG tpage, LONG clut);
 ULONG buildGt3Packets(MODEL_WORK* pMw, ULONG* pPacket, ULONG flg);
 ULONG buildGt4Packets(MODEL_WORK* pMw, ULONG* pPacket, ULONG flg);
@@ -177,15 +177,15 @@ VOID loadPlayerWeaponModel(ENEMY_WORK* pEm)
     pTim->prect->w = 28;
     pTim->prect->h = 32;
 
-    setupGpuPrimitive(pTim->prect, pTim->paddr);
-    prepareSpritePrimitive(0);
+    loadImage(pTim->prect, pTim->paddr);
+    drawSync(0);
 
     pTim->crect->x = 240;
     pTim->crect->y = pEm->Clut + 481;
     pTim->crect->w = 16;
 
-    setupGpuPrimitive(pTim->crect, pTim->caddr);
-    prepareSpritePrimitive(0);
+    loadImage(pTim->crect, pTim->caddr);
+    drawSync(0);
 
     setTmdTexture(2, (ULONG*)(emdTop + pHeader[2]), pEm->Tpage, pEm->Clut);
 

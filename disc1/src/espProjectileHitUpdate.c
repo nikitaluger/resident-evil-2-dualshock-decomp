@@ -20,7 +20,7 @@ extern u8 gIdentityMatrix[];
 extern u8 gPlayerHitFlags[];
 extern s16 gPlayerPoison;
 extern s8 gPlayerPoisonDown;
-extern u8 gEnemy1Flag[];
+extern u8 gEnemy1HitFlag[];
 extern s32 gScaCollisionFlags;
 
 void *findHitEntity(s32 *, s32, s32);
@@ -55,7 +55,7 @@ void espProjectileHitUpdate(void) {
             padVibSet0(8, 0);
             padVibFadeSet(0xE, 0xB4, 0x3C, 0);
         } else if ((gEspCurrent->Type & 8) != 0) {
-            gEnemy1Flag[0] |= 1;
+            gEnemy1HitFlag[0] |= 1;
         }
         gEspRoutines[gEspCurrent->Free0]();
     } else {

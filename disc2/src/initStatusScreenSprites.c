@@ -3,7 +3,7 @@ extern u8 gStatusSpriteU[];
 extern u8 gStatusSpriteV[];
 extern u8 gStatusSpriteW[];
 extern u8 gStatusSpriteH[];
-extern u8 g_statusScreenWork[];
+extern u8 gStatusWork[];
 s32 computeClut(s32, s32);
 
 /** Builds status screen sprite/primitive packets into GPU buffers from CLUT and coordinate
@@ -27,7 +27,7 @@ void initStatusScreenSprites(void) {
 
     otBuf = (u8 *)0x8019B200;
     primBuf = (u8 *)0x8019B280;
-    statusWork = g_statusScreenWork;
+    statusWork = gStatusWork;
     clut = computeClut(0, 0x1E4) & 0xFFFF;
     primCode = 4;
     primAttr = 0x64;

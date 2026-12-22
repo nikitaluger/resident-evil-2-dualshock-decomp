@@ -4,7 +4,7 @@ s32 vblankTimer(s32);
 s32 setIntMask(s32);
 extern s32 gpuTimeoutMsg;
 extern s32 gpuFuncMsg;
-extern volatile s32 *gGpuRegs;
+extern volatile s32 *gpuControlPort;
 extern volatile s32 *dma2Madr;
 extern volatile s32 *gDma2Chcr;
 extern volatile s32 *g_dmaDpcrReg;
@@ -29,11 +29,11 @@ s32 checkGpuTimeoutExpired(void) {
     s32 intMask;
 
     if ((gpuTimeoutDeadline < vblankTimer(-1)) || (gpuTimeoutCount++ > GPU_TIMEOUT_SPIN_MAX)) {
-        gpuStat = *gGpuRegs;
+        gpuStat = *gpuControlPort;
         writeIdx = gCdCmdWriteIdx;
         readIdx = gCdCmdReadIdx;
         dmaAddr = *dma2Madr;
-        biosPrintf(&gpuTimeoutMsg, (writeIdx - readIdx) & CD_CMD_QUEUE_MASK, *gGpuRegs, *gDma2Chcr, dmaAddr);
+        biosPrintf(&gpuTimeoutMsg, (writeIdx - readIdx) & CD_CMD_QUEUE_MASK, *gpuControlPort, *gDma2Chcr, dmaAddr);
         biosPrintf(&gpuFuncMsg, activeCmd[0], activeCmd[1], activeCmd[2]);
         intMask = setIntMask(0);
         gCdCmdReadIdx = 0;
@@ -41,8 +41,8 @@ s32 checkGpuTimeoutExpired(void) {
         savedIntMask = intMask;
         *gDma2Chcr = 0x401;
         *g_dmaDpcrReg |= DMA_DPCR_DMA2_ENABLE;
-        *gGpuRegs = 0x02000000;
-        *gGpuRegs = 0x01000000;
+        *gpuControlPort = 0x02000000;
+        *gpuControlPort = 0x01000000;
         setIntMask(savedIntMask);
         return -1;
     }

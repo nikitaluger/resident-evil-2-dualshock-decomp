@@ -2,7 +2,7 @@ extern s32 *pSce_aot_on[];
 extern u16 Door_file_no[];
 extern u8 Door_info[];
 extern u16 gCdPosLo[];
-extern u8 gCdPosHi[];
+extern u8 gCdFilePosHi[];
 extern s32 gGameStatusFlags[];
 extern s32 Cd_Fsize[];
 extern s32 Cd_Fsector[];
@@ -26,7 +26,7 @@ void loadDoorTexture(void) {
     doorNo = ((u8 *)pSce_aot_on[0])[0xC];
     pDoorInfo = (DoorInfo *)(Door_info + doorNo * 12);
     fileNo = Door_file_no[doorNo];
-    sector = gCdPosLo[fileNo * 4] + ((u32)gCdPosHi[fileNo * 8] << 0x10);
+    sector = gCdPosLo[fileNo * 4] + ((u32)gCdFilePosHi[fileNo * 8] << 0x10);
     sector += pDoorInfo->Sector_offset;
     Cd_Fsum[0] = pDoorInfo->Data_sum;
     Cd_Fsize[0] = pDoorInfo->Data_size;

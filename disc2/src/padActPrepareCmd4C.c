@@ -17,9 +17,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void padActPrepareCmd4C(void *arg0, s8 arg1) {
-    M2C_FIELD(arg0, s8 *, 0x36) = 0x4C;
-    M2C_FIELD(arg0, M2C_UNK **, 0x2C) = (void *) (arg0 + 0x24);
-    M2C_FIELD(arg0, s8 *, 0x24) = arg1;
-    M2C_FIELD(arg0, s8 *, 0x35) = 1;
+/**
+ * Queues the 0x4C pad command in a pad work block: stores the flag in the command buffer, points the
+ * transfer pointer at it and marks one byte pending. Used by the pad command/mode dispatch when
+ * entering actuator setup.
+ */
+void padActPrepareCmd4C(void *padWork, s8 flag) {
+    M2C_FIELD(padWork, s8 *, 0x36) = 0x4C;
+    M2C_FIELD(padWork, M2C_UNK **, 0x2C) = (void *) (padWork + 0x24);
+    M2C_FIELD(padWork, s8 *, 0x24) = flag;
+    M2C_FIELD(padWork, s8 *, 0x35) = 1;
 }

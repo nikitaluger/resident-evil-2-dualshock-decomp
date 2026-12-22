@@ -1,5 +1,5 @@
 s32 addPrimitive();
-extern char D_800AAFE0[];
+extern char g_statusWindowPiecePos[];
 extern char D_800AAFE2[];
 extern s16 D_800AAFEA;
 extern s16 D_800AAFEE;
@@ -56,7 +56,7 @@ void drawStatusWindowFrame(s32 mode) {
         pieceOffset -= 4;
         pieceCount -= 1;
         prim = framePrim;
-        *(s16 *)((s8 *)frameXY - 2) = (s16) (*(u16 *)(D_800AAFE0 + pieceOffset) + baseX);
+        *(s16 *)((s8 *)frameXY - 2) = (s16) (*(u16 *)(g_statusWindowPiecePos + pieceOffset) + baseX);
         *(s16 *)((s8 *)frameXY) = (s16) (*(u16 *)(D_800AAFE2 + pieceOffset) + baseY);
         addPrimitive(ot, prim);
         framePrim += 0x28;

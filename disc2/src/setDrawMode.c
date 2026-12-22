@@ -20,8 +20,12 @@ extern f32 m2c_fbits;
 s32 makeDrawMode(M2C_UNK, M2C_UNK, s32);           /* extern */
 s32 makeTextureWindow(s32);                             /* extern */
 
-void setDrawMode(void *arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4) {
-    M2C_FIELD(arg0, s8 *, 3) = 2;
-    M2C_FIELD(arg0, s32 *, 4) = makeDrawMode(arg1, arg2, arg3 & 0xFFFF);
-    M2C_FIELD(arg0, s32 *, 8) = makeTextureWindow(arg4);
+/**
+ * Builds a 3-word GPU packet: marks it as a 2-word payload, then fills the draw-mode word from the
+ * first three parameters and the texture-window word from the last.
+ */
+void setDrawMode(void *packet, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4) {
+    M2C_FIELD(packet, s8 *, 3) = 2;
+    M2C_FIELD(packet, s32 *, 4) = makeDrawMode(arg1, arg2, arg3 & 0xFFFF);
+    M2C_FIELD(packet, s32 *, 8) = makeTextureWindow(arg4);
 }

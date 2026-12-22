@@ -27,9 +27,9 @@ typedef struct {
 } GLOBAL;
 
 extern GLOBAL gGpuWork;
-extern STATUS g_statusScreenWork;
-extern s32 keyTrigger;
-extern u8 D_800D5BBE;
+extern STATUS gStatusWork;
+extern s32 gKeyTrigger;
+extern u8 gStatusExitFlag;
 extern u8 gItemGetSequenceStep;
 void soundEffect(s32, s32);
 
@@ -43,7 +43,7 @@ void updateStatusScreenInput(void) {
     GLOBAL *pGame;
     u32 oldCursor;
 
-    pStatus = &g_statusScreenWork;
+    pStatus = &gStatusWork;
     pGame = &gGpuWork;
 
     oldCursor = pStatus->Mcursol0;
@@ -84,7 +84,7 @@ void updateStatusScreenInput(void) {
         soundEffect(0x04050000, 0);
         pStatus->Sub_rtn0 = 0;
     }
-    if (((keyTrigger & 0x4000) != 0) && (D_800D5BBE == 1)) {
+    if (((gKeyTrigger & 0x4000) != 0) && (gStatusExitFlag == 1)) {
         soundEffect(0x04050000, 0);
         gItemGetSequenceStep = 0;
     }

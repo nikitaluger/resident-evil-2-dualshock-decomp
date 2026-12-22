@@ -12,7 +12,7 @@ struct PARTS_W {
     u8 *pOya_parts;
     u8 pad5[0x14];
 };
-extern u8 D_800A6D7B[];
+extern u8 gEnemyPartsFlagBuf[];
 
 /**
  * Selects one of an enemy's PARTS_W nodes from the part array at pEm+0x198 (based on its id and
@@ -39,9 +39,9 @@ void initEnemyPartsNode(u8 *pEm) {
     pNode->Pos_y = 0x96;
     pNode->Pos_z = 0;
     if ((*(u16 *)(pEm + 0x10E) & 0xFFF) == 2) {
-        D_800A6D7B[0] |= 0x80;
+        gEnemyPartsFlagBuf[0] |= 0x80;
         if ((pEm[8] == 8) || (pEm[8] == 10)) {
-            D_800A6D7B[0] = 3;
+            gEnemyPartsFlagBuf[0] = 3;
         }
     }
 }

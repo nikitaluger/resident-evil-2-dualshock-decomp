@@ -4,8 +4,8 @@ extern u8 gCurPickedItem;
 extern s32 g_pAotData;
 extern s32 gCurSceAot;
 extern s32 gSysFlag;
-extern s32 gStatusFlag;
-extern s32 gSystemFlags;
+extern s32 gGameStatusFlag;
+extern s32 gSysFlags;
 extern s8 gItemEventState;
 extern s8 gItemEventSubState;
 extern s8 gDoorDemoType;
@@ -25,7 +25,7 @@ extern s32 gSavedSystemFlags;
     }
     gDoorDemoType = 2;
     gDoorDemoFlag = 1;
-    gSavedSystemFlags = gSystemFlags;
-    gStatusFlag |= 0x8000;
+    gSavedSystemFlags = gSysFlags;
+    gGameStatusFlag |= 0x8000;
     return 0;
 }

@@ -19,6 +19,10 @@ extern f32 m2c_fbits;
 
 M2C_UNK spuSetReverbEnable(M2C_UNK);                     /* extern */
 
+/**
+ * Turns the SPU reverb on by calling spuSetReverbEnable with one. Used at sound-system init and when a
+ * tone attribute requests reverb.
+ */
 void enableSpuReverb(void) {
     spuSetReverbEnable(1);
 }

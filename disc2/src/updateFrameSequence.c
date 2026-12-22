@@ -9,9 +9,9 @@ struct G_OT {
     u8 Ot2[0x3B0];
     u8 Cbuf_id;
 };
-extern u8 *gEnemyList;
+extern u8 *gCurrentActor;
 extern struct G_OT g_titleOtBase;
-void setSpritePrim(s32 *arg0, struct RECT *arg1, u32 arg2, u32 arg3);
+void buildDrMovePrim(s32 *arg0, struct RECT *arg1, u32 arg2, u32 arg3);
 
 /**
  * Plays a timed sprite-frame sequence: when the countdown reaches zero it advances the sequence index
@@ -34,7 +34,7 @@ void updateFrameSequence(u8 *spriteTable, u8 *sequence, s32 *prim, u8 *timerPtr,
             *seqIndexPtr = 0;
         }
         *timerPtr = sequence[*seqIndexPtr * 2 + 1];
-        tpage = ((u8 *)gEnemyList)[0x104];
+        tpage = ((u8 *)gCurrentActor)[0x104];
         sprite = spriteTable + sequence[*seqIndexPtr * 2] * 8;
         vOffset = 0;
         if (0xF < tpage) {
@@ -47,7 +47,7 @@ void updateFrameSequence(u8 *spriteTable, u8 *sequence, s32 *prim, u8 *timerPtr,
         rect.w = sprite[2];
         rect.h = sprite[3];
         tpage += sprite[5] * 0x40;
-        setSpritePrim(prim, &rect, tpage + sprite[6], sprite[7] | vOffset);
+        buildDrMovePrim(prim, &rect, tpage + sprite[6], sprite[7] | vOffset);
         {
             u8 *cid = g_titleOtBase.Ot2 + 0x3B0;
             u8 *ot = g_titleOtBase.Ot2;

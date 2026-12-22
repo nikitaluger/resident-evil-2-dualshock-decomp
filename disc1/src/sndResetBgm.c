@@ -1,7 +1,7 @@
 extern char gBgmChannel[];
 extern u8 Cur_bgm_no;
 extern u8 Cur_sub_bgm_no;
-extern s32 gBgmVabId;
+extern s32 gBgmVabSize;
 extern s32 RoomVbSize;
 
 /**
@@ -13,7 +13,7 @@ void sndResetBgm(void) {
     s32 k;
 
     RoomVbSize = 0;
-    gBgmVabId = 0;
+    gBgmVabSize = 0;
     Cur_sub_bgm_no = 0xFF;
     Cur_bgm_no = 0xFF;
     k = 3;

@@ -23,7 +23,7 @@ M2C_UNK createKageShadow(u8 *, M2C_UNK, s32, M2C_UNK, void *); /* extern */
 M2C_UNK initEnemyAttachedParts(u8 *);                        /* extern */
 extern u8 D_800CE5D2;
 extern M2C_UNK D_800D47EC;
-extern M2C_UNK D_800D480C;
+extern M2C_UNK gCommonFlags;
 
 typedef struct {
     char pad0[0x4];
@@ -242,7 +242,7 @@ void initEnemyByTypeId(u8 *entity) {
         (((Rec_func_8003C210_temp_s0_2 *) partsAlt)->mAAC) = 0;
         (((Rec_func_8003C210_temp_s0_2 *) partsAlt)->mAAE) = 0;
         (((Rec_func_8003C210_temp_s0_2 *) partsAlt)->mA14) = (s32) ((((Rec_func_8003C210_temp_s0_2 *) partsAlt)->mA14) | 0x40);
-        if (checkBitFlag((s32) &D_800D480C, 0xFFU) != 0) {
+        if (checkBitFlag((s32) &gCommonFlags, 0xFFU) != 0) {
             (((Rec_func_8003C210_temp_s0_2 *) partsAlt)->mA14) = (s32) ((((Rec_func_8003C210_temp_s0_2 *) partsAlt)->mA14) | 1);
         }
         shadowHalfX = 0x172;

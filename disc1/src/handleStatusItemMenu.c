@@ -47,7 +47,7 @@ extern s32 gSystemFlg;
 extern s32 gKeyTrigger;
 extern u8 gStatusExitFlg;
 extern u8 gStatusSubRoutine;
-extern u8 D_800C3BD0;
+extern u8 gItemMenuMode;
 extern u8 Common_flg;
 
 void stageSoundEffect(s32 arg0, s32 arg1);
@@ -129,7 +129,7 @@ void handleStatusItemMenu(void) {
         }
         if ((pG->Key_trg & 0x1000) != 0) {
             if (pG->Item_work[pSt->Icursol_main].Id != 0) {
-                D_800C3BD0 = 0;
+                gItemMenuMode = 0;
                 if (pG->Item_work[pSt->Icursol_main].Id < 0x14) {
                     if (pG->Item_work[pSt->Icursol_main].Id == 4) {
 u32 __repair_branch_cur_0;
@@ -137,7 +137,7 @@ u32 __repair_branch_cur_0;
                         __repair_branch_cur_0 = isEventFlagSet(&Common_flg, 0x7E);
                         __repair_branch_cur_0 = (__repair_branch_cur_0 != 0);
                         initMenuSpritePrimitives((__repair_branch_cur_0 << 1) | 1, 1);
-                        D_800C3BD0 = 1;
+                        gItemMenuMode = 1;
                     } else {
                         initMenuSpritePrimitives(1, 0);
                     }
@@ -167,7 +167,7 @@ u32 __repair_branch_cur_0;
     case 1: {
         pSt->Exit_flg = 1;
         if (gSystemFlg < 0) {
-            if (D_800C3BD0 != 0) {
+            if (gItemMenuMode != 0) {
                 if ((pG->Padd1 & 0x4000) != 0) {
                     if (pSt->Mcursol1 != 0) {
                         pSt->Mcursol1--;
@@ -213,11 +213,11 @@ u32 __repair_branch_cur_0;
             pSt->Sub_rtn2 = 0;
             stageSoundEffect(0x04050000, 0);
         }
-        statusDrawItemList(D_800C3BD0);
+        statusDrawItemList(gItemMenuMode);
         break;
     }
     case 2: {
-        statusDrawItemList(D_800C3BD0);
+        statusDrawItemList(gItemMenuMode);
         switch (pSt->Sub_rtn2) {
         case 0: {
             u8 *p;
@@ -257,7 +257,7 @@ u32 __repair_branch_cur_0;
             pSt->Sub_rtn2 = 0;
         }
         pSt->field_48 -= 0xD;
-        statusDrawItemList(D_800C3BD0);
+        statusDrawItemList(gItemMenuMode);
         }
         break;
     case 4: {
@@ -269,7 +269,7 @@ u32 __repair_branch_cur_0;
             pSt->Sub_rtn2 = 0;
         }
         pSt->field_48 += 0xD;
-        statusDrawItemList(D_800C3BD0);
+        statusDrawItemList(gItemMenuMode);
         }
         break;
     }

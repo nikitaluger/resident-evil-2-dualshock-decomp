@@ -19,8 +19,11 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK gFades;
 
-u32 fadeGetStatus(s32 arg0) {
-    return (u32) *(s16 *) (&gFades + arg0 * 0x13) >> 0x1F;
+/**
+ * Returns 1 when the given fade slot is active (its status field is negative), otherwise 0.
+ */
+u32 fadeGetStatus(s32 fadeId) {
+    return (u32) *(s16 *) (&gFades + fadeId * 0x13) >> 0x1F;
 }
 
 

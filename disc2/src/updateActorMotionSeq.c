@@ -1,6 +1,6 @@
 /* identical to updateActorMotionSeq in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 s32 advanceAnimationFrame(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-extern s32 gStatusFlag[];
+extern s32 gGameStatusFlag[];
 
 typedef struct {
     u16 v[3];
@@ -39,8 +39,8 @@ void updateActorMotionSeq(MotionSeqWork *arg0) {
     case 0:
         arg0->seqOfs = tbl.v[arg0->variant] + 0x70000;
         arg0->state = 1;
-        gStatusFlag[0] &= ~0x80;
-        gStatusFlag[0] &= ~0x40;
+        gGameStatusFlag[0] &= ~0x80;
+        gGameStatusFlag[0] &= ~0x40;
         arg0->waitTimer = 0;
     case 1:
         advanceAnimationFrame(arg0, arg0->kan, arg0->seq, 0x200);

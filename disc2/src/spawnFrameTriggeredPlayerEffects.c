@@ -1,12 +1,12 @@
 s32 espCall(s32, s16, s32, s16 *);
-extern u8 gStatusFlag[];
+extern u8 gGameStatusFlag[];
 extern u16 gPlayerCdirY;
 
 /**
  * Spawns the ESP effect sprites for the player's frame-triggered animations:
  * on animation frame 1 it emits a burst anchored high on body part 11, and on
  * frame 4 a second burst (one effect aimed with the player's facing). Finally
- * clears bit 0x80 of gStatusFlag to acknowledge the effects.
+ * clears bit 0x80 of gGameStatusFlag to acknowledge the effects.
  */
 void spawnFrameTriggeredPlayerEffects(void *pActor) {
     s16 hotSpot[3];
@@ -35,7 +35,7 @@ void spawnFrameTriggeredPlayerEffects(void *pActor) {
     {
         s32 *pStatus;
         s32 status;
-        pStatus = &gStatusFlag;
+        pStatus = &gGameStatusFlag;
         status = *pStatus;
         *pStatus = status & ~0x80;
     }

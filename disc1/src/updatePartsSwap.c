@@ -18,8 +18,8 @@ typedef struct S_Obj8005E8F0 {
     S_Elem8005E8F0 *unk_198;
 } S_Obj8005E8F0;
 
-extern u8 D_800A83A8[];
-extern u8 D_800A83A9[];
+extern u8 gEnemyPartPairIdx[];
+extern u8 gEnemyPartPairs[];
 
 /**
  * Cross-fades paired body parts and exchanges their model/texture pointers and polygon colours. While
@@ -54,8 +54,8 @@ void updatePartsSwap(S_Obj8005E8F0 *arg0) {
         var_a2 = 0xC;
         do {
             base = arg0->unk_198;
-            temp_a1 = (S_Elem8005E8F0 *)((u8 *)base + (*(D_800A83A8 + var_a2) * 0xAC));
-            temp_a0_2 = (S_Elem8005E8F0 *)((u8 *)base + (*(D_800A83A9 + var_a2) * 0xAC));
+            temp_a1 = (S_Elem8005E8F0 *)((u8 *)base + (*(gEnemyPartPairIdx + var_a2) * 0xAC));
+            temp_a0_2 = (S_Elem8005E8F0 *)((u8 *)base + (*(gEnemyPartPairs + var_a2) * 0xAC));
             if (temp_a1->unk_84 == 0) {
                 temp_a1->unk_70 += const10101;
                 temp_a0_2->unk_70 -= const10101;

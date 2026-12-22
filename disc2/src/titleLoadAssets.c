@@ -1,10 +1,10 @@
 /* identical to func_8019315C in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 extern u8 gSysFlag[];
-extern s8 D_800DFD0F[];
+extern s8 gSelectScreenFlag[];
 extern u8 titleWork;
-extern u8 g_titleFadeFlag;
-void func_80191B28(void);
-s32 func_80031E9C(s32, s32);
+extern u8 gTitleRoutineIndex;
+void copyTitleAssets(void);
+s32 loadCdTask(s32, s32);
 s32 taskSleep(s32);
 
 /**
@@ -18,11 +18,11 @@ void titleLoadAssets(void) {
     s32 *pSysFlag;
     s8 *pLoadFlag;
 
-    pLoadFlag = D_800DFD0F;
+    pLoadFlag = gSelectScreenFlag;
     pSysFlag = gSysFlag;
     *pLoadFlag = 0;
     *pSysFlag |= 0x400;
-    func_80031E9C(1, 1);
+    loadCdTask(1, 1);
     taskSleep(1);
     *pLoadFlag = 1;
     if (*pSysFlag & 0x400) {
@@ -36,10 +36,10 @@ void titleLoadAssets(void) {
             titleWork = 5;
             return;
         }
-        func_80191B28();
+        copyTitleAssets();
         titleWork = 1;
         return;
     }
     *pSysFlag &= 0xFFFDFFFF;
-    g_titleFadeFlag = 3;
+    gTitleRoutineIndex = 3;
 }

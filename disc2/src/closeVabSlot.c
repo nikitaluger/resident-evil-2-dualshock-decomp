@@ -20,9 +20,9 @@ extern f32 m2c_fbits;
 M2C_UNK releaseVabSlot(s8);                          /* extern */
 extern s8 gVabId[];
 
-void closeVabSlot(s32 arg0, s32 arg1) {
-    if (arg1 != 0) {
-        releaseVabSlot(*(gVabId + arg0));
-        *(gVabId + arg0) = -1;
+/* Closes the sound bank (VAB) held in slot bankId: frees the slot in the driver and marks it empty with -1. The doClose flag lets a failed load skip the driver call. */ void closeVabSlot(s32 bankId, s32 doClose) {
+    if (doClose != 0) {
+        releaseVabSlot(*(gVabId + bankId));
+        *(gVabId + bankId) = -1;
     }
 }

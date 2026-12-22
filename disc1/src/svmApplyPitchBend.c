@@ -64,7 +64,7 @@ typedef struct {
     s16 prog, vag;
     s16 reserved[4];
 } VagAtr;
-extern SpuVoice gSpuVoices[24];
+extern SpuVoice gSvmVoices[24];
 extern SvmState gSvCurrent;
 extern VagAtr* gSvVagAtr;
 extern s16 gSregBuffer[24*8];
@@ -85,14 +85,14 @@ short svmApplyPitchBend(short voice, short seqSepNo, short vabId, short prog, un
     unsigned short note;
 
     bendAmount = pitchBend - 64;
-    if (gSpuVoices[voice].seqSepNo == seqSepNo && gSpuVoices[voice].vabId == vabId &&
-        gSpuVoices[voice].prog == prog)
+    if (gSvmVoices[voice].seqSepNo == seqSepNo && gSvmVoices[voice].vabId == vabId &&
+        gSvmVoices[voice].prog == prog)
         {
-        tone = gSpuVoices[voice].tone + gSvCurrent.toneBank * 16;
-        baseNote = gSpuVoices[voice].note;
+        tone = gSvmVoices[voice].tone + gSvCurrent.toneBank * 16;
+        baseNote = gSvmVoices[voice].note;
         if (bendAmount > 0)
         {
-            note = gSpuVoices[voice].note + (bendAmount * gSvVagAtr[tone].pbmax) / 0x3F;
+            note = gSvmVoices[voice].note + (bendAmount * gSvVagAtr[tone].pbmax) / 0x3F;
             fine = ((bendAmount * gSvVagAtr[tone].pbmax) % 0x3F) * 2;
         }
         else
@@ -108,7 +108,7 @@ short svmApplyPitchBend(short voice, short seqSepNo, short vabId, short prog, un
                 fine = 0;
             }
         }
-        gSvCurrent.tone = gSpuVoices[voice].tone;
+        gSvCurrent.tone = gSvmVoices[voice].tone;
         gSvCurrent.voice = voice;
         gSregBuffer[voice * 8 + 2] = svmCalcPitch(note, fine);
         gSvSregDirty[voice] |= 4;

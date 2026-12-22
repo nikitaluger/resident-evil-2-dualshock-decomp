@@ -19,7 +19,7 @@ extern s32 gCdShellOpenCount;
 extern u8 gCdCommand;
 extern s32 gCdCommandNames[];
 extern s32 gCdSyncModeTable[];
-extern volatile u8 gCdIntrSyncStatus[];
+extern volatile u8 gCdIntr[];
 extern volatile u8 gCdIntrReadyStatus;
 extern volatile u8 gCdIntrCommandStatus;
 extern volatile u8 *gCdReg0;
@@ -107,22 +107,22 @@ s32 CdInterrupt(void) {
     switch (intrType) {
     case 3:
         if (hasError) {
-            gCdIntrSyncStatus[0] = 5;
+            gCdIntr[0] = 5;
             rescpy(&gCdResultTable[0], resultBuf, sizeof(Result_t));
             return 2;
         }
 
         if (gCdModeTable[gCdCommand] != 0) {
-            gCdIntrSyncStatus[0] = 3;
+            gCdIntr[0] = 3;
             rescpy(&gCdResultTable[0], resultBuf, sizeof(Result_t));
             return 1;
         }
 
-        gCdIntrSyncStatus[0] = 2;
+        gCdIntr[0] = 2;
         rescpy(&gCdResultTable[0], resultBuf, sizeof(Result_t));
         return 2;
     case 2:
-        gCdIntrSyncStatus[0] = hasError ? 5 : 2;
+        gCdIntr[0] = hasError ? 5 : 2;
         rescpy(&gCdResultTable[0], resultBuf, sizeof(Result_t));
         return 2;
     case 1:
@@ -145,7 +145,7 @@ s32 CdInterrupt(void) {
         return 4;
     case 5:
         gCdIntrReadyStatus = 5;
-        gCdIntrSyncStatus[0] = gCdIntrReadyStatus;
+        gCdIntr[0] = gCdIntrReadyStatus;
         rescpy(&gCdResultTable[0], resultBuf, sizeof(Result_t));
         rescpy(&gCdResultTable[1], resultBuf, sizeof(Result_t));
         return 6;

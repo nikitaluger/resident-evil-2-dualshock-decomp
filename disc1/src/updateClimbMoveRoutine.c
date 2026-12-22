@@ -1,5 +1,5 @@
-extern u8 D_800A8C80[];
-extern u8 D_800D4874;
+extern u8 gClimbMoveDirTable[];
+extern u8 gCharClimbFlags;
 void setFlagBit(s32 arg0, u32 arg1);
 s32 updateClimbMove(u8 *arg0);
 
@@ -32,14 +32,14 @@ void updateClimbMoveRoutine(u8 *work) {
         tableOffset = dirIndex + 0x10;
     }
     do { tableOffset = tableOffset * 2; } while (0);
-    *(s16 *)(work + 0x144) = (s16) -(s16) *(D_800A8C80 + (tableOffset));
+    *(s16 *)(work + 0x144) = (s16) -(s16) *(gClimbMoveDirTable + (tableOffset));
     *(s32 *)(work + 0x14C) = 0x70000;
     *(s16 *)(work + 0x148) = 0;
     work[6] = 1;
 block_6:
     if (updateClimbMove(work) & 0xFF)
     {
-        setFlagBit((s32)&D_800D4874, work[0x1CB]);
+        setFlagBit((s32)&gCharClimbFlags, work[0x1CB]);
         work[5] = 6;
         work[6] = 0;
         if (*(u16 *)(work + 0x1CC) & 4)

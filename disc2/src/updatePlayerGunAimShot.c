@@ -230,11 +230,11 @@ typedef struct GLOBAL {
 extern GLOBAL gGpuWork;
 #define G gGpuWork
 
-extern VOID (*D_800A6F4C[20])(ENEMY_WORK*);
-extern ATTACK_WEAPON_TBL D_800A68A4[20][3];
-extern UCHAR D_800A6D36[20][3];
-extern UCHAR D_800A6F48[5];
-#define Gun_jtg_bit D_800A6F48
+extern VOID (*gItemIdActionRoutineTable[20])(ENEMY_WORK*);
+extern ATTACK_WEAPON_TBL gPlWeaponAtkTbl[20][3];
+extern UCHAR gPlWeaponAimParamTbl[20][3];
+extern UCHAR gGunJtgIndexTable[5];
+#define Gun_jtg_bit gGunJtgIndexTable
 
 #define PL_TYPE_WEP_MASK 0x0FFF
 #define PlWeapon(pPl) ((pPl)->Type & PL_TYPE_WEP_MASK)
@@ -265,10 +265,10 @@ extern UCHAR D_800A6F48[5];
 #define EspCall(id, move, clut, mag, dir_y, pmat, svec) espCall(ESP_BIT(id, ESP_TYPE(move, clut), mag), (LONG)(dir_y), (MATRIX*)(pmat), (SVECTOR*)(svec))
 #define JointMove(pEm, Kan, Seq, dir, rate) advanceAnimationFrame(pEm, (ULONG)(Kan), (ULONG)(Seq), JOINT_LATE(dir, rate))
 
-extern ULONG func_80041070(ENEMY_WORK* pEm, ATTACK_WEAPON_TBL* At_tbl_top);
-#define init_Weapon_at func_80041070
-extern ULONG func_800410A4(ENEMY_WORK* pEm, ULONG W_no, ATTACK_WEAPON_TBL* At_tbl_top);
-#define Weapon_at_ck func_800410A4
+extern ULONG setPlayerWeaponShapeFlag(ENEMY_WORK* pEm, ATTACK_WEAPON_TBL* At_tbl_top);
+#define init_Weapon_at setPlayerWeaponShapeFlag
+extern ULONG processWeaponAttackHit(ENEMY_WORK* pEm, ULONG W_no, ATTACK_WEAPON_TBL* At_tbl_top);
+#define Weapon_at_ck processWeaponAttackHit
 extern ULONG checkItemUsable(ULONG id, ULONG flag);
 #define Tama_decrease_i checkItemUsable
 extern VOID padVibSet0(LONG Time, LONG Attr);
@@ -310,12 +310,12 @@ VOID updatePlayerGunAimShot(ENEMY_WORK* pEm, ULONG Kan, ULONG Seq, ULONG Key)
         pEm->Routine_3 = PL_AIM3_SHOT;
         SetMove(pEm, 10, 0, PL_HOKAN_NORMAL);
         G.Room_player_flg |= ROOM_PF_STATE_A;
-        D_800A6F4C[PlWeapon(pEm)](pEm);
+        gItemIdActionRoutineTable[PlWeapon(pEm)](pEm);
         sub_st = 2; // stored after the call (a local the callee cannot reach)
         do
         {
             jtg_sel = jtg_tbl[sub_st];
-            At_tbl_top = &D_800A68A4[PlWeapon(pEm)][Gun_jtg_bit[jtg_sel]];
+            At_tbl_top = &gPlWeaponAtkTbl[PlWeapon(pEm)][Gun_jtg_bit[jtg_sel]];
             init_Weapon_at(pEm, At_tbl_top);
             ck_ret = Weapon_at_ck(pEm, WEP_AT(PlWeapon(pEm), (ULONG)jtg_sel) | WEP_AT_NO_DAMAGE, At_tbl_top);
             *(ULONG*)&pEm->Sce_free2 = ck_ret;
@@ -407,7 +407,7 @@ VOID updatePlayerGunAimShot(ENEMY_WORK* pEm, ULONG Kan, ULONG Seq, ULONG Key)
     {
         pEm->Cdir_y += 8;
     }
-    if (((Key & KEY_AIM) == 0) && ((D_800A6D36[PlWeapon(pEm) - 1][0] & 0x7F) < pEm->Move_cnt))
+    if (((Key & KEY_AIM) == 0) && ((gPlWeaponAimParamTbl[PlWeapon(pEm) - 1][0] & 0x7F) < pEm->Move_cnt))
     {
         *(USHORT*)&pEm->Routine_2 = SetActorSubState(PL_AIM_READY, RNO_INIT);
     }

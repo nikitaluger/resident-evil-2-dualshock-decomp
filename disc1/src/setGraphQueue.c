@@ -1,5 +1,5 @@
 extern s32 gSetGrapQueFmt;
-extern void *pGpuJumpTable;
+extern void *pGpuDevice;
 extern void (*gGpuPrintf)(s32 *fmt, s32 value);
 extern u8 gGrapQue[];
 extern u8 gDebugPrintLevel;
@@ -18,7 +18,7 @@ u8 setGraphQueue(s32 queue) {
         gGpuPrintf(&gSetGrapQueFmt, queue);
     }
     if (queue != gGrapQue[0]) {
-        (*(void (**)(s32))((u8 *)pGpuJumpTable + 0x34))(1);
+        (*(void (**)(s32))((u8 *)pGpuDevice + 0x34))(1);
         gGrapQue[0] = queue;
         spuInstallDmaCallback(2, 0);
     }

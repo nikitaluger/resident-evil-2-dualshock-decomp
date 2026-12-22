@@ -4,8 +4,8 @@ extern u8 gTitleSlideShade;
 extern u8 gTitleSlideShade2;
 extern u16 gTitleKido;
 extern u16 gTitleAdd;
-extern u16 gKeyPressed;
-extern TitleWork gTitleMainRoutine;
+extern u16 gPadTrigger1;
+extern TitleWork gTitleWork;
 
 void setFadeEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 u32 isFadeDone(s32 arg0);
@@ -24,7 +24,7 @@ void updateTitleLogo(void) {
     u8 shade2;
 
     setFadeEntry(3, 0x7C00, 0, 0);
-    work = &gTitleMainRoutine;
+    work = &gTitleWork;
     switch (gTitleNextSubRoutine) {
     case 0:
         shade = gTitleSlideShade + 2;
@@ -64,7 +64,7 @@ void updateTitleLogo(void) {
         }
         break;
     }
-    if (gKeyPressed & 0x9FF) {
+    if (gPadTrigger1 & 0x9FF) {
         stageSoundEffect(0x04060000, 0);
         work->add = -0x1000;
         work->subRoutine0++;

@@ -53,13 +53,13 @@ typedef struct {
 } GLOBAL_MIN;
 
 extern GLOBAL_MIN gGame;
-extern TitleWork gTitleMainRoutine;
+extern TitleWork gTitleWork;
 extern ROOM_WORK D_80196F0C;
 extern void (*gTitleRoutines[])(void);
-extern UCHAR D_80190034[];
+extern UCHAR gDieDemoNameMode12[];
 
 #define G gGame
-#define Ti gTitleMainRoutine
+#define Ti gTitleWork
 #define Ex_room_work D_80196F0C
 #define TitlePrim (Ti.prim)
 #define TI_RTN_LOGO 0
@@ -103,7 +103,7 @@ VOID titleMain(VOID)
         G.pFree_work = TITLE_ROOM_SND_BUF;
         do
         {
-            read_size = CdRead(ROOM800_SND, (ULONG*)G.pFree_work, CD_READ_TASK, D_80190034);
+            read_size = CdRead(ROOM800_SND, (ULONG*)G.pFree_work, CD_READ_TASK, gDieDemoNameMode12);
         } while (read_size == 0xFFFFFFFF);
         Ex_room_work.Reverb_lv = 0;
         Ex_room_work.pEdt0 = (ULONG*)TITLE_ROOM_SND_BUF;

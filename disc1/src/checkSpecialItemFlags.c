@@ -20,7 +20,7 @@ void setFlagBit(s32, u32); /* matched callee */
 s32 isEventFlagSet(s32, u32); /* matched callee */
 M2C_UNK setSpecialItemCodeEntry(s32);                         /* extern */
 extern M2C_UNK Common_flg;
-extern M2C_UNK D_800D48BC;
+extern M2C_UNK gExBattleItemFlags;
 
 /**
  * Counts the special-item flags (Item_flg bits 0xF8-0xFF). When at least seven are set and common flag
@@ -39,7 +39,7 @@ void checkSpecialItemFlags(void) {
     if (isEventFlagSet((s32) &Common_flg, 0xFCU) == 0) {
         flagBit = 0xF8;
         do {
-            if (isEventFlagSet((s32) &D_800D48BC, flagBit) != 0) {
+            if (isEventFlagSet((s32) &gExBattleItemFlags, flagBit) != 0) {
                 setCount += 1;
             }
             flagBit += 1;

@@ -27,7 +27,7 @@ extern s8 D_800DFAF6;
 extern s8 D_800DFAF7;
 extern s8 D_800DFB8E;
 extern s8 D_800DFB8F;
-extern s32 D_800DFD4C;
+extern s32 gBgDrawRectX;
 extern s32 D_800DFD50;
 extern s8 gKeyConfigPending;
 extern s8 Volume_Se;
@@ -73,7 +73,7 @@ void initSystem(void) {
     gVolumeBgm = 0x64;
     gSoundOutputMode = 0;
     gKeyConfigPending = 0;
-    D_800DFD4C = 0;
+    gBgDrawRectX = 0;
     D_800DFD50 = 0xF00140;
     initMojiDisplay();
     initFt4PrimPool();

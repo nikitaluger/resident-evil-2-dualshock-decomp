@@ -222,16 +222,16 @@ typedef struct GLOBAL
 } GLOBAL;
 extern GLOBAL gGpuWork;
 #define G gGpuWork
-extern UCHAR D_800A6D34[19][3];
-#define Pl_weapon_kyan D_800A6D34
-extern ATTACK_WEAPON_TBL D_800A68A4[19][3];
-#define Pl_weapon_tbl D_800A68A4
-extern UCHAR D_800A6F48[];
-#define Gun_jtg_bit D_800A6F48
-extern VOID (*D_800A6F4C[])(ENEMY_WORK*);
-#define pl_mv05_t2_init D_800A6F4C
-extern VOID (*D_800A6F98[])(ENEMY_WORK*);
-#define pl_mv05_t2_spr D_800A6F98
+extern UCHAR gPlWeaponAimLimitTbl[19][3];
+#define Pl_weapon_kyan gPlWeaponAimLimitTbl
+extern ATTACK_WEAPON_TBL gPlWeaponAtkTbl[19][3];
+#define Pl_weapon_tbl gPlWeaponAtkTbl
+extern UCHAR gGunJtgIndexTable[];
+#define Gun_jtg_bit gGunJtgIndexTable
+extern VOID (*gItemIdActionRoutineTable[])(ENEMY_WORK*);
+#define pl_mv05_t2_init gItemIdActionRoutineTable
+extern VOID (*gItemIdAttackEffectRoutineTable[])(ENEMY_WORK*);
+#define pl_mv05_t2_spr gItemIdAttackEffectRoutineTable
 #define RNO_INIT 0
 #define PL_AIM_RUN 1
 #define PL_AIM_READY 1
@@ -270,8 +270,8 @@ extern VOID (*D_800A6F98[])(ENEMY_WORK*);
 #define EspCall(id, move, clut, mag, dir_y, pmat, svec) Esp_call(ESP_BIT(id, ESP_TYPE(move, clut), mag), dir_y, pmat, svec)
 VOID SetMove_dummy(void);
 VOID checkHandAim(ENEMY_WORK* pEm, LONG Ck_pos_y, SHORT Type);
-VOID func_80041070(ENEMY_WORK* pEm, ATTACK_WEAPON_TBL* At_tbl_top);
-ULONG func_800410A4(ENEMY_WORK* pEm, ULONG W_no, ATTACK_WEAPON_TBL* At_tbl_top);
+VOID setPlayerWeaponShapeFlag(ENEMY_WORK* pEm, ATTACK_WEAPON_TBL* At_tbl_top);
+ULONG processWeaponAttackHit(ENEMY_WORK* pEm, ULONG W_no, ATTACK_WEAPON_TBL* At_tbl_top);
 VOID spawnGunFlashEffect(ENEMY_WORK* pEm, PARTS_W* pParts);
 VOID startPadVibration(ENEMY_WORK* pEm);
 ULONG advanceAnimationFrame(ENEMY_WORK* pEm, ULONG Kan, ULONG Seq, ULONG Late_flg);
@@ -318,7 +318,7 @@ VOID playerAimFireState(ENEMY_WORK *pEm, ULONG Kan, ULONG Seq, ULONG Key)
         {
             checkHandAim(pEm, pEm->pSin_parts_ptr[0xE].Workm.t[1], PlWeapon(pEm));
         }
-        func_80041070(pEm, &Pl_weapon_tbl[PlWeapon(pEm)][Gun_jtg_bit[pEm->Be_flg >> EM_BE_AIM_SHIFT]]);
+        setPlayerWeaponShapeFlag(pEm, &Pl_weapon_tbl[PlWeapon(pEm)][Gun_jtg_bit[pEm->Be_flg >> EM_BE_AIM_SHIFT]]);
         *(UINT*)&pEm->Spd_x = 0; // Spd_x and Spd_y
         pEm->Spd_z = 0;
         spawnGunFlashEffect(pEm, pEm->pSin_parts_ptr + 0xB);
@@ -327,7 +327,7 @@ VOID playerAimFireState(ENEMY_WORK *pEm, ULONG Kan, ULONG Seq, ULONG Key)
     if (PlWeapon(pEm) < ITEM_09 || PlWeapon(pEm) > ITEM_12)
     {
         Jtg_no = pEm->Be_flg >> EM_BE_AIM_SHIFT;
-        func_800410A4(pEm, WEP_AT(PlWeapon(pEm), Jtg_no), &Pl_weapon_tbl[PlWeapon(pEm)][Gun_jtg_bit[Jtg_no]]);
+        processWeaponAttackHit(pEm, WEP_AT(PlWeapon(pEm), Jtg_no), &Pl_weapon_tbl[PlWeapon(pEm)][Gun_jtg_bit[Jtg_no]]);
     }
     if ((Key & KEY_LEFT) != 0)
     {

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 getTurnDirection(void *, s32, s32, s16);           /* extern */
 s32 scaCheckLine(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
-extern u8 D_800A4004;
+extern u8 gPlayerNeckSearchTimer;
 extern s32 ppEnemyEnd;
 extern s32 gGameStatusFlags;
 extern u8 gEnemyNum;
@@ -29,7 +29,7 @@ extern void *gEnemy1Ptr;
  * a candidate must be active, not flagged 0xC000, seen along the 0x2080 collision line and within the
  * turn limit. Stores the winner in the player's neck-target pointer at 0x1B8 (normal actors preferred
  * over the 0x2000 ones) or the player itself when none is found, and throttles the search to one pass
- * per 0x2D calls using D_800A4004.
+ * per 0x2D calls using gPlayerNeckSearchTimer.
  */
 void Pl_neck(void *pPlayer, u32 startDist, s16 turnLimit) {
     u32 actorDist;
@@ -44,8 +44,8 @@ void Pl_neck(void *pPlayer, u32 startDist, s16 turnLimit) {
     pBestActor = NULL;
     bestTurnDist = 0x7FFFFFFF;
     pBestTurnActor = NULL;
-    if (!(M2C_FIELD(pPlayer, u8 *, 0x1C0) & 1) && (oldTimer = D_800A4004, D_800A4004 = oldTimer + 0xFF, (oldTimer == 0))) {
-        D_800A4004 = 0x2D;
+    if (!(M2C_FIELD(pPlayer, u8 *, 0x1C0) & 1) && (oldTimer = gPlayerNeckSearchTimer, gPlayerNeckSearchTimer = oldTimer + 0xFF, (oldTimer == 0))) {
+        gPlayerNeckSearchTimer = 0x2D;
         bestDist = startDist;
         if ((gEnemyNum != 0) || (gGameStatusFlags & 0x10000000)) {
             pSlot = &gEnemy1Ptr;

@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void prepareSpritePrimitive(s32 arg0);
+void drawSync(s32 arg0);
 s32 getSelectSpritePrimitive(s32 index);
 s32 func_80092F3C(s32 arg0);
-M2C_UNK setupGpuPrimitive(void *primitive, s32 value);
+M2C_UNK loadImage(void *primitive, s32 value);
 extern u8 gSpriteTexPage[];
 extern u8 gSpriteTexClut;
 
@@ -48,7 +48,7 @@ void setupSpriteTexturePage(s32 arg0) {
     }
     M2C_FIELD(temp_a1, s16 *, 0) = var_v0;
     M2C_FIELD(M2C_FIELD(temp_s0, M2C_UNK **, 0xC), s16 *, 2) = (s16) (((u8) gSpriteTexPage[0] >= 0x10U) << 8);
-    setupGpuPrimitive(M2C_FIELD(temp_s0, M2C_UNK **, 0xC), M2C_FIELD(temp_s0, s32 *, 0x10));
+    loadImage(M2C_FIELD(temp_s0, M2C_UNK **, 0xC), M2C_FIELD(temp_s0, s32 *, 0x10));
     temp_v0_2 = M2C_FIELD(M2C_FIELD(temp_s0, M2C_UNK **, 0xC), s16 *, 4);
     var_v1 = temp_v0_2 + 0x3F;
     if (var_v1 < 0) {
@@ -57,13 +57,13 @@ void setupSpriteTexturePage(s32 arg0) {
     gSpriteTexPage[0] += var_v1 >> 6;
     if (M2C_FIELD(temp_s0, s32 *, 8) != 0) {
         M2C_FIELD(M2C_FIELD(temp_s0, M2C_UNK **, 4), s16 *, 2) = (s16) (gSpriteTexClut + 0x1E0);
-        setupGpuPrimitive(M2C_FIELD(temp_s0, M2C_UNK **, 4), M2C_FIELD(temp_s0, s32 *, 8));
+        loadImage(M2C_FIELD(temp_s0, M2C_UNK **, 4), M2C_FIELD(temp_s0, s32 *, 8));
         gSpriteTexClut += M2C_FIELD(M2C_FIELD(temp_s0, M2C_UNK **, 4), u8 *, 6);
     }
     temp_v1 = M2C_FIELD(temp_s0, M2C_UNK **, 4);
     M2C_FIELD(temp_v1, u16 *, 2) = (u16) (M2C_FIELD(temp_v1, u16 *, 2) + 1);
     temp_a1_2 = arg0 + 0x10220;
     M2C_FIELD(temp_s0, s32 *, 8) = temp_a1_2;
-    setupGpuPrimitive(M2C_FIELD(temp_s0, M2C_UNK **, 4), temp_a1_2);
-    prepareSpritePrimitive(0);
+    loadImage(M2C_FIELD(temp_s0, M2C_UNK **, 4), temp_a1_2);
+    drawSync(0);
 }

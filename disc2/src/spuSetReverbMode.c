@@ -1,5 +1,5 @@
 /* identical to func_80081164 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
-extern s32 gSpuReverbAttr;
+extern s32 gSpuReverbAttrScratch;
 extern s32 gSpuReverbMode;
 void spuSetReverbModeParam(s32 *arg0);
 void spuSetReverbEnable(s32 arg0, s32 arg1);
@@ -22,7 +22,7 @@ s16 spuSetReverbMode(s16 mode) {
         absMode = -mode;
     }
     if ((u16)absMode < 0xAU) {
-        gSpuReverbAttr = 1;
+        gSpuReverbAttrScratch = 1;
         if (clearWorkArea != 0) {
             modeWord = (absMode | 0x100) << 0x10;
         } else {
@@ -33,7 +33,7 @@ s16 spuSetReverbMode(s16 mode) {
         if (result == 0) {
             spuSetReverbEnable(0, clearWorkArea);
         }
-        spuSetReverbModeParam(&gSpuReverbAttr);
+        spuSetReverbModeParam(&gSpuReverbAttrScratch);
         return result;
     }
     return -1;

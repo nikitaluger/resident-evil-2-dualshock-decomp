@@ -113,20 +113,20 @@ typedef struct GLOBAL
 } GLOBAL;
 extern GLOBAL gGpuWork;
 #define G gGpuWork
-extern USHORT gSpriteCdSectorTable[16];
-#define Pld_no gSpriteCdSectorTable
+extern USHORT gSpriteCdFileNoTable[16];
+#define Pld_no gSpriteCdFileNoTable
 typedef struct STATUS { UCHAR pad0[8]; UCHAR Equip_item_no; UCHAR pad1[1]; UCHAR Equip_item_id; } STATUS;
-extern STATUS g_statusScreenWork;
-#define St g_statusScreenWork
-extern UCHAR D_800A3FC1;
-extern ULONG (*D_800D77F8)[1];
-extern ULONG (*D_800D8CA4)[1];
-extern ULONG (*D_800D7618)[1];
-extern ULONG (*D_800D7810)[1];
-#define gpPl_tmd_ptr D_800D77F8
-#define gpPl_tmd2_ptr D_800D8CA4
-#define gpPl_pac_ptr D_800D7618
-#define gpPl_pac2_ptr D_800D7810
+extern STATUS gStatusWork;
+#define St gStatusWork
+extern UCHAR gPlPoisonTint;
+extern ULONG (*gPlTmdPtr)[1];
+extern ULONG (*gPlTmd2Ptr)[1];
+extern ULONG (*gPlPacPtr)[1];
+extern ULONG (*gPlPac2Ptr)[1];
+#define gpPl_tmd_ptr gPlTmdPtr
+#define gpPl_tmd2_ptr gPlTmd2Ptr
+#define gpPl_pac_ptr gPlPacPtr
+#define gpPl_pac2_ptr gPlPac2Ptr
 #define PLD_LOAD_BUF ((UCHAR*)0x801BFA14)
 #define PL_PACKET_BUF 0x801BFA14
 #define PL_MODEL_COPY_BUF ((UCHAR*)0x801CD414)
@@ -146,22 +146,22 @@ extern ULONG (*D_800D7810)[1];
 #define SysFlag(mask) (G.System_flg & (mask))
 ULONG cdReadSectors(ULONG fno, ULONG* buf, ULONG mode, UCHAR* name);
 VOID loadTimImage(ULONG* pTim);
-VOID prepareSpritePrimitive(LONG mode);
+VOID drawSync(LONG mode);
 VOID memCopyBytes(UCHAR* dst, UCHAR* src, INT n);
 VOID setTmdTexture(LONG mode, ULONG* pTmd, LONG tpage, LONG clut);
 ULONG setupEnemyPartsWork(ENEMY_WORK* pEm, ULONG work_top);
 ULONG linkEnemyPartsWork(ENEMY_WORK* pEm, ULONG packet_top, ULONG* pKan_t_ptr, ULONG flg);
 ULONG buildPartsVertices(ENEMY_WORK* pEm, ULONG mem_top);
-ULONG func_80019440(ENEMY_WORK* pEm, ULONG mem_top);
+ULONG buildJointVertexArrays(ENEMY_WORK* pEm, ULONG mem_top);
 VOID loadPlayerWeaponModel(ENEMY_WORK* pEm);
-VOID func_800776C0(VOID);
-VOID func_80077704(VOID);
+VOID setSpadStack2(VOID);
+VOID switchToSpadStack(VOID);
 VOID sndSysArmsSet(INT arms_type_no);
 VOID textureMoveAll(MODEL_WORK* pMw, LONG tex_page, LONG mvmu, LONG clut_plus);
 ULONG checkBitFlag(ULONG* p, ULONG x);
 ULONG checkItemAvailable(ULONG id);
 VOID updateAimLimb();
-VOID func_8003BF98();
+VOID maybeRenderPlayerJointPart();
 /**
  * Loads the player's PLD model data from CD and initializes model pointers, parts work, collision,
  * weapon, and per-character runtime state.
@@ -191,7 +191,7 @@ VOID loadPlayerModel(ENEMY_WORK* pEm)
     G.Cclut = 1;
     G.Ctpage = 0x17;
     loadTimImage((ULONG*)(Mem + pTbl->Tim_ofs));
-    prepareSpritePrimitive(0);
+    drawSync(0);
     memCopyBytes(Cd_top, Mem, pTbl->Tim_ofs);
     setTmdTexture(1, pEm->pTmd, 0x17, 1);
     pTmd_top = pEm->pTmd;
@@ -213,7 +213,7 @@ VOID loadPlayerModel(ENEMY_WORK* pEm)
     }
     if (pEm->Id == PLD_0A)
     {
-        func_80019440(pEm, (ULONG)Jh_top);
+        buildJointVertexArrays(pEm, (ULONG)Jh_top);
     }
     G.pPl_pac_top = (ULONG*)Mem;
     G.Random = 0xD2706CA4;
@@ -243,9 +243,9 @@ VOID loadPlayerModel(ENEMY_WORK* pEm)
     G.Player.Water = 0;
     if (SysFlag(SYS_SPAD_STACK))
     {
-        func_800776C0();
+        setSpadStack2();
         sndSysArmsSet(PlWeapon(pEm));
-        func_80077704();
+        switchToSpadStack();
     }
     else
     {
@@ -261,12 +261,12 @@ VOID loadPlayerModel(ENEMY_WORK* pEm)
     pEm->Atd[0].W = 0x1C2;
     pEm->Atd[0].D = 0x1C2;
     pEm->pTbefore_func = updateAimLimb;
-    pEm->pTafter_func = func_8003BF98;
+    pEm->pTafter_func = maybeRenderPlayerJointPart;
     if ((pEm->Id == PLD_0E) || (pEm->Id == PLD_0A))
     {
         pEm->pSin_parts_ptr->Be_flg |= PARTS_BE_NO_DRAW;
     }
-    D_800A3FC1 = 0;
+    gPlPoisonTint = 0;
     if (((pEm->Id == PLD_00) || (pEm->Id == PLD_02)) && (ck_res = checkBitFlag(G.SaveData.Common_flg, COMMON_FLG_62), ck_res != 0))
     {
         textureMoveAll((MODEL_WORK*)&pEm->pSin_parts_ptr->Attribute, pEm->Tpage + 2, 0, pEm->Clut + 482);

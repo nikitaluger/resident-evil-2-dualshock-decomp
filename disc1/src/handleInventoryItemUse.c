@@ -21,7 +21,7 @@ void setItemWork();
 void drawItemIcon();
 extern u8 gGame[];
 extern u8 gStatus[];
-extern s32 D_800CFBE0;
+extern s32 gCommonFlg;
 extern u8 gMessageFlags;
 
 typedef struct {
@@ -96,7 +96,7 @@ if (((SSaveField *)(pSave + ((*(u8 *)((s8 *)pSt + 0xC)) + ((*(u8 *)((s8 *)pSt + 
                 (*(u8 *)((s8 *)pSt + 4)) = 4;
                 break;
             default:
-                if (isEventFlagSet((u32 *)&D_800CFBE0, (*(u8 *)((s8 *)(pSave + ((*(u8 *)((s8 *)pSt + 0xC)) << 2)) + 0x8854))) != 0) {
+                if (isEventFlagSet((u32 *)&gCommonFlg, (*(u8 *)((s8 *)(pSave + ((*(u8 *)((s8 *)pSt + 0xC)) << 2)) + 0x8854))) != 0) {
                     (*(u8 *)((s8 *)pSt + 4)) = 3;
                     break;
                 } else {

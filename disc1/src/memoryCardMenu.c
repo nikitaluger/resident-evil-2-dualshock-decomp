@@ -153,21 +153,21 @@ extern MWORK *gSelectMenuWork;
 extern UCHAR gMemCardText[];
 extern USHORT gMemCardTextOffsets[];
 extern UCHAR D_801C42F8[];
-extern UCHAR D_801BFA1C[];
-extern UCHAR D_801BFA20[];
-extern UCHAR D_801BFA30[];
-extern UCHAR D_801BFA40[];
-extern UCHAR D_801BFA50[];
+extern UCHAR gMemCardSearchPattern[];
+extern UCHAR gMemCardFindDs[];
+extern UCHAR gMemCardFindBio2[];
+extern UCHAR gMemCardFileNameDs[];
+extern UCHAR gMemCardFileNameBio2[];
 
 #define G gGame
 #define pMwork gSelectMenuWork
 #define card_mes_data gMemCardText
 #define card_mes_ofs gMemCardTextOffsets
 #define Input_wait_tbl D_801C42F8
-#define MC_FIND_DS ((CHAR*)D_801BFA20)
-#define MC_FIND_BIO2 ((CHAR*)D_801BFA30)
-#define MC_FNAME_DS ((CHAR*)D_801BFA40)
-#define MC_FNAME_BIO2 ((CHAR*)D_801BFA50)
+#define MC_FIND_DS ((CHAR*)gMemCardFindDs)
+#define MC_FIND_BIO2 ((CHAR*)gMemCardFindBio2)
+#define MC_FNAME_DS ((CHAR*)gMemCardFileNameDs)
+#define MC_FNAME_BIO2 ((CHAR*)gMemCardFileNameBio2)
 #define MemCardMessage(Msg) (&card_mes_data[card_mes_ofs[Msg]])
 #define Memcpy(d, s, n) mem_cpy((UCHAR*)(d), (UCHAR*)(s), (n))
 #define Mess_print(x, y, mes, attr) MessPrint((x), (y), (UCHAR*)(mes), (attr))
@@ -588,7 +588,7 @@ pad_done:
                 if (err_code == 0)
                 {
                     err_code = Check_card(pMc->F_num);
-                    Card_search(pMc->Port, &File_info, (CHAR*)D_801BFA1C);
+                    Card_search(pMc->Port, &File_info, (CHAR*)gMemCardSearchPattern);
                     pMc->Total_size = File_info.total_size;
                 }
                 switch (err_code)

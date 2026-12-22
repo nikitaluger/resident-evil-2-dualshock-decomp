@@ -22,8 +22,8 @@ s32 randByte();
 M2C_UNK espCall(s32 arg0, s16 arg1, void *arg2, s16 *arg3);
 M2C_UNK turnTowardPoint(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 advanceAnimationFrame(void *arg0, u32 arg1, u32 arg2, s32 arg3);
-extern u8 D_800A6D34[][3];
-extern s32 keyTrigger;
+extern u8 gPlWeaponAimLimitTbl[][3];
+extern s32 gKeyTrigger;
 extern s32 gSysFlag;
 extern s32 gItemHaveFlags;
 extern s32 gStageNo;
@@ -84,7 +84,7 @@ void playerWeaponAimState(register void *arg0, u32 arg1, u32 arg2, u32 arg3) {
                 turnTowardPoint(arg0, M2C_FIELD(pTgt, s32 *, 0x84), M2C_FIELD(pTgt, s32 *, 0x8C), 288);
             }
         }
-        if (((keyTrigger & 0x20) != 0) && (M2C_FIELD(arg0, s8 *, 0x16B) == 0)) {
+        if (((gKeyTrigger & 0x20) != 0) && (M2C_FIELD(arg0, s8 *, 0x16B) == 0)) {
             findAimTarget(arg0, 0xBB8);
             M2C_FIELD(arg0, s8 *, 0x16B) = 1;
         }
@@ -98,11 +98,11 @@ void playerWeaponAimState(register void *arg0, u32 arg1, u32 arg2, u32 arg3) {
         M2C_FIELD(arg0, u8 *, 7) = M2C_FIELD(arg0, u8 *, 7) + (u8)lim;
         wep_type = M2C_FIELD(arg0, u16 *, 0x10E) & 0xFFF;
         if ((wep_type != 0xE) && (wep_type != 0x11)) {
-            if (((u32)(D_800A6D34[wep_type - 1][0] & 0x7F) < M2C_FIELD(arg0, u8 *, 0x14D)) && ((arg3 & 0x20) != 0)) {
+            if (((u32)(gPlWeaponAimLimitTbl[wep_type - 1][0] & 0x7F) < M2C_FIELD(arg0, u8 *, 0x14D)) && ((arg3 & 0x20) != 0)) {
                 M2C_FIELD(arg0, s16 *, 6) = 1;
                 M2C_FIELD(arg0, u16 *, 0x154) = (u16)((M2C_FIELD(arg0, u16 *, 0x154) & 0x1FFF) | 0x2000);
                 return;
-            } else if (((u32)(D_800A6D34[(M2C_FIELD(arg0, u16 *, 0x10E) & 0xFFF) - 1][1] & 0x7F) < M2C_FIELD(arg0, u8 *, 0x14D)) && ((arg3 & 0x10) != 0)) {
+            } else if (((u32)(gPlWeaponAimLimitTbl[(M2C_FIELD(arg0, u16 *, 0x10E) & 0xFFF) - 1][1] & 0x7F) < M2C_FIELD(arg0, u8 *, 0x14D)) && ((arg3 & 0x10) != 0)) {
                 M2C_FIELD(arg0, s16 *, 6) = 1;
                 M2C_FIELD(arg0, u16 *, 0x154) = (u16)((M2C_FIELD(arg0, u16 *, 0x154) & 0x1FFF) | 0x8000);
             }

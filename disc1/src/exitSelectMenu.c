@@ -21,20 +21,20 @@ M2C_UNK bgSetMode(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK clearCdAsyncSlotFlag(M2C_UNK);                     /* extern */
 M2C_UNK closeBgmAndVabs();                            /* extern */
 M2C_UNK Snd_bgm_fade(M2C_UNK, M2C_UNK);            /* extern */
-extern u8 D_800CFC00;
+extern u8 gGameMode;
 extern s8 gBgLoadActive;
 extern s8 gSelectMenuState;
 extern M2C_UNK buildSaveSlotIndex;
 
 /**
  * Leaves the select menu: fades the BGM out over 0x1E frames (mode 0x18) and closes it with every
- * loaded VAB, copies the per-menu-state entry from the select overlay table into D_800CFC00, switches
+ * loaded VAB, copies the per-menu-state entry from the select overlay table into gGameMode, switches
  * background modes 2 and 1 off, clears the background-load flag, then releases CD async slot 0.
  */
 void exitSelectMenu(void) {
     Snd_bgm_fade(0x1E, 0x18);
     closeBgmAndVabs();
-    D_800CFC00 = *((s8 *)((s8 *)&buildSaveSlotIndex + 0x86 + (gSelectMenuState * 0x14)));
+    gGameMode = *((s8 *)((s8 *)&buildSaveSlotIndex + 0x86 + (gSelectMenuState * 0x14)));
     bgSetMode(2, 0);
     bgSetMode(1, 0);
     gBgLoadActive = 0;

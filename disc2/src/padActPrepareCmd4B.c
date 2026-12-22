@@ -16,8 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void padActPrepareCmd4B(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x36) = 0x4B;
-    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-    M2C_FIELD(arg0, s8 *, 0x35) = 0;
+/**
+ * Prepares pad actuator command 0x4B by storing the command id, clearing the transfer pointer, and
+ * resetting the pending-byte count.
+ */
+void padActPrepareCmd4B(void *padWork) {
+    M2C_FIELD(padWork, s8 *, 0x36) = 0x4B;
+    M2C_FIELD(padWork, s32 *, 0x2C) = 0;
+    M2C_FIELD(padWork, s8 *, 0x35) = 0;
 }

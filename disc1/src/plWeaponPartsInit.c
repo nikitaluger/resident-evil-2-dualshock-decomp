@@ -21,7 +21,7 @@ s32 isEventFlagSet(s32, u32); /* matched callee */
 s32 initKageWork9(u8 *, s32, s32, s32, void *); /* extern */
 void plResetWeaponSinParts(u8 *);                        /* extern */
 extern u8 D_800CE61A;
-extern s32 D_800D4834;
+extern s32 gSysEventFlg;
 extern s32 Common_flg;
 
 /* One parts-work entry (PARTS_W, 0xAC bytes); only the fields this function uses. */
@@ -144,7 +144,7 @@ void plWeaponPartsInit(u8 *arg0) {
         ((EmWork *) arg0)->unk90 = 0x15E;
         ((EmWork *) arg0)->unk92 = 0x15E;
         pPartsE[15].Be_flg = 0;
-        if (isEventFlagSet((s32) &D_800D4834, 0x50) != 0) {
+        if (isEventFlagSet((s32) &gSysEventFlg, 0x50) != 0) {
             pPartsE[15].Be_flg = 1;
         }
         half_x = 0x1A4;

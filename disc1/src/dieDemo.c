@@ -69,17 +69,17 @@ typedef struct {
 
 extern GLOBAL_MIN gGame;
 extern ULONG gSystemFlg;
-extern TITLE_WORK gTitleMainRoutine;
+extern TITLE_WORK gTitleWork;
 extern ULONG gPadTrigger;
 extern USHORT gPadHeld;
-extern USHORT gKeyPressed;
+extern USHORT gPadTrigger1;
 extern ULONG gKeyTrigger;
 
 #define G gGame
-#define Ti gTitleMainRoutine
+#define Ti gTitleWork
 #define GpOt0 gPadTrigger
 #define Padd1 gPadHeld
-#define Padd1_trg gKeyPressed
+#define Padd1_trg gPadTrigger1
 #define Key_trg gKeyTrigger
 
 #define KeyPressPad1(mask) (Padd1 & (mask))

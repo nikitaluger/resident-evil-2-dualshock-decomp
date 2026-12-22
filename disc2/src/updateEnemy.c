@@ -6,7 +6,7 @@ struct SVECTOR {
     s16 pad;
 };
 extern u8 *g_pEnemy;
-extern s32 gSystemFlags;
+extern s32 gSysFlags;
 extern void *gActorRoutineTable[];
 extern void *gActorModelTable[];
 void updateEnemyAimPos(u8 *arg0);
@@ -30,10 +30,10 @@ void updateEnemy(register u8 *pEm) {
     (void)spareVec;
     updateEnemyAimPos(pEm);
     if (pEm == g_pEnemy) {
-        sysFlags = gSystemFlags;
+        sysFlags = gSysFlags;
         pauseMask = 0x40000000;
     } else {
-        sysFlags = gSystemFlags;
+        sysFlags = gSysFlags;
         pauseMask = 0x20000000;
     }
     if ((sysFlags & pauseMask) == 0) {

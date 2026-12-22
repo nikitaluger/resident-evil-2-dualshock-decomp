@@ -1,9 +1,9 @@
-extern u8 D_800A93D0;
+extern u8 gPlayerChangeItemTable;
 extern u8 D_800A93D1;
 extern u8 D_800A93D2;
 extern u8 gGame;
-extern u8 D_800CE5E2;
-extern u8 D_800CE5E3;
+extern u8 gSavedEquipNo;
+extern u8 gSavedSlotCount;
 extern u8 gInventorySlotCount;
 extern u8 Common_flg;
 extern u8 gStatus;
@@ -30,8 +30,8 @@ u8 *__repair_phase_ptr;
     status = &gStatus;
     idx = 0;
     if ((u32) (changeType - 0xE) < 2U) {
-        D_800CE5E2 = gEquipNo;
-        D_800CE5E3 = gInventorySlotCount;
+        gSavedEquipNo = gEquipNo;
+        gSavedSlotCount = gInventorySlotCount;
         setFlagBit(&Common_flg, 0x7FU);
         tableBase = 0xB;
         if (changeType == 0xE) {
@@ -49,7 +49,7 @@ u8 *__repair_phase_ptr;
             slot[0x23FD] = slot[0x8855];
             slot[0x23FE] = slot[0x8856];
             entryOffset = (tableBase + idx) * 3;
-            slot[0x8854] = *(&D_800A93D0 + entryOffset);
+            slot[0x8854] = *(&gPlayerChangeItemTable + entryOffset);
             slot[0x8855] = *(&D_800A93D1 + entryOffset);
             slot[0x8856] = *(&D_800A93D2 + entryOffset);
         }

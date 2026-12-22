@@ -1,6 +1,6 @@
 /* identical to func_80191F94 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 extern u8 titleWork[];
-extern u8 g_titleFadeFlag;
+extern u8 gTitleRoutineIndex;
 extern u8 g_titleFadeState;
 extern s16 g_titleTileBrightness;
 extern s16 g_titleFadeTimer;
@@ -24,7 +24,7 @@ void drawTitleTiles(void);
         work[2] = 0;
         break;
     case 2:
-        g_titleFadeFlag = 1;
+        gTitleRoutineIndex = 1;
         g_titleFadeState = 0;
         break;
     }

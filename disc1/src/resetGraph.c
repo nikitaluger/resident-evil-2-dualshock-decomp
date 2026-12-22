@@ -7,14 +7,14 @@ extern void biosA0Printf(void *arg0, void *arg1, void *arg2);
 extern u8 resetGraphInfoFormat[];
 extern u8 resetGraphModeFormat[];
 extern u8 gpuJumpTable[];
-extern void *pGpuJumpTable;
+extern void *pGpuDevice;
 extern void (*gGpuPrintf)(void *, s32);
 extern u8 gGpuScreenInfo[];
 extern u8 gGrapQue;
 extern u8 gDebugPrintLevel;
 extern s16 gGpuScreenW;
 extern s16 gGpuScreenH;
-extern s32 D_800B2780[];
+extern s32 gGpuScreenWidthTable[];
 extern s32 gGpuWorkArea[];
 
 typedef struct {
@@ -42,11 +42,11 @@ block_6:
 block_7:
     fillBytes(&gGpuScreenInfo[0], 0, 0x80);
     ResetCallback();
-    GPU_cw((s32)pGpuJumpTable & 0xFFFFFF);
+    GPU_cw((s32)pGpuDevice & 0xFFFFFF);
     modeIndex = setGpuMode(mode);
     gGpuScreenInfo[0] = modeIndex;
     gGrapQue = 1;
-    temp_v1 = *(s32 *)((u8 *)D_800B2780 + (modeIndex << 2));
+    temp_v1 = *(s32 *)((u8 *)gGpuScreenWidthTable + (modeIndex << 2));
     gGpuScreenW = temp_v1;
     gGpuScreenH = *(s32 *)((u8 *)gGpuWorkArea + (modeIndex << 2));
     fillBytes(&gGpuScreenInfo[0x10], -1, 0x5C);
@@ -56,5 +56,5 @@ block_8:
     if (gDebugPrintLevel >= 2) {
         gGpuPrintf(&resetGraphModeFormat, mode);
     }
-    return ((GpuJumpTable *)pGpuJumpTable)->fn(1);
+    return ((GpuJumpTable *)pGpuDevice)->fn(1);
 }

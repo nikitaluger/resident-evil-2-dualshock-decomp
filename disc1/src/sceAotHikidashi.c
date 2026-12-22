@@ -27,7 +27,7 @@ typedef struct GLOBAL
 {
     UCHAR pad0[0x2370];
     SCE_AOT* Sce_aot[32];
-    SCE_AOT* pAot_data;
+    SCE_AOT* gAotRecordPtr;
     UCHAR pad1[0x39F0 - 0x23F4];
     ULONG Status_flg;
     ULONG Stop_flg;
@@ -66,12 +66,12 @@ extern STATUS_PART gStatus;
 #define St gStatus
 extern GAME_PART gDoorDemoFlg;
 #define Game gDoorDemoFlg
-extern LONG D_800C3BA8;
-extern SCE_ITEM_DATA* D_800C3BAC;
-extern SCE_AOT* D_800C3BB0;
-#define Key_work D_800C3BA8
-#define pItem_dat D_800C3BAC
-#define pAot D_800C3BB0
+extern LONG gHikidashiKeySlot;
+extern SCE_ITEM_DATA* gHikidashiItemData;
+extern SCE_AOT* gHikidashiAot;
+#define Key_work gHikidashiKeySlot
+#define pItem_dat gHikidashiItemData
+#define pAot gHikidashiAot
 #define SCE_HIKIDASHI_IDLE 0
 #define SCE_HIKIDASHI_ASK 1
 #define SCE_HIKIDASHI_ANSWER 2
@@ -115,7 +115,7 @@ VOID sceAotHikidashi(VOID)
     GLOBAL* pG = &G;
     USHORT* pDat;                     // drawer AOT data: key flag, item AOT index
 
-    pDat = pG->pAot_data->Data;
+    pDat = pG->gAotRecordPtr->Data;
     switch (pG->Front_func_rtn)
     {
     case SCE_HIKIDASHI_IDLE:
@@ -175,9 +175,9 @@ VOID sceAotHikidashi(VOID)
         break;
 
     case SCE_HIKIDASHI_TAKE:
-        pAot = pG->pAot_data;
+        pAot = pG->gAotRecordPtr;
         pItem_dat = (SCE_ITEM_DATA*)&pG->Sce_aot[pDat[1]]->Data;
-        pG->pAot_data = pG->Sce_aot[pDat[1]];
+        pG->gAotRecordPtr = pG->Sce_aot[pDat[1]];
         St.St_type = ST_TYPE_ITEM_GET;
         G.Status_flg &= ~STAT_PL_BUSY;
         G.Status_flg |= STAT_STATUS_SCREEN;

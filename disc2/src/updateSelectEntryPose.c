@@ -20,15 +20,19 @@ extern f32 m2c_fbits;
 M2C_UNK updateAimPose();                            /* extern */
 M2C_UNK composeActorMatrices();                            /* extern */
 
-void updateSelectEntryPose(void *arg0) {
-    u8 temp_v1;
+/**
+ * Updates a select-screen entry's pose, dispatching to aim-pose or full actor-matrix composition based
+ * on the entry's pose type byte.
+ */
+void updateSelectEntryPose(void *entry) {
+    u8 poseType;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 8);
-    if (temp_v1 == 1) {
+    poseType = M2C_FIELD(entry, u8 *, 8);
+    if (poseType == 1) {
         updateAimPose();
         return;
     }
-    if (temp_v1 == 0xE) {
+    if (poseType == 0xE) {
         composeActorMatrices();
     }
 }

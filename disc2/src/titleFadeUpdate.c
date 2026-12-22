@@ -8,7 +8,7 @@ typedef struct {
 } S_80197000;
 
 extern S_80197000 titleWork;
-extern u8 g_titleFadeFlag;
+extern u8 gTitleRoutineIndex;
 extern u8 g_titleFadeState;
 extern u8 g_titleLogoColorA;
 extern u8 g_titleLogoColorB;
@@ -70,7 +70,7 @@ void titleFadeUpdate(void) {
                 g_titleFadeLevel = t;
             }
             g_titleFadeStep = 0;
-            g_titleFadeFlag = 1;
+            gTitleRoutineIndex = 1;
         }
         break;
     }

@@ -17,17 +17,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 scaGetLowestFloorY(void *arg0) {
-    s32 var_a0;
-    s32 var_v1;
+/**
+ * Returns the Y offset of the lowest floor level in an SCA area: the lowest set bit of the area's
+ * floor bitmask times the 0x708-unit floor height, negated (0 when the base floor is the lowest).
+ */
+s32 scaGetLowestFloorY(void *area) {
+    s32 floorY;
+    s32 floors;
 
-    var_v1 = M2C_FIELD(arg0, s32 *, 0xC);
-    var_a0 = 0;
-    if (!(var_v1 & 1)) {
+    floors = M2C_FIELD(area, s32 *, 0xC);
+    floorY = 0;
+    if (!(floors & 1)) {
         do {
-            var_v1 = var_v1 >> 1;
-            var_a0 -= 0x708;
-        } while (!(var_v1 & 1));
+            floors = floors >> 1;
+            floorY -= 0x708;
+        } while (!(floors & 1));
     }
-    return var_a0;
+    return floorY;
 }

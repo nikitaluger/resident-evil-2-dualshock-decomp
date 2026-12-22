@@ -7,9 +7,9 @@ typedef struct {
 
 extern S_disp *gGpuJumpTable;
 extern s32 D_800125D8;
-extern s32 D_800B276C;
-extern s32 D_800B2770;
-extern s32 D_800B2774;
+extern s32 g_moveImageSrcXY;
+extern s32 gpuMoveImageDstXY;
+extern s32 g_moveImagePacketWH;
 
 void checkRect(s32 *arg0, void *arg1);
 

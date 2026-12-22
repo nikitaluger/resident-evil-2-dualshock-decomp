@@ -95,15 +95,15 @@ extern MAIN dispEnvTable;
 #define Main dispEnvTable
 extern GLOBAL gGpuWork;
 #define G gGpuWork
-extern LONG D_8009DBC8;
-#define Scrl_h D_8009DBC8
-extern LONG D_8009DBCC;
-#define Scrl_ofs_y D_8009DBCC
+extern LONG gScrlH;
+#define Scrl_h gScrlH
+extern LONG g_bgScrollOfsY;
+#define Scrl_ofs_y g_bgScrollOfsY
 typedef struct { SHORT y; SHORT w; SHORT h; } RECT_TAIL;
-extern RECT_TAIL D_8009DBD2;
-#define Rect_y D_8009DBD2.y
-#define Rect_h D_8009DBD2.h
-#define Rect_addr ((RECT*)((SHORT*)&D_8009DBD2 - 1))
+extern RECT_TAIL gLoadImageRect;
+#define Rect_y gLoadImageRect.y
+#define Rect_h gLoadImageRect.h
+#define Rect_addr ((RECT*)((SHORT*)&gLoadImageRect - 1))
 #define SCREEN_X 320
 #define SCREEN_Y 240
 #define ASPECT_X (SCREEN_X / 2)
@@ -123,7 +123,7 @@ extern RECT_TAIL D_8009DBD2;
 #define StatFlag(mask) (G.Status_flg & (mask))
 #define SysFlag(mask) (G.System_flg & (mask))
 #define SCRL_BUF ((ULONG*)0x80198000)
-VOID prepareSpritePrimitive(LONG arg);
+VOID drawSync(LONG arg);
 
 VOID updateSeRequests(VOID);
 VOID submitSpritePacket(DRAWENV* env);
@@ -131,9 +131,9 @@ VOID putDispEnv(DISPENV* env);
 VOID updateMovieStateMachine(VOID);
 VOID bgUpdate(VOID);
 VOID* initDrawEnv(DRAWENV* env, SHORT x, SHORT y, SHORT w, SHORT h);
-VOID* func_8008F768(DISPENV* env, SHORT x, SHORT y, SHORT w, SHORT h);
-LONG setupGpuPrimitive(RECT* rect, ULONG* p);
-VOID func_80090958(ULONG* ot);
+VOID* initDispEnv(DISPENV* env, SHORT x, SHORT y, SHORT w, SHORT h);
+LONG loadImage(RECT* rect, ULONG* p);
+VOID debugDrawOTag(ULONG* ot);
 VOID setTile(TILE* tile);
 VOID addPrimitive(ULONG* ot, VOID* prim);
 /**
@@ -145,7 +145,7 @@ VOID swapRenderBuffers(VOID)
     register MAIN* pMain = &Main;          // alias of Main
     register GLOBAL* pG = &G;              // alias of G
 
-    prepareSpritePrimitive(0);
+    drawSync(0);
     vblankTimer(Main.Vloop);
     updateSeRequests();
     submitSpritePacket((DRAWENV*)&Main.pDb->Draw);
@@ -168,15 +168,15 @@ VOID swapRenderBuffers(VOID)
             {
                 initDrawEnv((DRAWENV*)&pMain->Db[0].Draw, 0, SCREEN_Y, SCREEN_X, SCREEN_Y);
                 initDrawEnv((DRAWENV*)&pMain->Db[1].Draw, 0, 0, SCREEN_X, SCREEN_Y);
-                func_8008F768((DISPENV*)&pMain->Db[0].Disp, 0, 0, SCREEN_X, SCREEN_Y);
-                func_8008F768((DISPENV*)&pMain->Db[1].Disp, 0, SCREEN_Y, SCREEN_X, SCREEN_Y);
+                initDispEnv((DISPENV*)&pMain->Db[0].Disp, 0, 0, SCREEN_X, SCREEN_Y);
+                initDispEnv((DISPENV*)&pMain->Db[1].Disp, 0, SCREEN_Y, SCREEN_X, SCREEN_Y);
             }
             else
             {
                 initDrawEnv((DRAWENV*)&pMain->Db[0].Draw, 0, 0, SCREEN_X, SCREEN_Y);
                 initDrawEnv((DRAWENV*)&pMain->Db[1].Draw, 0, SCREEN_Y, SCREEN_X, SCREEN_Y);
-                func_8008F768((DISPENV*)&pMain->Db[0].Disp, 0, SCREEN_Y, SCREEN_X, SCREEN_Y);
-                func_8008F768((DISPENV*)&pMain->Db[1].Disp, 0, 0, SCREEN_X, SCREEN_Y);
+                initDispEnv((DISPENV*)&pMain->Db[0].Disp, 0, SCREEN_Y, SCREEN_X, SCREEN_Y);
+                initDispEnv((DISPENV*)&pMain->Db[1].Disp, 0, 0, SCREEN_X, SCREEN_Y);
             }
             pMain->Db[0].Draw.dfe = pMain->Db[1].Draw.dfe = 1;
             pMain->Db[0].Draw.dtd = pMain->Db[1].Draw.dtd = 0;
@@ -212,19 +212,19 @@ VOID swapRenderBuffers(VOID)
             {
                 Rect_y = pMain->pDb->Draw.ofs[1];
                 Rect_h = Scrl_ofs_y;
-                setupGpuPrimitive(Rect_addr, scrollBase);
+                loadImage(Rect_addr, scrollBase);
             }
             Rect_y = pMain->pDb->Draw.ofs[1] + Scrl_ofs_y;
             Rect_h = pG->Scrl_y;
-            setupGpuPrimitive(Rect_addr, scrollTop + (Scrl_ofs_y + Scrl_h - pG->Scrl_y) * ASPECT_X);
+            loadImage(Rect_addr, scrollTop + (Scrl_ofs_y + Scrl_h - pG->Scrl_y) * ASPECT_X);
             Rect_y = pMain->pDb->Draw.ofs[1] + Scrl_ofs_y + pG->Scrl_y;
             Rect_h = Scrl_h - pG->Scrl_y;
-            setupGpuPrimitive(Rect_addr, scrollBase + Scrl_ofs_y * ASPECT_X);
+            loadImage(Rect_addr, scrollBase + Scrl_ofs_y * ASPECT_X);
             if (Scrl_h != SCREEN_Y)
             {
                 Rect_y = pMain->pDb->Draw.ofs[1] + Scrl_ofs_y + Scrl_h;
                 Rect_h = SCREEN_Y - (Scrl_ofs_y + Scrl_h);
-                setupGpuPrimitive(Rect_addr, scrollBase + (Scrl_ofs_y + Scrl_h) * ASPECT_X);
+                loadImage(Rect_addr, scrollBase + (Scrl_ofs_y + Scrl_h) * ASPECT_X);
             }
         }
     }
@@ -234,9 +234,9 @@ VOID swapRenderBuffers(VOID)
         addPrimitive(pG->pOt2 + OT2_BACK, &pMain->pDb->Bg_clr);
     }
 movie_draw:
-    func_80090958(pG->pOt2 + OT2_BACK);
-    func_80090958(pG->pOt1 + OT1_BACK);
-    func_80090958(pG->pOt0 + OT0_BACK);
+    debugDrawOTag(pG->pOt2 + OT2_BACK);
+    debugDrawOTag(pG->pOt1 + OT1_BACK);
+    debugDrawOTag(pG->pOt0 + OT0_BACK);
 no_draw:
     pG->Cbuf_id ^= 1;
     if (!SysFlag(SYS_MOVIE))

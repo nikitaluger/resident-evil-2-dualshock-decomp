@@ -24,13 +24,13 @@ extern s8 gNextCutNo;
 extern u16 gPlayerLife;
 extern u16 gPlayerPoison;
 extern u8 gPlayerPoisonDown;
-extern u8 D_800D46AD;
-extern M2C_UNK D_800D46AF;
+extern u8 gSoundOutputModeSave;
+extern M2C_UNK gAotSaveParamAndSeVolume;
 extern u8 D_800D46B1;
 extern u8 gKeyConfigIdx;
-extern M2C_UNK D_800D46B3;
-extern u8 D_800D46BD;
-extern u16 D_800D46BE;
+extern M2C_UNK gSysOptionBlock;
+extern u8 gSaveEquipNo;
+extern u16 gSavedPlayerLife;
 extern u16 gCutNo;
 extern u8 gEquipNo;
 extern u8 gEquipItemId;
@@ -45,25 +45,25 @@ extern u8 gVolumeBgm;
  * game reads.
  */
 void applySystemOptions(void) {
-    gGameStatusFlags = M2C_FIELD(&D_800D46B3, s32 *, 5);
-    if (M2C_FIELD(&D_800D46B3, s32 *, 5) & 0x04000000) {
+    gGameStatusFlags = M2C_FIELD(&gSysOptionBlock, s32 *, 5);
+    if (M2C_FIELD(&gSysOptionBlock, s32 *, 5) & 0x04000000) {
         gSystemFlg |= 0x20;
     }
-    if (M2C_FIELD(&D_800D46B3, s32 *, 5) & 0x20000000) {
+    if (M2C_FIELD(&gSysOptionBlock, s32 *, 5) & 0x20000000) {
         gSystemFlg |= 0x80000;
     }
-    if (M2C_FIELD(&D_800D46B3, s32 *, 5) & 2) {
+    if (M2C_FIELD(&gSysOptionBlock, s32 *, 5) & 2) {
         gSystemFlg |= 0x40;
     }
     gNextCutNo = (s8) gCutNo;
-    setSoundOutputMode(D_800D46AD);
-    gEquipItemId = M2C_FIELD(&D_800D46B3, u8 *, 9);
-    gEquipNo = D_800D46BD;
-    gPlayerLife = D_800D46BE;
-    gPlayerPoisonDown = M2C_FIELD(&D_800D46B3, u8 *, 0);
-    gPlayerPoison = M2C_FIELD(&D_800D46B3, u16 *, 1);
-    Volume_Se = M2C_FIELD(&D_800D46AF, u8 *, 1);
+    setSoundOutputMode(gSoundOutputModeSave);
+    gEquipItemId = M2C_FIELD(&gSysOptionBlock, u8 *, 9);
+    gEquipNo = gSaveEquipNo;
+    gPlayerLife = gSavedPlayerLife;
+    gPlayerPoisonDown = M2C_FIELD(&gSysOptionBlock, u8 *, 0);
+    gPlayerPoison = M2C_FIELD(&gSysOptionBlock, u16 *, 1);
+    Volume_Se = M2C_FIELD(&gAotSaveParamAndSeVolume, u8 *, 1);
     gVolumeBgm = D_800D46B1;
-    gSoundOutputMode = D_800D46AD;
+    gSoundOutputMode = gSoundOutputModeSave;
     gKeyConfigPending = gKeyConfigIdx;
 }

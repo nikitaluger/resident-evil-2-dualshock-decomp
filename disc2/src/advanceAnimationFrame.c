@@ -1,4 +1,4 @@
-/* identical to func_8002A490 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
+/* identical to advanceAnimationFrame2 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002959C (matched), with its names changed by decompdecomp */
 u32 applyKanFrame(u32 arg0, u32 arg1, u32 *arg2, u32 arg3);
 

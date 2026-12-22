@@ -1,6 +1,6 @@
 s32 checkBitFlag(s32, u32);
 s32 spawnEsp(s32, s16, s32, void *);
-extern s32 D_800D480C;
+extern s32 gCommonFlags;
 extern u8 gEspWorkArray;
 typedef struct { u16 f0; u8 pad[122]; } EspSlot;
 extern EspSlot D_800D8CC0[];
@@ -49,7 +49,7 @@ void updateEspEmitter(void) {
     EspEmitter *p;
     u32 tmp;
 
-    if (checkBitFlag((s32) &D_800D480C, 0x76U) != 0) {
+    if (checkBitFlag((s32) &gCommonFlags, 0x76U) != 0) {
         p = (EspEmitter *)gEspWork;
         counter = p->life + 1;
         p->life = counter;

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK checkRect(M2C_UNK *, s32);              /* extern */
 extern M2C_UNK gLoadImageName;
-extern void *pGpuJumpTable;
+extern void *pGpuDevice;
 
 /**
  * Loads a rectangular image into VRAM through the GPU driver: validates the destination rectangle,
@@ -27,5 +27,5 @@ extern void *pGpuJumpTable;
  */
 void LoadImage(s32 rect, M2C_UNK data) {
     checkRect(&gLoadImageName, rect);
-    M2C_FIELD(pGpuJumpTable, M2C_UNK (**)(s32, s32, M2C_UNK, M2C_UNK), 8)(M2C_FIELD(pGpuJumpTable, s32 *, 0x20), rect, 8, data);
+    M2C_FIELD(pGpuDevice, M2C_UNK (**)(s32, s32, M2C_UNK, M2C_UNK), 8)(M2C_FIELD(pGpuDevice, s32 *, 0x20), rect, 8, data);
 }

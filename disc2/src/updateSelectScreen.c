@@ -3,10 +3,10 @@ void applySelectCursorMotion(void);
 void updateMotionTracks(void);
 
 extern u8 g_motionFlags;
-extern s32 keyTrigger;
+extern s32 gKeyTrigger;
 extern s32 padTrigger;
 extern u16 gItemGetSequenceActive;
-extern s32 g_selectCursor;
+extern s32 gSelectCursor;
 extern u8 gSelectCameraData[];
 
 /**
@@ -24,19 +24,19 @@ void updateSelectScreen(void) {
     if (g_motionFlags & 1) {
         goto tail;
     }
-    if ((keyTrigger & 0x1000) || (padTrigger & 0x800)) {
+    if ((gKeyTrigger & 0x1000) || (padTrigger & 0x800)) {
         *pSelectWork = 3;
         soundEffect(0x04060000, 0);
         return;
     }
     if (gItemGetSequenceActive & 0x8000) {
-        if (((g_selectCursor & 0x020000FF) == 0x02000001) || ((g_selectCursor & 0x040000FF) == 0x04000000)) {
+        if (((gSelectCursor & 0x020000FF) == 0x02000001) || ((gSelectCursor & 0x040000FF) == 0x04000000)) {
             goto tail;
         }
-        cursor = *(u8 *)&g_selectCursor - 1;
-        *(u8 *)&g_selectCursor = cursor;
+        cursor = *(u8 *)&gSelectCursor - 1;
+        *(u8 *)&gSelectCursor = cursor;
         if (cursor < 0) {
-            *(u8 *)&g_selectCursor = 3;
+            *(u8 *)&gSelectCursor = 3;
         }
         applySelectCursorMotion();
         soundEffect(0x04040000, 0);

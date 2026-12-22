@@ -1,40 +1,40 @@
 /* identical to func_80084F44 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 s32 spuGcMemList();
-extern s32 D_800AB6A8;
-extern s32 *g_spuMemList;
+extern s32 g_spuMemListBlocks;
+extern s32 *sSpuMemList;
 
-void spuFreeAddr(s32 arg0, s32 *arg1, s32 arg2, s32 arg3) {
+/* Frees an SPU memory block: marks the list entry as free, counts scanned entries, then delegates to spuGcMemList to merge and sort the list. */ void spuFreeAddr(s32 addr, s32 *pMemList, s32 size, s32 count) {
 char __repair_stack_padding[8];
-    char *var_a1;
-    s32 temp_v1;
-    s32 var_a2;
-    s32 var_a3;
-    s32 n;
-    s32 mask;
-    s32 key;
+    char *pEntry;
+    s32 entry;
+    s32 foundIndex;
+    s32 listEnd;
+    s32 listLen;
+    s32 freeMark;
+    s32 freeKey;
 
-    n = D_800AB6A8;
-    var_a1 = arg1;
-    var_a3 = arg3;
-    var_a2 = 0;
-    if (n > 0) {
-        mask = 0x40000000;
-        key = arg0 | 0x80000000;
-        var_a3 = n;
-        var_a1 = g_spuMemList;
+    listLen = g_spuMemListBlocks;
+    pEntry = pMemList;
+    listEnd = count;
+    foundIndex = 0;
+    if (listLen > 0) {
+        freeMark = 0x40000000;
+        freeKey = addr | 0x80000000;
+        listEnd = listLen;
+        pEntry = sSpuMemList;
 loop_2:
-        temp_v1 = *(s32 *)var_a1;
-        if (!(temp_v1 & mask)) {
-            var_a2 += 1;
-            if (temp_v1 == arg0) {
-                *(s32 *)var_a1 = key;
+        entry = *(s32 *)pEntry;
+        if (!(entry & freeMark)) {
+            foundIndex += 1;
+            if (entry == addr) {
+                *(s32 *)pEntry = freeKey;
             } else {
-                var_a1 += 8;
-                if (var_a2 < var_a3) {
+                pEntry += 8;
+                if (foundIndex < listEnd) {
                     goto loop_2;
                 }
             }
         }
     }
-    spuGcMemList(arg0, var_a1, var_a2, var_a3);
+    spuGcMemList(addr, pEntry, foundIndex, listEnd);
 }

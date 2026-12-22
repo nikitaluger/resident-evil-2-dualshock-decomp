@@ -27,11 +27,11 @@ extern u8 gStatus_Sub_rtn1;
 extern s32 gSystemFlg;
 extern u16 gTimVramXCursor;
 extern u8 gMessageFlags;
-extern u8 *pAot_data;
+extern u8 *gAotRecordPtr;
 extern u8 Save_stage_no[];
 extern u8 File_tag_bk[];
 extern T800AA144 File_data[];
-extern u8 D_800A9CDC[];
+extern u8 gFileScrollStepTbl[];
 extern u8 D_800A9CE7[];
 extern u8 D_800D0348[];
 
@@ -152,7 +152,7 @@ void fileScreenMain(void) {
         goto reset;
     less2:
         if (st->f02 == 2) {
-            scrollStep = D_800A9CDC[step & 0xFF];
+            scrollStep = gFileScrollStepTbl[step & 0xFF];
         } else {
             scrollStep = *(u8 *)((u8 *)D_800A9CE7 - (step & 0xFF));
         }
@@ -190,7 +190,7 @@ void fileScreenMain(void) {
         goto end724;
     less4:
         if (st->f02 == 4) {
-            st->f5C = st->f5C + D_800A9CDC[step & 0xFF];
+            st->f5C = st->f5C + gFileScrollStepTbl[step & 0xFF];
         } else {
             st->f5C = st->f5C + *(u8 *)((u8 *)D_800A9CE7 - (step & 0xFF));
         }
@@ -201,7 +201,7 @@ void fileScreenMain(void) {
         if ((gMessageFlags & 0x80) != 0) {
             return;
         }
-        hdr = pAot_data;
+        hdr = gAotRecordPtr;
         hdr[0] = 0;
         entry = hdr + ((hdr[1] & 0x80) != 0 ? 0x14 : 0xC);
         base = Save_stage_no;

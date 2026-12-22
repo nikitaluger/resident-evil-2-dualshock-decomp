@@ -1,7 +1,7 @@
 s32 isSeqTrackPlaying(s16 arg0, s16 arg1);
-void func_8007CABC(s16 arg0);
-void func_8007CCB8(s16 arg0);
-void func_8007EFD0(s16 arg0, s16 arg1, s16 arg2);
+void pauseSeqTrack(s16 arg0);
+void seqTrackStartPlay(s16 arg0);
+void setSeqVolume(s16 arg0, s16 arg1, s16 arg2);
 extern u8 gSeqCounter[];
 extern u8 D_800D757C[];
 extern u8 gBgmVolume;
@@ -34,13 +34,13 @@ void setBgmPause(s32 resume) {
         if (resume != 0) {
             if (*(u8 *)pState == pausedState) {
                 volume = (s16)((*(u16 *)(D_800D757C + chanOfs) * gBgmVolume) / 100);
-                func_8007EFD0((s16) *(s8 *)pNote, volume, volume);
-                func_8007CCB8((s16) *(s8 *)pNote);
+                setSeqVolume((s16) *(s8 *)pNote, volume, volume);
+                seqTrackStartPlay((s16) *(s8 *)pNote);
                 *(u8 *)pState = (u8)activeState;
             }
         } else if ((*(u8 *)pState == activeState) && ((isSeqTrackPlaying((s16) *(s8 *)pNote, 0) << 0x10) != 0)) {
-            func_8007EFD0((s16) *(s8 *)pNote, 0, 0);
-            func_8007CABC((s16) *(s8 *)pNote);
+            setSeqVolume((s16) *(s8 *)pNote, 0, 0);
+            pauseSeqTrack((s16) *(s8 *)pNote);
             *(u8 *)pState = (u8)pausedState;
         }
     } while (pState != (char *)gSeqCounter);

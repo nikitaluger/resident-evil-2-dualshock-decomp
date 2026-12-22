@@ -15,7 +15,7 @@ extern u8 g_polyEffectWork[];
 extern s8 D_800C4302;
 extern s32 doorSoundPos;
 extern s32 gPlayerPosY;
-extern s32 D_800CFBF0;
+extern s32 gPlayerPosZ;
 extern u16 gPlayerCdirY;
 extern u16 g_polyEffect[];
 
@@ -116,7 +116,7 @@ block_6:
     matrixPtr = mat;
     quadPtr = (u16 *) ((s8 *) polyPtr + 0x1C);
     pos[1] = gPlayerPosY - 0x7D0;
-    pos[2] = (u16) D_800CFBF0;
+    pos[2] = (u16) gPlayerPosZ;
     __repair_rows_: {
         rowsLeft -= 1;
         randOfs = (randByte() & 0x7F) - 0x40;

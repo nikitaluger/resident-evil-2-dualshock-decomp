@@ -4,7 +4,7 @@ typedef struct { short left; short right; } SpuVolume;
 typedef struct SpuReverbAttr { u_long mask; int mode; SpuVolume depth; int delay; int feedback; } SpuReverbAttr;
 struct rev_param_entry { u32 flags; u16 dAPF1; u16 dAPF2; u16 vIIR; u16 vCOMB1; u16 vCOMB2; u16 vCOMB3; u16 vCOMB4; u16 vWALL; u16 vAPF1; u16 vAPF2; u16 mLSAME; u16 mRSAME; u16 mLCOMB1; u16 mRCOMB1; u16 mLCOMB2; u16 mRCOMB2; u16 dLSAME; u16 dRSAME; u16 mLDIFF; u16 mRDIFF; u16 mLCOMB3; u16 mRCOMB3; u16 mLCOMB4; u16 mRCOMB4; u16 dLDIFF; u16 dRDIFF; u16 mLAPF1; u16 mRAPF1; u16 mLAPF2; u16 mRAPF2; u16 vLIN; u16 vRIN; };
 typedef struct { u8 pad0[0x180]; SpuVolume main_vol; SpuVolume rev_vol; u8 pad1[0x22]; u16 spucnt; } SPU_RXX;
-extern volatile SPU_RXX *gSpuRegisters;
+extern volatile SPU_RXX *gSpuRegisterBase;
 extern s32 gSpuReverbOffsetAddr;
 extern s32 g_spuReverbWorkAreaSizes[];
 extern struct rev_param_entry g_spuReverbParamTable[];
@@ -13,8 +13,8 @@ extern s32 spuIsReverbWorkAreaReserved(unsigned);
 extern void spuApplyReverbParams(struct rev_param_entry *);
 extern s32 spuClearReverbWorkArea(s32);
 extern s32 spuSetReverbReg(s32, u32, s32);
-#define SPUR(field) (gSpuRegisters->field)
-#define SPUW(field, val) gSpuRegisters->field = (val)
+#define SPUR(field) (gSpuRegisterBase->field)
+#define SPUW(field, val) gSpuRegisterBase->field = (val)
 #define SPU_REV_MODE (1 << 0)
 #define SPU_REV_DEPTHL (1 << 1)
 #define SPU_REV_DEPTHR (1 << 2)

@@ -17,7 +17,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setKageColor(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) ((M2C_FIELD(arg0, s32 *, 0x1C) & 0xFF000000) | arg1);
-    M2C_FIELD(arg0, s32 *, 0x44) = (s32) ((M2C_FIELD(arg0, s32 *, 0x44) & 0xFF000000) | arg1);
+/**
+ * Sets the RGB color on both shadow (kage) primitive color words, preserving each word's upper GPU
+ * code byte.
+ */
+void setKageColor(void *kage, s32 color) {
+    M2C_FIELD(kage, s32 *, 0x1C) = (s32) ((M2C_FIELD(kage, s32 *, 0x1C) & 0xFF000000) | color);
+    M2C_FIELD(kage, s32 *, 0x44) = (s32) ((M2C_FIELD(kage, s32 *, 0x44) & 0xFF000000) | color);
 }

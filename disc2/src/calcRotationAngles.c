@@ -6,7 +6,7 @@ typedef struct { s32 m[8]; } MatrixBuf;
 s32 ratan2(s32, s32);
 void func_8008D4F4(void *, void *);
 s32 SquareRoot12(s32);
-void func_8008D9FC(void *, void *);
+void mulRotMatrix(void *, void *);
 void ApplyMatrixSV(void *, u16 *, s32 *);
 void transposeMatrix(void *, void *);
 void RotMatrix(void *, void *);
@@ -34,7 +34,7 @@ void calcRotationAngles(s32 *pPos, s16 *pDir, s16 *pM, void *addDir) {
     work.vec[1] = pPos[1];
     work.vec[2] = pPos[2];
     RotMatrix(addDir, work.rot);
-    func_8008D9FC(work.rot, pM);
+    mulRotMatrix(work.rot, pM);
     func_8008D4F4(pM, pM);
     zx = pM[2];
     zy = pM[5];

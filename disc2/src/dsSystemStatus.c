@@ -18,6 +18,10 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK g_cdState;
 
-s32 dsSystemStatus(s32 arg0) {
-    return *(&g_cdState + arg0);
+/**
+ * Returns one word of the CD driver's internal state array (g_cdState) selected by index; index 0 is
+ * the driver state that dsCmdExec and updateCdCommandHandler test.
+ */
+s32 dsSystemStatus(s32 index) {
+    return *(&g_cdState + index);
 }

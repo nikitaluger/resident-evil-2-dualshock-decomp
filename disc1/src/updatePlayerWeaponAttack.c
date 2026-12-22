@@ -28,7 +28,7 @@ extern s16 D_80011078[];
 extern u32 pl_mv05_t2_init[];
 extern u32 pl_mv05_t2_spr[];
 extern u8 gunJtgIndex[];
-extern u8 D_800A6ED2[];
+extern u8 gWeaponVibrationTable[];
 extern u8 Pl_weapon_tbl[];
 extern s32 gKeyTrigger;
 
@@ -64,7 +64,7 @@ void updatePlayerWeaponAttack(S47C6C *ent, u32 motionParam1, u32 motionParam2, s
         ((void (*)(void *))pl_mv05_t2_init[ent->f10E & 0xFFF])(ent);
         {
             s32 weaponIndex = (ent->f10E & 0xFFF) - 2;
-            padVibFadeSet(0xA, 0, D_800A6ED2[weaponIndex * 6], 0);
+            padVibFadeSet(0xA, 0, gWeaponVibrationTable[weaponIndex * 6], 0);
         }
     case 1:
         ((u8 *)&ent->f14C)[0] = startMotions[ent->f154 >> 13];

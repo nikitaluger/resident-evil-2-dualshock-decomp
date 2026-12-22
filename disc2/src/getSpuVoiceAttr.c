@@ -23,12 +23,12 @@ typedef struct {
     u16 adsr2;
 } SpuVoiceAttr;
 typedef union { volatile u16 raw[0x100]; } SpuUnion;
-extern SpuUnion *gSpuRegisters;
-extern s32 g_spuAddrShift;
-extern u16 D_800AB270[];
+extern SpuUnion *gSpuRegisterBase;
+extern s32 gSpuAddrShift;
+extern u16 _spu_voice_centerNote[];
 extern s32 spuPitchToNote(s16, s32, u16);
 static inline void SpuNGetVoiceAttr(s32 vNum, SpuVoiceAttr* arg) {
-#define ADDR_SHIFT g_spuAddrShift
+#define ADDR_SHIFT gSpuAddrShift
     s16 var_a0;
     gva_decl_va1(var_a1);
     s32 temp_s2;
@@ -40,8 +40,8 @@ static inline void SpuNGetVoiceAttr(s32 vNum, SpuVoiceAttr* arg) {
     s32 temp_t0;
 
     var_a1 = 0;
-    voll = gSpuRegisters->raw[vNum * 8];
-    volr = gSpuRegisters->raw[vNum * 8 + 1];
+    voll = gSpuRegisterBase->raw[vNum * 8];
+    volr = gSpuRegisterBase->raw[vNum * 8 + 1];
     temp_s2 = vNum * 8;
     temp_t0 = vNum * 2;
 
@@ -94,12 +94,12 @@ static inline void SpuNGetVoiceAttr(s32 vNum, SpuVoiceAttr* arg) {
     }
     arg->volmode.right = var_a0;
     arg->volmode.left = var_a1;
-    arg->volumex.left = gSpuRegisters->raw[temp_t0 + 0x100];
-    arg->volumex.right = gSpuRegisters->raw[temp_t0 + 0x101];
-    arg->pitch = gSpuRegisters->raw[temp_s2 + 2];
+    arg->volumex.left = gSpuRegisterBase->raw[temp_t0 + 0x100];
+    arg->volumex.right = gSpuRegisterBase->raw[temp_t0 + 0x101];
+    arg->pitch = gSpuRegisterBase->raw[temp_s2 + 2];
     {
         gva_decl_ctr(ctr);
-        ctr = D_800AB270[vNum];
+        ctr = _spu_voice_centerNote[vNum];
         note = spuPitchToNote(ctr >> 8, ctr & 0xFF, arg->pitch);
     }
     if (note >= 0) {
@@ -107,12 +107,12 @@ static inline void SpuNGetVoiceAttr(s32 vNum, SpuVoiceAttr* arg) {
     } else {
         arg->note = 0;
     }
-    arg->sample_note = D_800AB270[vNum];
-    arg->envx = gSpuRegisters->raw[temp_s2 + 6];
-    arg->addr = gSpuRegisters->raw[temp_s2 + 3] << ADDR_SHIFT;
-    arg->loop_addr = gSpuRegisters->raw[temp_s2 + 7] << ADDR_SHIFT;
-    adsr0 = gSpuRegisters->raw[temp_s2 + 4];
-    adsr1 = gSpuRegisters->raw[temp_s2 + 5];
+    arg->sample_note = _spu_voice_centerNote[vNum];
+    arg->envx = gSpuRegisterBase->raw[temp_s2 + 6];
+    arg->addr = gSpuRegisterBase->raw[temp_s2 + 3] << ADDR_SHIFT;
+    arg->loop_addr = gSpuRegisterBase->raw[temp_s2 + 7] << ADDR_SHIFT;
+    adsr0 = gSpuRegisterBase->raw[temp_s2 + 4];
+    adsr1 = gSpuRegisterBase->raw[temp_s2 + 5];
     if (adsr0 & 0x8000) {
         arg->a_mode = 5;
     } else {

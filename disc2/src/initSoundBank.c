@@ -2,11 +2,12 @@
 extern u8 gVabLoadState[];
 void spuSetTransferBusy(s32 arg0);
 
-s16 initSoundBank(s16 arg0) {
-    if ((arg0 >= 0 && arg0 < 0x11) && (gVabLoadState[arg0] == 2)) {
+/** Activates a previously loaded VAB sound bank by clearing transfer-busy and marking its slot ready, returning the bank id or -1 on failure. */
+s16 initSoundBank(s16 vabId) {
+    if ((vabId >= 0 && vabId < 0x11) && (gVabLoadState[vabId] == 2)) {
         spuSetTransferBusy(0);
-        gVabLoadState[arg0] = 1;
-        return arg0;
+        gVabLoadState[vabId] = 1;
+        return vabId;
     }
     return -1;
 }

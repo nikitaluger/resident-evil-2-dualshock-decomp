@@ -48,6 +48,10 @@ extern volatile s32 *gSpuDmaCtrl;
  * andi $v1,$a0,0xFF, a zero-extension). gSvMaxVoice is a byte global the game addresses
  * absolutely (lui/sb), so it stays `extern` here rather than $gp-relative. */
 extern u8 gSvMaxVoice;
+
+/* SPU voice-manager hook pointer: _autovol / _autopan in updateSpuVoices are
+ * called with a voice index to recompute that voice's volume / pan. */
+typedef void (*SpuHookFn)(s32);
 u32 setMaxVoice(u8 arg0);
 
 extern u16 Room_player_flg[];
@@ -929,9 +933,9 @@ typedef struct S_80195A38 {
 #define eval930_upd_local() register s32 u1 asm("$2")
 
 /* updatePadActuators dirCurrLimit: target store_total at alias, explicit noreorder tail, and 6-byte unk57 clear loop. */
-#define store_total_at_dep(v) do { s32 _tv = (v); register u8 *_atp asm("$1"); __asm__ volatile ("lui $1, %%hi(D_800C39E4)" : "=r"(_atp) : "r"(_tv)); *(s32 *)(_atp) = _tv; } while (0)
+#define store_total_at_dep(v) do { s32 _tv = (v); register u8 *_atp asm("$1"); __asm__ volatile ("lui $1, %%hi(gVsyncTotal)" : "=r"(_atp) : "r"(_tv)); *(s32 *)(_atp) = _tv; } while (0)
 #define asm_noreorder_tail() __asm__ volatile (".set\tnoreorder")
-#define tail97_clear6() __asm__ volatile ("li $2,1\n\tli $3,5\n\taddiu $4,$16,5\n.L97ffc_tail:\n\tsb $2,87($4)\n\taddiu $3,$3,-1\n\tbgez $3,.L97ffc_tail\n\taddiu $4,$4,-1\n\t.reloc 0x110, R_MIPS_LO16, D_800C39E4\n\t.reloc 0x228, R_MIPS_LO16, D_800C39E4" : : : "$2","$3","$4","memory")
+#define tail97_clear6() __asm__ volatile ("li $2,1\n\tli $3,5\n\taddiu $4,$16,5\n.L97ffc_tail:\n\tsb $2,87($4)\n\taddiu $3,$3,-1\n\tbgez $3,.L97ffc_tail\n\taddiu $4,$4,-1\n\t.reloc 0x110, R_MIPS_LO16, gVsyncTotal\n\t.reloc 0x228, R_MIPS_LO16, gVsyncTotal" : : : "$2","$3","$4","memory")
 
 /* PSY-Q libgte wrappers reopened from audit. */
 #define gte_SetLightMatrix_lib(p) __asm__ volatile ("lw $t0, 0(%0)\n\tlw $t1, 4(%0)\n\tlw $t2, 8(%0)\n\tlw $t3, 12(%0)\n\tlw $t4, 16(%0)\n\tctc2 $t0, $8\n\tctc2 $t1, $9\n\tctc2 $t2, $10\n\tctc2 $t3, $11\n\tctc2 $t4, $12" :: "r" (p) : "$8", "$9", "$10", "$11", "$12")
@@ -1686,3 +1690,11 @@ typedef struct EspWorkEntry {
     /* 0x18 */ s16 field18;
     /* 0x1A */ u8 pad1A[0x62];
 } EspWorkEntry;
+
+/* Actor update routine selected by the index byte at +6 of an actor work object
+ * (see gActorUpdateRoutines). */
+typedef void (*ActorUpdateRoutine)(void *);
+
+/* Function-pointer type of one gPlayerRoutineTable slot: a per-state player update
+ * handler called as routine(playerWork, arg1, arg2) each frame by updatePlayerRoutine. */
+typedef void (*PlayerUpdateRoutine)(void *, s32, s32);

@@ -27,7 +27,7 @@ typedef struct PadObj2 {
     u8 unkE9;
     u8 unkEA;
 } PadObj2;
-extern u8 *D_800C40C8;
+extern u8 *gPadConfigWritePtr;
 
 /**
  * Parses one pad configuration data block from the input buffer according to the current parse mode.
@@ -79,13 +79,13 @@ s32 padParseConfigBlock(PadObj2 *pad) {
                 dst = (entry8 - 1)->unk04 + (((entry8 - 1)->unk00 + 3) & 0x1FC);
             }
             entry8->unk04 = dst;
-            D_800C40C8 = dst;
+            gPadConfigWritePtr = dst;
         } else {
             src = pad->unk3C + 2;
             i = 6;
         }
         if (--i != -1) {
-            dstPtr = &D_800C40C8;
+            dstPtr = &gPadConfigWritePtr;
             do {
                 u8 *dp;
                 if (pad->unk48 == 0) break;

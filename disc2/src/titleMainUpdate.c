@@ -19,7 +19,7 @@ extern char D_800DF348[];
 extern u16 gTitleTimer;
 extern u16 g_titleFadeLevel[];
 extern u16 g_titleFadeStep;
-extern u8 g_titleFadeFlag;
+extern u8 gTitleRoutineIndex;
 extern u8 g_titleFadeState;
 extern u8 g_titleState;
 extern u8 D_8019701E;
@@ -64,7 +64,7 @@ void titleMainUpdate(void) {
                 if (2 < D_800CFB3F) {
                     D_800CFB3F = 0;
                 }
-                g_titleFadeFlag = 3;
+                gTitleRoutineIndex = 3;
             }
         }
         if ((pad1Trigger & 0x9FF) != 0) {
@@ -95,8 +95,8 @@ void titleMainUpdate(void) {
             titleGameModeTask();
             break;
         case 3:
-            g_titleFadeFlag = D_8019701E + 2;
-            if (g_titleFadeFlag != 5) {
+            gTitleRoutineIndex = D_8019701E + 2;
+            if (gTitleRoutineIndex != 5) {
                 soundEffect(0x4000000, 0);
                 fadeSet(0x100, -0x800, 7, 1);
                 while (fadeGetStatus(0) == 0) {

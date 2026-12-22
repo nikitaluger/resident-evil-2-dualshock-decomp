@@ -11,7 +11,7 @@ s32 randByte(void);
 u32 advanceAnimationFrame(u8 *, u32, u32, u32);
 s32 espCall(s32, s16, void *, s16 *);
 s32 playFootstepSound(s32, s32, void *);
-extern s32 gStatusFlag[];
+extern s32 gGameStatusFlag[];
 extern u8 gWalkSpeedTable;
 
 typedef struct {
@@ -56,8 +56,8 @@ void plWalkMotionUpdate(PlWalkWork *pPlayer) {
         pPlayer->walkState = 1;
         pPlayer->unk_144 = 0;
         pPlayer->unk_148 = 0;
-        gStatusFlag[0] &= ~0x80;
-        gStatusFlag[0] &= ~0x40;
+        gGameStatusFlag[0] &= ~0x80;
+        gGameStatusFlag[0] &= ~0x40;
         /* fallthrough */
     case 1:
         advanceAnimationFrame((u8 *)pPlayer, pPlayer->pKanData, pPlayer->pSeqData, 0x200);

@@ -54,7 +54,7 @@ typedef struct {
 } POLY_GT3;
 
 extern u8 gDrawBufferId[];
-extern ENEMY_WORK *gEnemyList;
+extern ENEMY_WORK *gCurrentActor;
 extern MATRIX gCameraMatrix;
 
 /**
@@ -81,7 +81,7 @@ void sortTmdGt3GroundShadow(TMD_MEM *tmd, POLY_GT3 *packet, PARTS_W *part, u32 p
     s32 offsetY;
     s32 groundY;
 
-    groundY = gEnemyList->Ground;
+    groundY = gCurrentActor->Ground;
 
     shadowOffset.vx = 0;
     offsetY = part->Free[0];

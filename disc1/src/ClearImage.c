@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK checkRect(M2C_UNK *, s32);              /* extern */
 extern M2C_UNK clearImageName;
-extern void *pGpuJumpTable;
+extern void *pGpuDevice;
 
 /**
  * libgpu ClearImage: validates the target rectangle (checkRect, debug builds),
@@ -27,5 +27,5 @@ extern void *pGpuJumpTable;
  */
 void ClearImage(s32 rect, u8 r, u8 g, u8 b) {
     checkRect(&clearImageName, rect);
-    M2C_FIELD(pGpuJumpTable, M2C_UNK (**)(s32, s32, M2C_UNK, s32), 8)(M2C_FIELD(pGpuJumpTable, s32 *, 0xC), rect, 8, (((b & 0xFF) << 0x10) | 0x80000000) | ((g & 0xFF) << 8) | (r & 0xFF));
+    M2C_FIELD(pGpuDevice, M2C_UNK (**)(s32, s32, M2C_UNK, s32), 8)(M2C_FIELD(pGpuDevice, s32 *, 0xC), rect, 8, (((b & 0xFF) << 0x10) | 0x80000000) | ((g & 0xFF) << 8) | (r & 0xFF));
 }

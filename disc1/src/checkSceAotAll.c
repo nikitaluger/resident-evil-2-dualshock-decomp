@@ -1,7 +1,7 @@
 extern void *gCurrentRoom;
 extern void *ppEnemyEnd;
 extern s32 gGameStatusFlags;
-extern s16 D_800CFD04;
+extern s16 gPlayerSceHit;
 extern s16 gPlayerLife[];
 extern struct { void * value; } gEnemy1Ptr;
 extern u8 gRoomObjects[];
@@ -25,7 +25,7 @@ void checkSceAotAll(void) {
 
     pSce = gPlayerLife;
     if (*pSce >= 0) {
-        D_800CFD04 = 0;
+        gPlayerSceHit = 0;
         if (gGameStatusFlags & 0x200000) {
             checkSceAot(pSce - 0xAB, 1, 0x10);
         }

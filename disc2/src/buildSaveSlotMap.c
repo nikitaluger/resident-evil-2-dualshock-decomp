@@ -1,5 +1,5 @@
 /* identical to func_801C2B0C in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
-extern u8 *gSaveDirTable;
+extern u8 *gSaveScreenWork;
 
 /**
  * Builds a save-slot index map: fills arg0[0..15] with slot numbers 0..15, then
@@ -22,7 +22,7 @@ void buildSaveSlotMap(s8 *arg0) {
     for (i = 0; i < 0xF; i++) {
         u8 *p;
         u8 *q;
-        p = gSaveDirTable;
+        p = gSaveScreenWork;
         if (i >= p[0x176]) {
             break;
         }

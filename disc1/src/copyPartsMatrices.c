@@ -1,7 +1,7 @@
 /**
  * Copies the 0x20-byte matrix M of seven parts onto their paired parts in the
  * 0xAC-byte parts array reached through pWork+0x198: 8->17, 12->18, 13->15,
- * 14->19, 9->20, 10->21 and 11->22 (the pairs listed by D_800A83A8/A9). The
+ * 14->19, 9->20, 10->21 and 11->22 (the pairs listed by gEnemyPartPairIdx/A9). The
  * array base is re-read before each pair, and the very last word is stored
  * through a volatile pointer.
  */

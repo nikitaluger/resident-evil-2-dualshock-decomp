@@ -39,19 +39,19 @@ typedef struct { ULONG dummy[0x10]; } SpuVoiceAttr;
 extern REQUEST gSeRequest[24];
 extern SEENTRY gSeChannel[24];
 extern SndVolume g_SePanVolume;
-extern UCHAR D_800E8720;
+extern UCHAR gSeVolume;
 #define Entory gSeRequest
 #define Se_pri gSeChannel
 #define Pan_vol g_SePanVolume
-#define Volume_Se D_800E8720
+#define Volume_Se gSeVolume
 
 void updateBgmFadeControl(VOID);
 void calcSe3dPanVolume(VECTOR*, INT);
 INT getSpuVoiceStatus(INT);
 void allocateSvmVoice(SHORT, SHORT, SHORT, SHORT, SHORT, SHORT, SHORT);
 void svmKeyOnVoice(UCHAR, SHORT, SHORT, SHORT, SHORT, SHORT, SHORT, SHORT);
-void func_800814E8(UCHAR, SHORT*, SHORT*);
-void func_80081524(UCHAR, SHORT, SHORT);
+void getSpuVoiceVolumeRawChecked(UCHAR, SHORT*, SHORT*);
+void svmSetVoiceVolumeRaw(UCHAR, SHORT, SHORT);
 
 /**
  * Services the 24 sound-effect request slots each frame: computes 3D or stereo pan/volume, applies the
@@ -108,10 +108,10 @@ VOID updateSeRequests(VOID)
                 }
                 else if (pR->Vid == 2 && pR->SENo == 0)
                 {
-                    func_800814E8(Se_pri[cnt].Vch, &Vol_l, &Vol_r);
+                    getSpuVoiceVolumeRawChecked(Se_pri[cnt].Vch, &Vol_l, &Vol_r);
                     Vol_l = Vol_l * 90 / 100;
                     Vol_r = Vol_r * 90 / 100;
-                    func_80081524(Se_pri[cnt].Vch, Vol_l, Vol_r);
+                    svmSetVoiceVolumeRaw(Se_pri[cnt].Vch, Vol_l, Vol_r);
                     if (++pR->Be_flg == 16)
                     {
                         pR->Be_flg = 0;

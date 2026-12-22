@@ -19,6 +19,11 @@ extern f32 m2c_fbits;
 
 extern void *g_pIntrHandlerTable;
 
+/**
+ * Resets the interrupt system by calling the reset entry (slot 0xC) of the global interrupt handler
+ * table, which reinitialises the interrupt environment. Subsystems call it when they restart so their
+ * callbacks are reinstalled cleanly.
+ */
 void resetCallback(void) {
     M2C_FIELD(g_pIntrHandlerTable, M2C_UNK (**)(), 0xC)();
 }

@@ -45,10 +45,10 @@ extern CD gCdWork;
 #define Cd gCdWork
 extern SHORT D_80010818[10];
 #define Xa_no D_80010818
-extern USHORT D_8009A37C[][3];
-#define Xa_sector00 D_8009A37C
-extern USHORT D_8009A3CC[][3];
-#define Xa_sector08 D_8009A3CC
+extern USHORT gXaSegTable00[][3];
+#define Xa_sector00 gXaSegTable00
+extern USHORT gXaSectorStage8[][3];
+#define Xa_sector08 gXaSectorStage8
 extern UCHAR gCdSetModeParam[];
 #define cdmode gCdSetModeParam[1]
 typedef struct SAVE_DATA
@@ -70,8 +70,8 @@ extern GLOBAL gGame;
 #define G gGame
 typedef struct { USHORT no[9]; } XA_NO_COPY;
 typedef struct fpos { ULONG size; USHORT sector; UCHAR sec_high; UCHAR sum; } fpos;
-extern fpos D_800988A4[];
-#define floc D_800988A4
+extern fpos gCdFileInfoTable[];
+#define floc gCdFileInfoTable
 #define XA_MODE_STAGE 0
 #define XA_SEG_CHAN 0
 #define XA_SEG_START 1

@@ -75,10 +75,10 @@ extern SHORT ssVabTransBody(UCHAR*, SHORT);
 extern VOID cdWatchdog(VOID);
 extern SHORT SsSeqOpen(ULONG*, SHORT);
 #define SsSeqOpen SsSeqOpen
-extern VOID func_8007CB10(SHORT, SHORT, SHORT);
-#define SsSeqPlay func_8007CB10
-extern VOID func_8007EFD0(SHORT, SHORT, SHORT);
-#define SsSeqSetVol func_8007EFD0
+extern VOID seqTrackPlay(SHORT, SHORT, SHORT);
+#define SsSeqPlay seqTrackPlay
+extern VOID setSeqVolume(SHORT, SHORT, SHORT);
+#define SsSeqSetVol setSeqVolume
 
 /**
  * Loads the selected main BGM track from CD into the VAB/sequence buffers and starts playback.

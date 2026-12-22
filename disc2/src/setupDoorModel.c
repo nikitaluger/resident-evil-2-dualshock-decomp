@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80014B40(void *, u16, M2C_UNK *, void *); /* extern */
+M2C_UNK setupDoorObject(void *, u16, M2C_UNK *, void *); /* extern */
 extern void *gDoor;
 extern M2C_UNK g_pDoorWork;
 extern M2C_UNK gCameraMatrix;
@@ -62,7 +62,7 @@ s32 setupDoorModel(void *doorTask) {
         M2C_FIELD(gDoor, s16 *, 0x248) = 1;
     }
     M2C_FIELD(doorTask, M2C_UNK **, 0x1C) = (void *) (record + 0x16);
-    func_80014B40(door, M2C_FIELD(door, u16 *, 0x146), doorTable, doorTask);
+    setupDoorObject(door, M2C_FIELD(door, u16 *, 0x146), doorTable, doorTask);
     return 1;
 }
 

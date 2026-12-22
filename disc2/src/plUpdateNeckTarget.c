@@ -21,7 +21,7 @@ s32 getTurnDirection(void *, s32, s32, s16);           /* extern */
 s32 scaCheckLine(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
 extern u8 gNeckTargetTimer;
 extern s32 gEnemyPtrRange;
-extern s32 gStatusFlag;
+extern s32 gGameStatusFlag;
 extern u8 gActorCount;
 extern void *g_pEnemy;
 
@@ -47,7 +47,7 @@ void plUpdateNeckTarget(void *pEm, u32 maxDist, s16 viewAngle) {
     if (!(M2C_FIELD(pEm, u8 *, 0x1C0) & 1) && (timer = gNeckTargetTimer, gNeckTargetTimer = timer + 0xFF, (timer == 0))) {
         gNeckTargetTimer = 0x2D;
         bestPrimaryDist = maxDist;
-        if ((gActorCount != 0) || (gStatusFlag & 0x10000000)) {
+        if ((gActorCount != 0) || (gGameStatusFlag & 0x10000000)) {
             ppActor = &g_pEnemy;
             do {
                 pActor = *ppActor;

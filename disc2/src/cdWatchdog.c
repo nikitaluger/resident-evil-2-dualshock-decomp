@@ -22,12 +22,16 @@ M2C_UNK EnterCriticalSection();                            /* extern */
 M2C_UNK ExitCriticalSection();                            /* extern */
 extern u32 gCdWatchdogCount;
 
+/**
+ * Increments the CD watchdog counter during CD loads and, once it reaches the timeout threshold,
+ * enters a critical section to issue the watchdog event call.
+ */
 void cdWatchdog(void) {
-    u32 temp_v0;
+    u32 watchdogCount;
 
-    temp_v0 = gCdWatchdogCount + 1;
-    gCdWatchdogCount = temp_v0;
-    if (temp_v0 >= 0x65U) {
+    watchdogCount = gCdWatchdogCount + 1;
+    gCdWatchdogCount = watchdogCount;
+    if (watchdogCount >= 0x65U) {
         EnterCriticalSection();
         func_8009568C(0xF0000009, 0x20);
         ExitCriticalSection();

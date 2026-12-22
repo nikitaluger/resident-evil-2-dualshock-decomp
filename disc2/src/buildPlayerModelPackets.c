@@ -35,10 +35,10 @@ typedef struct {
 
 extern GSt gPlayerWork;
 #define G gPlayerWork
-extern u32 *D_800D77F8;
-extern u32 *D_800D8CA4;
-extern u32 *D_800D7618;
-extern u32 *D_800D7810;
+extern u32 *gPlTmdPtr;
+extern u32 *gPlTmd2Ptr;
+extern u32 *gPlPacPtr;
+extern u32 *gPlPac2Ptr;
 
 void buildGt3Packets(void *a, u32 *b, u32 c);
 void buildGt4Packets(void *a, u32 *b, u32 c);
@@ -64,10 +64,10 @@ void textureMoveAll(void *a, u32 b, u32 c, s32 d);
         Save_tmd2 = pPartsSave[11].pTmd2;
         Save_pac = pPartsSave[11].pPacket;
         Save_pac2 = pPartsSave[11].pPacket2;
-        pPartsSave[11].pTmd = D_800D77F8;
-        pPartsSave[11].pTmd2 = D_800D8CA4;
-        pPartsSave[11].pPacket = D_800D7618;
-        pPartsSave[11].pPacket2 = D_800D7810;
+        pPartsSave[11].pTmd = gPlTmdPtr;
+        pPartsSave[11].pTmd2 = gPlTmd2Ptr;
+        pPartsSave[11].pPacket = gPlPacPtr;
+        pPartsSave[11].pPacket2 = gPlPac2Ptr;
         pParts = G.Player.pSin_parts_ptr;
         while (Parts_num-- != 0) {
             buildGt3Packets((void *)&pParts->Attribute, pParts->pPacket, 1);

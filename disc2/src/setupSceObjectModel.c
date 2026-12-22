@@ -106,7 +106,7 @@ void ComposeMatrix(void *arg0, void *arg1, void *arg2);
 extern GAME gGpuWork[];
 extern OBJ_MODEL_WORK *g_objModelWorkTop[];
 extern u8 gIdentityMatrix[];
-extern u8 g_omLockCount[];
+extern u8 gOmLockCount[];
 
 /**
  * Applies one OBJ_MODEL_SET entry to the OBJ_MODEL_WORK slot it selects: copies id, floor, type,
@@ -206,13 +206,13 @@ s32 setupSceObjectModel(SCE *pSce) {
     tmpB = pSet->Cc_wait;
     tmpC = pSet->Cc_num;
     if (tmpA & 0xC0) {
-        pLock = (OM_LOCK *)((g_omLockCount) - 0x8EA + (g_omLockCount)[0] * 0x4C);
+        pLock = (OM_LOCK *)((gOmLockCount) - 0x8EA + (gOmLockCount)[0] * 0x4C);
         pLock->f0 = tmpA;
         pLock->f2 = tmpB;
         pLock->f3 = tmpC;
         pLock->f1 = 0;
         pLock->pOm = pOm;
-        (g_omLockCount)[0] += 1;
+        (gOmLockCount)[0] += 1;
     }
     omaSetAt(pOm);
     pSce->Data = (OBJ_MODEL_SET *)((u8 *)pSet + 0x26);

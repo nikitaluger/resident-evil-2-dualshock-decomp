@@ -31,16 +31,16 @@ extern s16 g_aimAngleNeg[];
 extern s16 g_aimRadius2[];
 extern s16 g_aimAnglePos2[];
 extern s16 g_aimAngleNeg2[];
-extern s32 gStatusFlag;
+extern s32 gGameStatusFlag;
 extern s32 gPlayerWork;
 extern s32 doorSoundPos[];                 /* gPlayerWork.Pos_x */
 typedef struct { s32 value; } __repair_global_s32;
-extern __repair_global_s32 D_800CFBF0;   /* gPlayerWork.Pos_z */
+extern __repair_global_s32 gPlayerPosZ;   /* gPlayerWork.Pos_z */
 extern AimWork *g_pEnemy;
 
 /**
  * Updates an actor's aim point and the distance from the actor to it.  When the player
- * is aiming (gStatusFlag bit 0x10000000) and this actor is the one tracked in
+ * is aiming (gGameStatusFlag bit 0x10000000) and this actor is the one tracked in
  * g_pEnemy, the aim point is chosen on a circle around the player - radius and
  * +/- angle come from the per-type aim table - or reused from the previous frame;
  * otherwise the actor's stored target point is used.  The point falls back to the
@@ -57,7 +57,7 @@ void updateEnemyAimPos(AimWork *pEm) {
     if ((pEm->id == 0x45) || (pEm->id == 0x4F)) {
         aimRow = 1;
     }
-    if (!(gStatusFlag & 0x10000000) || (pEm != g_pEnemy)) {
+    if (!(gGameStatusFlag & 0x10000000) || (pEm != g_pEnemy)) {
         pos[0] = pEm->targetX;
         pos[2] = pEm->targetZ;
         pos[1] = 0;
@@ -89,9 +89,9 @@ void updateEnemyAimPos(AimWork *pEm) {
     if (getAreaNoAt(pos[0], pos[2]) == 0xFF) {
         s32 *p = doorSoundPos;
         pEm->aimX = (s16)doorSoundPos[0];
-        pEm->aimZ = (s16)D_800CFBF0.value;
+        pEm->aimZ = (s16)gPlayerPosZ.value;
         pos[0] = p[0];
-        pos[2] = D_800CFBF0.value;
+        pos[2] = gPlayerPosZ.value;
     }
     enemyRootCheck(pEm, pos, 0, 0);
     pEm->pPlayerWork = &gPlayerWork;

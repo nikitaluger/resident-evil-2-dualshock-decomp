@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 seqReadDeltaTime(s32, s16);                        /* extern */
 extern M2C_UNK gSeqTrackWork;
-extern s32 D_800EA288[][16];
+extern s32 gSeqNrpnHandlers[][16];
 
 /**
  * Applies an NRPN parameter value to one sequence track: it stores the value in the track's parameter
@@ -47,7 +47,7 @@ void seqHandleNrpn1(s16 seqId, s16 trackNo, s8 value) {
         }
     }
     if (M2C_FIELD(pTrack, u8 *, 0x1B) == 0x28) {
-        temp_v0 = D_800EA288[seqId][trackNo];
+        temp_v0 = gSeqNrpnHandlers[seqId][trackNo];
         if (temp_v0 != NULL) {
             temp_v0(seqId, trackNo, value & 0xFF);
         }

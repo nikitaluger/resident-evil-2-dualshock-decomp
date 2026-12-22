@@ -9,8 +9,8 @@ extern volatile s32 *gGpuStatusReg;
 #define GPU_STATUS gGpuStatusReg
 #define CMD_FILL_RECTANGLE_IN_VRAM(color) ((color & 0xFFFFFF) | 0x02000000)
 #define CMD_MONOCHROME_RECTANGLE(color) ((color & 0xFFFFFF) | 0x60000000)
-extern DR_ENV D_800C3F18;
-#define D_800E8640 D_800C3F18
+extern DR_ENV gGpuRectEnv;
+#define D_800E8640 gGpuRectEnv
 extern s32 readGpuInfo(s32);
 extern s32 startGpuDma(s32 *);
 #define _param readGpuInfo

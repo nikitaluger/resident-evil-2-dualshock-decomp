@@ -1,5 +1,5 @@
 s32 setModelPrimLangBits();
-extern u8 gPartsSwapOld[];
+extern u8 gPartsSwapPairs[];
 extern u8 gPartsSwapNew[];
 typedef struct { s32 w[8]; } ModelBlock;
 typedef struct ModelPart {
@@ -23,7 +23,7 @@ typedef struct ModelWork {
 } ModelWork;
 
 /**
- * Rebuilds a group of model parts using the fixed pair table at gPartsSwapOld.
+ * Rebuilds a group of model parts using the fixed pair table at gPartsSwapPairs.
  * When the work's 0x03000000 flag is set it copies each paired part's transform
  * back and clears a flag; otherwise it swaps each pair's transform, resets the
  * source part and re-applies its render attributes. It also snaps some work
@@ -48,7 +48,7 @@ void rebuildModelParts(ModelWork *arg) {
             pair -= 1;
             tblIdx = pair * 2;
             partB = &arg->parts[gPartsSwapNew[tblIdx]];
-            partA = &arg->parts[gPartsSwapOld[tblIdx]];
+            partA = &arg->parts[gPartsSwapPairs[tblIdx]];
             partA->f8 = partB->f8;
             partA->f10 = partB->f10;
             partA->fC = partB->fC;
@@ -61,7 +61,7 @@ void rebuildModelParts(ModelWork *arg) {
     do {
         prev = pair - 1;
         pair = prev * 2;
-        partA = &arg->parts[gPartsSwapOld[pair]];
+        partA = &arg->parts[gPartsSwapPairs[pair]];
         partB = &arg->parts[gPartsSwapNew[pair]];
         setModelPrimLangBits((s32)((char *)partA + 4), 1, pair);
         setModelPrimLangBits((s32)((char *)partB + 4), 1);

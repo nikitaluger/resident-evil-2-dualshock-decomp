@@ -1,6 +1,6 @@
 /* identical to runSceneTaskUpdates in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 extern s8 gSceneUpdateActive;
-extern s32 gSceneCurrentTaskPtr;
+extern s32 gSceneTaskCursor;
 extern u8 gSceneTaskTable[];
 extern u32 (*gSceneRoutineTable[])(u8 *arg0);
 
@@ -11,7 +11,7 @@ extern u32 (*gSceneRoutineTable[])(u8 *arg0);
     u32 taskIdx;
 
     gSceneUpdateActive = 1;
-    gSceneCurrentTaskPtr = 0x801A1008;
+    gSceneTaskCursor = 0x801A1008;
     for (taskIdx = 10; taskIdx < 0xE; taskIdx++) {
         task = gSceneTaskTable + taskIdx * 0x174;
         if (task[1] == 0) {

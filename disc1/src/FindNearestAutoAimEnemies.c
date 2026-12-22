@@ -28,7 +28,7 @@ extern void *pNearEnemy1;
 extern void *gNearEnemySlot2;
 extern s16 gNearEnemyDist;
 extern s16 gNearEnemyDist1;
-extern s16 D_800DFADC;
+extern s16 gNearEnemyDist2;
 
 u16 getDirectionAngle(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 scaCheckLine(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -107,7 +107,7 @@ void FindNearestAutoAimEnemies(ENEMY_WORK *arg0) {
 
         gNearEnemyDist = (s16)L0max;
         gNearEnemyDist1 = (s16)L1max;
-        D_800DFADC = (s16)L2max;
+        gNearEnemyDist2 = (s16)L2max;
         gNearEnemies = near.ent[0];
         pNearEnemy1 = near.ent[1];
         gNearEnemySlot2 = near.ent[2];

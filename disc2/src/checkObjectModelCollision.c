@@ -115,8 +115,8 @@ typedef struct ENEMY_WORK
     UCHAR pad2[0x200 - 0x104];
 } ENEMY_WORK;
 extern OBJ_MODEL_WORK gObjectModelWork[32];
-extern ULONG D_800C3AF0;
-#define Y_flg_old D_800C3AF0
+extern ULONG gObjEmYOverlapOld;
+#define Y_flg_old gObjEmYOverlapOld
 #define EM_BE_OBJ_INTERACT 0x40
 #define OM_ENABLED 1
 #define OM_NO_COLLISION 2
@@ -133,7 +133,7 @@ extern ULONG D_800C3AF0;
  */
 ULONG checkObjectModelCollision(ENEMY_WORK* pEm, OBJ_MODEL_WORK* pOm, ULONG Flg)
 {
-    // Y_flg_old is global D_800C3AF0
+    // Y_flg_old is global gObjEmYOverlapOld
 
     LONG Dx;    // object box X minus enemy box X
     LONG Dy;    // object box Y minus enemy box Y

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8009570C();
+s32 closeTaskHandle();
 s32 EnterCriticalSection();
 s32 ExitCriticalSection();
 extern char gTaskList[];
@@ -31,7 +31,7 @@ void func_8003204C(s32 arg0) {
     if (M2C_FIELD(temp_s0, u16 *, 0) != 0) {
         M2C_FIELD(temp_s0, u16 *, 0) = 0U;
         EnterCriticalSection(temp_a0);
-        func_8009570C(M2C_FIELD(temp_s0, s32 *, 8));
+        closeTaskHandle(M2C_FIELD(temp_s0, s32 *, 8));
         ExitCriticalSection();
     }
 }

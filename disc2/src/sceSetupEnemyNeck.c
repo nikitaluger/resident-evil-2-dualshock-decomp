@@ -25,7 +25,7 @@ typedef struct {
 } ENEMY_WORK;
 
 extern unsigned short gEnemyNeckLife;
-extern struct { int value; } gStatusFlag;
+extern struct { int value; } gGameStatusFlag;
 extern unsigned char gPlayerWork;
 
 /**
@@ -42,7 +42,7 @@ int sceSetupEnemyNeck(SCE_TASK *sceTask) {
     enemyWork->pEnemy_neck = (void *) &gPlayerWork;
     enemyWork->Neck_flg = 0;
     enemyWork->Type = (enemyWork->Type & 0xAFFF) | 0x400;
-    gStatusFlag.value |= 0x10000000;
+    gGameStatusFlag.value |= 0x10000000;
     enemyWork->Life = (short) gEnemyNeckLife;
     enemyWork->Max_life = 200;
     if ((enemyWork->Id == 0x45) || (enemyWork->Id == 0x4F)) {

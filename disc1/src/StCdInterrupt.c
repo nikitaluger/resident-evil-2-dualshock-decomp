@@ -2,12 +2,12 @@ typedef unsigned char u_char;
 typedef struct { u_char minute; u_char second; u_char sector; u_char track; } CdlLOC;
 typedef struct { u16 id; u16 type; u16 secCount; u16 nSectors; u32 frameCount; u32 frameSize; u16 width; u16 height; u32 dummy1; u32 dummy2; CdlLOC loc; } StHEADER;
 #define CdlDiskError 0x05
-extern volatile u16 *D_800C3D68;
-extern volatile s32 *D_800AD15C;
-extern volatile s32 *D_800AD160;
-extern volatile s32 *D_800AD16C;
-extern volatile s32 *D_800AD17C;
-extern s32 D_800AD194;
+extern volatile u16 *gStRingPtr;
+extern volatile s32 *gCdromDelayReg;
+extern volatile s32 *gComDelayReg;
+extern volatile s32 *gStDmaRegPtrs;
+extern volatile s32 *gStCdDmaRegPtrs;
+extern s32 StCdIntrStatus;
 extern s32 Stframe_no;
 extern s16 Stsector_offset;
 extern s32 StRgb24;
@@ -18,18 +18,18 @@ extern s32 StCHANNEL;
 extern s32 StStartFrame;
 extern s32 CChannel;
 extern s32 StFinalSector;
-extern s32 D_800DF33C;
+extern s32 StEmu_Idx;
 extern s32 StRingIdx1;
 extern s32 StRingIdx2;
 extern s32 StEmu_Addr;
 extern u32 StEndFrame;
 extern s32 StWaitStartFrame;
-extern u16 *D_800EAD98;
+extern u16 *StPayloadAddr;
 extern StHEADER *StRingAddr;
 extern s32 StRingSize;
 extern volatile u8 *gCdStatusReg;
-extern volatile u8 *D_800AD154;
-extern volatile u8 *D_800AD158;
+extern volatile u8 *gCdStatusReg2;
+extern volatile u8 *gCdRequestReg;
 extern volatile s32 *gDmaControl;
 extern volatile u8 *gDmaInterrupt;
 extern s32 callCdReady(s32, void *);
@@ -55,12 +55,12 @@ void StCdInterrupt(void) {
     if (StFinalSector == 1) {
         return;
     }
-    if ((StRgb24 != 0) && (*D_800AD16C & 0x01000000)) {
+    if ((StRgb24 != 0) && (*gStDmaRegPtrs & 0x01000000)) {
         stCdIntrFlag = 1;
         if (StEmu_Addr != 0) {
-            D_800DF33C++;
+            StEmu_Idx++;
         }
-        D_800AD194 = 1;
+        StCdIntrStatus = 1;
         return;
     }
     if (callCdReady(1, result) == CdlDiskError) {
@@ -69,148 +69,148 @@ void StCdInterrupt(void) {
     subroutine_arg8[1] = result[0];
     subroutine_arg8[2] = result[1];
     if (subroutine_arg8[1] & 4) {
-        D_800AD194 = 3;
+        StCdIntrStatus = 3;
         return;
     }
-    D_800C3D68 = (u16*)&StRingAddr[StRingIdx1];
-    if (D_800C3D68[0] != 0) {
+    gStRingPtr = (u16*)&StRingAddr[StRingIdx1];
+    if (gStRingPtr[0] != 0) {
         if (StEmu_Addr != 0) {
-            D_800DF33C++;
+            StEmu_Idx++;
         }
-        D_800AD194 = 4;
+        StCdIntrStatus = 4;
         return;
     }
     *gCdStatusReg = 0;
-    *D_800AD158 = 0;
+    *gCdRequestReg = 0;
     *gCdStatusReg = 0;
-    *D_800AD158 = 0x80;
-    *D_800AD15C = 0x20943;
-    *D_800AD160 = 0x1323;
+    *gCdRequestReg = 0x80;
+    *gCdromDelayReg = 0x20943;
+    *gComDelayReg = 0x1323;
     if (gCdSectorMode == 0) {
         var_v1 = (u8*)&loc;
         do {
-            *var_v1++ = *D_800AD154;
+            *var_v1++ = *gCdStatusReg2;
         } while (var_v1 < (u8*)(&loc + 1));
         for (skipIdx = 0; skipIdx < 8; skipIdx++) {
-            *D_800AD154;
+            *gCdStatusReg2;
         }
     }
     dmaMode = 0x11000000;
     if (StEmu_Addr != 0) {
-        copyWords(D_800C3D68, StEmu_Addr + (D_800DF33C << 0xB), 8, 0);
+        copyWords(gStRingPtr, StEmu_Addr + (StEmu_Idx << 0xB), 8, 0);
     } else {
-        startDmaTransfer(3, D_800C3D68, 0, 8, dmaMode, 0, 0);
+        startDmaTransfer(3, gStRingPtr, 0, 8, dmaMode, 0, 0);
     }
-    while (*D_800AD17C & 0x01000000) {
+    while (*gStCdDmaRegPtrs & 0x01000000) {
     }
-    ((StHEADER*)D_800C3D68)->loc = loc;
-    *D_800AD15C = 0x20843;
-    *D_800AD160 = 0x1325;
+    ((StHEADER*)gStRingPtr)->loc = loc;
+    *gCdromDelayReg = 0x20843;
+    *gComDelayReg = 0x1325;
     if ((StWaitStartFrame == 1) && (StStartFrame != 0)) {
-        if (StStartFrame != D_800C3D68[4]) {
-            D_800C3D68[0] = 0;
+        if (StStartFrame != gStRingPtr[4]) {
+            gStRingPtr[0] = 0;
             if (StEmu_Addr != 0) {
-                D_800DF33C++;
+                StEmu_Idx++;
             }
             return;
         }
         StWaitStartFrame = 0;
     }
-    if ((D_800C3D68[0] != 0x160) ||
-        (((D_800C3D68[1] >> 0xA) & 0x1F) != CChannel)) {
+    if ((gStRingPtr[0] != 0x160) ||
+        (((gStRingPtr[1] >> 0xA) & 0x1F) != CChannel)) {
         if (StEmu_Addr != 0) {
-            D_800DF33C = 0;
+            StEmu_Idx = 0;
         } else {
-            D_800C3D68[0];
+            gStRingPtr[0];
         }
-        D_800AD194 = 5;
-        D_800C3D68[0] = 0;
+        StCdIntrStatus = 5;
+        gStRingPtr[0] = 0;
         return;
     }
-    if ((Stsector_offset != D_800C3D68[2]) ||
-        ((Stframe_no != 0) && (Stframe_no != D_800C3D68[4]))) {
+    if ((Stsector_offset != gStRingPtr[2]) ||
+        ((Stframe_no != 0) && (Stframe_no != gStRingPtr[4]))) {
         Stframe_no = 0;
         Stsector_offset = 0;
         initRingStatus(StRingIdx2, StRingIdx1 - StRingIdx2);
         StRingIdx1 = StRingIdx2;
-        D_800C3D68[0] = 0;
+        gStRingPtr[0] = 0;
         if (StEmu_Addr != 0) {
-            D_800DF33C++;
+            StEmu_Idx++;
         }
-        D_800AD194 = 6;
+        StCdIntrStatus = 6;
         return;
     }
-    if (D_800C3D68[2] == 0) {
+    if (gStRingPtr[2] == 0) {
         Stsector_offset = 0;
-        Stframe_no = D_800C3D68[4];
+        Stframe_no = gStRingPtr[4];
         if ((StEndFrame != 0) && (Stframe_no >= StEndFrame)) {
             Stframe_no = 0;
             Stsector_offset = 0;
             initRingStatus(StRingIdx2, StRingIdx1 - StRingIdx2);
             StRingIdx1 = StRingIdx2;
-            D_800C3D68[0] = 0;
+            gStRingPtr[0] = 0;
             StWaitStartFrame = 1;
             if (StFunc2 != NULL) {
                 StFunc2();
             }
             if (StEmu_Addr != 0) {
-                D_800DF33C++;
+                StEmu_Idx++;
             }
-            D_800AD194 = 7;
+            StCdIntrStatus = 7;
             return;
         }
-        if ((u32)(StRingSize - StRingIdx1 - 1) < D_800C3D68[3]) {
+        if ((u32)(StRingSize - StRingIdx1 - 1) < gStRingPtr[3]) {
             if (StEndFrame == 0) {
-                D_800C3D68[0] = 1;
+                gStRingPtr[0] = 1;
                 StWaitStartFrame = 1;
                 if (StFunc2 != NULL) {
                     StFunc2();
                 }
                 if (StEmu_Addr != 0) {
-                    D_800DF33C++;
+                    StEmu_Idx++;
                 }
-                D_800AD194 = 8;
+                StCdIntrStatus = 8;
                 return;
             }
             if ((s16)StRingAddr->id != 0) {
-                D_800C3D68[0] = 0;
+                gStRingPtr[0] = 0;
                 if (StEmu_Addr != 0) {
-                    D_800DF33C++;
+                    StEmu_Idx++;
                 }
-                D_800AD194 = 9;
+                StCdIntrStatus = 9;
                 return;
             }
-            D_800C3D68[0] = 1;
+            gStRingPtr[0] = 1;
             var_a1 = StRingAddr;
-            var_a0 = D_800C3D68;
+            var_a0 = gStRingPtr;
             StRingIdx1 = 0;
             for (copyIdx = 0; copyIdx < 8; copyIdx++) {
                 *var_a1++ = *var_a0++;
             }
-            D_800C3D68 = StRingAddr;
+            gStRingPtr = StRingAddr;
         }
         StRingIdx2 = StRingIdx1;
     }
-    D_800AD194 = 10;
+    StCdIntrStatus = 10;
     Stsector_offset++;
-    D_800EAD98 = &StRingAddr[StRingSize] + (StRingIdx1 * 0x3F);
+    StPayloadAddr = &StRingAddr[StRingSize] + (StRingIdx1 * 0x3F);
 
     if (StRgb24 != 0) {
         dmaMode = 0x11000000;
-        *D_800AD15C = 0x20943;
-        *D_800AD160 = 0x1323;
+        *gCdromDelayReg = 0x20943;
+        *gComDelayReg = 0x1323;
     } else {
-        *D_800AD15C = 0x21020843;
+        *gCdromDelayReg = 0x21020843;
         dmaMode = 0x11400100;
     }
-    if ((D_800C3D68[3] - 1) == D_800C3D68[2]) {
+    if ((gStRingPtr[3] - 1) == gStRingPtr[2]) {
         StFinalSector = 1;
         if (StEmu_Addr != 0) {
             copyWords(
-                D_800EAD98, StEmu_Addr + (D_800DF33C << 0xB) + 0x20, 0x1F8, 1);
-            D_800DF33C++;
+                StPayloadAddr, StEmu_Addr + (StEmu_Idx << 0xB) + 0x20, 0x1F8, 1);
+            StEmu_Idx++;
         } else {
-            startDmaTransfer(3, D_800EAD98, 0, 0x1F8, dmaMode, 1, 0);
+            startDmaTransfer(3, StPayloadAddr, 0, 0x1F8, dmaMode, 1, 0);
         }
         Stsector_offset = 0;
         Stframe_no = 0;
@@ -218,14 +218,14 @@ void StCdInterrupt(void) {
     } else {
         if (StEmu_Addr != 0) {
             copyWords(
-                D_800EAD98, StEmu_Addr + (D_800DF33C << 0xB) + 0x20, 0x1F8, 0);
-            D_800DF33C++;
+                StPayloadAddr, StEmu_Addr + (StEmu_Idx << 0xB) + 0x20, 0x1F8, 0);
+            StEmu_Idx++;
         } else {
-            startDmaTransfer(3, D_800EAD98, 0, 0x1F8, dmaMode, 0, 0);
+            startDmaTransfer(3, StPayloadAddr, 0, 0x1F8, dmaMode, 0, 0);
         }
     }
-    *D_800AD160 = 0x1325;
-    D_800C3D68[0] = 3;
+    *gComDelayReg = 0x1325;
+    gStRingPtr[0] = 3;
     StRingIdx1 += 1;
     if ((StEmu_Addr != 0) && (StFinalSector != 0)) {
         cdDataReadyCallback();

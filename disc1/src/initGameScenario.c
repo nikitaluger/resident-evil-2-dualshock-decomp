@@ -162,8 +162,8 @@ extern GAME_MIN gDoorDemoFlg;
 extern MAIN_MIN gMainVloop;
 extern ST_MIN gEquipNo;
 extern UCHAR gExDemoSkip;
-extern UCHAR D_800DFD5B;
-extern UCHAR D_800DFAD6;
+extern UCHAR gSkipState;
+extern UCHAR gKeyIdxDemoBackup;
 extern UCHAR gMessageFlags;
 extern UCHAR D_80197043;
 extern UCHAR D_80196A8C[];
@@ -176,8 +176,8 @@ extern USHORT D_80196A70[6];
 #define Main gMainVloop
 #define St gEquipNo
 #define Ex_demo_skip gExDemoSkip
-#define SkipState D_800DFD5B
-#define Key_idx_last_2 D_800DFAD6
+#define SkipState gSkipState
+#define Key_idx_last_2 gKeyIdxDemoBackup
 #define Ex_battle_life D_80196A8C
 #define Ti_Ex_cur D_80197043
 

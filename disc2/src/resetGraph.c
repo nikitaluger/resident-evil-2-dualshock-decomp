@@ -8,7 +8,7 @@ extern u8 D_800124C0[];
 extern u8 D_800124E0[];
 extern u8 gpuJumpTable[];
 extern void *gGpuJumpTable;
-extern void (*g_printf)(void *, s32);
+extern void (*g_gpuDebugPrintf)(void *, s32);
 extern u8 gGpuEnv[];
 extern u8 gGraphQueueMode;
 extern u8 gDebugLevel;
@@ -57,7 +57,7 @@ block_7:
     return gGpuEnv[0];
 block_8:
     if (gDebugLevel >= 2) {
-        g_printf(&D_800124E0, mode);
+        g_gpuDebugPrintf(&D_800124E0, mode);
     }
     return ((D_800B26F8_t *)gGpuJumpTable)->fn(1);
 }

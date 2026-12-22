@@ -17,23 +17,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *gSpuRegisters;
+extern void *gSpuRegisterBase;
 extern u16 gSpuVolumeLeft;
 extern u16 gSpuVolumeRight;
 
-s32 writeSpuVolumeRegisters(void *arg0) {
-    s32 temp_a1;
-    s32 temp_a2;
+/* Writes the left/right SPU volume registers selected by vol->flags (bit1=left, bit2=right, 0=both), caching the values in gSpuVolumeLeft/gSpuVolumeRight; always returns 0. */ s32 writeSpuVolumeRegisters(void *vol) {
+    s32 flags;
+    s32 updateBoth;
 
-    temp_a1 = M2C_FIELD(arg0, s32 *, 0);
-    temp_a2 = temp_a1 == 0;
-    if ((temp_a2 != 0) || (temp_a1 & 2)) {
-        M2C_FIELD(gSpuRegisters, u16 *, 0x184) = (u16) M2C_FIELD(arg0, u16 *, 8);
-        gSpuVolumeLeft = M2C_FIELD(arg0, u16 *, 8);
+    flags = M2C_FIELD(vol, s32 *, 0);
+    updateBoth = flags == 0;
+    if ((updateBoth != 0) || (flags & 2)) {
+        M2C_FIELD(gSpuRegisterBase, u16 *, 0x184) = (u16) M2C_FIELD(vol, u16 *, 8);
+        gSpuVolumeLeft = M2C_FIELD(vol, u16 *, 8);
     }
-    if ((temp_a2 != 0) || (temp_a1 & 4)) {
-        M2C_FIELD(gSpuRegisters, u16 *, 0x186) = (u16) M2C_FIELD(arg0, u16 *, 0xA);
-        gSpuVolumeRight = M2C_FIELD(arg0, u16 *, 0xA);
+    if ((updateBoth != 0) || (flags & 4)) {
+        M2C_FIELD(gSpuRegisterBase, u16 *, 0x186) = (u16) M2C_FIELD(vol, u16 *, 0xA);
+        gSpuVolumeRight = M2C_FIELD(vol, u16 *, 0xA);
     }
     return 0;
 }

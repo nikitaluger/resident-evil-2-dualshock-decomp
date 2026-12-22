@@ -31,7 +31,7 @@ extern u8 gCdCommand;
 extern s32 gCdCommandNames[];
 extern s32 gCdStatusNameTable[];
 extern volatile u8 *gCdReg0;
-extern volatile CdIntrStatus gCdIntrSyncStatus[];
+extern volatile CdIntrStatus gCdIntr[];
 extern volatile u32 *gCdRegTable;
 extern CdResult gCdResultTable[3];
 extern CdAlarm gCdAlarm;
@@ -60,8 +60,8 @@ static __inline__ s32 checkCdTimeout(void) {
         ((CdAlarm *)&gCdAlarm)->retryCount++ > 0x3C0000) {
         biosB0Printf(D_80012100);
         biosA0Printf(D_80012110, ((CdAlarm *)&gCdAlarm)->name,
-                      gCdCommandNames[gCdCommand], gCdStatusNameTable[gCdIntrSyncStatus[0].sync],
-                      gCdStatusNameTable[gCdIntrSyncStatus[0].ready]);
+                      gCdCommandNames[gCdCommand], gCdStatusNameTable[gCdIntr[0].sync],
+                      gCdStatusNameTable[gCdIntr[0].ready]);
         cdReset();
         return -1;
     } else {
@@ -76,10 +76,10 @@ static __inline__ void cdInterruptCallback(void) {
     savedReg = *gCdReg0 & 0x3;
     while ((intrStatus = CdInterrupt())) {
         if ((intrStatus & 0x4) != 0 && gCdCallbackReady) {
-            gCdCallbackReady(gCdIntrSyncStatus[0].ready, (u8 *)&gCdResultTable[1]);
+            gCdCallbackReady(gCdIntr[0].ready, (u8 *)&gCdResultTable[1]);
         }
         if ((intrStatus & 0x2) != 0 && gCdCallbackSync) {
-            gCdCallbackSync(gCdIntrSyncStatus[0].sync, (u8 *)&gCdResultTable[0]);
+            gCdCallbackSync(gCdIntr[0].sync, (u8 *)&gCdResultTable[0]);
         }
     }
     *gCdReg0 = savedReg;

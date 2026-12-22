@@ -1,7 +1,7 @@
 extern s32 gStopFlags;
 extern s8 gBackFuncRtn[];
 extern void *gBackFunc;
-extern s8 D_800D46AF;
+extern s8 gAotSaveParamAndSeVolume;
 extern s32 gStopFlagsBak;
 extern void *pCAot;
 extern void saveEntrance(void);
@@ -26,6 +26,6 @@ s32 aotSaveStart(void) {
         stopMask = 0xFF000000;
         gStopFlags |= stopMask;
     }
-    D_800D46AF = (s8) aotParam;
+    gAotSaveParamAndSeVolume = (s8) aotParam;
     return 0;
 }

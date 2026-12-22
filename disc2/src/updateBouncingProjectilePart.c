@@ -6,7 +6,7 @@ s32 checkScaCollision(void *, s32, s32, s32);
 s32 scaCheckCollision(void *, s32, s32, s32);
 void ApplyMatrix(void *, u16 *, void *);
 void RotMatrix(u16 *, void *);
-extern u32 *gEnemyList;
+extern u32 *gCurrentActor;
 
 /**
  * Updates a bouncing projectile/enemy part: initializes velocity from rotation,
@@ -24,7 +24,7 @@ void updateBouncingProjectilePart(void *part, void *posWork) {
     void *temp_a0_2;
     u32 *temp_s3;
 
-    temp_s3 = gEnemyList;
+    temp_s3 = gCurrentActor;
     if (*(s16 *)((s8 *)part + 0x86) == 0) {
         sp30[1] = *(u16 *)((s8 *)part + 0x38);
         sp30[2] = 0;

@@ -47,8 +47,8 @@ typedef struct {
 } POLY_GT3;
 
 extern u8 gDrawBufferId[];
-extern s16 D_8009DBE4[2][30];
-#define Bomb_tbl D_8009DBE4
+extern s16 gBombRadiusTable[2][30];
+#define Bomb_tbl gBombRadiusTable
 
 /**
  * Sorts and clips a batch of bomb-part GT3 triangles: transforms each primitive with the GTE, scales

@@ -1,6 +1,6 @@
 void putSpritePacket(void *arg0, void *arg1);
 extern s32 gPutDrawEnvFormat;
-extern void (*g_printf)(s32 *arg0, u8 *arg1);
+extern void (*g_gpuDebugPrintf)(s32 *arg0, u8 *arg1);
 extern u8 gDebugLevel[];
 
 typedef struct {
@@ -45,7 +45,7 @@ u8 *submitSpritePacket(SpriteWork *work) {
     debug = &gDebugLevel[0];
     __repair_rows: {
         if (*debug >= 2) {
-            g_printf(&gPutDrawEnvFormat, (u8 *)work);
+            g_gpuDebugPrintf(&gPutDrawEnvFormat, (u8 *)work);
         }
     }
 if (0) goto __repair_rows;

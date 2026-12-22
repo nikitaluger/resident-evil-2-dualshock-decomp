@@ -5,7 +5,7 @@ extern s32 gSysFlag[];
 extern s32 gPlayerWork;
 extern s8 gActorClimbFlag[];
 extern s32 doorSoundPos;
-extern s32 D_800CFBF0;
+extern s32 gPlayerPosZ;
 extern void *gPlayerPtr;
 extern void *g_pEnemy;
 extern u8 func_801938A4;
@@ -44,7 +44,7 @@ void prepareDiedemoActorFlags(void) {
                 if ((M2C_FIELD(enemy, u16 *, 0x10E) & 0xC400) != 0) {
                     M2C_FIELD(enemy, s32 *, 0) |= 0x80000;
                 } else if ((func_801938A4 & 1) == 0) {
-                    if (isqrt((doorSoundPos - M2C_FIELD(enemy, s32 *, 0x38)) * (doorSoundPos - M2C_FIELD(enemy, s32 *, 0x38)) + (D_800CFBF0 - M2C_FIELD(enemy, s32 *, 0x40)) * (D_800CFBF0 - M2C_FIELD(enemy, s32 *, 0x40))) < 0x1C21) {
+                    if (isqrt((doorSoundPos - M2C_FIELD(enemy, s32 *, 0x38)) * (doorSoundPos - M2C_FIELD(enemy, s32 *, 0x38)) + (gPlayerPosZ - M2C_FIELD(enemy, s32 *, 0x40)) * (gPlayerPosZ - M2C_FIELD(enemy, s32 *, 0x40))) < 0x1C21) {
                         goto near_set;
                     }
                     if (M2C_FIELD(enemy, u8 *, 8) != 41) {

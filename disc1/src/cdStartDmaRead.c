@@ -1,7 +1,7 @@
 extern u8 *gCdReg0;
 extern u8 *gCdReg3;
 extern s32 *gComDelay;
-extern s32 *D_800AD0E8;
+extern s32 *gCdDmaCtrlRegPtr;
 extern s32 *gDmaDpcr;
 extern s32 *gDma3Madr;
 extern s32 *gDma3Bcr;
@@ -17,7 +17,7 @@ s32 cdStartDmaRead(s32 arg0, s32 arg1) {
 
     *gCdReg0 = 0;
     *gCdReg3 = 0x80;
-    *D_800AD0E8 = 0x21020843;
+    *gCdDmaCtrlRegPtr = 0x21020843;
     *gComDelay = 0x1325;
     *gDmaDpcr |= 0x8000;
     *gDma3Madr = arg0;

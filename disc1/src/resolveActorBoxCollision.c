@@ -56,12 +56,12 @@ typedef struct ENEMY_WORK
     UCHAR pad3[0x214 - 0x1EC];
     ULONG Free[12];
 } ENEMY_WORK;
-extern LONG D_800C3AF8;
-extern LONG D_800C3AFC;
-extern LONG D_800C3B00;
-#define Hit_flg D_800C3AF8
-#define nOb1 D_800C3AFC
-#define nOb2 D_800C3B00
+extern LONG gActorBoxHitFlag;
+extern LONG gBoxCount1;
+extern LONG gBoxCount2;
+#define Hit_flg gActorBoxHitFlag
+#define nOb1 gBoxCount1
+#define nOb2 gBoxCount2
 #define EM_BE_DYING 2
 #define EM_BE_FALLING 4
 #define EM_BE_GRAPPLE_OK 0x1000

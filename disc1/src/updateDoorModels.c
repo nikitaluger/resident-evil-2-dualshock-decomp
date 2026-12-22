@@ -68,14 +68,14 @@ typedef ULONG DOOR_PACKET_HALF[0x1400];
 extern DOOR* pDoor;
 extern DOOR_WORK* gDoorWork[10];
 extern GLOBAL_MIN gGame;
-extern MATRIX D_8009A490;
-extern MATRIX D_8009A470;
+extern MATRIX gDoorColorMatrix;
+extern MATRIX gDoorLightMatrix;
 
 #define G gGame
 #define pDoor pDoor
 #define pDwork gDoorWork
-#define D_LIGHTMATRIX D_8009A470
-#define D_COLORMATRIX D_8009A490
+#define D_LIGHTMATRIX gDoorLightMatrix
+#define D_COLORMATRIX gDoorColorMatrix
 
 #define DOOR_ATTR2_FRAME_ANIM       0x0100
 #define DOOR_ATTR2_BRIGHT_AMBIENT   0x1000

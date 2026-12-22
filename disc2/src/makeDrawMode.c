@@ -1,31 +1,36 @@
 /* identical to func_800917AC in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 extern u8 gGpuEnv;
-s32 makeDrawMode(s32 arg0, s32 arg1, s32 arg2) {
-    s32 var_v0;
-    s32 var_v1;
-    s32 var_t1;
+/**
+ * Builds the GPU draw-mode command word (0xE1......) from the draw-to-display flag, the dither flag
+ * and the texture-page bits. GPU versions 1 and 2 use a shifted bit layout (dither/draw-to-display two
+ * bits higher, wider texture-page mask); older GPUs use the classic layout.
+ */
+s32 makeDrawMode(s32 dfe, s32 dtd, s32 tpage) {
+    s32 bits;
+    s32 cmd;
+    s32 tp;
     if ((u32) (gGpuEnv - 1) < 2U) {
-        var_v1 = 0xE1000000;
-        if (arg1 != 0) {
-            var_v1 = 0xE1000800;
+        cmd = 0xE1000000;
+        if (dtd != 0) {
+            cmd = 0xE1000800;
         }
-        var_v0 = arg2 & 0x27FF;
-        if (arg0 != 0) {
-            var_v0 |= 0x1000;
+        bits = tpage & 0x27FF;
+        if (dfe != 0) {
+            bits |= 0x1000;
         }
-        var_t1 = var_v0;
-        var_v0 = var_v1 | var_t1;
+        tp = bits;
+        bits = cmd | tp;
     } else {
-        var_v1 = 0xE1000000;
-        if (arg1 != 0) {
-            var_v1 = 0xE1000200;
+        cmd = 0xE1000000;
+        if (dtd != 0) {
+            cmd = 0xE1000200;
         }
-        var_v0 = arg2 & 0x9FF;
-        if (arg0 != 0) {
-            var_v0 |= 0x400;
+        bits = tpage & 0x9FF;
+        if (dfe != 0) {
+            bits |= 0x400;
         }
-        var_t1 = var_v0;
-        var_v0 = var_v1 | var_t1;
+        tp = bits;
+        bits = cmd | tp;
     }
-    return var_v0;
+    return bits;
 }

@@ -40,7 +40,7 @@ typedef struct GLOBAL
     VCUT* Cccut_next;
     UCHAR pad1[0x2370 - 0x2158];
     SCE_AOT* Sce_aot[32];
-    SCE_AOT* pAot_data;
+    SCE_AOT* gAotRecordPtr;
     UCHAR pad2[0x39F0 - 0x23F4];
     ULONG Status_flg;
     ULONG Stop_flg;
@@ -135,7 +135,7 @@ ULONG aotHikidashiCheck(VOID* pAot)
             {
                 if (findItemSlotById(ITEM_31) >= 0 || pInventory(ITEM_SLOT_PERSONAL).Id == ITEM_48)
                 {
-                    pG->pAot_data = pCAot;
+                    pG->gAotRecordPtr = pCAot;
                     pG->Front_func_rtn = SCE_HIKIDASHI_ASK;
                     pG->Front_func = sceAotHikidashi;
                 }
@@ -146,7 +146,7 @@ ULONG aotHikidashiCheck(VOID* pAot)
             }
             else
             {
-                pG->pAot_data = pCAot;
+                pG->gAotRecordPtr = pCAot;
                 SoundEffect(SE_BANK_ROOM, 0x28, SE_2D, NULL);
                 pItem = (SCE_ITEM_DATA*)&pG->Sce_aot[pDat[1]]->Data;
                 pG->Ob_model[pItem->Om_no].Be_flg |= (OM_ENABLED | OM_FORCE_DRAW);

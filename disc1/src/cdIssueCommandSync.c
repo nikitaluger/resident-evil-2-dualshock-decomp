@@ -33,14 +33,14 @@ extern void (*gCdCallbackReady)(u8, u8 *);
 extern s32 gCdDebugLevel;
 extern u8 gCdMode;
 extern u8 gCdCommand;
-extern s32 D_800ACE08[];
+extern s32 gCdStatusDword[];
 extern s32 gCdCommandNames[];
 extern s32 gCdStatusNameTable[];
-extern s32 D_800ACF34[];
+extern s32 gCdCommandTable[];
 extern volatile u8 *gCdReg0;
 extern volatile u8 *gCdReg1;
 extern volatile u8 *gCdReg2;
-extern volatile Intr_t gCdIntrSyncStatus[];
+extern volatile Intr_t gCdIntr[];
 extern Result_t gCdResultTable[3];
 extern Alarm_t gCdAlarm;
 
@@ -68,8 +68,8 @@ static __inline__ s32 get_alarm(void) {
         ((Alarm_t *)&gCdAlarm)->unk4++ > 0x3C0000) {
         biosB0Printf(D_80012100);
         biosA0Printf(D_80012110, ((Alarm_t *)&gCdAlarm)->unk8,
-                      gCdCommandNames[gCdCommand], gCdStatusNameTable[gCdIntrSyncStatus[0].sync],
-                      gCdStatusNameTable[gCdIntrSyncStatus[0].ready]);
+                      gCdCommandNames[gCdCommand], gCdStatusNameTable[gCdIntr[0].sync],
+                      gCdStatusNameTable[gCdIntr[0].ready]);
         cdReset();
         return -1;
     } else {
@@ -84,10 +84,10 @@ static __inline__ void callback(void) {
     masked = *gCdReg0 & 0x3;
     while ((status = CdInterrupt())) {
         if ((status & 0x4) != 0 && gCdCallbackReady) {
-            gCdCallbackReady(gCdIntrSyncStatus[0].ready, (u8 *)&gCdResultTable[1]);
+            gCdCallbackReady(gCdIntr[0].ready, (u8 *)&gCdResultTable[1]);
         }
         if ((status & 0x2) != 0 && gCdCallbackSync) {
-            gCdCallbackSync(gCdIntrSyncStatus[0].sync, (u8 *)&gCdResultTable[0]);
+            gCdCallbackSync(gCdIntr[0].sync, (u8 *)&gCdResultTable[0]);
         }
     }
     *gCdReg0 = masked;
@@ -105,7 +105,7 @@ s32 cdIssueCommandSync(u8 cmd, u8 *param, u8 *result, s32 async) {
         biosA0Printf(D_8001219C, gCdCommandNames[cmd]);
     }
 
-    if ((D_800ACF34[0x40 + cmd] != 0) && (param == 0)) {
+    if ((gCdCommandTable[0x40 + cmd] != 0) && (param == 0)) {
         if (gCdDebugLevel > 0) {
             biosA0Printf(D_800121A4, gCdCommandNames[cmd]);
         }
@@ -116,7 +116,7 @@ s32 cdIssueCommandSync(u8 cmd, u8 *param, u8 *result, s32 async) {
 
     if (cmd == 2) {
         for (i = 0; i < 0x4; ++i) {
-            *(u8 *)((u32)&D_800ACE08 + i) = param[i];
+            *(u8 *)((u32)&gCdStatusDword + i) = param[i];
         }
     }
 
@@ -124,13 +124,13 @@ s32 cdIssueCommandSync(u8 cmd, u8 *param, u8 *result, s32 async) {
         gCdMode = *param;
     }
 
-    gCdIntrSyncStatus[0].sync = 0;
-    if (D_800ACF34[cmd] != 0) {
-        gCdIntrSyncStatus[0].ready = 0;
+    gCdIntr[0].sync = 0;
+    if (gCdCommandTable[cmd] != 0) {
+        gCdIntr[0].ready = 0;
     }
 
     *gCdReg0 = 0;
-    for (i = 0; i < D_800ACF34[0x40 + cmd]; ++i) {
+    for (i = 0; i < gCdCommandTable[0x40 + cmd]; ++i) {
         *gCdReg2 = param[i];
     }
     gCdCommand = cmd;
@@ -142,7 +142,7 @@ s32 cdIssueCommandSync(u8 cmd, u8 *param, u8 *result, s32 async) {
 
     set_alarm(D_800121B4);
 
-    while (gCdIntrSyncStatus[0].sync == 0) {
+    while (gCdIntr[0].sync == 0) {
         if (get_alarm() != 0) {
             return -1;
         }
@@ -153,5 +153,5 @@ s32 cdIssueCommandSync(u8 cmd, u8 *param, u8 *result, s32 async) {
     }
 
     rescpy(result, &gCdResultTable[0], sizeof(Result_t));
-    return -!(gCdIntrSyncStatus[0].sync ^ 0x5);
+    return -!(gCdIntr[0].sync ^ 0x5);
 }

@@ -58,8 +58,8 @@ typedef struct GLOBAL
 } GLOBAL;
 extern GLOBAL gGame;
 #define G gGame
-extern UCHAR D_800A4100[20];
-extern PL_VIEW_OFS D_800A4114[3];
+extern UCHAR gWeaponFlashView[20];
+extern PL_VIEW_OFS gGunFlashViewOfs[3];
 extern MATRIX gIdentityMatrix;
 #define gIdentityMatrix gIdentityMatrix
 #define PlWeapon(pPl) ((pPl)->Type & 0xFFF)
@@ -81,8 +81,8 @@ VOID RotMatrixY(LONG ang, MATRIX* p0);
 VOID spawnGunFlashEffect(ENEMY_WORK* enemy, PARTS_W* part)
 {
     RCUT*     cameraCut;              // current room camera cut
-    LONG      viewNo;           // D_800A4100 value (1-based, 0 = none)
-    LONG      viewIndex;               // D_800A4114 row
+    LONG      viewNo;           // gWeaponFlashView value (1-based, 0 = none)
+    LONG      viewIndex;               // gGunFlashViewOfs row
     SHORT     Dir;               // camera yaw
     SHORT     Ofs_dist;          // Ofs_dist of the row
     SHORT     Ofs_height;        // Ofs_height of the row
@@ -102,14 +102,14 @@ VOID spawnGunFlashEffect(ENEMY_WORK* enemy, PARTS_W* part)
     {
         return;
     }
-    viewNo = D_800A4100[PlWeapon(enemy)];
+    viewNo = gWeaponFlashView[PlWeapon(enemy)];
     if (viewNo == 0)
     {
         return;
     }
     viewIndex = viewNo - 1;
-    Ofs_dist = D_800A4114[viewIndex].Ofs_dist;
-    Ofs_height = D_800A4114[viewIndex].Ofs_height;
+    Ofs_dist = gGunFlashViewOfs[viewIndex].Ofs_dist;
+    Ofs_height = gGunFlashViewOfs[viewIndex].Ofs_height;
     cameraCut = &G.gCurrentRoom->pRcut[G.SaveData.gCutNo];
     Dvx = cameraCut->View_r[0] - cameraCut->View_p[0];
     Dvz = cameraCut->View_r[2] - cameraCut->View_p[2];
@@ -134,8 +134,8 @@ VOID spawnGunFlashEffect(ENEMY_WORK* enemy, PARTS_W* part)
     Right.vy = ((cameraCut->View_p[1] - Ofs_dist) - part->Workm.t[1] - Ofs_height) >> 4;
     Right.vz = (cameraCut->View_p[2] - Svec.vz - part->Workm.t[2]) >> 4;
 
-    Svec.vx = D_800A4114[viewIndex].Dir_vx;
-    Svec.vy = D_800A4114[viewIndex].Dir_vy;
+    Svec.vx = gGunFlashViewOfs[viewIndex].Dir_vx;
+    Svec.vy = gGunFlashViewOfs[viewIndex].Dir_vy;
     Svec.vz = 0;
     ApplyMatrix(&part->Workm, &Svec, &Norm);
     OuterProduct0(&Norm, &Left, &Left);

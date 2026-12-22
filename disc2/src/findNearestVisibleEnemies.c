@@ -23,13 +23,13 @@ typedef struct { void *ent[3]; } NEAREST3;
 extern NEAREST3 D_80011A38;
 extern u8 gGpuWork[];
 extern u8 gActorCount;
-extern u16 D_800D4C28[];
+extern u16 gNearestTargetDirAngle[];
 extern void *gNearestEnemy;
 extern void *gNearestEnemy1;
 extern void *gNearestEnemy2;
 extern s16 gNearestEnemyDist;
 extern s16 gTargetDistanceThreshold;
-extern s16 D_800DFA94;
+extern s16 gNearestEnemy2Dist;
 
 u16 getDirectionAngle(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 scaCheckLine(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -109,31 +109,31 @@ void findNearestVisibleEnemies(ENEMY_WORK *enemy) {
 
         gNearestEnemyDist = (s16)nearestDist0;
         gTargetDistanceThreshold = (s16)nearestDist1;
-        D_800DFA94 = (s16)nearestDist2;
+        gNearestEnemy2Dist = (s16)nearestDist2;
         gNearestEnemy = nearest.ent[0];
         gNearestEnemy1 = nearest.ent[1];
         gNearestEnemy2 = nearest.ent[2];
 
         if (nearest.ent[0] != NULL) {
-            D_800D4C28[0] = getDirectionAngle(enemy->Pos_x, enemy->Pos_z,
+            gNearestTargetDirAngle[0] = getDirectionAngle(enemy->Pos_x, enemy->Pos_z,
                                           ((ENEMY_WORK *)nearest.ent[0])->Pos_x,
                                           ((ENEMY_WORK *)nearest.ent[0])->Pos_z);
             ((ENEMY_WORK *)nearest.ent[0])->L_spl |= 0x40000000;
-            ((ENEMY_WORK *)nearest.ent[0])->Dir_spl = (D_800D4C28[0] + 0x800) & 0xFFF;
+            ((ENEMY_WORK *)nearest.ent[0])->Dir_spl = (gNearestTargetDirAngle[0] + 0x800) & 0xFFF;
         }
         if (nearest.ent[1] != NULL) {
-            D_800D4C28[1] = getDirectionAngle(enemy->Pos_x, enemy->Pos_z,
+            gNearestTargetDirAngle[1] = getDirectionAngle(enemy->Pos_x, enemy->Pos_z,
                                           ((ENEMY_WORK *)nearest.ent[1])->Pos_x,
                                           ((ENEMY_WORK *)nearest.ent[1])->Pos_z);
             ((ENEMY_WORK *)nearest.ent[1])->L_spl |= 0x80000000;
-            ((ENEMY_WORK *)nearest.ent[1])->Dir_spl = (D_800D4C28[1] + 0x800) & 0xFFF;
+            ((ENEMY_WORK *)nearest.ent[1])->Dir_spl = (gNearestTargetDirAngle[1] + 0x800) & 0xFFF;
         }
         if (nearest.ent[2] != NULL) {
-            D_800D4C28[2] = getDirectionAngle(enemy->Pos_x, enemy->Pos_z,
+            gNearestTargetDirAngle[2] = getDirectionAngle(enemy->Pos_x, enemy->Pos_z,
                                           ((ENEMY_WORK *)nearest.ent[2])->Pos_x,
                                           ((ENEMY_WORK *)nearest.ent[2])->Pos_z);
             ((ENEMY_WORK *)nearest.ent[2])->L_spl |= 0xC0000000;
-            ((ENEMY_WORK *)nearest.ent[2])->Dir_spl = (D_800D4C28[2] + 0x800) & 0xFFF;
+            ((ENEMY_WORK *)nearest.ent[2])->Dir_spl = (gNearestTargetDirAngle[2] + 0x800) & 0xFFF;
         }
     }
 }

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK gClearOTagRMsg;
-extern void *pGpuJumpTable;
+extern void *pGpuDevice;
 extern M2C_UNK (*gGpuPrintf)(M2C_UNK *, s32 *, M2C_UNK);
 extern u8 gDebugPrintLevel;
 extern M2C_UNK gOtTerminator;
@@ -30,7 +30,7 @@ s32 * clearOrderingTable(s32 *ot, M2C_UNK count) {
     if ((u8) gDebugPrintLevel >= 2U) {
         gGpuPrintf(&gClearOTagRMsg, ot, count);
     }
-    M2C_FIELD(pGpuJumpTable, M2C_UNK (**)(s32 *, M2C_UNK), 0x2C)(ot, count);
+    M2C_FIELD(pGpuDevice, M2C_UNK (**)(s32 *, M2C_UNK), 0x2C)(ot, count);
     *ot = (s32) &gOtTerminator & 0xFFFFFF;
     return ot;
 }

@@ -7,6 +7,10 @@ struct SsMVol {
 };
 void setSpuCommonAttr(struct SsMVol *arg0, s16 arg1);
 
+/**
+ * Sets the SPU main output volume for left and right channels. Scales each channel value by 0x81 and
+ * applies it through the common SPU attribute setter.
+ */
 void setSpuMainVolume(s16 arg0, s16 arg1) {
     struct SsMVol vm;
 

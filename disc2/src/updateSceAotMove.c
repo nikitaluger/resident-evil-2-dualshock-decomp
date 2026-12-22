@@ -4,8 +4,8 @@ extern u16 gAotMoveSpeed;
 extern s16 gAotMoveStep;
 extern void *g_pAotMoveWork;
 extern u8 gGpuWork[];
-extern s32 gStatusFlag;
-extern s32 gSystemFlags;
+extern s32 gGameStatusFlag;
+extern s32 gSysFlags;
 extern u8 gAotWorkIndex;
 extern u8 gAotCallbackState;
 extern s8 gDoorDemoType;
@@ -36,8 +36,8 @@ void updateSceAotMove(void) {
     case 0:
         gAotMoveSpeed = 1;
         gAotMoveStep = 3;
-        gSavedSystemFlags = gSystemFlags;
-        gSystemFlags |= 0x7F000000;
+        gSavedSystemFlags = gSysFlags;
+        gSysFlags |= 0x7F000000;
         soundEffect(0x02150000, 0);
         gAotCallbackState = 1;
         g_pAotMoveWork = (gAotWorkIndex * 0x1F8) + 0x413C + pGameWork;
@@ -66,7 +66,7 @@ void updateSceAotMove(void) {
             gDoorDemoFlag = 1;
             gAotMoveSpeed = 0;
             gAotCallbackState = 3;
-            gStatusFlag |= 0x8000;
+            gGameStatusFlag |= 0x8000;
             /* fallthrough */
         } else {
             break;

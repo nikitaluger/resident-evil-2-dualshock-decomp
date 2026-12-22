@@ -36,12 +36,12 @@ typedef struct
     UCHAR pad0[0x23F8 - 0x40];
     UCHAR Cbuf_id;
 } GLOBAL_S;
-extern STATUS_S g_statusScreenWork;
-#define St g_statusScreenWork
+extern STATUS_S gStatusWork;
+#define St gStatusWork
 extern GLOBAL_S gGpuWork;
 #define G gGpuWork
-extern SHORT D_800AAE08[9][2];
-#define Cursol0_pos_tbl D_800AAE08
+extern SHORT g_itemCursorPosTable[9][2];
+#define Cursol0_pos_tbl g_itemCursorPosTable
 #define ST_CURSOL0_SPRT ((SPRT*)0x8019BC00)
 #define OT_CURSOR 2
 #define ITEM_STEP_LIST 0

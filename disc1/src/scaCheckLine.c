@@ -23,8 +23,8 @@ typedef struct {
 } SHead;
 
 extern void *gCurrentRoom;
-extern s32 D_800C3B80;
-extern u8 D_800A73B4[];
+extern s32 gScaLineCrossMask;
+extern u8 gScaIgnoreFlags[];
 
 #define FLOOR_LEVEL 0x708
 
@@ -53,19 +53,19 @@ loop:
         }
     } while (0);
 
-    if (D_800A73B4[pSca_dat->Id & 0xF]) {
+    if (gScaIgnoreFlags[pSca_dat->Id & 0xF]) {
         goto loop;
     }
 
-    D_800C3B80 = 3;
+    gScaLineCrossMask = 3;
 
     if ((u32)(pStart->vx - pSca_dat->X) < pSca_dat->W && (u32)(pStart->vz - pSca_dat->Z) < pSca_dat->D) {
-        D_800C3B80 = 2;
+        gScaLineCrossMask = 2;
         goto zy_ck;
     }
     if ((u32)(pEnd->vx - pSca_dat->X) < pSca_dat->W &&
         (X2 = pEnd->vz - pSca_dat->Z, X2 = (u32)X2 < pSca_dat->D)) {
-        D_800C3B80 ^= 1;
+        gScaLineCrossMask ^= 1;
         goto zy_ck;
     }
 
@@ -129,11 +129,11 @@ zy_ck:
         High_y = -(((pSca_dat->Type >> 6) & 0x1F) * FLOOR_LEVEL) + (pSca_dat->Type >> 11) * -100;
 
         if ((u32)(pStart->vy - High_y) < Low_y - High_y && (u32)(pStart->vz - pSca_dat->Z) < pSca_dat->D) {
-            D_800C3B80 ^= 2;
+            gScaLineCrossMask ^= 2;
             goto xy_ck;
         }
         if ((u32)(pEnd->vy - High_y) < Low_y - High_y && (u32)(pEnd->vz - pSca_dat->Z) < pSca_dat->D) {
-            D_800C3B80 ^= 2;
+            gScaLineCrossMask ^= 2;
             goto xy_ck;
         }
 
@@ -180,13 +180,13 @@ zy_ck:
 
 xy_ck:
         if ((u32)(pStart->vy - High_y) < Low_y - High_y && (u32)(pStart->vx - pSca_dat->X) < pSca_dat->W) {
-            if (!D_800C3B80) {
+            if (!gScaLineCrossMask) {
                 goto loop;
             }
             goto hit;
         }
         if ((u32)(pEnd->vy - High_y) < Low_y - High_y && (u32)(pEnd->vx - pSca_dat->X) < pSca_dat->W) {
-            if (!D_800C3B80) {
+            if (!gScaLineCrossMask) {
                 goto loop;
             }
             goto hit;

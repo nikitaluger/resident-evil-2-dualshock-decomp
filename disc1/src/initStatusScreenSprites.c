@@ -1,4 +1,4 @@
-extern u8 D_800AB128[];
+extern u8 gItemListSprtTable[];
 extern u8 D_800AB129[];
 extern u8 D_800AB12A[];
 extern u8 D_800AB12B[];
@@ -30,7 +30,7 @@ loop_2:
         *(u8 *)(prim - 0xA) = 0x80;
         *(u8 *)(prim - 9) = 0x80;
         *(u8 *)(prim - 8) = 0x80;
-        *(u8 *)(prim - 2) = *(D_800AB128 + __repair_entry_var_a0);
+        *(u8 *)(prim - 2) = *(gItemListSprtTable + __repair_entry_var_a0);
         *(u8 *)(prim - 1) = *(D_800AB129 + __repair_entry_var_a0);
         primBase += 0x14;
         *(s16 *)(prim + 2) = *(D_800AB12A + __repair_entry_var_a0);

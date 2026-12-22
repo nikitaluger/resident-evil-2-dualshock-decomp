@@ -58,7 +58,7 @@ typedef struct {
 
 extern u8 gGpuWork[];
 extern void *gRoomWork;
-extern u8 gEnemyList[];
+extern u8 gCurrentActor[];
 extern s32 gScaShapeHandlers[];
 extern s16 gScaHitFlags;
 extern SData **gScaHitListPtr;
@@ -70,10 +70,10 @@ s32 scaGetAreaQuadrant(s32 X, s32 Z, s32 Sx, s32 Sz);
 s32 sinQ12(s32 a0);
 s32 cosQ12(s16 a0);
 s32 ratan2(s32 a0, s32 a1);
-u32 func_8004CFA0(Vec16 *pPos, s32 R, SData *pT_xz);
+u32 scaCheckDiagonalRectLine(Vec16 *pPos, s32 R, SData *pT_xz);
 u32 scaCheckRectDiag(Vec16 *pPos, s32 R, SData *pT_xz);
-u32 func_8004D918(Vec16 *pPos, s32 R, SData *pT_xz);
-u32 func_8004DDC0(Vec16 *pPos, s32 R, SData *pT_xz);
+u32 scaCheckDiagLineXZ(Vec16 *pPos, s32 R, SData *pT_xz);
+u32 scaTestPointInArea(Vec16 *pPos, s32 R, SData *pT_xz);
 u32 scaCheckOctagon(Vec16 *pPos, s32 R, SData *pT_xz);
 u32 scaCheckCircle(Vec16 *pPos, s32 R, SData *pT_xz);
 
@@ -203,7 +203,7 @@ loop2:
                 gScaHitFlags |= 1;
                 break;
             case 1:
-                new_flags = func_8004CFA0((Vec16 *)pEm->Atd, R, pT_xz);
+                new_flags = scaCheckDiagonalRectLine((Vec16 *)pEm->Atd, R, pT_xz);
                 cur_flags = (u16)gScaHitFlags;
             ck_update:
                 if (R) {
@@ -219,11 +219,11 @@ loop2:
                 cur_flags = (u16)gScaHitFlags;
                 goto ck_update;
             case 3:
-                new_flags = func_8004D918((Vec16 *)pEm->Atd, R, pT_xz);
+                new_flags = scaCheckDiagLineXZ((Vec16 *)pEm->Atd, R, pT_xz);
                 cur_flags = (u16)gScaHitFlags;
                 goto ck_update;
             case 4:
-                new_flags = func_8004DDC0((Vec16 *)pEm->Atd, R, pT_xz);
+                new_flags = scaTestPointInArea((Vec16 *)pEm->Atd, R, pT_xz);
                 cur_flags = (u16)gScaHitFlags;
                 goto ck_update;
             case 5:

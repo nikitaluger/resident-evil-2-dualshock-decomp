@@ -4,15 +4,15 @@
 #endif
 
 extern u8 gEquipItemNo;
-extern u8 g_fileEquipItemId;
-extern char g_statusScreenWork[];
+extern u8 gFileEquipItemId;
+extern char gStatusWork[];
 extern s16 D_800D47A8;
 extern char gPlayerWork[];
 extern u16 gGameFlagMask[];
-extern s32 gStatusFlag;
+extern s32 gGameStatusFlag;
 extern char g_itemIdBySlot[];
 extern char gItemSlotData[];
-extern u16 D_800CFD04[];
+extern u16 gPlayerStatusFlg[];
 extern s8 gStatusScreenBgFlag;
 extern s8 gBgChangeFlag;
 extern s16 gViewIndex[];
@@ -22,7 +22,7 @@ extern void *gRoomWork;
 extern s32 g_savedRoomLight;
 
 void taskExit(void);
-void func_80041038(void *arg0);
+void removeWeaponPartsCount(void *arg0);
 void loadStatusScreenBackground(s32 arg0);
 s32 bgSetMode(s32 arg0, s32 arg1);
 s32 buildPlayerWeaponParts(void *arg0);
@@ -51,20 +51,20 @@ void exitStatusScreen(void) {
     s8 var_v0;
 
     loadStatusScreenBackground(1);
-    do { pStatus = g_statusScreenWork; } while (0);
+    do { pStatus = gStatusWork; } while (0);
     if ((D_800D47A8 == 0x32) || (D_800D47A8 == 0x4B) || (D_800D47A8 == 0x43)) {
         do { old8 = *(u8 *)(pStatus + 8); } while (0);
         oldA = *(u8 *)(pStatus + 0xA);
         *(u8 *)(pStatus + 0xE03) = 1;
         gEquipItemNo = 0x80;
-        g_fileEquipItemId = 0;
+        gFileEquipItemId = 0;
         *(u8 *)(pStatus + 0xE04) = old8;
         *(u8 *)(pStatus + 0xE05) = oldA;
     }
     if (*(u8 *)(pStatus + 0x10) == 1) {
         pPlayer = gPlayerWork;
         loadSpriteTimFromCd(pPlayer);
-        func_80041038(pPlayer);
+        removeWeaponPartsCount(pPlayer);
         loadPlayerWeaponModel(pPlayer);
     }
     if (*(u8 *)(pStatus + 0xB) != *(u8 *)(pStatus + 0xA)) {
@@ -76,9 +76,9 @@ void exitStatusScreen(void) {
         }
 join_0:
         pPlayer = gPlayerWork;
-        func_80041038(pPlayer);
+        removeWeaponPartsCount(pPlayer);
         loadPlayerWeaponModel(pPlayer);
-        if (gStatusFlag & 0x10000) {
+        if (gGameStatusFlag & 0x10000) {
             buildPlayerWeaponParts(pPlayer);
         }
         sndSysArmsSet(gGameFlagMask[0]);
@@ -87,7 +87,7 @@ join_0:
     if (*(u8 *)(pStatus + 0x10) == 2) { gBgChangeFlag = (s8) (1); } else { gBgChangeFlag = (s8) (2); }
     *(u8 *)(pStatus + 0x10) = 0;
     if (*(u8 *)(gItemSlotData + (*(u8 *)(pStatus + 8) * 4)) != 0) {
-        D_800CFD04[0] |= 1;
+        gPlayerStatusFlg[0] |= 1;
     }
     gStatusScreenBgFlag = 2;
     bgSetMode(0, 0);

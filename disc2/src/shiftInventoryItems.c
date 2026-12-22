@@ -25,7 +25,7 @@ typedef struct {
 } STATUS;
 
 extern GLOBAL gGpuWork;
-extern STATUS g_statusScreenWork;
+extern STATUS gStatusWork;
 void setInventoryItem(s32, s32, s32, s32);
 void moveItemIcon(s32, s32);
 void clearItemIcon(s32);
@@ -42,7 +42,7 @@ void shiftInventoryItems(u32 type) {
     u32 idx;
 
     pGame = &gGpuWork;
-    pStatus = &g_statusScreenWork;
+    pStatus = &gStatusWork;
 
     if (type == 1) {
         idx = pGame->SaveData.Max_item_num - 2;

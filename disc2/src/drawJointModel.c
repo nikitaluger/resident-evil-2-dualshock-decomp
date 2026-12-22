@@ -20,7 +20,7 @@ extern char gJointVertexTable3[];
 extern char gJointVertexTable4[];
 extern S190_Top *gRoomWork;
 extern u8 gMirrorMode;
-extern s32 gStatusFlag;
+extern s32 gGameStatusFlag;
 extern s16 gViewIndex;
 extern Blk32 gCameraMatrix;
 extern Blk32 gMirrorCameraMatrix;
@@ -55,7 +55,7 @@ void drawJointModel(void *pWork) {
     blendJointVertexNormals(pWork, pModel, (u8 *)gJointVertexTable4);
     vblankTimer(1);
     sortAidaJointParts(pWork);
-    if ((gStatusFlag & 0x10000) && (gMirrorMode == 2 || CheckMirrorVisible(gRoomWork->f24 + (gViewIndex << 5), gMirrorMode, (u8 *)pWork + 0x38) != 0)) {
+    if ((gGameStatusFlag & 0x10000) && (gMirrorMode == 2 || CheckMirrorVisible(gRoomWork->f24 + (gViewIndex << 5), gMirrorMode, (u8 *)pWork + 0x38) != 0)) {
         s8 *pSavedModel;
         copyJointParts(pWork);
         pSavedModel = *(s8 **)((s8 *)pWork + 0x198);

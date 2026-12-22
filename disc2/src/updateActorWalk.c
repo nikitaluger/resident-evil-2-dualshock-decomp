@@ -4,7 +4,7 @@ struct SWalkMot {
     s16 c;
 };
 extern struct SWalkMot gWalkSpeedTable;
-extern s32 gStatusFlag[];
+extern s32 gGameStatusFlag[];
 extern u16 gActorClimbFlag[];
 void moveActorByVelocity(u8 *arg0, s32 arg1);
 void evalActorMotion(u8 *arg0, u8 *arg1, u8 *arg2, u32 arg3);
@@ -39,9 +39,9 @@ void updateActorWalk(u8 *pActor) {
     motSpeed = ((s16 *)(&walkMot))[*(s8 *)(pActor + 0x151)];
     pActor[6] = 1;
     *(s32 *)(pActor + 0x14C) = motSpeed + 0x70000;
-    statusTmp = gStatusFlag[0] & ~0x80;
+    statusTmp = gGameStatusFlag[0] & ~0x80;
     statusTmp &= ~0x40;
-    gStatusFlag[0] = statusTmp;
+    gGameStatusFlag[0] = statusTmp;
     {
         extern u16 D_800CFBAC[];
         u16 f_tmp;

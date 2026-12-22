@@ -1,6 +1,6 @@
 /* identical to func_80089E58 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (matched), with its names changed by decompdecomp */
 extern s32 gCdResultData[];
-extern s8 D_800C3D44;
+extern s8 gCdResultCode;
 extern s32 dsCmdIndex[];
 extern u8 dsCmdCount[];
 extern void (*dsCmdCallback)(s32 arg0, u8 *arg1);
@@ -36,7 +36,7 @@ void dsCmdExec(u8 arg0, u8 *arg1) {
     if (*(s32 *)cmdEntry != 0) {
         curCmd = gCdResultData;
         *curCmd = *(s32 *)cmdEntry;
-        D_800C3D44 = arg0;
+        gCdResultCode = arg0;
         copy8((u8 *)curCmd + 5);
         switch (arg0 & 0xFF) {
         case 2:

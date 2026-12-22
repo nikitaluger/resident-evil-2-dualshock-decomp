@@ -1,6 +1,6 @@
 void framesToTimecode();
 extern s32 gCdReadyCallbackEnabled[];
-extern s8 cdStatus;
+extern s8 cdCommandStatusCode;
 extern s32 cdParamPtr[];
 extern s32 cdControlState[5];
 extern s8 cdLastCommand;
@@ -14,7 +14,7 @@ extern s8 cdMotorOn;
 extern s32 cdCmdTimeout;
 extern s32 cdCmdCount;
 extern s32 cdWaitTimer;
-extern s32 D_800AD27C;
+extern s32 cdCmdTimer;
 
 /**
  * Resets the CD command/status work area and the drive command state machine:
@@ -29,7 +29,7 @@ void resetCdDriveState(void) {
     gCdReadyCallbackEnabled[0] = 0;
     clearIndex = 3;
     clearPtr = (u8 *)&gCdReadyCallbackEnabled[0] + 8;
-    cdStatus = 0;
+    cdCommandStatusCode = 0;
     do {
         *clearPtr = 0;
         clearIndex -= 1;
@@ -60,5 +60,5 @@ void resetCdDriveState(void) {
     cdCmdTimeout = 0;
     cdCmdCount = 1;
     cdWaitTimer = 0;
-    D_800AD27C = 0;
+    cdCmdTimer = 0;
 }

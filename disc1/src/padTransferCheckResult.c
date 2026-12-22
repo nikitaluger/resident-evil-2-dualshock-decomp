@@ -1,7 +1,7 @@
 extern s32 gPadTransferStatus;
 extern void (*gPadTransferCallback)(s32);
-extern s32 D_800C39E8;
-extern s32 D_800C3A14;
+extern s32 gPadMultitapFlag;
+extern s32 gPadTransferWaitTicks;
 
 s32 func_80096A24(void *, s32);
 
@@ -21,7 +21,7 @@ s32 padTransferCheckResult(u8 *port) {
     }
     wait = 0;
     if (port[0x36] == 0) {
-        wait = D_800C39E8;
+        wait = gPadMultitapFlag;
     }
     ret = func_80096A24(port, wait);
     if (ret < 0) {
@@ -30,8 +30,8 @@ s32 padTransferCheckResult(u8 *port) {
     if ((ret & 0xF0) == 0) {
         return -9;
     }
-    if ((D_800C3A14 = (ret & 0xF) * 2) == 0) {
-        D_800C3A14 = 0x20;
+    if ((gPadTransferWaitTicks = (ret & 0xF) * 2) == 0) {
+        gPadTransferWaitTicks = 0x20;
     }
     return 0;
 }

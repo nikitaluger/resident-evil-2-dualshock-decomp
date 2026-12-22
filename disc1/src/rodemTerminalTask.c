@@ -1,4 +1,4 @@
-extern u8 D_800CFB7C;
+extern u8 gRodemTerminalConfig;
 
 void setCdAsyncSlotFlag(s32 arg0);
 void clearFadeSlot(s32 arg0);
@@ -10,7 +10,7 @@ void releaseCdAsyncSlot(void);
 
 /**
  * Per-frame task for the RODEM terminal window opened during a door transition: it dispatches on the
- * low bits of D_800CFB7C to update either the item-terminal screen (updateRodemTerminal) or the RODEM
+ * low bits of gRodemTerminalConfig to update either the item-terminal screen (updateRodemTerminal) or the RODEM
  * registration screen (rodemTerminalUpdate), sleeping one frame between updates. Any other mode clears
  * the CD async slot flag, stops the CD async transfer and ends the task.
  */
@@ -22,7 +22,7 @@ void rodemTerminalTask(void) {
     rodemMode = 1;
 loop_1:
     {
-        s32 mode = D_800CFB7C & 3;
+        s32 mode = gRodemTerminalConfig & 3;
         if (mode == 0) goto L80039860;
         if (mode == rodemMode) goto L80039870;
         goto L80039888;

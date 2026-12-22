@@ -1,19 +1,19 @@
 /* identical to func_800857A4 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { u32 addr; u32 size; } SPU_MALLOC;
-extern s32 g_spuAddrShift;
-extern s32 D_800AB208;
-extern s32 gSpuReverbChannel;
+extern s32 gSpuAddrShift;
+extern s32 gSpuMemModeUnitMask;
+extern s32 gSpuReverbReserveWa;
 extern s32 gSpuReverbOffsetAddr;
-extern s32 D_800AB6A8;
+extern s32 g_spuMemListBlocks;
 extern s32 g_spuAllocLastNum;
-extern SPU_MALLOC *g_spuMemList;
+extern SPU_MALLOC *sSpuMemList;
 s32 spuGcMemList();
-#define _spu_rev_reserve_wa gSpuReverbChannel
+#define _spu_rev_reserve_wa gSpuReverbReserveWa
 #define _spu_rev_offsetaddr gSpuReverbOffsetAddr
-#define _spu_mem_mode_plus g_spuAddrShift
-#define _spu_mem_mode_unitM D_800AB208
-#define _spu_memList g_spuMemList
-#define _spu_AllocBlockNum D_800AB6A8
+#define _spu_mem_mode_plus gSpuAddrShift
+#define _spu_mem_mode_unitM gSpuMemModeUnitMask
+#define _spu_memList sSpuMemList
+#define _spu_AllocBlockNum g_spuMemListBlocks
 #define _spu_AllocLastNum g_spuAllocLastNum
 #define _spu_gcSPU spuGcMemList
 /**

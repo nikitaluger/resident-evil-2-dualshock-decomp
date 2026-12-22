@@ -97,12 +97,12 @@ extern GLOBAL_S gGame;
 #define G gGame
 extern STATUS_S gStatus;
 #define St gStatus
-extern LIGHT_CUT_DATA* D_800DCBCC;
-extern UCHAR D_800D4E00;
+extern LIGHT_CUT_DATA* gSavedRoomLight;
+extern UCHAR gPendingCutNo;
 extern UCHAR gMainVloop;
-extern CODE_PTR D_800A936C[5][3];
-extern LIGHT_CUT_DATA D_800A93A8;
-extern UCHAR D_800A9E26;
+extern CODE_PTR gStatusScreenHandlers[5][3];
+extern LIGHT_CUT_DATA gStatusScreenLight;
+extern UCHAR gItemParamBlock;
 
 void setCdAsyncSlotFlag();
 void bgSetMode();
@@ -176,7 +176,7 @@ VOID statusScreenMain(VOID)
     }
 
     i = 1;
-    weaponEntry = &D_800A9E26;
+    weaponEntry = &gItemParamBlock;
     do
     {
         if (isEventFlagSet(&G.SaveData.Weapon_mugen, i) != 0)
@@ -191,11 +191,11 @@ VOID statusScreenMain(VOID)
         weaponEntry += 8;
     } while (i < 0x14);
 
-    D_800DCBCC = (G.gCurrentRoom)->pLight;
-    D_800D4E00 = (UCHAR)G.SaveData.gCutNo;
+    gSavedRoomLight = (G.gCurrentRoom)->pLight;
+    gPendingCutNo = (UCHAR)G.SaveData.gCutNo;
     G.SaveData.gCutNo = 0;
     G.Next_cut_no = 0;
-    (G.gCurrentRoom)->pLight = &D_800A93A8;
+    (G.gCurrentRoom)->pLight = &gStatusScreenLight;
 
     initStatusSprites();
     initStatusItemSprtBlock();
@@ -241,7 +241,7 @@ VOID statusScreenMain(VOID)
 
     do
     {
-        (D_800A936C[pSt->St_type][pSt->Main_rtn])();
+        (gStatusScreenHandlers[pSt->St_type][pSt->Main_rtn])();
         TaskSleep(1);
     } while (1);
 }

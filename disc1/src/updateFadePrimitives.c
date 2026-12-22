@@ -3,9 +3,9 @@ extern s32 gSystemFlg;
 extern s32 gGameStatusFlags;
 extern s32 gSlideWork;
 extern u8 gFadeWork[];
-extern u8 D_800DFD55[];
-extern u8 D_8009DBAC[];
-extern u8 D_8009DBB2[];
+extern u8 gFadeOverlayAlpha[];
+extern u8 gFadeOverlayPrimTable[];
+extern u8 gFadeOverlayPrimColors[];
 
 void addPrimToList(void *arg0, void *arg1);
 
@@ -50,15 +50,15 @@ void updateFadePrimitives(void) {
     } while (remaining > 0);
 
     if (gGameStatusFlags & 0x10) {
-        if (D_800DFD55[0] < 0xF0) {
-            D_800DFD55[0] += 0x10;
+        if (gFadeOverlayAlpha[0] < 0xF0) {
+            gFadeOverlayAlpha[0] += 0x10;
         }
-    } else if (D_800DFD55[0] >= 0x10) {
-        D_800DFD55[0] -= 0x10;
+    } else if (gFadeOverlayAlpha[0] >= 0x10) {
+        gFadeOverlayAlpha[0] -= 0x10;
     }
 
-    prim = D_8009DBAC;
-    fadeAlphaPtr = D_800DFD55;
+    prim = gFadeOverlayPrimTable;
+    fadeAlphaPtr = gFadeOverlayAlpha;
     cbufOffset = *(u8 *)(game + 0x23F8);
     cbufOffset <<= 4;
     fadeAlpha = *fadeAlphaPtr;
@@ -67,7 +67,7 @@ void updateFadePrimitives(void) {
     *(u8 *)(prim + cbufOffset + 0x26) = fadeAlpha;
     *(u8 *)(prim + cbufOffset + 4) = fadeAlpha;
     *(u8 *)(prim + cbufOffset + 5) = fadeAlpha;
-    D_8009DBB2[cbufOffset] = fadeAlpha;
+    gFadeOverlayPrimColors[cbufOffset] = fadeAlpha;
 
     if (!(gSystemFlg & 0x4000) && (*fadeAlphaPtr != 0)) {
         addPrimToList((u8 *)*(s32 *)(game + 0x40) + 0x10, prim + ((*(u8 *)(game + 0x23F8)) << 4));

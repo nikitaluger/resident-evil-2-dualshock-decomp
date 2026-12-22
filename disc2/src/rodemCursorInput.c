@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 void setPadState(s32, s16); /* matched callee */
 M2C_UNK soundEffect(M2C_UNK, M2C_UNK);            /* extern */
 extern u16 gItemGetSequenceActive;
-extern s32 keyTrigger;
+extern s32 gKeyTrigger;
 extern s32 gSysFlag;
 extern void *gMessageWork;
 
@@ -120,7 +120,7 @@ u8 rodemCursorInput(void) {
         M2C_FIELD(pWork, s16 *, 0x316) = (s16) (0x2F - M2C_FIELD(pWork, u8 *, 0x2DE));
     }
     M2C_FIELD(pWork, u8 *, 0x2DE) = 0U;
-    if (keyTrigger & 0x1000)
+    if (gKeyTrigger & 0x1000)
     {
         soundEffect(0x02090000, 0);
         temp_v1_2 = M2C_FIELD(pWork, u8 *, 2) + ((s8) M2C_FIELD(pWork, u8 *, 3) * 0xA);
@@ -149,7 +149,7 @@ u8 rodemCursorInput(void) {
     {
         M2C_FIELD(pWork, u8 *, 0x2D9) = 0U;
     }
-    if (keyTrigger & 0x2000)
+    if (gKeyTrigger & 0x2000)
     {
         M2C_FIELD(pWork, u8 *, 0x2D9) = 1U;
     }

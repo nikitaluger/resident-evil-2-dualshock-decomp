@@ -10,8 +10,8 @@ void initTitleLogoPrim(void);
 extern s32 gSysFlag;
 extern s16 gSpriteTexPage;
 extern s8 gStatusScreenBgFlag;
-extern s8 D_800DFD0F;
-extern u8 D_80190080[];
+extern s8 gSelectScreenFlag;
+extern u8 titleCdReadArgTable[];
 extern u8 D_8019008C[];
 extern u8 D_80190098[];
 extern u8 D_801900A4[];
@@ -28,14 +28,14 @@ void enterTitleScreen(void) {
     gStatusScreenBgFlag = 0;
     if (gSysFlag & 1) {
         loadSeCoreVab(0x13, 0);
-        cdReadSectors(0xE7, 0x8011A000, 0, D_80190080);
+        cdReadSectors(0xE7, 0x8011A000, 0, titleCdReadArgTable);
     } else {
         loadSeCoreVab(0x12, 0);
         cdReadSectors(0xD1, 0x8011A000, 0, D_8019008C);
     }
     gSpriteTexPage = 0x1C0B;
     loadTimImage(0x8011A000);
-    D_800DFD0F = 1;
+    gSelectScreenFlag = 1;
     fadeSet(0x203, 0, 7, 0);
     fadeAdjust(3, 0x7C00, 0, 0);
     if (gSysFlag & 1) {

@@ -22,7 +22,7 @@ s32 randByte();
 s32 espCall();
 s32 advanceAnimationFrame();
 s32 playFootstepSound();
-extern s32 gStatusFlag[];
+extern s32 gGameStatusFlag[];
 typedef struct { s8 a; s8 b; s8 c; } Rot3;
 typedef struct { u8 pad[0x1E]; u16 f; } SCf;
 
@@ -54,11 +54,11 @@ void updateActorMotion(void *pActor) {
     } else {
         M2C_FIELD(pActor, s32 *, 0x14C) = (s32) ((u8) ((s8 *)&rotOfs)[M2C_FIELD(pActor, s8 *, 0x151)] + 0x70000);
         M2C_FIELD(pActor, u8 *, 6) = 1U;
-        status = gStatusFlag[0];
+        status = gGameStatusFlag[0];
         status &= ~0x80;
-        dmaFlags = ((SCf *)gStatusFlag)->f;
+        dmaFlags = ((SCf *)gGameStatusFlag)->f;
         status &= ~0x40;
-        gStatusFlag[0] = status;
+        gGameStatusFlag[0] = status;
         gActorClimbFlag[0] = dmaFlags | 4;
 block_4:
         evalActorMotion(pActor, M2C_FIELD(pActor, s32 *, 0x180), M2C_FIELD(pActor, s32 *, 0x184), 0);

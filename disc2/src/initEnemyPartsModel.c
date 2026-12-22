@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void prepareSpritePrimitive(s32 arg0);
+void drawSync(s32 arg0);
 void loadTimImage(void *arg0);
 void setTmdTexture(s32 arg0, void *arg1, s32 arg2, s32 arg3);
 s32 setupEnemyPartsWork(void *arg0, s32 arg1);
@@ -38,7 +38,7 @@ extern u8 gSpriteTexClut;
     gSpriteTexClut = clut;
     gSpriteTexPage = tpage;
     do { loadTimImage((void *)(data + offs[3])); } while (0);
-    prepareSpritePrimitive(0);
+    drawSync(0);
     setTmdTexture(1, M2C_FIELD(enemy, s32 **, 0x14), tpage, clut);
     pTmd = M2C_FIELD(enemy, s32 **, 0x14);
     M2C_FIELD(enemy, s32 **, 0x14) = pTmd + 3;

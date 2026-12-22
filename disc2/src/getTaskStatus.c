@@ -18,6 +18,9 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK gTaskList;
 
-u16 getTaskStatus(s32 arg0) {
-    return *((M2C_UNK *)((s8 *)&gTaskList + (arg0 << 7)));
+/**
+ * Returns the scheduler status word for the given task slot index in gTaskList.
+ */
+u16 getTaskStatus(s32 taskIndex) {
+    return *((M2C_UNK *)((s8 *)&gTaskList + (taskIndex << 7)));
 }

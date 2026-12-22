@@ -1,4 +1,4 @@
-extern char D_800AAE70[];
+extern char gConditionSprtUVTbl[];
 extern char D_800AAE71[];
 extern char D_800AAE72[];
 extern char D_800AAE73[];
@@ -34,7 +34,7 @@ loop_2:
         do { *(u8 *)(prim - 0xA) = 0x80;
         *(u8 *)(prim - 9) = 0x80;
         *(u8 *)(prim - 8) = 0x80;
-        *(u8 *)(prim - 2) = *(D_800AAE70 + __repair_entry_var_a0);
+        *(u8 *)(prim - 2) = *(gConditionSprtUVTbl + __repair_entry_var_a0);
         *(u8 *)(prim - 1) = *(D_800AAE71 + __repair_entry_var_a0);
         sprtBase += 0x14;
         *(s16 *)(prim + 2) = *(D_800AAE72 + __repair_entry_var_a0);

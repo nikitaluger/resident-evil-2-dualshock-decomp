@@ -1,6 +1,6 @@
 extern s32 gDsCmdResult[];
 extern s8 gDsCmdResultCode;
-extern s32 gDsQueueCurrent[];
+extern s32 gDsQueueCurrentSlot[];
 extern u8 gDsQueueCount[];
 extern void (*gDsCommandHook)(s32 arg0, u8 *arg1);
 void cdResultCopy(u8 *arg0);
@@ -24,13 +24,13 @@ void dsCQCallback(u8 event, u8 *param) {
     s32 nextIndex;
     s32 wrapped;
     s32 nextWrapped;
-    s32 cdStatus;
+    s32 cdCommandStatusCode;
     register s32 *pendingCount;
     s32 *nextEntry;
     s32 retryCount;
     s32 remainingRetries;
 
-    queueIndex = gDsQueueCurrent;
+    queueIndex = gDsQueueCurrentSlot;
     queueBase = (u8 *)queueIndex - 0xC4;
     cmdEntry = queueBase + *queueIndex * 0x18;
     if (*(s32 *)cmdEntry != 0) {
@@ -81,11 +81,11 @@ void dsCQCallback(u8 event, u8 *param) {
     if (gDsCommandHook != NULL) {
         gDsCommandHook(event & 0xFF, param);
     }
-    cdStatus = CdSystemStatus(0);
-    if (cdStatus == 1) {
+    cdCommandStatusCode = CdSystemStatus(0);
+    if (cdCommandStatusCode == 1) {
         pendingCount = (s32 *)gDsQueueCount;
-        if ((*pendingCount > 0) && (CdSystemStatus(0) == cdStatus)) {
-            nextEntry = (s32 *)((u8 *)gDsQueueCount - 0xC8 + gDsQueueCurrent[0] * 0x18);
+        if ((*pendingCount > 0) && (CdSystemStatus(0) == cdCommandStatusCode)) {
+            nextEntry = (s32 *)((u8 *)gDsQueueCount - 0xC8 + gDsQueueCurrentSlot[0] * 0x18);
             if (*nextEntry != 0) {
                 dsCQIssue(*(u8 *)((u8 *)nextEntry + 4), *(s32 *)((u8 *)nextEntry + 0xC));
             }

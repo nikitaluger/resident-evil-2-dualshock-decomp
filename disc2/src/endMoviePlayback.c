@@ -1,6 +1,6 @@
 typedef struct { s16 f0; s16 f2; s16 f4; s16 f6; } Rect8;
-void setupGpuPrimitive(Rect8 *arg0, s32 arg1);
-void prepareSpritePrimitive(s32 arg0);
+void loadImage(Rect8 *arg0, s32 arg1);
+void drawSync(s32 arg0);
 s32 bgSetMode(s32 arg0, s32 arg1);
 extern Rect8 movieImageRect0;
 extern Rect8 movieImageRect1;
@@ -37,12 +37,12 @@ s32 __repair_branch_temp_0;
                     s32 *pImageBuf = &gWorkAllocPtr[0];
                     __repair_branch_temp_0 = (*pImageBuf - 0x3C10 + 0xF) & ~0xF;
                     *pImageBuf -= 0x3C10;
-                    setupGpuPrimitive(&imageRect1, __repair_branch_temp_0);
+                    loadImage(&imageRect1, __repair_branch_temp_0);
                     __repair_branch_temp_0 = *pImageBuf + 0xFFFED3F0;
                     *(s32 *)&imageRect0.f4 = 0xF000A0;
                     *pImageBuf = __repair_branch_temp_0;
-                    setupGpuPrimitive(&imageRect0, (__repair_branch_temp_0 + 0xF) & ~0xF);
-                    prepareSpritePrimitive(0);
+                    loadImage(&imageRect0, (__repair_branch_temp_0 + 0xF) & ~0xF);
+                    drawSync(0);
                     bgSetMode(0, 0);
                     gBgChangeFlag = 1;
                 } else {
@@ -50,8 +50,8 @@ s32 __repair_branch_temp_1;
 
                     __repair_branch_temp_1 = gWorkAllocPtr[0] + 0xFFFDA7F0;
                     gWorkAllocPtr[0] = __repair_branch_temp_1;
-                    setupGpuPrimitive(&imageRect0, (__repair_branch_temp_1 + 0xF) & ~0xF);
-                    prepareSpritePrimitive(0);
+                    loadImage(&imageRect0, (__repair_branch_temp_1 + 0xF) & ~0xF);
+                    drawSync(0);
                     bgSetMode(0, 0);
                     gBgChangeFlag = 2;
                 }

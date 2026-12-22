@@ -76,7 +76,7 @@ extern struct struct_svm g_svmCur;
 #define _svm_cur g_svmCur
 #define _SsVmMaxVoice g_svmMaxVoice
 
-void func_800819B8(s32, s32);
+void spuUpdateNoiseVoiceBits(s32, s32);
 
 /**
  * Chooses an SPU voice for a new note: the first idle voice, otherwise the one with the lowest
@@ -155,7 +155,7 @@ char svmGetVoice(int unused)
         _svm_voice[channel].unk18 = _svm_cur.tone_prior;
         if (_svm_voice[channel].unk1b == 2)
         {
-            func_800819B8(0, 0xFFFFFF);
+            spuUpdateNoiseVoiceBits(0, 0xFFFFFF);
         }
     }
     _svm_voice[channel].auto_pan = 0;

@@ -1,12 +1,12 @@
 extern u16 gVmDisp[];
 extern s32 stCdIntrFlag;
-extern s32 D_800D7678;
-extern u16 D_800D7626;
-extern u16 D_800D762A;
-extern u16 D_800D762C;
-extern u16 D_800D762E;
-extern u16 D_800D7630;
-extern s8 D_800D7684;
+extern s32 gVmDecodeBuffer;
+extern u16 gVmSliceUploadY;
+extern u16 gVmSliceHeight;
+extern u16 gVmSliceDmaSize;
+extern u16 gVmSliceCount;
+extern u16 gVmSliceTotal;
+extern s8 gVmDecodeComplete;
 
 void StCdInterrupt(void);
 void LoadImage(u16 *arg0, s32 arg1);
@@ -26,14 +26,14 @@ void mdecDecodeSliceCallback(void) {
         StCdInterrupt();
         stCdIntrFlag = 0;
     }
-    disp[0] = D_800D7626;
-    LoadImage(disp, D_800D7678);
-    sliceCount = D_800D762E + 1;
-    D_800D762E = sliceCount;
-    if (sliceCount < D_800D7630) {
-        D_800D7626 += D_800D762A;
-        mdecStartOutDmaWrapper(D_800D7678, D_800D762C);
+    disp[0] = gVmSliceUploadY;
+    LoadImage(disp, gVmDecodeBuffer);
+    sliceCount = gVmSliceCount + 1;
+    gVmSliceCount = sliceCount;
+    if (sliceCount < gVmSliceTotal) {
+        gVmSliceUploadY += gVmSliceHeight;
+        mdecStartOutDmaWrapper(gVmDecodeBuffer, gVmSliceDmaSize);
         return;
     }
-    D_800D7684 = 1;
+    gVmDecodeComplete = 1;
 }

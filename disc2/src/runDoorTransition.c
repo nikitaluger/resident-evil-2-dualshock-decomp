@@ -113,20 +113,20 @@ extern UCHAR gBgChangeFlag;
 #define GetRoom(stage, room) (((stage) + 1) * 256 + (room))
 #define RGB(r, g, b) ((r) | ((g) << 8) | ((b) << 16))
 #define BgSetMode(mode, r, g, b) bgSetMode((mode), RGB((r), (g), (b)))
-VOID func_800396B0(VOID);
+VOID clearPadVibration(VOID);
 VOID initBattleModeDoorData(VOID);
 VOID bgSetMode(ULONG Mode, ULONG Rgb);
-VOID func_80031F88();
+VOID startTaskSlot();
 VOID taskSleep(ULONG n);
 VOID loadDoorSound(VOID);
 ULONG checkBitFlag(ULONG* p, ULONG x);
-VOID func_8004A398(VOID);
+VOID loadStageModule(VOID);
 VOID doorTransitionBgmWait(VOID);
 VOID initShadowPolyFt4s(VOID);
-VOID func_8001645C(VOID);
+VOID clearKageWork9Flags(VOID);
 VOID setupRoom(VOID);
 ULONG vcutTriggerCheck(ULONG Flg);
-VOID func_80013BC4(VOID);
+VOID runDoorTransitionSteps(VOID);
 VOID runDoorTransitionStepTask(VOID);
 /**
  * Runs a door transition: applies the pending door's next position, floor, facing and room to the
@@ -137,7 +137,7 @@ VOID runDoorTransition(VOID)
 {
     GLOBAL* pG;
 
-    func_800396B0();
+    clearPadVibration();
     pG = &G;
     if (SysFlag(SYS_EX_BATTLE))
     {
@@ -147,7 +147,7 @@ VOID runDoorTransition(VOID)
     if (!SysFlag(SYS_EX_BATTLE) || !checkBitFlag(pG->SaveData.Zapping_flg, ZAPPING_EVENT_63))
     {
         BgSetMode(BG_MODE_CLEAR, 0, 0, 0);
-        func_80031F88(TASK_SUB, func_80013BC4);
+        startTaskSlot(TASK_SUB, runDoorTransitionSteps);
         taskSleep(1);
         loadDoorSound();
         taskSleep(1);
@@ -156,7 +156,7 @@ VOID runDoorTransition(VOID)
     {
         Dworkext.rno = 0;
         G.Next_cut_no = G.SaveData.Cut_no;
-        func_80031F88(TASK_SUB, runDoorTransitionStepTask);
+        startTaskSlot(TASK_SUB, runDoorTransitionStepTask);
         while (SysFlag(SYS_DOOR))
         {
             if (Dworkext.rno == 4)
@@ -178,7 +178,7 @@ VOID runDoorTransition(VOID)
     if (G.SaveData.Stage_no != G.pSce_aot_on->Next_stage % 9)
     {
         G.SaveData.Stage_no = G.pSce_aot_on->Next_stage % 9;
-        func_8004A398();
+        loadStageModule();
     }
     while (StatFlag(STAT_DOOR_LOAD))
     {
@@ -186,7 +186,7 @@ VOID runDoorTransition(VOID)
     }
     doorTransitionBgmWait();
     initShadowPolyFt4s();
-    func_8001645C();
+    clearKageWork9Flags();
     setupRoom();
     while (SysFlag(SYS_DOOR))
     {

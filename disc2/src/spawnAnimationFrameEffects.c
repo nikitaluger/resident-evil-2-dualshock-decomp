@@ -1,12 +1,12 @@
 /* identical to func_80044908 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 s32 espCall(s32, s16, s32, s16 *);
-extern s32 gStatusFlag[];
+extern s32 gGameStatusFlag[];
 extern u16 gPlayerCdirY;
 
 /**
  * Spawns ESP effect sprites anchored at body part 11's work matrix on specific animation frames (1, 5
  * and 6) of the actor, aiming one effect with the player's facing direction, and then clears bit 0x80
- * of gStatusFlag.
+ * of gGameStatusFlag.
  */
 void spawnAnimationFrameEffects(void *pActor) {
     s16 hotSpot[3];
@@ -53,5 +53,5 @@ void spawnAnimationFrameEffects(void *pActor) {
         hotSpot[2] = -0x50;
         espCall(0x03080D00, 0, temp_s0_3 + 0x7AC, hotSpot);
     }
-    gStatusFlag[0] &= ~0x80;
+    gGameStatusFlag[0] &= ~0x80;
 }

@@ -19,33 +19,37 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK gPadPorts;
 
-s32 padReadPort(s32 arg0) {
-    M2C_UNK *var_v1;
-    s32 var_a1;
-    s32 var_a2;
-    s32 var_v0;
+/**
+ * Identifies which of the two direct-connected pad ports a work pointer belongs to: returns 0x10 for
+ * port 0, 0x20 for port 1, and 0xFF when the pointer is neither.
+ */
+s32 padReadPort(s32 portWork) {
+    M2C_UNK *port;
+    s32 portIndex;
+    s32 portId;
+    s32 result;
 
-    var_a1 = 0;
-    var_a2 = 0x10;
-    var_v1 = &gPadPorts;
+    portIndex = 0;
+    portId = 0x10;
+    port = &gPadPorts;
 loop_1:
-    if (arg0 == var_v1)
+    if (portWork == port)
     {
-      var_v0 = var_a2;
+      result = portId;
     }
     else
     {
-        var_a2 += 0x10;
-        var_a1 += 1;
-        var_v1 += 60;
-        if (var_a1 >= 2)
+        portId += 0x10;
+        portIndex += 1;
+        port += 60;
+        if (portIndex >= 2)
         {
-            var_v0 = 0xFF;
+            result = 0xFF;
         }
         else
         {
             goto loop_1;
         }
     }
-    return var_v0;
+    return result;
 }

@@ -1,5 +1,3 @@
-/* identical to stopEspEffect in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
-/* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -19,28 +17,35 @@ extern f32 m2c_fbits;
 
 extern void *gEspWork;
 
+/* Two views of the ESP work block (see gEspWork): the burst counter and the
+ * state word at 0x12 (bit 1 = effect running). */
 typedef struct {
     char pad0[0x2];
-    s8 m2;
+    s8 burstCnt;       /* 0x02: frames left in the current burst */
     char pad3[0xF];
-    u16 m12;
-} Rec_func_80021970_D_800DCBD0;
+    u16 state;         /* 0x12: bit 1 set while the effect is active */
+} EspBurstState;
 typedef struct {
     char pad0[0x3];
-    s8 m3;
+    s8 hitFlg;         /* 0x03: non-zero while a spark is shown */
     char pad4[0x4];
-    s8 m8;
+    s8 sparkFlg;       /* 0x08: non-zero while a spark is shown */
     char pad9[0x3];
-    s16 mC;
-} Rec_func_80021970_pEsp;
+    s16 hitAngle;      /* 0x0C: angle the spark is drawn at */
+} EspSparkState;
 
+/**
+ * Ends the ESP (spark) effect: restarts the burst counter, drops both spark
+ * flags, clears the drawn spark angle and clears bit 1 of the effect state
+ * word so nothing more is drawn until the effect is started again.
+ */
 void stopEspEffect(void) {
     void *pEsp;
 
-    (((Rec_func_80021970_D_800DCBD0 *) gEspWork)->m2) = 0x40;
+    (((EspBurstState *) gEspWork)->burstCnt) = 0x40;
     pEsp = gEspWork;
-    (((Rec_func_80021970_pEsp *) pEsp)->m8) = 0;
-    (((Rec_func_80021970_pEsp *) pEsp)->m3) = 0;
-    (((Rec_func_80021970_pEsp *) pEsp)->mC) = 0;
-    (((Rec_func_80021970_D_800DCBD0 *) gEspWork)->m12) = (u16) ((((Rec_func_80021970_D_800DCBD0 *) gEspWork)->m12) & 0xFFFD);
+    (((EspSparkState *) pEsp)->sparkFlg) = 0;
+    (((EspSparkState *) pEsp)->hitFlg) = 0;
+    (((EspSparkState *) pEsp)->hitAngle) = 0;
+    (((EspBurstState *) gEspWork)->state) = (u16) ((((EspBurstState *) gEspWork)->state) & 0xFFFD);
 }

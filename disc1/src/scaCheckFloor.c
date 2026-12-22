@@ -56,11 +56,11 @@ extern u8 gGame[];
 extern void *gCurrentRoom;
 extern u8 gRoomObjects[];
 extern u8 *gRoomObjectsEnd;
-extern s16 D_800C3B7C;
-extern s32 D_800D5BE4;
-extern s32 D_800DCC2C;
+extern s16 gScaFloorY;
+extern s32 gScaCeiling;
+extern s32 gScaGroundPos;
 extern s32 gScaCollisionFlags;
-extern s32 D_800EA198;
+extern s32 gScaCeilingAbove;
 
 s32 scaGetAreaQuadrant(s32 X, s32 Z, s32 Sx, s32 Sz);
 void Oma_set_at(SOm *pOm);
@@ -103,11 +103,11 @@ s32 scaCheckFloor(Vec16 *pPos, s32 R, u32 Att, u32 Flg) {
     Area = scaGetAreaQuadrant(Pos_x, Pos_z, ((SHead *)pT_xz)->Cx, ((SHead *)pT_xz)->Cz);
     Pos_x += R;
     Pos_z += R;
-    D_800D5BE4 = ((SHead *)pT_xz)->Ceiling;
-    D_800EA198 = D_800D5BE4;
+    gScaCeiling = ((SHead *)pT_xz)->Ceiling;
+    gScaCeilingAbove = gScaCeiling;
     gScaCollisionFlags = 0;
-    D_800C3B7C = 0;
-    D_800DCC2C = 0;
+    gScaFloorY = 0;
+    gScaGroundPos = 0;
     if (pPos->vy > 0) {
         gScaCollisionFlags = 1;
     }
@@ -133,13 +133,13 @@ s32 scaCheckFloor(Vec16 *pPos, s32 R, u32 Att, u32 Flg) {
                 }
                 gScaCollisionFlags |= 1;
                 Tmp_floor = pOm->Atd[0].Y - pOm->Atd[0].At_h;
-                if (Tmp_floor < D_800DCC2C) {
-                    D_800DCC2C = Tmp_floor;
+                if (Tmp_floor < gScaGroundPos) {
+                    gScaGroundPos = Tmp_floor;
                 }
                 Tmp_floor = pPos->vy - 1;
             }
-            if (Tmp_floor < D_800C3B7C) {
-                D_800C3B7C = (s16)Tmp_floor;
+            if (Tmp_floor < gScaFloorY) {
+                gScaFloorY = (s16)Tmp_floor;
             }
         }
     }
@@ -231,12 +231,12 @@ loop2:
         if (Low_y >= pPos->vy) {
             if (High_y < pPos->vy) {
                 gScaCollisionFlags |= 1;
-                if (High_y < D_800DCC2C) {
-                    D_800DCC2C = High_y;
+                if (High_y < gScaGroundPos) {
+                    gScaGroundPos = High_y;
                 }
             } else {
-                if (High_y < D_800C3B7C) {
-                    D_800C3B7C = (s16)High_y;
+                if (High_y < gScaFloorY) {
+                    gScaFloorY = (s16)High_y;
                 }
                 if (High_y > pPos->vy) {
                     goto next;
@@ -246,11 +246,11 @@ loop2:
 
         if (pPos->vy < Low_y) {
             gScaCollisionFlags |= 2;
-            if (D_800EA198 < Low_y) {
-                D_800EA198 = Low_y;
+            if (gScaCeilingAbove < Low_y) {
+                gScaCeilingAbove = Low_y;
             }
-        } else if (D_800D5BE4 < Low_y) {
-            D_800D5BE4 = Low_y;
+        } else if (gScaCeiling < Low_y) {
+            gScaCeiling = Low_y;
         }
     }
 next:
@@ -259,5 +259,5 @@ next:
             goto loop2;
         }
     } while (0);
-    return D_800C3B7C;
+    return gScaFloorY;
 }

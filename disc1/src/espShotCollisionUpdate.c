@@ -23,9 +23,9 @@ s32 scaCheckFloor();
 s32 scaCheckWaterHeight();
 extern u8 D_80010964[];
 extern char gIdentityMatrix[];
-extern s32 D_800CFB88;
-extern s32 D_800CFB8C;
-extern s32 D_800CFB90;
+extern s32 gEspImpactPosX;
+extern s32 gEspImpactPosY;
+extern s32 gEspImpactPosZ;
 extern s32 gScaCollisionFlags;
 extern void *gEspCurrent;
 typedef struct {
@@ -81,10 +81,10 @@ void espShotCollisionUpdate(void) {
             }
         }
         if (checkEnemyWeaponHit(sp10, M2C_FIELD(gEspCurrent, s16 *, 0x22), sp20, 0x20010) != 0) {
-            D_800CFB88 = (s32) M2C_FIELD(gEspCurrent, s16 *, 0x34);
-            D_800CFB8C = (s32) M2C_FIELD(gEspCurrent, s16 *, 0x36);
+            gEspImpactPosX = (s32) M2C_FIELD(gEspCurrent, s16 *, 0x34);
+            gEspImpactPosY = (s32) M2C_FIELD(gEspCurrent, s16 *, 0x36);
             saved_reg_s0 = 2;
-            D_800CFB90 = (s32) M2C_FIELD(gEspCurrent, s16 *, 0x38);
+            gEspImpactPosZ = (s32) M2C_FIELD(gEspCurrent, s16 *, 0x38);
         }
         if (scaCheckFloor(sp10, 2, 0x2000, 0) < sp10[1]) {
             saved_reg_s0 = 1;

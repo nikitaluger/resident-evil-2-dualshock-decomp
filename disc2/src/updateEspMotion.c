@@ -23,9 +23,9 @@ s32 scaCheckCollision(s32 *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 getGroundHeight(s16 arg0, s16 arg1);
 extern s32 D_80010900[];
 extern void *gIdentityMatrix;
-extern s32 D_800CFB40;
-extern s32 D_800CFB44;
-extern s32 D_800CFB48;
+extern s32 gEspHitPosX;
+extern s32 gEspHitPosY;
+extern s32 gEspHitPosZ;
 extern s32 gScaCollisionFlg;
 extern void *gEspWork;
 extern s32 gEspRoutineTable[];
@@ -63,9 +63,9 @@ void updateEspMotion(void) {
     hitCount += CheckEnemyWeaponHit(pos, M2C_FIELD(gEspWork, s16 *, 0x22), (s32 *)attackBox.w, M2C_FIELD(gEspWork, s8 *, 0x1B) + 0x30009);
     if ((hitCount != 0) || (M2C_FIELD(gEspWork, u8 *, 0xB) == 0)) {
         M2C_FIELD(gEspWork, u16 *, 0x18) |= 0x80;
-        D_800CFB40 = M2C_FIELD(gEspWork, s16 *, 0x34);
-        D_800CFB44 = M2C_FIELD(gEspWork, s16 *, 0x36);
-        D_800CFB48 = M2C_FIELD(gEspWork, s16 *, 0x38);
+        gEspHitPosX = M2C_FIELD(gEspWork, s16 *, 0x34);
+        gEspHitPosY = M2C_FIELD(gEspWork, s16 *, 0x36);
+        gEspHitPosZ = M2C_FIELD(gEspWork, s16 *, 0x38);
         ((void (*)(void))gEspRoutineTable[M2C_FIELD(gEspWork, u8 *, 2) + M2C_FIELD(gEspWork, s8 *, 0x1B)])();
         return;
     }

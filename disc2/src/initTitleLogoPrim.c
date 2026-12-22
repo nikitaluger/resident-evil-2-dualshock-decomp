@@ -6,11 +6,11 @@
 
 s32 getTPage();
 void setSemiTrans();
-void func_8008FA9C();
+void setSprt();
 s32 setDrawMode();
 extern s32 gSysFlag;
 extern char D_80196AF4[];
-extern char D_80196AF6[];
+extern char gTitleMojiYTable[];
 extern char D_80196AF8[];
 extern char D_80196AFA[];
 extern char D_80196AFC[];
@@ -51,14 +51,14 @@ loop_2:
         prim = primBase + var_fp;
         M2C_FIELD(prim, s32 *, 4) = 0x808080;
         M2C_FIELD(prim, u16 *, 8) = (u16) *(u16 *)(D_80196AF4 + descOffset);
-        M2C_FIELD(prim, u16 *, 0xA) = (u16) *(u16 *)(D_80196AF6 + descOffset);
+        M2C_FIELD(prim, u16 *, 0xA) = (u16) *(u16 *)(gTitleMojiYTable + descOffset);
         M2C_FIELD(prim, u16 *, 0x10) = (u16) *(u16 *)(D_80196AF8 + descOffset);
         M2C_FIELD(prim, u16 *, 0x12) = (u16) *(u16 *)(D_80196AFA + descOffset);
         sprIndex += 1;
         M2C_FIELD(prim, u8 *, 0xC) = (u8) *(D_80196AFC + descOffset);
         M2C_FIELD(prim, u8 *, 0xD) = (u8) *(D_80196AFD + descOffset);
         M2C_FIELD(prim, s16 *, 0xE) = (s16) ((*(D_80196AFF + descOffset) + 0x1E0) << 6);
-        func_8008FA9C(prim);
+        setSprt(prim);
         primBase = primBase + var_s7;
         setSemiTrans(prim, (s32) *(D_80196B00 + descOffset));
         tpage = getTPage(1, (s32) *(D_80196B01 + descOffset), (*(D_80196AFE + descOffset)) << 6, 0);

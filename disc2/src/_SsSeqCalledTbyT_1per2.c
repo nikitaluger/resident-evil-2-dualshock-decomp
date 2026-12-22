@@ -17,14 +17,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK (*D_800AB9EC)();
-extern s32 D_800AB9F8;
+extern M2C_UNK (*gSeqTickCallback)();
+extern s32 gSeqTickPhase;
 
+/**
+ * SEQ half-rate tick gate called by the VSync/timer path. Toggles a phase flag and calls the SEQ tick
+ * callback only on every second invocation.
+ */
 void _SsSeqCalledTbyT_1per2(void) {
-    if (D_800AB9F8 == 0) {
-        D_800AB9F8 = 1;
+    if (gSeqTickPhase == 0) {
+        gSeqTickPhase = 1;
         return;
     }
-    D_800AB9F8 = 0;
-    D_800AB9EC();
+    gSeqTickPhase = 0;
+    gSeqTickCallback();
 }

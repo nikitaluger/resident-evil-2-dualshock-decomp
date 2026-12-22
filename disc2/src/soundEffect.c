@@ -90,7 +90,7 @@ extern REQUEST gSeRequest[24];
 #define Se_pri gSeChannel
 #define Entory gSeRequest
 
-UCHAR func_8005C904(UCHAR, UCHAR);
+UCHAR checkSePriority(UCHAR, UCHAR);
 
 typedef struct { LONG vx, vy, vz, pad; } VECTOR;
 #define SE_BANK_SFT 24
@@ -99,7 +99,7 @@ typedef struct { LONG vx, vy, vz, pad; } VECTOR;
 #define SE_BANK_ROOM 2
 #define SE_BANK_CORE 4
 #define SOUND_CORE_DRY_NO 4
-#define Snd_se_pri_ck func_8005C904
+#define Snd_se_pri_ck checkSePriority
 /**
  * Queues a sound effect request from encoded bank/tone/3D bits and source position, resolving VAB/EDT
  * data, reverb mode, and priority before filling one or more SE entry slots.

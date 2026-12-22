@@ -98,13 +98,13 @@ typedef struct GSt
 extern GSt gGpuWork;
 #define G gGpuWork
 extern SCE_AOT* gCurSceAot;
-extern ULONG gOldFatari;
-extern ULONG gOldUatari;
+extern ULONG gOldFrontHitSlot;
+extern ULONG gOldUnderHitSlot;
 extern ULONG (*gSceAotHandlers[])(void*);
 
 #define pCAot gCurSceAot
-#define Old_Fatari gOldFatari
-#define Old_Uatari gOldUatari
+#define Old_Fatari gOldFrontHitSlot
+#define Old_Uatari gOldUnderHitSlot
 #define Sce_at_jump_tbl gSceAotHandlers
 
 #define SCE_SUPER_ATTACH 0x80

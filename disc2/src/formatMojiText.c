@@ -96,8 +96,8 @@ extern UCHAR D_80010A40[4];
 LONG func_8002FA28();
 void func_800313A4();
 INT func_8005BA28(ULONG bits, void* pVec);
-extern UCHAR D_800A2050[2][17];
-#define ascii_tbl D_800A2050
+extern UCHAR gAsciiHexDigitTbl[2][17];
+#define ascii_tbl gAsciiHexDigitTbl
 /**
  * Formats a printf-style string with %s, %c and %d conversions into the message-drawing packet buffer
  * at (x, y) with the given attribute, advancing the buffer pointer. Returns the packet length.

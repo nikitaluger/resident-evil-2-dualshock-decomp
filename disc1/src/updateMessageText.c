@@ -29,8 +29,8 @@ extern s32 gKeyHeld;
 extern s32 gKeyTrigger;
 extern s32 gSystemFlg;
 extern s32 D_80010A1C[];
-extern u8 D_8009DF10[];
-extern u8 D_8009DEE4[];
+extern u8 gMessageBranchTblMode1[];
+extern u8 gMessageBranchTbl[];
 
 s32 printText();
 u8 *getNameTextPtr(u32 Item_id);
@@ -221,9 +221,9 @@ void updateMessageText(Work3027C *pMoji) {
     case 4:
         D0 = pMess_end[1];
         if ((gSystemFlg & 0x840) == 0x40) {
-            handleMessageChoice(pMoji, D_8009DF10 + (D0 & 0xF) * 6, D0, 1);
+            handleMessageChoice(pMoji, gMessageBranchTblMode1 + (D0 & 0xF) * 6, D0, 1);
         } else {
-            handleMessageChoice(pMoji, D_8009DEE4 + (D0 & 0xF) * 6, D0, 0);
+            handleMessageChoice(pMoji, gMessageBranchTbl + (D0 & 0xF) * 6, D0, 0);
         }
         break;
     case 5:

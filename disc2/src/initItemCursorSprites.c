@@ -3,7 +3,7 @@ extern char g_itemCursorU[];
 extern char g_itemCursorV[];
 extern char g_itemCursorW[];
 extern char g_itemCursorH[];
-extern char g_statusScreenWork[];
+extern char gStatusWork[];
 s32 computeClut(s32 arg0, s32 arg1);
 
 /**
@@ -21,7 +21,7 @@ void initItemCursorSprites(void) {
     u8 *sprt;
 
     sprtBase = 0x8019BC00;
-    status = (u8 *)g_statusScreenWork;
+    status = (u8 *)gStatusWork;
     clut = computeClut(0x100, 0x1EB) & 0xFFFF;
     tabIndex = 0xC;
     do {

@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 extern u16 gPlayerPoison;
-extern s8 Pl_stk_in;
+extern s8 gPlayerStickInput;
 extern s8 Ana_mode;
-extern u8 D_800A2694[];
+extern u8 gPlayerTurnRateMultTbl[];
 extern s32 gGameStatusFlags[];
-extern s32 D_800D7694;
+extern s32 gStairDataPtr;
 s32 plCheckLedgeMove(s32 arg0);
 void plSetupLedgeClimb(void *arg0, s32 arg1, void *arg2);
 
@@ -71,18 +71,18 @@ void plMoveForwardWalk(void *arg0, u32 arg1, u32 arg2) {
 
     if (M2C_FIELD(arg0, s16 *, 0x144) >= 0x33) {
         if ((arg1 & 2) != 0) {
-            turnDelta = (s32)rot_spd_tbl[M2C_FIELD(arg0, s8 *, 0x151)] * (s32)*(D_800A2694 + Ana_mode);
-            M2C_FIELD(arg0, s16 *, 0x76) = ((Pl_stk_in != 0) ? turnDelta / 0x69 : turnDelta / 0x50) + M2C_FIELD(arg0, s16 *, 0x76);
+            turnDelta = (s32)rot_spd_tbl[M2C_FIELD(arg0, s8 *, 0x151)] * (s32)*(gPlayerTurnRateMultTbl + Ana_mode);
+            M2C_FIELD(arg0, s16 *, 0x76) = ((gPlayerStickInput != 0) ? turnDelta / 0x69 : turnDelta / 0x50) + M2C_FIELD(arg0, s16 *, 0x76);
         }
         if ((arg1 & 8) != 0) {
-            turnDelta = (s32)rot_spd_tbl[M2C_FIELD(arg0, s8 *, 0x151)] * (s32)*(D_800A2694 + Ana_mode);
-            M2C_FIELD(arg0, s16 *, 0x76) = M2C_FIELD(arg0, s16 *, 0x76) - ((Pl_stk_in != 0) ? turnDelta / 0x69 : turnDelta / 0x50);
+            turnDelta = (s32)rot_spd_tbl[M2C_FIELD(arg0, s8 *, 0x151)] * (s32)*(gPlayerTurnRateMultTbl + Ana_mode);
+            M2C_FIELD(arg0, s16 *, 0x76) = M2C_FIELD(arg0, s16 *, 0x76) - ((gPlayerStickInput != 0) ? turnDelta / 0x69 : turnDelta / 0x50);
         }
     }
 
     if (((arg1 & 0x80) != 0) || ((arg2 & 0x80) != 0)) {
         if ((M2C_FIELD(arg0, u16 *, 0x112) & 0x10) != 0) {
-            plSetupLedgeClimb(arg0, 0x1C2, (void *)D_800D7694);
+            plSetupLedgeClimb(arg0, 0x1C2, (void *)gStairDataPtr);
             return;
         }
         ledgeResult = plCheckLedgeMove(M2C_FIELD(arg0, u8 *, 8) + 4);

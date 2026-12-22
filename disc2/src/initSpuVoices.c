@@ -1,7 +1,7 @@
 /* identical to func_8008239C in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 extern u8 g_svmMaxVoice;
 void spuSetTransferBusy(s32 arg0);
-void func_80082674(s32 arg0, s32 *arg1);
+void spuInitMalloc(s32 arg0, s32 *arg1);
 void svmKeyOffVoice(s32 arg0);
 void svmUpdateVoices(void);
 
@@ -64,26 +64,26 @@ typedef struct S_G8239C {
     /* 0x34 */ u8 pad34[2];
 } S_G8239C;
 
-extern s32 D_800C3BF0;
-extern s16 D_800C43C4;
-extern s16 D_800C43C6;
-extern s16 D_800C43CA;
-extern s16 D_800C43CC;
+extern s32 gSpuMallocTable;
+extern s16 gSpuKeyOnMaskLo;
+extern s16 gSpuKeyOnMaskHi;
+extern s16 gSvmReverbMaskLo;
+extern s16 gSpuReverbMaskHi;
 extern S_G8239C gSvmVoice[24];
-extern s32 gSpuReverbAttr;
+extern s32 gSpuReverbAttrScratch;
 extern s32 gSpuReverbMode;
 extern s16 gSpuReverbMixL;
 extern s16 gSpuReverbMixR;
 extern u8 g_svmVoiceRegDirty[0x18];
 extern s16 g_svmAdsr2Bias;
 extern s16 g_svmStereoSense;
-extern s16 D_800D761C;
+extern s16 g_svmMaxPrograms;
 extern s16 gSvmVoiceNo;
 extern u8 gVabLoadState[0x10];
 extern s16 g_svmVoiceRegBuf[0xC0];
-extern s8 D_800DFA96;
+extern s8 gSvmAutoKeyOffMode;
 extern s16 gLoadedVabCount;
-extern s16 D_800EAE58;
+extern s16 gSvmKeyOffMaskLo;
 
 /**
  * Initializes the SPU voice manager: clears the SREG shadow and dirty tables, clamps the voice count,
@@ -96,7 +96,7 @@ void initSpuVoices(u8 arg0) {
 
     spuSetTransferBusy(0);
     g_svmAdsr2Bias = 0;
-    func_80082674(0x20, &D_800C3BF0);
+    spuInitMalloc(0x20, &gSpuMallocTable);
     for (i = 0; i < 0xC0; i++) {
         g_svmVoiceRegBuf[i] = 0;
     }
@@ -154,15 +154,15 @@ void initSpuVoices(u8 arg0) {
     }
     gSpuReverbMixL = 0x3FFF;
     gSpuReverbMixR = 0x3FFF;
-    D_800C43C4 = 0;
-    D_800C43C6 = 0;
-    D_800EAE58 = 0;
-    D_800C43CA = 0;
-    D_800C43CC = 0;
-    gSpuReverbAttr = 0;
+    gSpuKeyOnMaskLo = 0;
+    gSpuKeyOnMaskHi = 0;
+    gSvmKeyOffMaskLo = 0;
+    gSvmReverbMaskLo = 0;
+    gSpuReverbMaskHi = 0;
+    gSpuReverbAttrScratch = 0;
     gSpuReverbMode = 0;
-    D_800DFA96 = 0;
+    gSvmAutoKeyOffMode = 0;
     g_svmStereoSense = 0;
-    D_800D761C = 0x80;
+    g_svmMaxPrograms = 0x80;
     svmUpdateVoices();
 }

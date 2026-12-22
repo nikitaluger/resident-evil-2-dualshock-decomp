@@ -21,7 +21,7 @@ s32 Rnd();
 M2C_UNK espCall(s32 arg0, s16 arg1, void *arg2, s16 *arg3);
 M2C_UNK turnTowardPoint(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 updateMotionSequence(void *arg0, u32 arg1, u32 arg2, s32 arg3);
-extern u8 D_800A6D78[][3];
+extern u8 gWeaponAimTable[][3];
 extern s32 gKeyTrigger;
 extern s32 gSystemFlg;
 extern s32 gEventFlags;
@@ -97,11 +97,11 @@ void updatePlayerAimState(register void *pEm, u32 arg1, u32 arg2, u32 inputFlags
         M2C_FIELD(pEm, u8 *, 7) = M2C_FIELD(pEm, u8 *, 7) + (u8)motionDone;
         weaponType = M2C_FIELD(pEm, u16 *, 0x10E) & 0xFFF;
         if ((weaponType != 0xE) && (weaponType != 0x11)) {
-            if (((u32)(D_800A6D78[weaponType - 1][0] & 0x7F) < M2C_FIELD(pEm, u8 *, 0x14D)) && ((inputFlags & 0x20) != 0)) {
+            if (((u32)(gWeaponAimTable[weaponType - 1][0] & 0x7F) < M2C_FIELD(pEm, u8 *, 0x14D)) && ((inputFlags & 0x20) != 0)) {
                 M2C_FIELD(pEm, s16 *, 6) = 1;
                 M2C_FIELD(pEm, u16 *, 0x154) = (u16)((M2C_FIELD(pEm, u16 *, 0x154) & 0x1FFF) | 0x2000);
                 return;
-            } else if (((u32)(D_800A6D78[(M2C_FIELD(pEm, u16 *, 0x10E) & 0xFFF) - 1][1] & 0x7F) < M2C_FIELD(pEm, u8 *, 0x14D)) && ((inputFlags & 0x10) != 0)) {
+            } else if (((u32)(gWeaponAimTable[(M2C_FIELD(pEm, u16 *, 0x10E) & 0xFFF) - 1][1] & 0x7F) < M2C_FIELD(pEm, u8 *, 0x14D)) && ((inputFlags & 0x10) != 0)) {
                 M2C_FIELD(pEm, s16 *, 6) = 1;
                 M2C_FIELD(pEm, u16 *, 0x154) = (u16)((M2C_FIELD(pEm, u16 *, 0x154) & 0x1FFF) | 0x8000);
             }

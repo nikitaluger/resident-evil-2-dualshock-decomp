@@ -71,34 +71,34 @@ extern char g_svmVoiceRegDirty[NUM_VOICES];
 #define _svm_sreg_dirty g_svmVoiceRegDirty
 extern unsigned long g_svmEnvxHist[16];
 #define _svm_envx_hist g_svmEnvxHist
-extern unsigned long D_800E871C;
-#define _svm_envx_ptr D_800E871C
-extern unsigned char D_800DFA96;
-#define _svm_auto_kof_mode D_800DFA96
-extern unsigned short D_800EAE58;
-extern unsigned short D_800EAE5A;
-extern unsigned short D_800C43C4;
-extern unsigned short D_800C43C6;
-extern unsigned short D_800C43CA;
-extern unsigned short D_800C43CC;
-#define _svm_okof1 D_800EAE58
-#define _svm_okof2 D_800EAE5A
-#define _svm_okon1 D_800C43C4
-#define _svm_okon2 D_800C43C6
-#define _svm_orev1 D_800C43CA
-#define _svm_orev2 D_800C43CC
-extern void (*D_800DF2E8)(int);
-extern void (*D_800DCB90)(int);
-#define _autovol D_800DF2E8
-#define _autopan D_800DCB90
+extern unsigned long gSvmEnvxPtr;
+#define _svm_envx_ptr gSvmEnvxPtr
+extern unsigned char gSvmAutoKeyOffMode;
+#define _svm_auto_kof_mode gSvmAutoKeyOffMode
+extern unsigned short gSvmKeyOffMaskLo;
+extern unsigned short gSvmKeyOffMaskHi;
+extern unsigned short gSpuKeyOnMaskLo;
+extern unsigned short gSpuKeyOnMaskHi;
+extern unsigned short gSvmReverbMaskLo;
+extern unsigned short gSpuReverbMaskHi;
+#define _svm_okof1 gSvmKeyOffMaskLo
+#define _svm_okof2 gSvmKeyOffMaskHi
+#define _svm_okon1 gSpuKeyOnMaskLo
+#define _svm_okon2 gSpuKeyOnMaskHi
+#define _svm_orev1 gSvmReverbMaskLo
+#define _svm_orev2 gSpuReverbMaskHi
+extern void (*gSvmAutoVolCallback)(int);
+extern void (*gSvmAutoPanCallback)(int);
+#define _autovol gSvmAutoVolCallback
+#define _autopan gSvmAutoPanCallback
 extern u8 g_svmMaxVoice;
 #define _SsVmMaxVoice g_svmMaxVoice
 
-void func_80082338(int, unsigned short*);
-void func_800819B8(int, int);
+void readSpuVoiceEnvx(int, unsigned short*);
+void spuUpdateNoiseVoiceBits(int, int);
 void SetSpuVoiceAttr(SpuVoiceAttr*);
 void spuKeyOnOff(int, unsigned long);
-void func_80082314(int, unsigned long);
+void spuUpdateReverbVoiceBits(int, unsigned long);
 
 /**
  * Updates the SPU voice manager for one tick: samples envelope state, applies auto key-off/vol/pan,
@@ -114,7 +114,7 @@ void svmUpdateVoices(void)
     _svm_envx_hist[_svm_envx_ptr] = 0;
     for (i = 0; i < _SsVmMaxVoice; i++)
     {
-        func_80082338(i, &_svm_voice[i].unk6);
+        readSpuVoiceEnvx(i, &_svm_voice[i].unk6);
         if (_svm_voice[i].unk6 == 0)
         {
             _svm_envx_hist[_svm_envx_ptr] |= 1 << i;
@@ -133,7 +133,7 @@ void svmUpdateVoices(void)
             {
                 if (_svm_voice[i].unk1b == 2)
                 {
-                    func_800819B8(0, 0xFFFFFF);
+                    spuUpdateNoiseVoiceBits(0, 0xFFFFFF);
                 }
                 _svm_voice[i].unk1b = 0;
             }
@@ -186,7 +186,7 @@ void svmUpdateVoices(void)
     }
     spuKeyOnOff(0, ((_svm_okof2 & 0xFF) << 16) | _svm_okof1);
     spuKeyOnOff(1, ((_svm_okon2 & 0xFF) << 16) | _svm_okon1);
-    func_80082314(8, ((_svm_orev2 & 0xFF) << 16) | _svm_orev1);
+    spuUpdateReverbVoiceBits(8, ((_svm_orev2 & 0xFF) << 16) | _svm_orev1);
     _svm_okof1 = 0;
     _svm_okof2 = 0;
     _svm_okon1 = 0;

@@ -52,8 +52,8 @@ extern MOJI2 gMessageFlags;
 extern PDEMO2 gDemoPlaybackTable;
 #define demo_tbl0 gDemoPlaybackTable
 
-extern UCHAR Pl_stk_in;
-#define Pl_stk_in Pl_stk_in
+extern UCHAR gPlayerStickInput;
+#define gPlayerStickInput gPlayerStickInput
 extern UCHAR gPadDeviceNow;
 #define Pad_device_now gPadDeviceNow
 extern UCHAR gPadTypeOld;
@@ -112,7 +112,7 @@ VOID updatePadInput(VOID)
     register GLOBAL* pG = &G;    
 
 
-    Pl_stk_in = 0;
+    gPlayerStickInput = 0;
     padState = PadGetState(0);
     if (1  < padState)
     {
@@ -245,7 +245,7 @@ padd_store:
     {
         if ((G.Padd & ( 0x8000  | 0x2000  )) )
         {
-            Pl_stk_in = 1;
+            gPlayerStickInput = 1;
         }
 
         if (Pad_device_now == 7 )
@@ -302,7 +302,7 @@ padd_store:
     }
     else
     {
-        Pl_stk_in = 1;
+        gPlayerStickInput = 1;
     }
 
     G.Key_old = G.Key;
@@ -357,7 +357,7 @@ padd_store:
         }
     }
 
-    if (*(SCHAR*)&Pl_stk_in != 0)    
+    if (*(SCHAR*)&gPlayerStickInput != 0)    
     {
         Ana_mode = 10;
     }

@@ -64,12 +64,12 @@ typedef struct ENEMY_WORK
 extern ENEMY_WORK gPlayerWork;
 extern OBJ_MODEL_WORK gObjectModelWork[32];
 extern OBJ_MODEL_WORK* g_objModelWorkTop;
-extern SHORT D_800A2550[20];
-extern SHORT D_800A2578[20];
+extern SHORT gClimbUpProbeOfsById[20];
+extern SHORT gClimbDownProbeOfsById[20];
 extern LONG gScaCollisionFlg;
-extern LONG D_800DCBE4;
+extern LONG gScaGroundInY;
 #define Ground_in_flg gScaCollisionFlg
-#define Ground_in_pos D_800DCBE4
+#define Ground_in_pos gScaGroundInY
 #define ANGLE_45 512
 #define SCA_FLOOR_HEIGHT 1800
 #define SCA_PL 0x8000
@@ -115,7 +115,7 @@ ULONG checkPlayerClimb(ULONG Id)
     // climb up
     if (pPlayer->nFloor < 0x1F)
     {
-        probeOfs.vx = D_800A2550[Id];
+        probeOfs.vx = gClimbUpProbeOfsById[Id];
         probeOfs.vz = 0;
         rotateVectorByDir(Cdir_y, &probeOfs, &probeOfs);
         probePos.vx = probeOfs.vx + pPlayer->Pos_x;
@@ -144,7 +144,7 @@ ULONG checkPlayerClimb(ULONG Id)
     }
 
     // jump down
-    probeOfs.vx = D_800A2578[Id];
+    probeOfs.vx = gClimbDownProbeOfsById[Id];
     probeOfs.vz = 0;
     rotateVectorByDir(Cdir_y, &probeOfs, &probeOfs);
     probePos.vx = probeOfs.vx + pPlayer->Pos_x;

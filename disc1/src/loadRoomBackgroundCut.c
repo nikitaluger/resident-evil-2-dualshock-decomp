@@ -143,8 +143,8 @@ extern GLOBAL gGame;
 #define G gGame
 extern CD gCdWork;
 #define Cd gCdWork
-extern fpos D_800988A4[];
-#define floc D_800988A4
+extern fpos gCdFileInfoTable[];
+#define floc gCdFileInfoTable
 extern ULONG* Rdt_tbl[7];
 #define Rdt_tbl Rdt_tbl
 extern UCHAR gPadActuatorLevel[];

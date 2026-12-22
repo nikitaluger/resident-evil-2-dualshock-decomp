@@ -1,8 +1,8 @@
 /* identical to func_8007940C in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
-extern s32 g_spuAddrShift;
-extern s32 *g_spuMemList;
+extern s32 gSpuAddrShift;
+extern s32 *sSpuMemList;
 
-/* Returns 1 if the SPU address lies inside a reserved reverb work-area block of g_spuMemList, otherwise 0. */ s32 spuIsReverbWorkAreaReserved(s32 spuAddr) {
+/* Returns 1 if the SPU address lies inside a reserved reverb work-area block of sSpuMemList, otherwise 0. */ s32 spuIsReverbWorkAreaReserved(s32 spuAddr) {
     u32 shiftedAddr;
     u32 blockStart;
     s32 *entry;
@@ -10,14 +10,14 @@ extern s32 *g_spuMemList;
     u32 listEndMask;
     u32 entryAddrMask;
 
-    shiftedAddr = spuAddr << g_spuAddrShift;
-    if (g_spuMemList == NULL) {
+    shiftedAddr = spuAddr << gSpuAddrShift;
+    if (sSpuMemList == NULL) {
         return 0;
     }
     entrySkipMask = 0x80000000;
     listEndMask = 0x40000000;
     entryAddrMask = 0x0FFFFFFF;
-    entry = g_spuMemList;
+    entry = sSpuMemList;
     for (;;) {
         blockStart = entry[0];
         if (blockStart & entrySkipMask) {

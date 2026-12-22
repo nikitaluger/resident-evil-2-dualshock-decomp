@@ -17,8 +17,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 setupEnemyPartsWork(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, u8 *, 0x107) = (u8) ((u32) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x14), u32 *, -4) >> 1);
-    M2C_FIELD(arg0, s32 *, 0x198) = arg1;
-    return arg1 + (M2C_FIELD(arg0, u8 *, 0x107) * 0xAC);
+/**
+ * Initializes an entity's parts count from its model header, stores the parts-work base, and returns
+ * the end address after the per-part work entries (0xAC bytes each).
+ */
+s32 setupEnemyPartsWork(void *entity, s32 partsWork) {
+    M2C_FIELD(entity, u8 *, 0x107) = (u8) ((u32) M2C_FIELD(M2C_FIELD(entity, M2C_UNK **, 0x14), u32 *, -4) >> 1);
+    M2C_FIELD(entity, s32 *, 0x198) = partsWork;
+    return partsWork + (M2C_FIELD(entity, u8 *, 0x107) * 0xAC);
 }

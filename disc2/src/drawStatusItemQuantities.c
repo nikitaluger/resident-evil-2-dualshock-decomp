@@ -52,12 +52,12 @@ typedef struct
 
 extern GLOBAL_S gGpuWork;
 #define G gGpuWork
-extern STATUS_S g_statusScreenWork;
-#define St g_statusScreenWork
-extern ITEM_DATA D_800A9DD8[101];
-#define Item_data_tbl D_800A9DD8
-extern SHORT D_800AADB4[18][2];
-#define N_pos D_800AADB4
+extern STATUS_S gStatusWork;
+#define St gStatusWork
+extern ITEM_DATA gItemDataTable[101];
+#define Item_data_tbl gItemDataTable
+extern SHORT gStatusNumPos[18][2];
+#define N_pos gStatusNumPos
 #define ST_NUM_SPRT ((SPRT*)0x80199600)
 #define OT_NUM 3
 #define ST_TYPE_MAIN 0

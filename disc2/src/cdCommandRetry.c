@@ -1,6 +1,6 @@
 extern s32 gCdCommandState[];
 extern s32 g_cdSyncCallback;
-extern u8 D_800ACDB8;
+extern u8 g_cdLastStatus;
 s32 cdSyncWait(s32 arg0, s32 arg1);
 s32 cdCommandWait(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
@@ -27,7 +27,7 @@ s32 __repair_result_var_v0;
     pState = &pStateTable[comIndex];
 loop_1:
     g_cdSyncCallback = 0;
-    if ((comIndex != 1) && (D_800ACDB8 & 0x10)) {
+    if ((comIndex != 1) && (g_cdLastStatus & 0x10)) {
         cdCommandWait(1, 0, 0, 0);
     }
     if ((param != 0) && (*pState != 0) && (cdCommandWait(2, param, result, 0) != 0)) {

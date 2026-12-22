@@ -1,11 +1,11 @@
 extern u16 gPadHeld;
 extern s32 gKeyTrigger;
 extern u8 gStatusSubRoutine[];
-extern s8 D_800D5BFC;
+extern s8 gInvSlotCur;
 void stageSoundEffect();
 
 /**
- * Status/inventory screen input handler: while Cross is held it sets the D_800D5BFC flag, advances the
+ * Status/inventory screen input handler: while Cross is held it sets the gInvSlotCur flag, advances the
  * status subroutine counter and plays the confirm sound; Triangle or Circle cancels instead, resetting
  * the subroutine and playing the cancel sound.
  */
@@ -14,7 +14,7 @@ void statusScreenHandleInput(void) {
         u8 *pSubRoutine;
 
         pSubRoutine = &gStatusSubRoutine[0];
-        D_800D5BFC = 1;
+        gInvSlotCur = 1;
         (*pSubRoutine)++;
         stageSoundEffect(0x04040000, 0);
     } else {

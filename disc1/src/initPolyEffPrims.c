@@ -1,10 +1,10 @@
 s32 getTPage(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 getClut(s32 arg0, s32 arg1);
 void setPrimSemiTrans(void *arg0, s32 arg1);
-extern char D_800A70C8[];
+extern char gPolyEffWork[];
 extern s32 *gPolyEff;
 extern s16 D_800DBB9C;
-extern s16 D_800DBB9E;
+extern s16 gPolyEffDirAngle;
 extern s16 D_800DBBA0;
 extern s16 D_800DBBA4;
 extern s16 D_800DBBA6;
@@ -76,10 +76,10 @@ void initPolyEffPrims(void) {
     D_800DBC00 = (D_800DBC00 & 0xFF000000) | 0x808080;
     D_800DBC0C = (D_800DBC0C & 0xFF000000) | 0xF0F0F0;
     D_800DBB9C = 0;
-    D_800DBB9E = 0;
+    gPolyEffDirAngle = 0;
     D_800DBBA0 = 0;
     D_800DBBA4 = 0;
     D_800DBBA6 = 0;
     D_800DBBA8 = 0;
-    gPolyEff = (s32)D_800A70C8;
+    gPolyEff = (s32)gPolyEffWork;
 }

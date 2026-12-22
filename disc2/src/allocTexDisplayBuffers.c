@@ -17,38 +17,38 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8009569C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_800956DC(s32);                         /* extern */
+s32 spuOpenTransferChannel(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK spuStartTransfer(s32);                         /* extern */
 M2C_UNK EnterCriticalSection();                            /* extern */
 M2C_UNK ExitCriticalSection();                            /* extern */
-extern s32 D_800D7650;
-extern s32 D_800D77E0;
-extern s32 D_800D77E4;
-extern s32 D_800D77E8;
-extern s32 D_800D8C8C;
-extern s32 D_800D8C94;
-extern s32 D_800D8C98;
+extern s32 gCardEventIoE;
+extern s32 gCardEventError;
+extern s32 gCardEventNew;
+extern s32 gCardEventTimeout;
+extern s32 sMemCardEvent0;
+extern s32 sMemCardEvent1;
+extern s32 sMemCardEvent2;
 
 /**
  * Allocates the seven texture display buffer handles under a critical section, then clears each
- * buffer. The handles stay live for the renderer and are released by func_801C35DC / func_801C3634 on
+ * buffer. The handles stay live for the renderer and are released by testCardEvents / testMemCardEvents on
  * teardown.
  */
 void allocTexDisplayBuffers(void) {
     EnterCriticalSection();
-    D_800D7650 = func_8009569C(0xF4000001, 4, 0x2000, 0);
-    D_800D77E0 = func_8009569C(0xF4000001, 0x100, 0x2000, 0);
-    D_800D77E4 = func_8009569C(0xF4000001, 0x2000, 0x2000, 0);
-    D_800D77E8 = func_8009569C(0xF4000001, 0x8000, 0x2000, 0);
-    D_800D8C8C = func_8009569C(0xF0000011, 4, 0x2000, 0);
-    D_800D8C94 = func_8009569C(0xF0000011, 0x100, 0x2000, 0);
-    D_800D8C98 = func_8009569C(0xF0000011, 0x8000, 0x2000, 0);
+    gCardEventIoE = spuOpenTransferChannel(0xF4000001, 4, 0x2000, 0);
+    gCardEventError = spuOpenTransferChannel(0xF4000001, 0x100, 0x2000, 0);
+    gCardEventNew = spuOpenTransferChannel(0xF4000001, 0x2000, 0x2000, 0);
+    gCardEventTimeout = spuOpenTransferChannel(0xF4000001, 0x8000, 0x2000, 0);
+    sMemCardEvent0 = spuOpenTransferChannel(0xF0000011, 4, 0x2000, 0);
+    sMemCardEvent1 = spuOpenTransferChannel(0xF0000011, 0x100, 0x2000, 0);
+    sMemCardEvent2 = spuOpenTransferChannel(0xF0000011, 0x8000, 0x2000, 0);
     ExitCriticalSection();
-    func_800956DC(D_800D7650);
-    func_800956DC(D_800D77E0);
-    func_800956DC(D_800D77E4);
-    func_800956DC(D_800D77E8);
-    func_800956DC(D_800D8C8C);
-    func_800956DC(D_800D8C94);
-    func_800956DC(D_800D8C98);
+    spuStartTransfer(gCardEventIoE);
+    spuStartTransfer(gCardEventError);
+    spuStartTransfer(gCardEventNew);
+    spuStartTransfer(gCardEventTimeout);
+    spuStartTransfer(sMemCardEvent0);
+    spuStartTransfer(sMemCardEvent1);
+    spuStartTransfer(sMemCardEvent2);
 }

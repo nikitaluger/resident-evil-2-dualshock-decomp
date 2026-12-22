@@ -62,12 +62,12 @@ typedef struct S_G8239C {
     /* 0x34 */ u8 pad34[2];
 } S_G8239C;
 
-extern s32 D_800C3C38;
+extern s32 gSpuMemListArea;
 extern s16 gSvKeyOnMask0;
 extern s16 gSvKeyOnMask1;
-extern s16 D_800C4412;
-extern s16 D_800C4414;
-extern S_G8239C gSpuVoices[24];
+extern s16 gSvReverbMask0;
+extern s16 gSvReverbMask1;
+extern S_G8239C gSvmVoices[24];
 extern s32 gReverbAttrMask;
 extern s32 gSpuReverbMode;
 extern s16 gReverbDepthLeft;
@@ -75,11 +75,11 @@ extern s16 gReverbDepthRight;
 extern u8 gSvSregDirty[0x18];
 extern s16 svDamper;
 extern s16 svStereoMono;
-extern s16 D_800D7664;
+extern s16 gSvMaxPrograms;
 extern s16 gCurrentSvmVoice;
 extern u8 gSvVabUsed[0x10];
 extern s16 gSregBuffer[0xC0];
-extern s8 D_800DFADE;
+extern s8 gSvmAutoKeyOffMode;
 extern s16 gSvVabCount;
 extern s16 gSvKeyOffMask0;
 
@@ -94,7 +94,7 @@ void initSpuVoices(u8 arg0) {
 
     spuSetInTransfer(0);
     svDamper = 0;
-    SpuInitMalloc(0x20, &D_800C3C38);
+    SpuInitMalloc(0x20, &gSpuMemListArea);
     for (i = 0; i < 0xC0; i++) {
         gSregBuffer[i] = 0;
     }
@@ -121,28 +121,28 @@ void initSpuVoices(u8 arg0) {
     i = 0;
     if (gSvMaxVoice != 0) {
         do {
-            gSpuVoices[i].unk_02 = 0x18;
-            gSpuVoices[i].unk_10 = -1;
-            gSpuVoices[i].unk_00 = 0xFF;
-            gSpuVoices[i].unk_1D = 0;
-            gSpuVoices[i].unk_04 = 0;
-            gSpuVoices[i].unk_06 = 0;
-            gSpuVoices[i].unk_12 = 0;
-            gSpuVoices[i].unk_14 = 0;
-            gSpuVoices[i].unk_16 = 0xFF;
-            gSpuVoices[i].unk_08 = 0;
-            gSpuVoices[i].unk_0C = 0;
-            gSpuVoices[i].unk_0A = 0x40;
-            gSpuVoices[i].unk_1E = 0;
-            gSpuVoices[i].unk_20 = 0;
-            gSpuVoices[i].unk_22 = 0;
-            gSpuVoices[i].unk_24 = 0;
-            gSpuVoices[i].unk_2A = 0;
-            gSpuVoices[i].unk_2C = 0;
-            gSpuVoices[i].unk_2E = 0;
-            gSpuVoices[i].unk_30 = 0;
-            gSpuVoices[i].unk_32 = 0;
-            gSpuVoices[i].unk_26 = 0;
+            gSvmVoices[i].unk_02 = 0x18;
+            gSvmVoices[i].unk_10 = -1;
+            gSvmVoices[i].unk_00 = 0xFF;
+            gSvmVoices[i].unk_1D = 0;
+            gSvmVoices[i].unk_04 = 0;
+            gSvmVoices[i].unk_06 = 0;
+            gSvmVoices[i].unk_12 = 0;
+            gSvmVoices[i].unk_14 = 0;
+            gSvmVoices[i].unk_16 = 0xFF;
+            gSvmVoices[i].unk_08 = 0;
+            gSvmVoices[i].unk_0C = 0;
+            gSvmVoices[i].unk_0A = 0x40;
+            gSvmVoices[i].unk_1E = 0;
+            gSvmVoices[i].unk_20 = 0;
+            gSvmVoices[i].unk_22 = 0;
+            gSvmVoices[i].unk_24 = 0;
+            gSvmVoices[i].unk_2A = 0;
+            gSvmVoices[i].unk_2C = 0;
+            gSvmVoices[i].unk_2E = 0;
+            gSvmVoices[i].unk_30 = 0;
+            gSvmVoices[i].unk_32 = 0;
+            gSvmVoices[i].unk_26 = 0;
             voiceAttr.unk_00 = 1 << i;
             spuSetVoiceAttr(&voiceAttr, i);
             gCurrentSvmVoice = i;
@@ -155,12 +155,12 @@ void initSpuVoices(u8 arg0) {
     gSvKeyOnMask0 = 0;
     gSvKeyOnMask1 = 0;
     gSvKeyOffMask0 = 0;
-    D_800C4412 = 0;
-    D_800C4414 = 0;
+    gSvReverbMask0 = 0;
+    gSvReverbMask1 = 0;
     gReverbAttrMask = 0;
     gSpuReverbMode = 0;
-    D_800DFADE = 0;
+    gSvmAutoKeyOffMode = 0;
     svStereoMono = 0;
-    D_800D7664 = 0x80;
+    gSvMaxPrograms = 0x80;
     updateSpuVoices();
 }

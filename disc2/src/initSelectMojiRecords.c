@@ -18,26 +18,26 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK copySelectMojiRecord(void *, void *);              /* extern */
-M2C_UNK func_801C283C();                            /* extern */
+M2C_UNK clearSelectMojiText();                            /* extern */
 extern void *g_selectMojiWork;
 extern M2C_UNK D_801C2B98;
 
-void initSelectMojiRecords(void) {
-    s32 var_s0;
-    u32 var_s2;
-    void *temp_s3;
-    void *var_s1;
+/* Resets the select screen text and fills its 141 per-character sprite records from the static template table. */ void initSelectMojiRecords(void) {
+    s32 dstOffset;
+    u32 recordIndex;
+    void *work;
+    void *templatePtr;
 
-    temp_s3 = g_selectMojiWork;
-    func_801C283C();
-    var_s2 = 0;
-    var_s1 = (M2C_UNK *)((s8 *)&D_801C2B98 + 0x38);
-    var_s0 = 0x128;
+    work = g_selectMojiWork;
+    clearSelectMojiText();
+    recordIndex = 0;
+    templatePtr = (M2C_UNK *)((s8 *)&D_801C2B98 + 0x38);
+    dstOffset = 0x128;
     do {
-        copySelectMojiRecord(temp_s3 + var_s0, var_s1);
-        var_s1 += 0x10;
-        var_s2 += 1;
-        var_s0 += 0x10;
-    } while (var_s2 < 0x8DU);
-    M2C_FIELD(temp_s3, s8 *, 3) = 0;
+        copySelectMojiRecord(work + dstOffset, templatePtr);
+        templatePtr += 0x10;
+        recordIndex += 1;
+        dstOffset += 0x10;
+    } while (recordIndex < 0x8DU);
+    M2C_FIELD(work, s8 *, 3) = 0;
 }

@@ -24,16 +24,16 @@ typedef struct Work3027C {
 } Work3027C;
 
 extern u8 gStatusScreenBgFlag;
-extern s32 gStatusFlag[];
-extern s32 gSystemFlags;
-extern s32 keyHeld;
-extern s32 keyTrigger;
+extern s32 gGameStatusFlag[];
+extern s32 gSysFlags;
+extern s32 gKeyHeld;
+extern s32 gKeyTrigger;
 extern s32 gSysFlag;
 extern s32 D_80010A1C[];
-extern u8 D_8009DECC[];
-extern u8 D_8009DEA0[];
+extern u8 gMessBranchTblMode1[];
+extern u8 gBranchTblMode0[];
 
-s32 func_8002FA44();
+s32 drawMojiText();
 u8 *getItemNameText(u32 Item_id);
 void updateBranchMessage(Work3027C *pMoji, void *pBtbl, u32 Flg, u32 Mode);
 void renderMessageGlyphs(Work3027C *pMoji);
@@ -62,13 +62,13 @@ void UpdateMessageState(Work3027C *pMoji) {
         pMess_end = pMoji->Mess_top;
         pMoji->Mcol_init = 0;
         pMoji->Mcol_next = 0;
-        gStatusFlag[0] &= ~0x40;
-        gSystemFlags |= pMoji->Stop_data;
+        gGameStatusFlag[0] &= ~0x40;
+        gSysFlags |= pMoji->Stop_data;
         /* fall through */
     case 1:
         pMoji->Mess_time--;
         Loop_ctr = 1;
-        if (pMoji->Mess_type && (keyHeld & 0x3000)) {
+        if (pMoji->Mess_type && (gKeyHeld & 0x3000)) {
             pMoji->Mess_time -= 3;
             if (pMoji->Mess_time > 0) {
                 break;
@@ -180,8 +180,8 @@ void UpdateMessageState(Work3027C *pMoji) {
         pMoji->Mess_time = pMoji->Mess_wait;
         break;
     case 2:
-        if (keyTrigger & 0x1000) {
-            keyHeld = 0xFFFF;
+        if (gKeyTrigger & 0x1000) {
+            gKeyHeld = 0xFFFF;
             do {
                 pMoji->Mess_r_no0 = 1;
             } while (0);
@@ -194,9 +194,9 @@ void UpdateMessageState(Work3027C *pMoji) {
             pMoji->Mess_time--;
             if (pMoji->Mess_time & (0x18 << Vloop_ck)) {
                 if (pMoji->Mess_attr & 0x400) {
-                    func_8002FA44(0x6B, pMoji->Pos_y_def + 0x2A, 0, 3, (s32)D_80010A1C, 0);
+                    drawMojiText(0x6B, pMoji->Pos_y_def + 0x2A, 0, 3, (s32)D_80010A1C, 0);
                 } else {
-                    func_8002FA44(0x99, pMoji->Pos_y_def + 0x1C, 0, 3, (s32)D_80010A1C, 0);
+                    drawMojiText(0x99, pMoji->Pos_y_def + 0x1C, 0, 3, (s32)D_80010A1C, 0);
                 }
             }
         }
@@ -222,16 +222,16 @@ void UpdateMessageState(Work3027C *pMoji) {
     case 4:
         D0 = pMess_end[1];
         if ((gSysFlag & 0x840) == 0x40) {
-            updateBranchMessage(pMoji, D_8009DECC + (D0 & 0xF) * 6, D0, 1);
+            updateBranchMessage(pMoji, gMessBranchTblMode1 + (D0 & 0xF) * 6, D0, 1);
         } else {
-            updateBranchMessage(pMoji, D_8009DEA0 + (D0 & 0xF) * 6, D0, 0);
+            updateBranchMessage(pMoji, gBranchTblMode0 + (D0 & 0xF) * 6, D0, 0);
         }
         break;
     case 5:
-        if (keyTrigger & 0x3000) {
-            keyHeld = 0xFFFF;
+        if (gKeyTrigger & 0x3000) {
+            gKeyHeld = 0xFFFF;
             pMoji->Mess_flg &= ~0x80;
-            gSystemFlags = pMoji->Stop_keep;
+            gSysFlags = pMoji->Stop_keep;
             return;
         }
         break;
@@ -239,7 +239,7 @@ void UpdateMessageState(Work3027C *pMoji) {
         pMoji->Mess_time--;
         if (pMoji->Mess_time == 0) {
             pMoji->Mess_flg &= ~0x80;
-            gSystemFlags = pMoji->Stop_keep;
+            gSysFlags = pMoji->Stop_keep;
             return;
         }
         break;

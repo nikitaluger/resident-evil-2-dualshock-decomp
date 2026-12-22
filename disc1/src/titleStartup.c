@@ -8,8 +8,8 @@ void loadCoreSoundVab(s32, s32);
 extern s32 gSystemFlg;
 extern s8 gBgLoadActive;
 extern u8 gBgLoadState;
-extern u8 D_800DFD5B;
-extern s8 gTitleMainRoutine;
+extern u8 gSkipState;
+extern s8 gTitleWork;
 
 /**
  * Title startup routine. Initializes the sound driver and core sound bank,
@@ -40,7 +40,7 @@ void titleStartup(void) {
             TaskSleep(1);
         }
         copyTitleDataToWork();
-        if (D_800DFD5B == 2) {
+        if (gSkipState == 2) {
             s32 *pSysFlags = &gSystemFlg;
             *pSysFlags &= ~2;
         }
@@ -50,7 +50,7 @@ void titleStartup(void) {
     }
     gBgLoadActive = 1;
     sysFlags = gSystemFlg;
-    pMainRoutine = &gTitleMainRoutine;
+    pMainRoutine = &gTitleWork;
     *pMainRoutine = 1;
     if (sysFlags & 8) {
         *pMainRoutine = 3;

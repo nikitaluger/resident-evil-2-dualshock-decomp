@@ -20,6 +20,10 @@ extern f32 m2c_fbits;
 
 M2C_UNK cdSyncWait(M2C_UNK, s32);                /* extern */
 
-void cdWaitSync(s32 arg0) {
-    cdSyncWait(1, arg0);
+/**
+ * Polls the CD sync state once (non-blocking) via cdSyncWait and optionally copies the sync result to
+ * the provided buffer.
+ */
+void cdWaitSync(s32 resultOut) {
+    cdSyncWait(1, resultOut);
 }

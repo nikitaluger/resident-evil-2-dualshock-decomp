@@ -43,10 +43,10 @@ typedef struct
 
 #define setSprt(p) do { ((SPRT*)(p))->tag[3] = 4; ((SPRT*)(p))->code = 0x64; } while (0)
 
-extern UCHAR D_800A9BC4[25][4];
-#define Ibox_char_tbl D_800A9BC4
+extern UCHAR gIboxCharTable[25][4];
+#define Ibox_char_tbl gIboxCharTable
 extern SHORT D_800D5C40;
-extern SHORT D_800D5C42;
+extern SHORT gStatusIboxPosY;
 
 USHORT getClut(ULONG, ULONG);
 ULONG getTPage(ULONG, ULONG, ULONG, ULONG);
@@ -147,5 +147,5 @@ VOID initIboxPrimitives(VOID)
     }
 
     D_800D5C40 = 7;
-    D_800D5C42 = 14;
+    gStatusIboxPosY = 14;
 }

@@ -1,7 +1,7 @@
 void FindNearestAutoAimEnemies(void *arg0);
 u32 getNearEnemyTurnCode(void *arg0, u32 arg1);
 extern void (*gEnemyTurnModeHandlers[])(void *, u32, u32);
-extern u8 D_800A8668[];
+extern u8 gEnemyTurnModeFlags[];
 extern u8 gEnemyAiActionTimer;
 
 /**
@@ -24,7 +24,7 @@ void enemyAiUpdateTurnMode(void *enemy, u32 kan, u32 seq) {
         if (prevTurnMode != (*(u16 *)((u8 *)enemy + 0x10E) & 0xF)) {
             flags &= 0x7FFC;
             *(u16 *)((u8 *)enemy + 0x21C) = flags;
-            *(u16 *)((u8 *)enemy + 0x21C) = flags | D_800A8668[*(u16 *)((u8 *)enemy + 0x10E) & 0xF] | 0x8000;
+            *(u16 *)((u8 *)enemy + 0x21C) = flags | gEnemyTurnModeFlags[*(u16 *)((u8 *)enemy + 0x10E) & 0xF] | 0x8000;
         }
         gEnemyAiActionTimer = 0xF;
     } else {

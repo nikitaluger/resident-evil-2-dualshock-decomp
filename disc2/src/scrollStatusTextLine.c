@@ -5,7 +5,7 @@ void scrollLineSprites(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void attachLinePacket(s32 arg0, s32 arg1);
 extern u8 gStatusLineCoordsA[];
 extern u8 gStatusLineCoordsB[];
-extern s32 gStatusFlag;
+extern s32 gGameStatusFlag;
 extern struct { char pad[0xA]; s16 unkA; } *gStatusScreenWork;
 extern u8 gStatusLineCounter[];
 
@@ -28,7 +28,7 @@ extern u8 gStatusLineCounter[];
         y1 = gStatusLineCoordsB[lineIdx + 1];
     }
 
-    if (gStatusFlag & 2) {
+    if (gGameStatusFlag & 2) {
         scrollLineScreenWave(y0, y1);
         return;
     }

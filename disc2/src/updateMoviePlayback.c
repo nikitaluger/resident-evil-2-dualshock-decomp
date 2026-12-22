@@ -1,11 +1,11 @@
 s32 vblankTimer(s32 arg0);
 extern u8 gDrawBufferId;
 extern unsigned short D_800D7640;
-extern signed short D_800DFAA2;
+extern signed short gMoviePlayMode;
 extern signed int D_800CE2B4;
 extern signed int gSysFlag;
 extern unsigned char movieIndex;
-extern signed char D_800DFD13;
+extern signed char gSkipState;
 extern char dispEnvTable[];
 extern char gMovieWork[];
 extern char gDrawParams[];
@@ -34,14 +34,14 @@ typedef struct {
     signed int f4;
 } DrawParam;
 
-void prepareSpritePrimitive(signed int arg0);
+void drawSync(signed int arg0);
 signed int vblankTimer(signed int arg0);
 void *submitSpritePacket(void *arg0);
 signed int putDispEnv(void *arg0);
 void clearImageRect(void *arg0, signed int arg1, signed int arg2, signed int arg3);
-void func_80033338(void);
+void rampCdVolumeToTarget(void);
 signed int advanceMovieFrame(void);
-void func_80038BD8(signed int arg0);
+void updatePadInput(signed int arg0);
 void finishMoviePlayback(void);
 
 /**
@@ -62,7 +62,7 @@ void updateMoviePlayback(void) {
     MovieCtrl *ctrl;
     signed int mask;
 
-    prepareSpritePrimitive(0);
+    drawSync(0);
     vblankTimer(2);
     envIndexPtr = &gDrawBufferId;
     ptr = dispEnvTable;
@@ -73,7 +73,7 @@ void updateMoviePlayback(void) {
     ctrl = (MovieCtrl *)gDrawParams;
     if (D_800D7640 < 2U) {
         mask = 0xF00000;
-        if (D_800DFAA2 == 0) {
+        if (gMoviePlayMode == 0) {
             offset = (*envIndexPtr) != 0;
         } else {
             offset = (*envIndexPtr) == 0;
@@ -88,7 +88,7 @@ void updateMoviePlayback(void) {
         if (((MovieWork *)ptr)->frame == 0) {
             *(volatile signed int *)&gSysFlag |= 0x8000;
             if (movieIndex != 0x11) {
-                func_80033338();
+                rampCdVolumeToTarget();
             }
         }
     }
@@ -104,21 +104,21 @@ void updateMoviePlayback(void) {
     if (inputCode != 0) {
         if (inputCode == 1) {
             ((MovieWork *)ptr)->state = 1;
-            D_800DFD13 = 0;
+            gSkipState = 0;
         } else {
             signed int ctrlFlags;
             ctrlFlags = ctrl->flags;
             ((MovieWork *)ptr)->state = 2;
-            D_800DFD13 = 2;
+            gSkipState = 2;
             ctrl->flags = (unsigned short)((ctrlFlags & 0xFF7F) | 0x40);
         }
     } else if ((((ctrl->flags & 2) || ((unsigned short)((MovieWork *)ptr)->frame >= 0x3DU)) && (((MovieWork *)ptr)->f20 != 0))) {
-        func_80038BD8(input);
+        updatePadInput(input);
         if (D_800CE2B4 & 0x800) {
             signed int ctrlFlags;
             ctrlFlags = ctrl->flags;
             ((MovieWork *)ptr)->state = 2;
-            D_800DFD13 = 2;
+            gSkipState = 2;
             ctrl->flags = (unsigned short)((ctrlFlags & 0xFF7F) | 0x40);
         }
     }

@@ -7,7 +7,7 @@ typedef struct {
     volatile u16 transferStatus;
 } SpuRegs;
 
-extern void *gSpuRegisters;
+extern void *gSpuRegisterBase;
 extern u16 g_spuMemAddr;
 extern u8 g_spuTimeoutFormat;
 extern u8 g_spuWrdyWaitMsg;
@@ -33,8 +33,8 @@ void spuWriteDma(u16 *data, u32 length) {
 
     len = length;
     src = data;
-    savedAddr = ((SpuRegs *)gSpuRegisters)->transferStatus & 0x7FF;
-    ((SpuRegs *)gSpuRegisters)->transferAddr = g_spuMemAddr;
+    savedAddr = ((SpuRegs *)gSpuRegisterBase)->transferStatus & 0x7FF;
+    ((SpuRegs *)gSpuRegisterBase)->transferAddr = g_spuMemAddr;
     spuDelay();
     while (len != 0) {
         chunk = 0x40;
@@ -42,14 +42,14 @@ void spuWriteDma(u16 *data, u32 length) {
             chunk = len;
         }
         for (i = 0; i < chunk; i += 2) {
-            ((SpuRegs *)gSpuRegisters)->transferData = *src++;
+            ((SpuRegs *)gSpuRegisterBase)->transferData = *src++;
         }
-        ctrl = ((SpuRegs *)gSpuRegisters)->transferCtrl;
+        ctrl = ((SpuRegs *)gSpuRegisterBase)->transferCtrl;
         ctrl = (ctrl & 0xFFCF) | 0x10;
-        ((SpuRegs *)gSpuRegisters)->transferCtrl = ctrl;
+        ((SpuRegs *)gSpuRegisterBase)->transferCtrl = ctrl;
         spuDelay();
         waitCount = 0;
-        while (((SpuRegs *)gSpuRegisters)->transferStatus & 0x400) {
+        while (((SpuRegs *)gSpuRegisterBase)->transferStatus & 0x400) {
             if (++waitCount >= 0xF01) {
                 biosPrintf(&g_spuTimeoutFormat, &g_spuWrdyWaitMsg);
                 break;
@@ -59,11 +59,11 @@ void spuWriteDma(u16 *data, u32 length) {
         len -= chunk;
         spuDelay();
     }
-    ctrl = ((SpuRegs *)gSpuRegisters)->transferCtrl;
+    ctrl = ((SpuRegs *)gSpuRegisterBase)->transferCtrl;
     waitCount = 0;
     ctrl &= 0xFFCF;
-    ((SpuRegs *)gSpuRegisters)->transferCtrl = ctrl;
-    while ((((SpuRegs *)gSpuRegisters)->transferStatus & 0x7FF) != savedAddr) {
+    ((SpuRegs *)gSpuRegisterBase)->transferCtrl = ctrl;
+    while ((((SpuRegs *)gSpuRegisterBase)->transferStatus & 0x7FF) != savedAddr) {
         if (++waitCount >= 0xF01) {
             biosPrintf(&g_spuTimeoutFormat, &g_spuDmafWaitMsg);
             break;

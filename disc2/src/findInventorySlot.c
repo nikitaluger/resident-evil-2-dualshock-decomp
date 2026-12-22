@@ -1,33 +1,36 @@
-/* identical to findInventorySlot in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
-extern u8 D_800D4664;
+extern u8 g_maxItemSlots;
 extern u8 g_itemIdBySlot[];
 
-u32 findInventorySlot(u32 arg0) {
-    u32 var_v1;
-    u32 var_a2;
-    s32 var_a1;
-    u32 var_v0;
+/**
+ * Scans inventory slots for empty entries (item id == 0). When mode is 0, returns the index of the
+ * first empty slot; otherwise returns the total number of empty slots, or -1 if none were found.
+ */
+u32 findInventorySlot(u32 mode) {
+    u32 slotIndex;
+    u32 emptyCount;
+    s32 byteOffset;
+    u32 result;
     u8 *pMax;
 
-    var_v1 = 0;
-    var_a2 = 0;
-    pMax = &D_800D4664;
-    var_a1 = 0;
+    slotIndex = 0;
+    emptyCount = 0;
+    pMax = &g_maxItemSlots;
+    byteOffset = 0;
     while (1) {
-        if (*(g_itemIdBySlot + var_a1) == 0) {
-            var_a2 += 1;
-            if (arg0 == 0) {
-                return var_v1;
+        if (*(g_itemIdBySlot + byteOffset) == 0) {
+            emptyCount += 1;
+            if (mode == 0) {
+                return slotIndex;
             }
         }
-        var_a1 += 4;
-        var_v1 += 1;
-        if (var_v1 >= *pMax) {
-            var_v0 = -1U;
-            if (arg0 != 0) {
-                var_v0 = var_a2;
+        byteOffset += 4;
+        slotIndex += 1;
+        if (slotIndex >= *pMax) {
+            result = -1U;
+            if (mode != 0) {
+                result = emptyCount;
             }
-            return var_v0;
+            return result;
         }
     }
 }

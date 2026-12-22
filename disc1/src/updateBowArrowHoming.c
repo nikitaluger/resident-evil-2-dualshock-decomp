@@ -261,14 +261,14 @@ extern GLOBAL gGame;
 #define G gGame
 extern MATRIX gIdentityMatrix;
 #define gIdentityMatrix gIdentityMatrix
-extern BOW_HIT_PARTS D_800A6B88[48];
-#define Pl_bow_hit_parts D_800A6B88
-extern SHORT D_800A7060[4];
-#define Bow_Room509 D_800A7060
+extern BOW_HIT_PARTS gBowHitParts[48];
+#define Pl_bow_hit_parts gBowHitParts
+extern SHORT gBowRoom509Rect[4];
+#define Bow_Room509 gBowRoom509Rect
 extern LONG gScaCollisionFlags;
 #define Ground_in_flg gScaCollisionFlags
-extern LONG D_800D5BE4;
-#define Ceiling D_800D5BE4
+extern LONG gScaCeiling;
+#define Ceiling gScaCeiling
 #define PARTS_BE_PRESENT (1UL << 0)
 #define PARTS_BE_KEEP_WORKM (1UL << 6)
 #define PARTS_BE_SCALE_SIZE (1UL << 10)

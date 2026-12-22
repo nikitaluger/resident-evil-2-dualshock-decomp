@@ -10,7 +10,7 @@ extern PolyEff g_polyEff[1];
 extern ViewMatrix gCameraMatrix;
 extern s32 doorSoundPos;
 extern s32 gPlayerPosY;
-extern s32 D_800CFBF0;
+extern s32 gPlayerPosZ;
 
 void RotMatrix(void *a, void *b);
 void ComposeMatrix(void *a, void *b, void *c);
@@ -40,7 +40,7 @@ void drawPolyEff(void) {
     RotMatrix((void *)&pEff->cdirX, (void *)&mat);
     mat.t[0] = doorSoundPos + 1000;
     mat.t[1] = gPlayerPosY - 1000;
-    mat.t[2] = D_800CFBF0;
+    mat.t[2] = gPlayerPosZ;
     ComposeMatrix((void *)&gCameraMatrix, (void *)&mat, (void *)&viewMat);
     GteSetRotMatrixWrapper((void *)&viewMat);
     GteSetTransMatrixWrapper((void *)&viewMat);

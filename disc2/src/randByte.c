@@ -1,18 +1,20 @@
-/* identical to randByte in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 typedef union {
-    u16 l;
-    struct { u8 low; u8 h; } hi;
-} WORK_LH;
+    u16 word;
+    struct { u8 low; u8 high; } bytes;
+} RandWork;
 
-extern u32 D_800CE2D0[];
+extern u32 gRandSeed[];
 
+/**
+ * Advances the RNG state and returns the next pseudo-random byte.
+ */
 u8 randByte(void) {
-    WORK_LH Work0;
-    u16 c;
+    RandWork work;
+    u16 carry;
 
-    Work0.l = D_800CE2D0[0];
-    Work0.hi.low += (c = (D_800CE2D0[0] >> 7) & 0xFF);
-    Work0.hi.h = c;
-    D_800CE2D0[0] = Work0.l;
-    return Work0.hi.low;
+    work.word = gRandSeed[0];
+    work.bytes.low += (carry = (gRandSeed[0] >> 7) & 0xFF);
+    work.bytes.high = carry;
+    gRandSeed[0] = work.word;
+    return work.bytes.low;
 }

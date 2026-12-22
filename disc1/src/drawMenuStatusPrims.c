@@ -9,8 +9,8 @@ extern s16 D_800D5C30;
 extern s16 D_800D5C32;
 typedef struct Prim { u8 pad0[8]; s16 x; s16 y; u8 pad12[2]; s16 f14; u8 pad16[24]; } Prim;
 typedef struct XY { u16 x; u16 y; } XY;
-extern XY D_800AAEFC[];
-extern XY D_800AAF30[];
+extern XY gStatusSpritePosTable[];
+extern XY gStatusIconPosTable[];
 extern char D_800D6A88[];
 extern char D_800D6B90[];
 /**
@@ -40,8 +40,8 @@ void drawMenuStatusPrims(void) {
     if (gCbufId[0] != 0) { primA = (Prim *)0x80198714; }
     do {
         countA -= 1;
-        primA->x = (s16)(D_800AAEFC[countA].x + baseX);
-        primA->y = (s16)(D_800AAEFC[countA].y + baseY);
+        primA->x = (s16)(gStatusSpritePosTable[countA].x + baseX);
+        primA->y = (s16)(gStatusSpritePosTable[countA].y + baseY);
         addPrimToList(ot, (s32 *)primA);
         primA++;
     } while (countA >= 4);
@@ -50,8 +50,8 @@ void drawMenuStatusPrims(void) {
             idx = countB;
             do {
                 idx -= 1; countB -= 1;
-                primB->x = (s16)(D_800AAF30[idx].x + subBaseX);
-                primB->y = (s16)(D_800AAF30[idx].y + subBaseY);
+                primB->x = (s16)(gStatusIconPosTable[idx].x + subBaseX);
+                primB->y = (s16)(gStatusIconPosTable[idx].y + subBaseY);
                 addPrimToList(ot, (s32 *)primB);
                 primB++;
             } while (countB >= 3);
@@ -60,8 +60,8 @@ void drawMenuStatusPrims(void) {
     addPrimToList(ot, (gCbufId[0] * 0xC) + D_800D6A88);
     do {
         countA -= 1;
-        primA->x = (s16)(D_800AAEFC[countA].x + baseX);
-        primA->y = (s16)(D_800AAEFC[countA].y + baseY);
+        primA->x = (s16)(gStatusSpritePosTable[countA].x + baseX);
+        primA->y = (s16)(gStatusSpritePosTable[countA].y + baseY);
         primA->f14 = getClut(0, 0x1E6);
         addPrimToList(ot, (s32 *)primA);
         primA++;
@@ -70,8 +70,8 @@ void drawMenuStatusPrims(void) {
         idx = countB;
         do {
             idx -= 1;
-            primB->x = (s16)(D_800AAF30[idx].x + subBaseX);
-            primB->y = (s16)(D_800AAF30[idx].y + subBaseY);
+            primB->x = (s16)(gStatusIconPosTable[idx].x + subBaseX);
+            primB->y = (s16)(gStatusIconPosTable[idx].y + subBaseY);
             primB->f14 = getClut(0, 0x1E6);
             addPrimToList(ot, (s32 *)primB);
             primB++;

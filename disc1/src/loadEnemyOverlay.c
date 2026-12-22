@@ -45,12 +45,12 @@ extern GLOBAL gGame;
 #define G gGame
 extern CD gCdWork;
 #define Cd gCdWork
-extern fpos D_800988A4[];
-#define floc D_800988A4
-extern DATA_POS D_8009ADF4[];
-#define cdemd0_pos D_8009ADF4
-extern UCHAR D_8009B754[];
-#define cdemd0_sum D_8009B754
+extern fpos gCdFileInfoTable[];
+#define floc gCdFileInfoTable
+extern DATA_POS gCdmd0Pos[];
+#define cdemd0_pos gCdmd0Pos
+extern UCHAR gCdmd0Sum[];
+#define cdemd0_sum gCdmd0Sum
 extern UCHAR D_800108C4[];
 ULONG CdRead(ULONG, ULONG*, ULONG, UCHAR*);
 /**

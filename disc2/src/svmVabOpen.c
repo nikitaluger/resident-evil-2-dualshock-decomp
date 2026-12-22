@@ -6,25 +6,25 @@ typedef struct { u_char prior; u_char mode; u_char vol; u_char pan; u_char cente
 #define LEN(x) ((s32)(sizeof(x) / sizeof(*(x))))
 extern u8 gVabLoadState[16];
 extern u16 gLoadedVabCount;
-extern VabHdr *D_800D5228[16];
-extern ProgAtr *D_800D51E0[16];
-extern VagAtr *D_800D5270[16];
+extern VabHdr *gVabHeaderTable[16];
+extern ProgAtr *gSvmVabProgramAttrs[16];
+extern VagAtr *gVabToneTable[16];
 extern unsigned gVabSpuAddr[16];
 extern s32 gVabSize[16];
-extern short D_800D761C;
+extern short g_svmMaxPrograms;
 extern s32 spuSetTransferBusy(s32);
-extern s32 func_800826F4(void);
+extern s32 spuIsTransferCompleted(void);
 extern s32 spuMalloc(s32);
 #define _svm_vab_used gVabLoadState
 #define _svm_vab_count gLoadedVabCount
-#define _svm_vab_vh D_800D5228
-#define _svm_vab_pg D_800D51E0
-#define _svm_vab_tn D_800D5270
+#define _svm_vab_vh gVabHeaderTable
+#define _svm_vab_pg gSvmVabProgramAttrs
+#define _svm_vab_tn gVabToneTable
 #define _svm_vab_start gVabSpuAddr
 #define _svm_vab_total gVabSize
-#define kMaxPrograms D_800D761C
+#define kMaxPrograms g_svmMaxPrograms
 #define _spu_setInTransfer spuSetTransferBusy
-#define _spu_getInTransfer func_800826F4
+#define _spu_getInTransfer spuIsTransferCompleted
 #define SpuMalloc spuMalloc
 /** Loads a VAB sound bank into the SPU: validates the bank header, registers a
  *  VAB slot, walks the program and tone tables, allocates SPU memory for the

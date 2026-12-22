@@ -1,12 +1,12 @@
 /* identical to reloadEquippedWeaponAmmo in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
-extern char D_800A9DD8[];
-extern char D_800A9DDC[];
+extern char gItemDataTable[];
+extern char gEquipCheckTable[];
 extern char g_itemIdBySlot[];
 extern char gItemSlotData[];
 extern u8 gEquipItemNo;
 s32 findItemSlotById(s32 arg0);
 void compactInventoryItems(void);
-void setItemSlotCount(s32 arg0, s32 arg1);
+void setItemWorkCount(s32 arg0, s32 arg1);
 
 /**
  * Reloads the equipped weapon by moving ammo from the matching reserve inventory slot into the
@@ -22,8 +22,8 @@ void reloadEquippedWeaponAmmo(void) {
 
     temp_v0 = *(g_itemIdBySlot + (gEquipItemNo * 4)) * 8;
     temp_v0 = temp_v0;
-    reloadAmount = *(D_800A9DD8 + temp_v0);
-    temp = *(u8 *)(*(s32 *)(D_800A9DDC + temp_v0));
+    reloadAmount = *(gItemDataTable + temp_v0);
+    temp = *(u8 *)(*(s32 *)(gEquipCheckTable + temp_v0));
     temp = findItemSlotById(temp) * 4;
     temp_v1 = temp;
     temp_a1 = *(gItemSlotData + temp_v1);
@@ -35,5 +35,5 @@ void reloadEquippedWeaponAmmo(void) {
         reloadAmount = temp_a0;
         compactInventoryItems();
     }
-    setItemSlotCount(gEquipItemNo, *(gItemSlotData + (gEquipItemNo * 4)) + reloadAmount);
+    setItemWorkCount(gEquipItemNo, *(gItemSlotData + (gEquipItemNo * 4)) + reloadAmount);
 }

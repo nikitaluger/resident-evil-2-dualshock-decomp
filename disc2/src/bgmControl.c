@@ -62,11 +62,11 @@ extern UCHAR gBgmVolume;
 extern ULONG* gVabHeadTable[8];
 #define pVh_tbl gVabHeadTable
 
-void func_8007EFD0(SHORT, SHORT, SHORT);
-void func_8007CB10(SHORT, LONG, SHORT);
-void func_8007CCB8(SHORT);
+void setSeqVolume(SHORT, SHORT, SHORT);
+void seqTrackPlay(SHORT, LONG, SHORT);
+void seqTrackStartPlay(SHORT);
 void stopSeqPlayback(SHORT);
-void func_8007CABC(SHORT);
+void pauseSeqTrack(SHORT);
 void seqTrackFadeOut(SHORT, LONG, LONG);
 SHORT isSeqTrackPlaying(SHORT, LONG);
 
@@ -117,8 +117,8 @@ VOID bgmControl(ULONG code)
     case BGM_START:
         vol16 = (USHORT)
                 ((((INT)Seq_ctr[ch].Vol.left * (INT)Volume_Bgm) / 100) * 0x10000 >> 0x10);
-        func_8007EFD0(Seq_ctr[ch].Seq_no, vol16, vol16);
-        func_8007CB10(Seq_ctr[ch].Seq_no, SSPLAY_PLAY, 1);
+        setSeqVolume(Seq_ctr[ch].Seq_no, vol16, vol16);
+        seqTrackPlay(Seq_ctr[ch].Seq_no, SSPLAY_PLAY, 1);
         Seq_ctr[ch].Flg = 1;
         break;
     case BGM_STOP:
@@ -128,7 +128,7 @@ VOID bgmControl(ULONG code)
         }
         if (isSeqTrackPlaying(Seq_ctr[ch].Seq_no, 0) != 0)
         {
-            func_8007EFD0(Seq_ctr[ch].Seq_no, 0, 0);
+            setSeqVolume(Seq_ctr[ch].Seq_no, 0, 0);
             stopSeqPlayback(Seq_ctr[ch].Seq_no);
         }
         Seq_ctr[ch].Flg = 2;
@@ -136,13 +136,13 @@ VOID bgmControl(ULONG code)
     case BGM_RESTART:
         vol16 = (USHORT)
                 ((((INT)Seq_ctr[ch].Vol.left * (INT)Volume_Bgm) / 100) * 0x10000 >> 0x10);
-        func_8007EFD0(Seq_ctr[ch].Seq_no, vol16, vol16);
-        func_8007CCB8(Seq_ctr[ch].Seq_no);
+        setSeqVolume(Seq_ctr[ch].Seq_no, vol16, vol16);
+        seqTrackStartPlay(Seq_ctr[ch].Seq_no);
         Seq_ctr[ch].Flg = 1;
         break;
     case BGM_PAUSE:
-        func_8007EFD0(Seq_ctr[ch].Seq_no, 0, 0);
-        func_8007CABC(Seq_ctr[ch].Seq_no);
+        setSeqVolume(Seq_ctr[ch].Seq_no, 0, 0);
+        pauseSeqTrack(Seq_ctr[ch].Seq_no);
         Seq_ctr[ch].Flg = 4;
         break;
     case BGM_FADEOUT:

@@ -1,4 +1,4 @@
-extern volatile s32 *gGpuRegs;
+extern volatile s32 *gpuControlPort;
 extern volatile s32 *gpuDataPort;
 
 /**
@@ -9,23 +9,23 @@ extern volatile s32 *gpuDataPort;
 s32 getGraphType(s32 mode) {
     s32 status;
 
-    *gGpuRegs = 0x10000007;
+    *gpuControlPort = 0x10000007;
     if ((*gpuDataPort & 0xFFFFFF) != 2) {
-        *gpuDataPort = (*gGpuRegs & 0x3FFF) | 0xE1001000;
+        *gpuDataPort = (*gpuControlPort & 0x3FFF) | 0xE1001000;
         status = *gpuDataPort;
-        status = *gGpuRegs;
+        status = *gpuControlPort;
         if (!(status & 0x1000)) {
             return 0;
         }
         if (!(mode & 8)) {
             return 1;
         }
-        *gGpuRegs = 0x20000504;
+        *gpuControlPort = 0x20000504;
         return 2;
     }
     if (!(mode & 8)) {
         return 3;
     }
-    *gGpuRegs = 0x09000001;
+    *gpuControlPort = 0x09000001;
     return 4;
 }

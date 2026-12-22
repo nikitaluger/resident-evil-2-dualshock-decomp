@@ -3,16 +3,19 @@
 s32 CdIssueCommand(s32, s32, s32, s32);
 s32 CdSyncResult(s32, s32);
 
-s32 CdControlB(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_v0;
-    s32 temp_v0_2;
+/**
+ * Issues a CD-ROM command and blocks until completion, returning non-zero on success (sync result 2).
+ */
+s32 CdControlB(s32 cmd, s32 param, s32 result) {
+    s32 syncStatus;
+    s32 handle;
 
-    temp_v0_2 = CdIssueCommand(arg0 & 0xFF, arg1, 0, 0);
-    if (temp_v0_2 == 0) {
+    handle = CdIssueCommand(cmd & 0xFF, param, 0, 0);
+    if (handle == 0) {
         return 0;
     }
     do {
-        temp_v0 = CdSyncResult(temp_v0_2, arg2) & 0xFF;
-    } while (temp_v0 == 0);
-    return temp_v0 == 2;
+        syncStatus = CdSyncResult(handle, result) & 0xFF;
+    } while (syncStatus == 0);
+    return syncStatus == 2;
 }

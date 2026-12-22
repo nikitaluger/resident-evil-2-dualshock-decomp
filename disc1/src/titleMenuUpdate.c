@@ -6,7 +6,7 @@ s32 titleFadeWait(s32);
 extern s32 gSystemFlg;
 extern s32 gGameStatusFlags[];
 extern s32 D_800D46B8;
-extern u8 gTitleMainRoutine[];
+extern u8 gTitleWork[];
 extern u8 gTitleSubRoutine0;
 extern u8 gTitleSubPhase;
 extern u8 gTitleCursor;
@@ -23,7 +23,7 @@ void titleMenuUpdate(void) {
     s32 var_a0;
     s32 *pf;
 
-    titleWork = gTitleMainRoutine;
+    titleWork = gTitleWork;
     subPhase = gTitleSubPhase & 0xFF;
     switch (subPhase) {
     case 0:

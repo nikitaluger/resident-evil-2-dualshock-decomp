@@ -96,8 +96,8 @@ typedef struct
 
 extern GLOBAL_S gGpuWork;
 #define G gGpuWork
-extern STATUS_S g_statusScreenWork;
-#define St g_statusScreenWork
+extern STATUS_S gStatusWork;
+#define St gStatusWork
 extern LIGHT_CUT_DATA* g_savedRoomLight;
 extern UCHAR g_savedCutNo;
 extern UCHAR gStatusScreenBgFlag;
@@ -113,14 +113,14 @@ s32 cdReadSectors();
 void loadStatusItemIcon();
 s32 checkBitFlag();
 void initStatusSprites();
-void func_80072BD4();
+void initStatusScreenFontSprts();
 void initStatusSprites2();
 void initEcgPrims();
 void buildStatusSprites();
 void initItemCursorSprites();
 void initStatusScreenSpriteRecords();
 void initStatusListSprtPrims();
-void func_800751A4();
+void statusScreenInitSprites();
 void initStatusScreenSprites();
 void loadStatusScreenBackground();
 void compactInventoryItems();
@@ -193,14 +193,14 @@ VOID runStatusScreen(VOID)
     (G.pRoom)->pLight = &g_statusScreenLight;
 
     initStatusSprites();
-    func_80072BD4();
+    initStatusScreenFontSprts();
     initStatusSprites2();
     initEcgPrims();
     buildStatusSprites();
     initItemCursorSprites();
     initStatusScreenSpriteRecords();
     initStatusListSprtPrims();
-    func_800751A4();
+    statusScreenInitSprites();
     initStatusScreenSprites();
 
     status->Main_rtn = 0;

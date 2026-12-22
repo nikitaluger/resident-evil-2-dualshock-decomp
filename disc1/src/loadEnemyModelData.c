@@ -1,20 +1,20 @@
 extern u8 D_800108C8;
-extern u16 D_80099750;
-extern u8 D_80099752;
-extern u8 D_80099753;
-extern u16 D_80099758;
-extern u8 D_8009975A;
-extern u8 D_8009975B;
-extern s32 D_8009ADF4;
+extern u16 gEnemyModelBaseSectorLo;
+extern u8 gEnemyModelBank0SecHigh;
+extern u8 gEnemyModelSumByte;
+extern u16 gEnemyModelBank1SectorLo;
+extern u8 gEnemyModelBank1SecHigh;
+extern u8 gEnemyModelBank1SumByte;
+extern s32 gCdmd0Pos;
 extern s32 D_8009ADF8;
-extern u8 D_8009B754;
-extern s32 D_8009B880;
+extern u8 gCdmd0Sum;
+extern s32 gEnemyModelBank1Table;
 extern s32 D_8009B884;
-extern u8 D_8009C1E0;
-extern u8 D_800CFC00;
+extern u8 gEnemyModelBank1SumTable;
+extern u8 gGameMode;
 extern s32 Cd_Fsize;
 extern s32 Cd_Fsector;
-extern s16 D_800D531C;
+extern s16 Cd_file_no;
 extern u8 Cd_Fsum;
 u32 CdRead(u32 arg0, u32 *arg1, u32 arg2, u8 *arg3);
 
@@ -36,45 +36,45 @@ u32 loadEnemyModelData(s32 arg0, u32 *arg1) {
     s32 cdFileNo2;
     s32 sceneState;
 
-    if (D_800CFC00 == 0xD) {
+    if (gGameMode == 0xD) {
         goto block_7;
     }
-    sceneState = D_800CFC00;
+    sceneState = gGameMode;
     if (sceneState < 0xE) {
-        if (D_800CFC00 == 0xB) {
+        if (gGameMode == 0xB) {
             goto block_7;
         }
     } else {
-        if (D_800CFC00 == 0xE) {
+        if (gGameMode == 0xE) {
             goto block_8;
         }
     }
-    if (D_800CFC00 & 1) {
+    if (gGameMode & 1) {
         goto block_8;
     }
 block_7:
     entryOfs = arg0 * 8;
-    D_800D531C = 0x1D5;
+    Cd_file_no = 0x1D5;
     cdFileNo = 0x1D5;
     Cd_Fsize = *((s32 *)((s8 *)&D_8009ADF8 + entryOfs));
-    dataAddr = *((s32 *)((s8 *)&D_8009ADF4 + entryOfs));
+    dataAddr = *((s32 *)((s8 *)&gCdmd0Pos + entryOfs));
     Cd_Fsector = dataAddr;
-    D_80099753 = *((u8 *)((s8 *)&D_8009B754 + arg0));
-    baseOfs = (D_80099752 << 0x10) + D_80099750;
-    sectorCount = *((u8 *)((s8 *)&D_8009B754 + arg0));
+    gEnemyModelSumByte = *((u8 *)((s8 *)&gCdmd0Sum + arg0));
+    baseOfs = (gEnemyModelBank0SecHigh << 0x10) + gEnemyModelBaseSectorLo;
+    sectorCount = *((u8 *)((s8 *)&gCdmd0Sum + arg0));
     Cd_Fsector = dataAddr + baseOfs;
     Cd_Fsum = sectorCount;
     return CdRead(cdFileNo, arg1, 3, &D_800108C8);
 block_8:
     entryOfs2 = arg0 * 8;
-    D_800D531C = 0x1D6;
+    Cd_file_no = 0x1D6;
     cdFileNo2 = 0x1D6;
     Cd_Fsize = *((s32 *)((s8 *)&D_8009B884 + entryOfs2));
-    dataAddr2 = *((s32 *)((s8 *)&D_8009B880 + entryOfs2));
+    dataAddr2 = *((s32 *)((s8 *)&gEnemyModelBank1Table + entryOfs2));
     Cd_Fsector = dataAddr2;
-    D_8009975B = *((u8 *)((s8 *)&D_8009C1E0 + arg0));
-    baseOfs2 = (D_8009975A << 0x10) + D_80099758;
-    sectorCount2 = *((u8 *)((s8 *)&D_8009C1E0 + arg0));
+    gEnemyModelBank1SumByte = *((u8 *)((s8 *)&gEnemyModelBank1SumTable + arg0));
+    baseOfs2 = (gEnemyModelBank1SecHigh << 0x10) + gEnemyModelBank1SectorLo;
+    sectorCount2 = *((u8 *)((s8 *)&gEnemyModelBank1SumTable + arg0));
     Cd_Fsector = dataAddr2 + baseOfs2;
     Cd_Fsum = sectorCount2;
     return CdRead(cdFileNo2, arg1, 3, &D_800108C8);

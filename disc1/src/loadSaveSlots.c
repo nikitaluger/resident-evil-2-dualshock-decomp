@@ -43,8 +43,8 @@ typedef struct MWORK
 } MWORK;
 
 extern MWORK *gSelectMenuWork;
-extern UCHAR D_801BFA20[];
-extern UCHAR D_801BFA30[];
+extern UCHAR gMemCardFindDs[];
+extern UCHAR gMemCardFindBio2[];
 
 VOID mem_cpy(VOID *arg0, VOID *arg1, s32 arg2);
 VOID buildSaveSlotIndex(UCHAR *arg0);
@@ -59,8 +59,8 @@ s32 checkMemoryCardFormat(s32 arg0);
 #define Card_read(h, n, c, o) readMemoryCardFile((h), (n), (c), (o))
 #define Card_check(p) checkMemoryCard((p))
 #define Card_format_check(p) checkMemoryCardFormat((p))
-#define MC_FIND_DS ((CHAR *)D_801BFA20)
-#define MC_FIND_BIO2 ((CHAR *)D_801BFA30)
+#define MC_FIND_DS ((CHAR *)gMemCardFindDs)
+#define MC_FIND_BIO2 ((CHAR *)gMemCardFindBio2)
 #define pMwork gSelectMenuWork
 
 /**

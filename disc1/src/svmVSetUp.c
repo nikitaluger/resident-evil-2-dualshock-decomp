@@ -1,12 +1,12 @@
-extern s32 D_800D5228[];
-extern s32 D_800D5270[];
-extern s32 D_800D52B8[];
-extern s16 D_800D7664;
+extern s32 gSvVabProgAtr[];
+extern s32 gSvVabHdrTable[];
+extern s32 gSvVagAtrTable[];
+extern s16 gSvMaxPrograms;
 extern s32 gSvProgAtr;
 extern s32 gSvVabHdr;
 extern s32 gSvVagAtr;
 extern s8 gSvCurVabId;
-extern s8 D_800DCC36;
+extern s8 gSvCurrentProg;
 extern s8 gSvToneBank;
 extern u8 gSvVabUsed[];
 
@@ -29,16 +29,16 @@ s32 svmVSetUp(s32 vabId, s16 prog) {
         if (gSvVabUsed[vabId] != 1) {
             return -1;
         }
-        if ((s16)prog < D_800D7664) {
+        if ((s16)prog < gSvMaxPrograms) {
             goto repair_exit;
         }
     }
     return -1;
 repair_exit:
-    vabHdr = D_800D5270[vabId];
-            progAtr = D_800D5228[vabId];
+    vabHdr = gSvVabHdrTable[vabId];
+            progAtr = gSvVabProgAtr[vabId];
             gSvCurVabId = vabIdByte;
-            vagAtr = D_800D52B8[vabId];
+            vagAtr = gSvVagAtrTable[vabId];
             (&gSvToneBank)[-1] = progByte;
             gSvToneBank = *(s32 *)(((s16)prog << 4) + progAtr + 8);
             gSvVabHdr = vabHdr;

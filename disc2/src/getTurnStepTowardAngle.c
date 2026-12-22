@@ -16,15 +16,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 getTurnStepTowardAngle(void *pEm, s32 Dir, s32 Add_dir) {
-    u32 Rot;
+/**
+ * Returns a signed turn step toward targetAngle from the entity's current yaw (+0x76), or 0 when the
+ * remaining angle is within one step.
+ */
+s32 getTurnStepTowardAngle(void *entity, s32 targetAngle, s32 step) {
+    u32 delta;
 
-    Rot = (Add_dir + (Dir - M2C_FIELD(pEm, u16 *, 0x76))) & 0xFFF;
-    if ((s32) Rot < (s16) Add_dir * 2) {
+    delta = (step + (targetAngle - M2C_FIELD(entity, u16 *, 0x76))) & 0xFFF;
+    if ((s32) delta < (s16) step * 2) {
         return 0;
     }
-    if (Rot > 0x800) {
-        return -(s16) Add_dir;
+    if (delta > 0x800) {
+        return -(s16) step;
     }
-    return (s16) Add_dir;
+    return (s16) step;
 }

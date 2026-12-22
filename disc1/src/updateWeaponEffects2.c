@@ -1,11 +1,11 @@
 s32 espCall(s32, s16, s32, s16 *);
 s32 setPlayerWeaponVibration(void *);
-extern u8 D_800CFC00;
+extern u8 gGameMode;
 extern u16 gPlayerFacingY;
 
 /**
  * Per-frame weapon ESP effect update. Every third animation step it spawns a muzzle-flash pair at the
- * weapon part's work matrix (depth chosen by D_800CFC00) and applies the weapon's controller
+ * weapon part's work matrix (depth chosen by gGameMode) and applies the weapon's controller
  * vibration; every sixth step it spawns an additional effect oriented by the player's facing angle.
  */
 void updateWeaponEffects2(void *pWork) {
@@ -17,7 +17,7 @@ void updateWeaponEffects2(void *pWork) {
         pEffectBase = *(s32 *)((s8 *)pWork + 0x198) + 0x764;
         effectPos[0] = 0x46;
         effectPos[1] = 0x3E8;
-        if ((u8) D_800CFC00 >= 4U) {
+        if ((u8) gGameMode >= 4U) {
             effectPos[2] = -0x64;
         } else {
             effectPos[2] = -0x3C;

@@ -9,13 +9,13 @@ typedef struct DebugScreenInfo {
 } DebugScreenInfo;
 
 extern u8 gGpuEnv;
-extern volatile s32 *gGpuRegs;
+extern volatile s32 *gpuControlPort;
 extern GpuPacket g_gpuPacket;
 extern s32 gpuReadParam(s32 index);
 extern void gpuSendPacket(GpuPacket *pPacket);
 
 #define g_screenInfo (*(DebugScreenInfo *)&gGpuEnv)
-#define GPU_STATUS gGpuRegs
+#define GPU_STATUS gpuControlPort
 #define CLAMP(value, low, high) value < low ? low : (value > high ? high : value)
 #define CMD_FILL_RECTANGLE_IN_VRAM(color) ((color & 0xFFFFFF) | 0x02000000)
 #define CMD_MONOCHROME_RECTANGLE(color) ((color & 0xFFFFFF) | 0x60000000)

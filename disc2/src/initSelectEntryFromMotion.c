@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s8 gSaveDirTable[];
-extern M2C_UNK D_801C2B0C;
+extern s8 gSaveScreenWork[];
+extern M2C_UNK gSelectSlotTable;
 
 /**
  * Initializes the select entry for a motion work: clears its callback/colors,
@@ -27,14 +27,14 @@ extern M2C_UNK D_801C2B0C;
 void initSelectEntryFromMotion(void *work) {
     void *entry;
 
-    entry = (M2C_FIELD(work, u8 *, 4) * 0x10) + gSaveDirTable;
+    entry = (M2C_FIELD(work, u8 *, 4) * 0x10) + gSaveScreenWork;
     M2C_FIELD(entry, s8 *, 4) = 1;
     M2C_FIELD(entry, s32 *, 0) = 0;
     M2C_FIELD(entry, s16 *, 0xE) = 0x1F40;
     M2C_FIELD(entry, s8 *, 5) = 0;
     M2C_FIELD(entry, s8 *, 6) = 0;
     M2C_FIELD(entry, s8 *, 7) = 0;
-    M2C_FIELD(entry, s16 *, 8) = (s16) (*((M2C_UNK *)((s8 *)&D_801C2B0C + 0x74 + (M2C_FIELD(work, u8 *, 4) * 0x14))) + 0x4B0);
-    M2C_FIELD(entry, s16 *, 0xA) = (s16) (*((M2C_UNK *)((s8 *)&D_801C2B0C + 0x78 + (M2C_FIELD(work, u8 *, 4) * 0x14))) - 0x3E8);
-    M2C_FIELD(entry, s16 *, 0xC) = (s16) *((M2C_UNK *)((s8 *)&D_801C2B0C + 0x7C + (M2C_FIELD(work, u8 *, 4) * 0x14)));
+    M2C_FIELD(entry, s16 *, 8) = (s16) (*((M2C_UNK *)((s8 *)&gSelectSlotTable + 0x74 + (M2C_FIELD(work, u8 *, 4) * 0x14))) + 0x4B0);
+    M2C_FIELD(entry, s16 *, 0xA) = (s16) (*((M2C_UNK *)((s8 *)&gSelectSlotTable + 0x78 + (M2C_FIELD(work, u8 *, 4) * 0x14))) - 0x3E8);
+    M2C_FIELD(entry, s16 *, 0xC) = (s16) *((M2C_UNK *)((s8 *)&gSelectSlotTable + 0x7C + (M2C_FIELD(work, u8 *, 4) * 0x14)));
 }

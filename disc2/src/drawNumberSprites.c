@@ -28,8 +28,8 @@ typedef struct
 extern GLOBAL_WORK gGpuWork;
 #define G gGpuWork
 #define OT_NUM 3
-extern UCHAR D_800C3B90[16];
-#define num D_800C3B90
+extern UCHAR gNumberSpriteDigits[16];
+#define num gNumberSpriteDigits
 
 ULONG computeClut(INT, INT);
 VOID addPrimitive(ULONG*, SPRT*);

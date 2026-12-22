@@ -122,13 +122,13 @@ extern struct ProgAtr *gSvProgAtr;
 extern struct VagAtr *gSvVagAtr;
 extern unsigned char gSvMaxVoice;
 extern struct struct_svm gSvCurrent;
-extern struct SpuVoice gSpuVoices[];
+extern struct SpuVoice gSvmVoices[];
 
 #define _snd_ev_flag gSoundEventFlag
 #define _svm_pg gSvProgAtr
 #define _svm_tn gSvVagAtr
 #define _svm_cur gSvCurrent
-#define _svm_voice gSpuVoices
+#define _svm_voice gSvmVoices
 #define _svm_cur_tone_vag_idx gSvCurrent.tone_vag_idx
 #define _SsVmMaxVoice gSvMaxVoice
 

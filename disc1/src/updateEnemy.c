@@ -31,7 +31,7 @@ M2C_UNK scaCheckFloor(s32 *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK stageSoundEffect(M2C_UNK, void *);             /* extern */
 M2C_UNK ApplyMatrixSV(M2C_UNK *, s16 *, s16 *);     /* extern */
 M2C_UNK RotMatrix(void *, M2C_UNK *);           /* extern */
-extern _B10 motTblSeed;
+extern _B10 aimMotionTbl;
 extern _B8 D_8001101C;
 extern M2C_UNK Pl_weapon_kyan;
 extern M2C_UNK pl_mv05_t2_init;
@@ -57,7 +57,7 @@ void updateEnemy(void *pEnemy, M2C_UNK motionCtx, M2C_UNK pMotionSeq, s32 flags)
     void *pWork;
     s32 pSkel;
     
-    *(_B10 *)&seqOffsetTbl[0] = motTblSeed;
+    *(_B10 *)&seqOffsetTbl[0] = aimMotionTbl;
     *(_B8 *)&hitBox[0] = D_8001101C;
     if (M2C_FIELD(pEnemy, u8 *, 7) == 0) {
         M2C_FIELD(pEnemy, u8 *, 7) = 1U;

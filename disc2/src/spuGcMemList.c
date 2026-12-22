@@ -1,8 +1,8 @@
 /* identical to func_80084FC0 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { u32 addr; u32 size; } SPU_MALLOC;
-extern SPU_MALLOC *g_spuMemList;
+extern SPU_MALLOC *sSpuMemList;
 extern s32 g_spuAllocLastNum;
-#define _spu_memList g_spuMemList
+#define _spu_memList sSpuMemList
 #define _spu_AllocLastNum g_spuAllocLastNum
 /**
  * Garbage-collects the SPU memory allocation list by merging adjacent free blocks, removing empty

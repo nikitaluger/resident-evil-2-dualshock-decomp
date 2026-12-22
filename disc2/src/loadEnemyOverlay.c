@@ -49,8 +49,8 @@ extern fpos gCdFileLocTable[];
 #define floc gCdFileLocTable
 extern DATA_POS cdFile1D6ChunkOffset[];
 #define cdemd0_pos cdFile1D6ChunkOffset
-extern UCHAR D_8009C19C[];
-#define cdemd0_sum D_8009C19C
+extern UCHAR gCdEmd0Sum[];
+#define cdemd0_sum gCdEmd0Sum
 ULONG cdReadSectors(ULONG, ULONG*, ULONG, UCHAR*);
 /**
  * Makes an enemy overlay resident: picks one of the two overlay banks for the given enemy id (marking

@@ -1,24 +1,28 @@
 /* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
-void copy8(u8 *arg0, u8 *arg1) {
-    s32 var_v1;
-    u8 *var_a0;
-    u8 *var_a1;
-    u8 temp_v0;
+/**
+ * Copies 8 bytes from src to dst when both pointers are non-null; if src is null and dst is non-null,
+ * clears dst[0].
+ */
+void copy8(u8 *dst, u8 *src) {
+    s32 i;
+    u8 *dstPtr;
+    u8 *srcPtr;
+    u8 b;
 
-    var_a0 = arg0;
-    var_a1 = arg1;
-    if (var_a1 != NULL) {
-        var_v1 = 0;
-        if (var_a0 != NULL) {
+    dstPtr = dst;
+    srcPtr = src;
+    if (srcPtr != NULL) {
+        i = 0;
+        if (dstPtr != NULL) {
             do {
-                temp_v0 = *var_a1;
-                var_a1 += 1;
-                var_v1 += 1;
-                *var_a0 = temp_v0;
-                var_a0 += 1;
-            } while (var_v1 < 8);
+                b = *srcPtr;
+                srcPtr += 1;
+                i += 1;
+                *dstPtr = b;
+                dstPtr += 1;
+            } while (i < 8);
         }
-    } else if (var_a0 != NULL) {
-        *var_a0 = 0;
+    } else if (dstPtr != NULL) {
+        *dstPtr = 0;
     }
 }

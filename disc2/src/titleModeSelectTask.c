@@ -21,7 +21,7 @@ extern D80197000_t titleWork;
 extern s32 padTrigger;
 extern u16 gItemGetSequenceActive;
 extern u16 pad1Trigger;
-extern s32 keyTrigger[];
+extern s32 gKeyTrigger[];
 extern s32 gSysFlag;
 extern s32 D_80196FA8;
 extern s32 D_80196FAC;
@@ -32,7 +32,7 @@ extern void padVibFadeSet(s32, s32, s32, s32);
 extern void soundEffect(s32, s32);
 extern void drawTitleMainMenuRows(s32, s32, s32, s32);
 extern void drawTitleSubMenuRows(u8);
-extern void func_8019640C(void);
+extern void updateTitleAnimCounter(void);
 
 /**
  * Handles the title-screen mode-selection submenu, processing input, fade transitions, and confirming
@@ -94,13 +94,13 @@ block_18:
                 soundEffect(0x04040000, 0);
             }
         }
-        func_8019640C();
-        if (keyTrigger[0] & 0x2000) {
+        updateTitleAnimCounter();
+        if (gKeyTrigger[0] & 0x2000) {
             soundEffect(0x04050000, 0);
             p->unk3 = 3;
             p->unkE = (u8)D_80196FAC;
         }
-        if ((keyTrigger[0] & 0x1000) || (padTrigger & 0x800)) {
+        if ((gKeyTrigger[0] & 0x1000) || (padTrigger & 0x800)) {
             if (p->unk7 == 0) goto do_select;
             if (p->unk7 == 1) goto do_cancel;
             goto after_confirm;

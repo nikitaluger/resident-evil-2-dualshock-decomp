@@ -17,13 +17,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setSemiTrans(void *arg0, s32 arg1) {
-    u8 var_v0;
+/**
+ * Sets or clears the semi-transparency attribute bit on a PSX GPU primitive.
+ */
+void setSemiTrans(void *prim, s32 abe) {
+    u8 attr;
 
-    if (arg1 != 0) {
-        var_v0 = M2C_FIELD(arg0, u8 *, 7) | 2;
+    if (abe != 0) {
+        attr = M2C_FIELD(prim, u8 *, 7) | 2;
     } else {
-        var_v0 = M2C_FIELD(arg0, u8 *, 7) & 0xFD;
+        attr = M2C_FIELD(prim, u8 *, 7) & 0xFD;
     }
-    M2C_FIELD(arg0, u8 *, 7) = var_v0;
+    M2C_FIELD(prim, u8 *, 7) = attr;
 }

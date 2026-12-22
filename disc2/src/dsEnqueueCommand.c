@@ -29,8 +29,8 @@ extern DsCmdEntry* dsCmdQueueAlloc(void);
 extern void dsCopyParam(uc* dst, uc* src);
 extern int dsSystemStatus(int index);
 extern void dsCmdQueueStart(void);
-extern int dsPosToSector(DsCdPos* pos);
-extern void func_8008B184(void*);
+extern int cdBcdPosToSector(DsCdPos* pos);
+extern void getCdSuccessCount(void*);
 static inline int dsQueueLen(void) { return dsCmdQueue.len; }
 static inline void dsQueuePush(void) { ++dsCmdQueue.len; }
 
@@ -55,7 +55,7 @@ int dsEnqueueCommand(uc mode, DsCdPos* pos, uc command, DsCallback callback, int
     steps[numSteps].param[0] = mode;
     steps[numSteps].paramPtr = steps[numSteps].param;
     ++numSteps;
-    if (dsPosToSector(pos) < 0) {
+    if (cdBcdPosToSector(pos) < 0) {
         return 0;
     }
     steps[numSteps].cmd = 2;

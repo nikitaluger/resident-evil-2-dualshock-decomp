@@ -20,12 +20,12 @@ typedef struct {
     s16 v;
 } StatusMode;
 
-extern FileStatus g_statusScreenWork;
+extern FileStatus gStatusWork;
 extern vu8 gItemGetSequenceStep;
 extern vu8 D_800D5BCE;
 extern vu8 D_800D5BCF;
-extern StatusMode D_800AA160[];
-extern StatusWork gStatusFlag;
+extern StatusMode gStatusMode[];
+extern StatusWork gGameStatusFlag;
 extern u8 g_itemIdBySlot[];
 extern u8 g_itemCursorBySlot[];
 
@@ -54,14 +54,14 @@ void drawStatusScreen(void) {
     StatusMode *pStatusMode;
     u8 *pItemFlags;
 
-    pFileStatus = &g_statusScreenWork;
+    pFileStatus = &gStatusWork;
     pFileStatus->mainRtn = 1;
     gItemGetSequenceStep = 3;
     D_800D5BCE = 0;
     D_800D5BCF = 0;
-    pStatus = &gStatusFlag;
+    pStatus = &gGameStatusFlag;
     if (pStatus->flags & 0x04000000) {
-        pStatusMode = D_800AA160;
+        pStatusMode = gStatusMode;
         pStatusMode->v = 2;
         if (checkBitFlag((s32)&pStatus->itemFlags4C7C, 0) != 0) {
             pStatusMode->v = 4;

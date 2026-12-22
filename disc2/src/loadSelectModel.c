@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void prepareSpritePrimitive(s32 arg0);
+void drawSync(s32 arg0);
 void loadTimImage(void *arg0);
 void setTmdTexture(s32 arg0, void *arg1, s32 arg2, s32 arg3);
 s32 setupEnemyPartsWork(void *arg0, s32 arg1);
@@ -27,8 +27,8 @@ M2C_UNK loadSelectModelSprites(void *arg0, s32 arg1);
 extern u8 gSpriteTexPage;
 extern u8 gSpriteTexClut;
 extern s32 g_partsData;
-extern s8 g_selectCursor;
-extern u8 D_801BFA20[];
+extern s8 gSelectCursor;
+extern u8 gMcSaveSearchPatternDs[];
 extern s32 D_801C3A98;
 
 /* CD file number of the model shown at each select cursor position. */
@@ -48,7 +48,7 @@ s32 loadSelectModel(s8 *pEm, u32 pHeap, u8 Tpage, u8 Clut) {
     s32 *pTmdTop;
     u32 pTimData;
 
-    cdReadSectors(SelectModelFileNo(g_selectCursor), (u32 *)pHeap, 0, D_801BFA20);
+    cdReadSectors(SelectModelFileNo(gSelectCursor), (u32 *)pHeap, 0, gMcSaveSearchPatternDs);
     pFileOfs = (s32 *)(pHeap + *(s32 *)pHeap);
     M2C_FIELD(pEm, s32 **, 0x17C) = (s32 *)(pHeap + pFileOfs[0]);
     M2C_FIELD(pEm, s32 **, 0x108) = (s32 *)(pHeap + pFileOfs[1]);
@@ -58,7 +58,7 @@ s32 loadSelectModel(s8 *pEm, u32 pHeap, u8 Tpage, u8 Clut) {
     gSpriteTexClut = Clut;
     gSpriteTexPage = Tpage;
     do { loadTimImage((void *)(pHeap + pFileOfs[3])); } while (0);
-    prepareSpritePrimitive(0);
+    drawSync(0);
     setTmdTexture(1, M2C_FIELD(pEm, s32 **, 0x14), Tpage, Clut);
     pTmdTop = M2C_FIELD(pEm, s32 **, 0x14);
     M2C_FIELD(pEm, s32 **, 0x14) = pTmdTop + 3;

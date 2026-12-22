@@ -21,7 +21,7 @@ void updateEnemyRoot(EnemyAimWork *arg0, s32 *arg1, s32 arg2, s32 arg3);
 s32 findAreaNo(s32 arg0, s32 arg1);
 void calcClosestAimPoint(s16 arg0, s16 arg1, s16 arg2, s16 *arg3);
 s32 SquareRoot0(s32 arg0);
-extern s16 D_800A8624[];
+extern s16 gEnemyAimPoints[];
 extern s16 D_800A8626[];
 extern s16 D_800A8628[];
 extern s16 D_800A862A[];
@@ -58,7 +58,7 @@ void updateEnemyAimPos(EnemyAimWork *pEm) {
     }
     switch (pEm->mode & 3) {
     case 0:
-        calcClosestAimPoint(*(s16 *)((u8 *)D_800A8624 + tblIdx * 12), *(s16 *)((u8 *)D_800A8626 + tblIdx * 12), *(s16 *)((u8 *)D_800A8628 + tblIdx * 12), tmpPos);
+        calcClosestAimPoint(*(s16 *)((u8 *)gEnemyAimPoints + tblIdx * 12), *(s16 *)((u8 *)D_800A8626 + tblIdx * 12), *(s16 *)((u8 *)D_800A8628 + tblIdx * 12), tmpPos);
         pEm->aimX = dest[0] = tmpPos[0];
         dest[1] = tmpPos[1];
         pEm->aimZ = dest[2] = tmpPos[2];

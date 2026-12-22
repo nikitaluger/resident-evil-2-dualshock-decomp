@@ -59,18 +59,18 @@ extern TITLE_WORK titleWork;
 extern ULONG padTrigger;
 extern USHORT gItemGetSequenceActive;
 extern USHORT pad1Trigger;
-extern ULONG keyTrigger;
+extern ULONG gKeyTrigger;
 extern ULONG gSysFlag[];
-extern UCHAR D_800CFB51;
+extern UCHAR gExtraModeOpenLevel;
 extern LONG D_80196F20;
 
 #define Ti titleWork
 #define GpOt0 padTrigger
 #define Padd1 gItemGetSequenceActive
 #define Padd1_trg pad1Trigger
-#define Key_trg keyTrigger
+#define Key_trg gKeyTrigger
 #define System_flg gSysFlag
-#define Open_level D_800CFB51
+#define Open_level gExtraModeOpenLevel
 
 #define TI_SUB_ROW_START 0
 #define TI_EX_ROW_GAME 1
@@ -103,7 +103,7 @@ extern LONG D_80196F20;
 #define Pad_vib_set0(a, b) padVibSet0((a), (b))
 #define Pad_vib_set1(a, b, c) padVibSet1((a), (b), (c))
 #define Pad_vib_fade_set(a, b, c, d) padVibFadeSet((a), (b), (c), (d))
-#define Title_disp_flicker() func_8019640C()
+#define Title_disp_flicker() updateTitleAnimCounter()
 #define Title_fade_wait(x) updateTitleFade((x))
 #define Title_mode_disp(a, b) drawTitleModeMenu((a), (b))
 #define Title_moji_disp(a, b, c, d) drawTitleMoji((a), (b), (c), (d))
@@ -114,7 +114,7 @@ void padVibFadeSet(s32, s32, s32, s32);
 s32 soundEffect(s32, s32);
 void drawTitleModeMenu(s32, s32);
 void drawTitleMoji(s32, s32, s32, s32);
-void func_8019640C(void);
+void updateTitleAnimCounter(void);
 s32 updateTitleFade(s32);
 
 #define TI_EX_MODE_FLG D_80196F20

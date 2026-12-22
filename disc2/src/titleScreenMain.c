@@ -109,7 +109,7 @@ extern UCHAR diedemoFile0C[];
 #define PAD_LEFT 0x8000
 
 void setPadState(ULONG, SHORT);
-void func_80191AC0(void);
+void loadTitleScreenAssets(void);
 ULONG cdReadSectors(ULONG, ULONG*, ULONG, UCHAR*);
 void taskSleep(SHORT);
 void loadSeCoreVab(UCHAR, UCHAR);
@@ -145,7 +145,7 @@ VOID titleScreenMain(VOID)
         G.pFree_work += cdSize;
         G.pRoom = &Ex_room_work;
         loadRoomVab();
-        func_80191AC0();
+        loadTitleScreenAssets();
     }
     do
     {

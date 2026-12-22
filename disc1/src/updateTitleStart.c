@@ -15,8 +15,8 @@ s32 isFadeDone(s32);
 void stageSoundEffect(s32, s32);
 void submitTitlePrims(void);
 
-extern u16 gKeyPressed[];
-extern S_func_80191E64 gTitleMainRoutine;
+extern u16 gPadTrigger1[];
+extern S_func_80191E64 gTitleWork;
 extern u16 gTitleKido;
 extern u16 gTitleAdd;
 extern s16 gTitleFadeValue;
@@ -31,7 +31,7 @@ extern s16 gTitleFadeValue2;
 void updateTitleStart(void) {
     S_func_80191E64 *p;
 
-    p = &gTitleMainRoutine;
+    p = &gTitleWork;
     gTitleKido += gTitleAdd;
     setFadeMode(0x200, 0, 7, 1);
     setFadeEntry(0, (s16)gTitleKido, 0, 0);
@@ -39,12 +39,12 @@ void updateTitleStart(void) {
         gTitleAdd = 0;
         { s32 t; t = -1; gTitleKido = t; }
     }
-    if (((gKeyPressed[0] & 0x9FF) != 0) || (isFadeDone(0) != 0)) {
-        if ((gKeyPressed[0] & 0x9FF) != 0) {
+    if (((gPadTrigger1[0] & 0x9FF) != 0) || (isFadeDone(0) != 0)) {
+        if ((gPadTrigger1[0] & 0x9FF) != 0) {
             gTitleFadeValue2 = 0x80;
             gTitleFadeValue = 0x80;
             gTitleFadeStep = 0;
-            if ((gKeyPressed[0] & 0x9FF) != 0) {
+            if ((gPadTrigger1[0] & 0x9FF) != 0) {
                 stageSoundEffect(0x04060000, 0);
             }
         }

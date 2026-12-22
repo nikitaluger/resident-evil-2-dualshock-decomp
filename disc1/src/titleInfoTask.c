@@ -21,11 +21,11 @@ extern TILE D_80196E84[2][4];
 extern DR_MODE D_80196FA0[2][4];
 extern UCHAR gCbufId[];
 extern USHORT gPadHeld;
-extern USHORT gKeyPressed;
+extern USHORT gPadTrigger1;
 extern ULONG gPadTrigger;
 extern ULONG gKeyTrigger;
 extern ULONG gSystemFlg[];
-extern UCHAR gTitleMainRoutine;
+extern UCHAR gTitleWork;
 
 #define Frame D_80196E84
 #define Frame_d D_80196FA0
@@ -34,7 +34,7 @@ extern UCHAR gTitleMainRoutine;
 #define System_flg gSystemFlg
 #define Padd_trg gPadTrigger
 #define Padd1 gPadHeld
-#define Padd1_trg gKeyPressed
+#define Padd1_trg gPadTrigger1
 #define Key_trg gKeyTrigger
 
 #define PAD_START 0x0800
@@ -90,7 +90,7 @@ void releaseCdAsyncSlot(void);
 #define KeyTrgPad(mask) (Padd_trg & (mask))
 #define KeyTrgPad1(mask) (Padd1_trg & (mask))
 #define SysFlag(mask) (System_flg[0] & (mask))
-#define Ti_Main_rtn gTitleMainRoutine
+#define Ti_Main_rtn gTitleWork
 #define SE_BANK_CORE 4
 #define SE_2D 0
 #define SOUND_CORE_CURSOR 4

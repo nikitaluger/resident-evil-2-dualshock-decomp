@@ -1,5 +1,5 @@
 extern u8 gWeaponVibTable[];
-extern u8 D_800A6ED2[];
+extern u8 gWeaponVibrationTable[];
 void padVibSet0(u8 arg0, s32 arg1);
 void padVibSet1(u8 arg0, u8 arg1, s32 arg2);
 void padVibFadeSet(u8 arg0, u8 arg1, u8 arg2, u8 arg3);
@@ -15,6 +15,6 @@ void setPlayerWeaponVibration(u8 *pPlayer) {
     rowOffset = (u8)(*(u16 *)(pPlayer + 0x10E) - 2) * 6;
     padVibSet0(gWeaponVibTable[rowOffset], 0);
     vibIndex = *(u16 *)(pPlayer + 0x10E) - 2;
-    padVibSet1(gWeaponVibTable[rowOffset + 1], D_800A6ED2[vibIndex * 6], 0);
+    padVibSet1(gWeaponVibTable[rowOffset + 1], gWeaponVibrationTable[vibIndex * 6], 0);
     padVibFadeSet(gWeaponVibTable[rowOffset + 5], gWeaponVibTable[rowOffset + 3], gWeaponVibTable[rowOffset + 4], gWeaponVibTable[rowOffset + 1]);
 }

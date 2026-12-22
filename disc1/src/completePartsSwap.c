@@ -18,8 +18,8 @@ typedef struct S_Obj8005E8F0 {
     S_Elem8005E8F0 *unk_198;
 } S_Obj8005E8F0;
 
-extern u8 D_800A83A8[];
-extern u8 D_800A83A9[];
+extern u8 gEnemyPartPairIdx[];
+extern u8 gEnemyPartPairs[];
 
 /**
  * Completes a paired body-part swap in a single pass. While the work object's pending flag 0x100 is
@@ -57,8 +57,8 @@ void completePartsSwap(S_Obj8005E8F0 *arg0) {
         pairIndex = 0xC;
         do {
             base = arg0->unk_198;
-            temp_a1 = (S_Elem8005E8F0 *)((u8 *)base + (*(D_800A83A8 + pairIndex) * 0xAC));
-            temp_a0_2 = (S_Elem8005E8F0 *)((u8 *)base + (*(D_800A83A9 + pairIndex) * 0xAC));
+            temp_a1 = (S_Elem8005E8F0 *)((u8 *)base + (*(gEnemyPartPairIdx + pairIndex) * 0xAC));
+            temp_a0_2 = (S_Elem8005E8F0 *)((u8 *)base + (*(gEnemyPartPairs + pairIndex) * 0xAC));
             if (temp_a1->unk_84 == 0) {
                 temp_a1->unk_70 = const404040;
                 temp_a0_2->unk_70 = const404040;

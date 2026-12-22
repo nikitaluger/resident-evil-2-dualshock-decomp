@@ -4,7 +4,7 @@ struct SV3 {
     s16 z;
 };
 extern struct SV3 D_80011A44;
-extern u8 D_800D4874;
+extern u8 gCharClimbFlags;
 s32 updateClimbTurnAngle(u8 *pWork, s32 arg1, s32 arg2);
 void setFlagBit(s32 arg0, u32 arg1);
 
@@ -34,7 +34,7 @@ void updateClimbTurnAngleRoutine(u8 *pWork) {
     pWork[6] = 1;
 block_4:
     if (updateClimbTurnAngle(pWork, *(s32 *)(pWork + 0x180), *(s32 *)(pWork + 0x184)) & 0xFF) {
-        setFlagBit((s32)&D_800D4874, pWork[0x1CB]);
+        setFlagBit((s32)&gCharClimbFlags, pWork[0x1CB]);
         pWork[5] = 6;
         pWork[6] = 0;
         if (*(u16 *)(pWork + 0x1CC) & 4) {

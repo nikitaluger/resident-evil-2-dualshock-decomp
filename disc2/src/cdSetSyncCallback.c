@@ -7,8 +7,11 @@ typedef struct {
 
 extern Blob gDoorViewAngle;
 
-s32 cdSetSyncCallback(s32 arg0) {
+/**
+ * Sets the CD sync callback slot to the given callback and returns the previous value.
+ */
+s32 cdSetSyncCallback(s32 callback) {
     s32 old = gDoorViewAngle.value;
-    gDoorViewAngle.value = arg0;
+    gDoorViewAngle.value = callback;
     return old;
 }

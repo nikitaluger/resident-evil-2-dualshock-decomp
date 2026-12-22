@@ -1,4 +1,4 @@
-extern s32 gDsQueueCurrent;
+extern s32 gDsQueueCurrentSlot;
 extern u8 gDsQueueCount[];
 s32 CdSystemStatus(s32 index);
 void dsCQIssue(u8 cmdCode, s32 param);
@@ -20,15 +20,15 @@ typedef struct {
  * slot because it may have changed in between.
  */
 void dsCQIssueNext(void) {
-    s32 cdStatus;
+    s32 cdCommandStatusCode;
     register s32 *pendingCount;
     DsQueueEntry *entry;
 
-    cdStatus = CdSystemStatus(0);
-    if (cdStatus == 1) {
+    cdCommandStatusCode = CdSystemStatus(0);
+    if (cdCommandStatusCode == 1) {
         pendingCount = gDsQueueCount;
-        if ((*pendingCount > 0) && (CdSystemStatus(0) == cdStatus)) {
-            entry = (DsQueueEntry *)((u8 *)gDsQueueCount - 0xC8 + gDsQueueCurrent * 0x18);
+        if ((*pendingCount > 0) && (CdSystemStatus(0) == cdCommandStatusCode)) {
+            entry = (DsQueueEntry *)((u8 *)gDsQueueCount - 0xC8 + gDsQueueCurrentSlot * 0x18);
             if (entry->cmdId != 0) {
                 dsCQIssue(entry->cmdCode, entry->param);
             }

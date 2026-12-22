@@ -1,9 +1,9 @@
 /* identical to func_8007D720 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
-void func_8007E0B4(s16, s16);
+void advanceSeqChannel(s16, s16);
 void ssSeqVolumeFadeIn(s32, s32);
 void ssUpdateSeqVolume(s32, s32);
 void stopSeqTrackVoice(s32, s32);
-void func_8007E8CC(s32, s32);
+void activateSeqChannel(s32, s32);
 void startSeqTrack(s32, s32);
 void updateSeqTrackVolume(s32, s32);
 void svmUpdateVoices(void);
@@ -48,7 +48,7 @@ void updateSeqTracks(void) {
                         do {
                             if (*(s32 *) (voiceOfs + *pTrack + 0x98) & 1) {
                                 voiceNo = voiceFp >> 16;
-                                func_8007E0B4(trackNo, (s16) voiceNo);
+                                advanceSeqChannel(trackNo, (s16) voiceNo);
                                 if (*(s32 *) (voiceOfs + *pTrack + 0x98) & 0x10) {
                                     ssSeqVolumeFadeIn(trackNo, voiceNo);
                                 }
@@ -66,7 +66,7 @@ void updateSeqTracks(void) {
                                 stopSeqTrackVoice(trackFp >> 16, voiceFp >> 16);
                             }
                             if (*(s32 *) (voiceOfs + *pTrack + 0x98) & 8) {
-                                func_8007E8CC(trackFp >> 16, voiceFp >> 16);
+                                activateSeqChannel(trackFp >> 16, voiceFp >> 16);
                             }
                             if (*(s32 *) (voiceOfs + *pTrack + 0x98) & 4) {
                                 startSeqTrack(trackFp >> 16, voiceFp >> 16);

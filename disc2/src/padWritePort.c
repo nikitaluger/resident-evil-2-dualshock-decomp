@@ -2,12 +2,15 @@
 /* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
 extern char gPadPorts[];
 
-s32 *padWritePort(s32 arg0) {
-    s32 *var_v0;
+/**
+ * Returns the pad I/O buffer base for the given port, using a 0xF0-byte offset for the second port.
+ */
+s32 *padWritePort(s32 port) {
+    s32 *base;
 
-    var_v0 = gPadPorts;
-    if (arg0 & 0xF0) {
-        var_v0 = gPadPorts + 0xF0;
+    base = gPadPorts;
+    if (port & 0xF0) {
+        base = gPadPorts + 0xF0;
     }
-    return var_v0;
+    return base;
 }

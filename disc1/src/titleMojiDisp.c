@@ -71,11 +71,11 @@ typedef struct {
 } MOJI_Y_TBL;
 
 extern GLOBAL_MIN gGame;
-extern TITLE_WORK gTitleMainRoutine;
+extern TITLE_WORK gTitleWork;
 extern MOJI_Y_TBL gTitleMojiYTable[];
 
 #define G gGame
-#define Ti gTitleMainRoutine
+#define Ti gTitleWork
 #define GCbuf G.Cbuf_id
 #define Moji_work_tbl gTitleMojiYTable
 #define CELL_EX_MENU 42

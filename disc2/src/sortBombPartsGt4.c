@@ -50,8 +50,8 @@ typedef struct {
 } POLY_GT4;
 
 extern u8 gDrawBufferId[];
-extern s16 D_8009DBE4[2][30];
-#define Bomb_tbl D_8009DBE4
+extern s16 gBombRadiusTable[2][30];
+#define Bomb_tbl gBombRadiusTable
 
 /**
  * Sorts a GT4 TMD part with bomb/explosion displacement, offsetting each primitive outward along its

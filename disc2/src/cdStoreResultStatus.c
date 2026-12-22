@@ -18,15 +18,19 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK copy8(s8 *, u8 *);                  /* extern */
-extern s8 cdStatusPlaying[];
-extern s8 cdStatusSeeking;
-extern s8 cdStatusReading;
-extern s8 gCdDriveMotorOn;
+extern s8 sCdPlaying[];
+extern s8 sCdSeeking;
+extern s8 sCdReading;
+extern s8 sCdMotorOn;
 
-void cdStoreResultStatus(u8 *arg0) {
-    cdStatusPlaying[0] = (s8) ((u8) *arg0 >> 7);
-    cdStatusSeeking = ((u8) *arg0 >> 6) & 1;
-    cdStatusReading = ((u8) *arg0 >> 5) & 1;
-    gCdDriveMotorOn = ((u8) *arg0 >> 1) & 1;
-    copy8(&cdStatusPlaying[0] - 0x24, arg0);
+/**
+ * Stores CD status flag bits (playing/seeking/reading/motor on) from the status byte and copies the
+ * 8-byte raw status block into the CD work area.
+ */
+void cdStoreResultStatus(u8 *status) {
+    sCdPlaying[0] = (s8) ((u8) *status >> 7);
+    sCdSeeking = ((u8) *status >> 6) & 1;
+    sCdReading = ((u8) *status >> 5) & 1;
+    sCdMotorOn = ((u8) *status >> 1) & 1;
+    copy8(&sCdPlaying[0] - 0x24, status);
 }

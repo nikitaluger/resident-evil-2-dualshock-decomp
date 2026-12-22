@@ -1,8 +1,8 @@
 /* identical to func_801C3A98 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
-void func_801C35DC(void);
+void testCardEvents(void);
 s32 waitCardEvents(void);
-s32 func_801C3D38(s32);
-s32 func_801C3DA8(s32);
+s32 clearNewMemoryCard(s32);
+s32 biosCardInfo(s32);
 
 /**
  * Checks a memory card port by issuing a card command and polling its status with retries. Returns 0
@@ -15,9 +15,9 @@ s32 checkMemoryCard(s32 port) {
 
     count = 8;
     prevStatus = 0xFF;
-    func_801C35DC();
+    testCardEvents();
     do {
-        if (func_801C3DA8(port * 0x10) != 0) {
+        if (biosCardInfo(port * 0x10) != 0) {
             status = waitCardEvents();
             if (status == 3) {
                 return 3;
@@ -30,7 +30,7 @@ s32 checkMemoryCard(s32 port) {
         }
     } while (--count != 0);
     if (status == 2) {
-        func_801C3D38(port);
+        clearNewMemoryCard(port);
         status = 0;
     }
     return status;

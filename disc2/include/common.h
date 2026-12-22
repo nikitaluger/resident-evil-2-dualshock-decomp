@@ -26,6 +26,29 @@ typedef int s32_bool;
  * `extern` (for example `s32 D_8001B278;`): then the compiler reads them through $gp, like the game does.
  * With `extern`, it builds the full address instead and the function can't match. */
 
+/* End of the bump-allocated heap region used by memAlloc. */
+#define MEM_HEAP_END 0x801FED00U
+
+/* Sequence track channel work block (0xB0 bytes per channel).  Field 0x00 is the
+ * event-stream read cursor; 0x26 holds the last event byte read; 0x90 holds the
+ * pending delta time in ticks. */
+typedef struct SeqChannelWork {
+    u8 *eventCursor;   /* 0x00: next event byte to read */
+    u8 pad01[0x26 - 4];
+    u8 lastEvent;      /* 0x26: most recent event byte */
+    u8 pad02[0x90 - 0x27];
+    s32 deltaTime;     /* 0x90: pending delta ticks */
+} SeqChannelWork;
+
+/* Volume block handed to writeSpuVolumeRegisters: flags pick which channel(s)
+ * to write (bit 1 = left, bit 2 = right, 0 = both), then the two 16-bit volumes. */
+typedef struct SpuVolBlock {
+    s32 flags;      /* 0x00: bit 1 = update left, bit 2 = update right, 0 = update both */
+    u8 pad04[4];    /* 0x04 */
+    u16 volLeft;    /* 0x08 */
+    u16 volRight;   /* 0x0A */
+} SpuVolBlock;
+
 /* PSX break instruction (MAIN.C trap(code)). */
 #define trap(code) __asm__ volatile ("break %0" : : "i"(code))
 
@@ -53,14 +76,14 @@ typedef int s32_bool;
 #define gte_OuterProduct0_lib(m, v, o) __asm__ volatile ("cfc2 $13, $0\n\tcfc2 $14, $2\n\tcfc2 $15, $4\n\tlw $8, 0(%0)\n\tlw $9, 4(%0)\n\tlw $10, 8(%0)\n\tctc2 $8, $0\n\tctc2 $9, $2\n\tctc2 $10, $4\n\tlwc2 $11, 8(%1)\n\tlwc2 $9, 0(%1)\n\tlwc2 $10, 4(%1)\n\tnop\n\t.word 0x4B70000C\n\tswc2 $25, 0(%2)\n\tswc2 $26, 4(%2)\n\tswc2 $27, 8(%2)\n\tctc2 $13, $0\n\tctc2 $14, $2\n\tctc2 $15, $4" :: "r" (m), "r" (v), "r" (o) : "$8", "$9", "$10", "$11", "$13", "$14", "$15", "memory")
 #define gte_Lzc_lib(v, x) __asm__ volatile ("mtc2 %1, $30\n\tnop\n\tnop\n\tmfc2 %0, $31" : "=r" (v) : "r" (x))
 
-/* StopRCnt helper: indexed D_800C3938 load through $v0 (Disc 1 stack_95968_mask shifted to Disc 2). */
-#define stack_95968_mask(v, p, idx) ({ register s32 *_p asm("$5"); register s32 _i asm("$4"); register s32 _t asm("$3"); _p = (p); _i = (idx); __asm__ volatile ("lui $2, %%hi(D_800C3938)\n\taddu $2, $2, $4\n\tlw $2, %%lo(D_800C3938)($2)\n\tlw $3, 4($5)\n\tnor $2, $0, $2\n\tand $3, $3, $2" : "=r" (_t) : "r" (_p), "r" (_i) : "$2", "memory"); (v) = _t; })
+/* StopRCnt helper: indexed gIntrMaskTable load through $v0 (Disc 1 stack_95968_mask shifted to Disc 2). */
+#define stack_95968_mask(v, p, idx) ({ register s32 *_p asm("$5"); register s32 _i asm("$4"); register s32 _t asm("$3"); _p = (p); _i = (idx); __asm__ volatile ("lui $2, %%hi(gIntrMaskTable)\n\taddu $2, $2, $4\n\tlw $2, %%lo(gIntrMaskTable)($2)\n\tlw $3, 4($5)\n\tnor $2, $0, $2\n\tand $3, $3, $2" : "=r" (_t) : "r" (_p), "r" (_i) : "$2", "memory"); (v) = _t; })
 
-/* SPAD stack trampoline bodies (Disc 2 shifted symbols gSysFlag / D_800C3BE0 / D_800CE50C). */
-#define spad_set_stack2_body() __asm__ volatile ("lui $a0, 0xEFFF\n\tlui $v1, %%hi(gSysFlag)\n\taddiu $v1, $v1, %%lo(gSysFlag)\n\tori $a0, $a0, 0xFFFF\n\tlw $v0, 0($v1)\n\tlui $a1, %%hi(D_800CE50C)\n\taddiu $a1, $a1, %%lo(D_800CE50C)\n\tand $v0, $v0, $a0\n\tsw $v0, 0($v1)\n\taddu $t0, $a1, $zero\n\tsw $sp, 0($t0)\n\tlui $a1, %%hi(D_800C3BE0)\n\taddiu $a1, $a1, %%lo(D_800C3BE0)\n\taddu $t0, $a1, $zero\n\tlw $sp, 0($t0)" : : : "$3", "$4", "$2", "$5", "$8", "memory")
+/* SPAD stack trampoline bodies (Disc 2 shifted symbols gSysFlag / gSavedMainSp / D_800CE50C). */
+#define spad_set_stack2_body() __asm__ volatile ("lui $a0, 0xEFFF\n\tlui $v1, %%hi(gSysFlag)\n\taddiu $v1, $v1, %%lo(gSysFlag)\n\tori $a0, $a0, 0xFFFF\n\tlw $v0, 0($v1)\n\tlui $a1, %%hi(D_800CE50C)\n\taddiu $a1, $a1, %%lo(D_800CE50C)\n\tand $v0, $v0, $a0\n\tsw $v0, 0($v1)\n\taddu $t0, $a1, $zero\n\tsw $sp, 0($t0)\n\tlui $a1, %%hi(gSavedMainSp)\n\taddiu $a1, $a1, %%lo(gSavedMainSp)\n\taddu $t0, $a1, $zero\n\tlw $sp, 0($t0)" : : : "$3", "$4", "$2", "$5", "$8", "memory")
 #define spad_reset_stack2_body() __asm__ volatile ("lui $v0, %%hi(gSysFlag)\n\taddiu $v0, $v0, %%lo(gSysFlag)\n\tlui $a0, 0x1000\n\tlw $v1, 0($v0)\n\tlui $a1, %%hi(D_800CE50C)\n\taddiu $a1, $a1, %%lo(D_800CE50C)\n\tor $v1, $v1, $a0\n\tsw $v1, 0($v0)\n\taddu $t0, $a1, $zero\n\tlw $sp, 0($t0)" : : : "$2", "$3", "$4", "$5", "$8", "memory")
-#define spad_reset_stack_body() __asm__ volatile ("lui $a0, 0xEFFF\n\tlui $v1, %%hi(gSysFlag)\n\taddiu $v1, $v1, %%lo(gSysFlag)\n\tori $a0, $a0, 0xFFFF\n\tlw $v0, 0($v1)\n\tlui $a1, %%hi(D_800C3BE0)\n\tlw $a1, %%lo(D_800C3BE0)($a1)\n\tand $v0, $v0, $a0\n\tsw $v0, 0($v1)\n\taddu $sp, $a1, $zero" : : : "$3", "$4", "$2", "$5", "memory")
-#define spad_set_stack_body() __asm__ volatile ("lui $v0, %%hi(gSysFlag)\n\taddiu $v0, $v0, %%lo(gSysFlag)\n\tlui $a0, 0x1000\n\tlw $v1, 0($v0)\n\tlui $a1, %%hi(D_800C3BE0)\n\taddiu $a1, $a1, %%lo(D_800C3BE0)\n\tor $v1, $v1, $a0\n\tsw $v1, 0($v0)\n\taddu $t0, $a1, $zero\n\tsw $sp, 0($t0)\n\tlui $a1, 0x1F80\n\tori $a1, $a1, 0x03FC\n\taddu $sp, $a1, $zero" : : : "$2", "$3", "$4", "$5", "$8", "memory")
+#define spad_reset_stack_body() __asm__ volatile ("lui $a0, 0xEFFF\n\tlui $v1, %%hi(gSysFlag)\n\taddiu $v1, $v1, %%lo(gSysFlag)\n\tori $a0, $a0, 0xFFFF\n\tlw $v0, 0($v1)\n\tlui $a1, %%hi(gSavedMainSp)\n\tlw $a1, %%lo(gSavedMainSp)($a1)\n\tand $v0, $v0, $a0\n\tsw $v0, 0($v1)\n\taddu $sp, $a1, $zero" : : : "$3", "$4", "$2", "$5", "memory")
+#define spad_set_stack_body() __asm__ volatile ("lui $v0, %%hi(gSysFlag)\n\taddiu $v0, $v0, %%lo(gSysFlag)\n\tlui $a0, 0x1000\n\tlw $v1, 0($v0)\n\tlui $a1, %%hi(gSavedMainSp)\n\taddiu $a1, $a1, %%lo(gSavedMainSp)\n\tor $v1, $v1, $a0\n\tsw $v1, 0($v0)\n\taddu $t0, $a1, $zero\n\tsw $sp, 0($t0)\n\tlui $a1, 0x1F80\n\tori $a1, $a1, 0x03FC\n\taddu $sp, $a1, $zero" : : : "$2", "$3", "$4", "$5", "$8", "memory")
 
 /* GTE helpers for sortBombPartsGt3/Gt4 and sortTmdGt3/Gt4Ground (ported from Disc 1). */
 #define gte_ldlv0_load(p) __asm__ volatile ("lhu $t5, 4(%0)\n\tlhu $t4, 0(%0)\n\tsll $t5, $t5, 16\n\tor $t4, $t4, $t5\n\tmtc2 $t4, $0\n\tlwc2 $1, 8(%0)" :: "r" (p) : "$12", "$13")
@@ -361,7 +384,7 @@ typedef struct GpuPacket {
 "sh $t6, 0xC(%2)" \
 : "=r" (_ret) : "r" (_a0), "r" (_a1) : "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory"); (ret) = _ret; })
 
-#define checkrect_tail4(p, buf) __asm__ volatile ("lh $5, 0(%1)\n\tlh $6, 2(%1)\n\tlh $7, 4(%1)\n\tlh $2, 6(%1)\n\tlui $3, %%hi(g_printf)\n\tlw $3, %%lo(g_printf)($3)\n\tlui $4, %%hi(g_rectCoordFormat)\n\taddiu $4, $4, %%lo(g_rectCoordFormat)\n\tjalr $3\n\tsw $2, 16($29)" : "=m" (buf) : "r" (p) : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "$31", "memory")
+#define checkrect_tail4(p, buf) __asm__ volatile ("lh $5, 0(%1)\n\tlh $6, 2(%1)\n\tlh $7, 4(%1)\n\tlh $2, 6(%1)\n\tlui $3, %%hi(g_gpuDebugPrintf)\n\tlw $3, %%lo(g_gpuDebugPrintf)($3)\n\tlui $4, %%hi(g_rectCoordFormat)\n\taddiu $4, $4, %%lo(g_rectCoordFormat)\n\tjalr $3\n\tsw $2, 16($29)" : "=m" (buf) : "r" (p) : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "$31", "memory")
 
 #define dev_hi95b() ({ register s32 _r asm("$5"); __asm__ ("lui $5, %%hi(deviceNameBuffer)" : "=r"(_r)); _r; })
 
@@ -373,9 +396,9 @@ typedef struct GpuPacket {
 
 #define pin_ptr_a1(x) ({ register void *_p asm("$5"); _p = (void *)(x); __asm__ volatile ("" : "=r" (_p) : "0" (_p)); _p; })
 
-#define store_total_at_dep(v) do { s32 _tv = (v); register u8 *_atp asm("$1"); __asm__ volatile ("lui $1, %%hi(D_800C39A0)" : "=r"(_atp) : "r"(_tv)); *(s32 *)(_atp) = _tv; } while (0)
+#define store_total_at_dep(v) do { s32 _tv = (v); register u8 *_atp asm("$1"); __asm__ volatile ("lui $1, %%hi(gPadActuatorTotal)" : "=r"(_atp) : "r"(_tv)); *(s32 *)(_atp) = _tv; } while (0)
 #define asm_noreorder_tail() __asm__ volatile (".set\tnoreorder")
-#define tail97_clear6() __asm__ volatile ("li $2,1\n\tli $3,5\n\taddiu $4,$16,5\n.L97ffc_tail:\n\tsb $2,87($4)\n\taddiu $3,$3,-1\n\tbgez $3,.L97ffc_tail\n\taddiu $4,$4,-1\n\t.reloc 0x110, R_MIPS_LO16, D_800C39A0\n\t.reloc 0x228, R_MIPS_LO16, D_800C39A0" : : : "$2","$3","$4","memory")
+#define tail97_clear6() __asm__ volatile ("li $2,1\n\tli $3,5\n\taddiu $4,$16,5\n.L97ffc_tail:\n\tsb $2,87($4)\n\taddiu $3,$3,-1\n\tbgez $3,.L97ffc_tail\n\taddiu $4,$4,-1\n\t.reloc 0x110, R_MIPS_LO16, gPadActuatorTotal\n\t.reloc 0x228, R_MIPS_LO16, gPadActuatorTotal" : : : "$2","$3","$4","memory")
 
 /* Door-transition camera work (g_doorWork at 0x800DCB98) and the view matrix it feeds
  * (D_800DCB60).  The cut record (Rcut) is the room camera record of the door being passed. */
@@ -529,6 +552,18 @@ typedef struct DiedemoCameraState {
     DiedemoCut *cut;    /* 0x3C: current camera cut */
 } DiedemoCameraState;
 
+/* Scene-task start request forwarded to initSceneTask: which task level to run
+ * and the event/entry id handed to it. */
+typedef struct SceneTaskRequest {
+    u16 level;     /* 0x00: task level to start */
+    u8 pad02;      /* 0x02 */
+    u8 event;      /* 0x03: event id passed with the level */
+} SceneTaskRequest;
+
+/* gSysFlags bit that suppresses scene-task requests (set while the scene is
+ * being rebuilt/reloaded). */
+#define SYS_FLAG_NO_SCENE_TASK 0x02000000
+
 /* Select-screen text: a 7x20 character grid with per-character attributes, decoded from a
  * control-code string and turned into sprite records by the renderer. */
 typedef struct SelectMojiRec {
@@ -590,11 +625,28 @@ typedef struct SelectScreenWork {
  * made no progress is treated as failed.  Shared by the CD streaming read engine. */
 #define CD_READ_TIMEOUT 0x4B0
 
+/* gSysFlag[0] bits shared by the title/CD load tasks. */
+#define SYS_FLAG_TITLE_LOADING 0x08000000
+
 /* Q12 fixed-point trig lookup tables shared by cosQ12/sinQ12.  gSinTable holds the
  * first quadrant (0x000..0x400); the other names alias it at quadrant offsets. */
 extern s16 gSinTable[];
 extern s16 gCosTableQ2[];
 extern s16 gCosTableQ4[];
+
+/* SPU memory block entry: flags|size in the top bits, offset in the low bits.
+ * bit 0x80000000 = allocated, bit 0x40000000 = end-of-list marker. */
+typedef struct SpuMemEntry {
+    u32 flagsSize;   /* 0x00: bit 0x80000000 = used, bit 0x40000000 = terminator, else size */
+    u32 offset;      /* 0x04: block offset in SPU memory */
+} SpuMemEntry;
+
+/* BCD-encoded CD time: three bytes minute:second:frame, each a packed BCD digit pair. */
+typedef struct BcdTime {
+    u8 minute;   /* 0x00: packed BCD minutes */
+    u8 second;   /* 0x01: packed BCD seconds */
+    u8 frame;    /* 0x02: packed BCD frames (75 per second) */
+} BcdTime;
 
 /* Pad control block: f36 is a mode flag, f3C is a command/buffer pointer whose top
  * nibble selects the pad mode (8 = digital mode).  Used by padProcessCommand and
@@ -798,7 +850,8 @@ typedef struct VcutEntry {
 /* Task control block for the game's three-slot task scheduler (gTaskList;
  * gCurrentTask points at the slot being run).  status 2 starts the task,
  * 1 sleeps it for sleepTime frames, 4 exits it, and the scheduler retires a
- * finished slot with 0x7F.  param0..param2 are handed to the task's start
+ * finished slot with 0x7F.  Bit 0x40 of status marks the task suspended
+ * (taskSuspend sets it, taskSignal clears it).  param0..param2 are handed to the task's start
  * routine and id is the handle it returns. */
 typedef struct TaskControl {
     u16 status;      /* 0x00 */
@@ -903,3 +956,99 @@ typedef struct EnemyHeader {
     unsigned char pad[4];
     unsigned char Id;
 } EnemyHeader;
+
+/* Axis-aligned rectangle in the XZ plane: near corner (x, z) plus extents.
+ * The extents are signed because the game sign-extends them. */
+typedef struct RectXZ {
+    s16 x;
+    s16 z;
+    s16 w;
+    s16 d;
+} RectXZ;
+
+/* Object/model work block initialised by the one-shot model setup routines
+ * (setupModelPartAngles and its neighbours).  Only the fields those routines touch
+ * are named; everything else is opaque. */
+typedef struct ModelSetupWork {
+    u8 pad000[0x76];
+    u16 dir;           /* 0x076: current facing/rotation angle */
+    u8 pad078[0xD4];
+    u32 flags;         /* 0x14C: object flag word */
+    u8 pad150[0x6C];
+    u32 color;         /* 0x1BC: packed rgb */
+    u8 pad1C0[0x24];
+    s16 angleBase;     /* 0x1E4: angle derived from dir (+0x800 = half turn) */
+    s16 tiltX;         /* 0x1E6: pitch, in 4096-unit turns */
+    s16 rotX;          /* 0x1E8: rotation angles, cleared on setup */
+    s16 rotY;          /* 0x1EA */
+    u16 shapeFlg;      /* 0x1EC: 0x8000 selects the wide/flat shape */
+    u16 pad1EE;
+    s16 rotZ;          /* 0x1F0 */
+} ModelSetupWork;
+
+/* Display environment (Psy-Q DispEnv, 0x14 bytes): the display rectangle the GPU
+ * shows, the screen offset window, and the interlace/24-bit colour flags. */
+typedef struct DispEnv {
+    RectS16 disp;    /* 0x00: display rectangle (x, y, w, h) */
+    RectS16 screen;  /* 0x08: screen offset window */
+    u8 isinter;      /* 0x10: interlace flag */
+    u8 pad11;        /* 0x11 */
+    u8 isrgb24;      /* 0x12: 24-bit colour flag */
+    u8 pad13;        /* 0x13 */
+} DispEnv;
+
+/* Message request byte gMessageRequest (0x800CFB34).  It is packed: the high
+ * nibble is the message id passed to openMessageWindow, and the low 2 bits pick
+ * the handler in messageTaskLoop (0 = item-use message, 1 = normal message,
+ * 2/3 = end the message task). */
+
+/* Door-demo state byte gDoorDemoFlag (0x800DF300, GAME.Doordemo_flg in the
+ * Disc 1 source): 0 idle, 1 wait, 2 screen, 3 player reset, 4 stop, 5 fade in,
+ * 6 hold, 7 message windows. */
+
+/* ESP (spark/particle effect) state routine: one entry of the 96-slot dispatch
+ * table gEspRoutineTable at 0x8009D824, indexed by gEspWork->Routine_0 (+2).
+ * Some callers pass the effect work pointer as the only argument. */
+typedef void (*EspRoutine)(void *work);
+
+/* CD driver callback hook (result/sync callbacks): receives the CD command code
+ * and the parameter buffer it was issued with. */
+typedef void (*CdCallback)(s32 code, u8 *param);
+
+/* Offsets of the two door-examine message lines inside g_messageText, drawn
+ * by updateDoorMessage when gGameStatusFlag.m4C32 == 0x34 (lines at y=0xB8
+ * and y=0xC8). */
+typedef struct DoorMsgOfs {
+    s16 line0Ofs;   /* 0x00: offset of first door message line within g_messageText */
+    s16 line1Ofs;   /* 0x02: offset of second door message line within g_messageText */
+    s16 unk04;      /* 0x04: currently 0 */
+} DoorMsgOfs;
+
+/* Message attribute/timer slice of MOJIDISP (gMojiMessAttr at gCharDisp+0x5CA8,
+ * right after Mess_pos_y).  The 4-byte symbol packs the attribute word, the
+ * typing timer and a padding byte. */
+typedef struct MojiAttrTimer {
+    u16 attr;   /* 0x00: Mess_attr, display attribute bits */
+    s8 timer;   /* 0x02: Timer, character-typing delay */
+    u8 dummy;   /* 0x03: padding */
+} MojiAttrTimer;
+
+/* Pad-driver port routine slots (gPadGetStatus, gPadSetMode, ...): function
+ * pointers installed by padInitDirect.  The mode-set routine takes the pad
+ * control block and a mode argument and returns the driver result. */
+typedef s32 (*PadSetModeFn)(PadControl *arg0, s32 arg1);
+
+/* CD streaming-read notification callback (cdReadCallback): code 1 = new sector
+ * read, 4 = data end, 5 = disk error / retries exhausted; result and pos are the
+ * drive status bytes and position buffer. */
+typedef void (*CdReadCallback)(s32 code, u8 *result, void *pos);
+
+/* ESP attack/hit volume: the 8-byte block the ESP effect hands to
+ * CheckEnemyWeaponHit (whose ATTACK_WORK has the same layout).  It is a
+ * centre offset plus radii of the ellipsoid tested against enemies. */
+typedef struct EspAttackBox {
+    s16 offX;        /* 0x00: box centre offset X */
+    s16 offZ;        /* 0x02: box centre offset Z */
+    s16 radiusX;     /* 0x04: radius along X */
+    s16 halfRadiusZ; /* 0x06: half radius along Z */
+} EspAttackBox;

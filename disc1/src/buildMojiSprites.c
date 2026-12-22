@@ -31,7 +31,7 @@ typedef struct {
 
 extern u8 gCbufId;
 extern MOJIDISP gMojiDispPtr;
-extern s8 D_8009DE34[];
+extern s8 gMessKerningTbl[];
 extern s8 gMessGlyphWidths[];
 
 /**
@@ -83,8 +83,8 @@ u8 *buildMojiSprites(u8 *pStr, u32 penX, MOJIDISP *pMoji) {
                 if ((u32)glyphIndex < 87) {
                     propOfs = glyphIndex << 1;
                     propOfs |= propOfs & 3;
-                    penX -= (s8)D_8009DE34[propOfs];
-                    advance = (s8)gMessGlyphWidths[propOfs] + (s8)D_8009DE34[propOfs];
+                    penX -= (s8)gMessKerningTbl[propOfs];
+                    advance = (s8)gMessGlyphWidths[propOfs] + (s8)gMessKerningTbl[propOfs];
                 }
             }
             *(u32 *)&pPrim->col = spriteCode;
@@ -100,8 +100,8 @@ u8 *buildMojiSprites(u8 *pStr, u32 penX, MOJIDISP *pMoji) {
             pStr++;
         } else {
             if (propFlag) {
-                penX -= (s8)D_8009DE34[0];
-                advance = (s8)D_8009DE34[1] + (s8)D_8009DE34[0];
+                penX -= (s8)gMessKerningTbl[0];
+                advance = (s8)gMessKerningTbl[1] + (s8)gMessKerningTbl[0];
             }
             pStr++;
         }

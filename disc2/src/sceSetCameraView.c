@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void changeCameraView(u16 arg0);
-extern s32 gStatusFlag[];
+extern s32 gGameStatusFlag[];
 extern u8 gBgChangeFlag;
 
 /**
@@ -28,7 +28,7 @@ s32 sceSetCameraView(void *sce) {
     u32 viewParam;
     s32 *statusFlags;
 
-    statusFlags = gStatusFlag;
+    statusFlags = gGameStatusFlag;
     *statusFlags |= 0x100;
     viewParam = M2C_FIELD(M2C_FIELD(sce, u8 **, 0x1C), u8 *, 1);
     changeCameraView(viewParam & 0x7F);

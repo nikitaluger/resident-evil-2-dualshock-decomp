@@ -64,8 +64,8 @@ typedef struct
 extern GLOBAL_S gGpuWork;
 #define G gGpuWork
 extern UCHAR gStatusScreenBgFlag;
-extern UCHAR D_800A1F20[220];
-extern USHORT D_800A1FFC[42];
+extern UCHAR gBranchMsgText[220];
+extern USHORT gBranchMsgOfs[42];
 extern UCHAR D_80010A40[4];
 #define MojiSelStr D_80010A40
 #define Main_Vloop gStatusScreenBgFlag
@@ -97,10 +97,10 @@ extern UCHAR D_80010A40[4];
 #define SE_NO(no) ((no) << 16)
 #define SE_STAD(bank, no, mode) (SE_BANK(bank) | SE_NO(no) | (mode))
 #define SoundEffect(bank, no, mode, pVec) soundEffect(SE_STAD(bank, no, mode), pVec)
-#define BranchMessage(Msg) (&D_800A1F20[D_800A1FFC[Msg]])
+#define BranchMessage(Msg) (&gBranchMsgText[gBranchMsgOfs[Msg]])
 #define BRANCH_STR(idx, i, mode) ((idx) + (i) * 2 + (mode))
 #define pMessageFlag(mask) (pMoji->Mess_flg & (mask))
-LONG func_8002FA44();
+LONG drawMojiText();
 void drawMessageText();
 INT soundEffect(ULONG bits, void* pVec);
 /**
@@ -196,11 +196,11 @@ VOID updateBranchMessage(MOJIDISP* pMoji, BRANCH_TBL* pBtbl, ULONG Flg, ULONG Mo
     {
         if ((Flg & BRANCH_AT_TEXT_END) != 0)
         {
-            ((PRINT14_VA)func_8002FA44)(Pos_x - MOJI_CELL_W + Skip * Sel_no, Pos_y, PRINT_GREY, MOJI_PRI_FRONT, MojiSelStr, 0);
+            ((PRINT14_VA)drawMojiText)(Pos_x - MOJI_CELL_W + Skip * Sel_no, Pos_y, PRINT_GREY, MOJI_PRI_FRONT, MojiSelStr, 0);
         }
         else
         {
-            ((PRINT14_VA)func_8002FA44)(M_ofs - MOJI_CELL_W + Skip * Sel_no, pMoji->Pos_y_def + 16, PRINT_GREY, MOJI_PRI_FRONT, MojiSelStr, 0);
+            ((PRINT14_VA)drawMojiText)(M_ofs - MOJI_CELL_W + Skip * Sel_no, pMoji->Pos_y_def + 16, PRINT_GREY, MOJI_PRI_FRONT, MojiSelStr, 0);
         }
     }
 #ifdef LOCALE_TEX_PAL

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK checkRect(M2C_UNK *, s32);              /* extern */
 extern M2C_UNK clearImageName;
-extern void *pGpuJumpTable;
+extern void *pGpuDevice;
 
 /**
  * Clears a VRAM rectangle to an RGB colour: debug-checks the rectangle under the "ClearImage" name,
@@ -27,5 +27,5 @@ extern void *pGpuJumpTable;
  */
 void clearImageRect(s32 rect, u8 red, s32 green, s32 blue) {
     checkRect(&clearImageName, rect);
-    M2C_FIELD(pGpuJumpTable, M2C_UNK (**)(s32, s32, M2C_UNK, s32), 8)(M2C_FIELD(pGpuJumpTable, s32 *, 0xC), rect, 8, ((blue & 0xFF) << 0x10) | ((green & 0xFF) << 8) | (red & 0xFF));
+    M2C_FIELD(pGpuDevice, M2C_UNK (**)(s32, s32, M2C_UNK, s32), 8)(M2C_FIELD(pGpuDevice, s32 *, 0xC), rect, 8, ((blue & 0xFF) << 0x10) | ((green & 0xFF) << 8) | (red & 0xFF));
 }

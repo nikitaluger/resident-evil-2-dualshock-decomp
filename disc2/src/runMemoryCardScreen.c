@@ -150,25 +150,25 @@ typedef struct MWORK
 } MWORK;
 
 extern GLOBAL gGpuWork;
-extern MWORK *gSaveDirTable;
+extern MWORK *gSaveScreenWork;
 extern UCHAR gCardMesData[];
 extern USHORT gCardMesOfs[];
 extern UCHAR D_801C42FC[];
-extern UCHAR D_801BFA1C[];
-extern UCHAR D_801BFA20[];
-extern UCHAR D_801BFA30[];
-extern UCHAR D_801BFA40[];
-extern UCHAR D_801BFA50[];
+extern UCHAR gMcSearchNameBuf[];
+extern UCHAR gMcSaveSearchPatternDs[];
+extern UCHAR gMcSaveSearchPatternBio2[];
+extern UCHAR gMcSaveFnameDs[];
+extern UCHAR gMcSaveFnameBio2[];
 
 #define G gGpuWork
-#define pMwork gSaveDirTable
+#define pMwork gSaveScreenWork
 #define card_mes_data gCardMesData
 #define card_mes_ofs gCardMesOfs
 #define Input_wait_tbl D_801C42FC
-#define MC_FIND_DS ((CHAR*)D_801BFA20)
-#define MC_FIND_BIO2 ((CHAR*)D_801BFA30)
-#define MC_FNAME_DS ((CHAR*)D_801BFA40)
-#define MC_FNAME_BIO2 ((CHAR*)D_801BFA50)
+#define MC_FIND_DS ((CHAR*)gMcSaveSearchPatternDs)
+#define MC_FIND_BIO2 ((CHAR*)gMcSaveSearchPatternBio2)
+#define MC_FNAME_DS ((CHAR*)gMcSaveFnameDs)
+#define MC_FNAME_BIO2 ((CHAR*)gMcSaveFnameBio2)
 #define MemCardMessage(Msg) (&card_mes_data[card_mes_ofs[Msg]])
 #define Memcpy(d, s, n) memCopyBytes((UCHAR*)(d), (UCHAR*)(s), (n))
 #define Mess_print(x, y, mes, attr) drawMessageText((x), (y), (UCHAR*)(mes), (attr))
@@ -176,9 +176,9 @@ extern UCHAR D_801BFA50[];
 #define MC_LINES_X(Msg) getMessageCenterX(75, 1)
 #define Cardaccess_init(mode) initMemoryCardScreen((mode))
 #define Cardaccess_exit(mode) fadeScreenToStatusBg((mode))
-#define Card_mess_disp(rno, mode, cursor, err) func_801C1828((rno), (mode), (cursor), (err))
+#define Card_mess_disp(rno, mode, cursor, err) drawMemoryCardScreen((rno), (mode), (cursor), (err))
 #define Wslot_check() drawMemoryCardCheckPrompt()
-#define Card_poll(port) func_801C2DA0((port))
+#define Card_poll(port) checkSaveDirSlotInfo((port))
 #define Card_mess_make(mess, save, cursor) buildStatusTextRow((void*)(mess), (ULONG)(save), (UCHAR)(cursor))
 #define Save_push() pushSaveData()
 #define Load_pop() applySystemOptions()
@@ -186,8 +186,8 @@ extern UCHAR D_801BFA50[];
 #define Card_read(head, name, cap, ofs) writeMemoryCardBlock((s32)(head), (s32)(name), (s32)(cap), (s32)(ofs))
 #define Card_search(port, buf, pat) readMemoryCardDirectory((s32)(port), (CFILE_INFO*)(buf), (CHAR*)(pat))
 #define Card_check(port) checkMemoryCard((port))
-#define Card_format_check(port) func_801C3B54((port))
-#define Card_format(port) func_801C3BC8((port))
+#define Card_format_check(port) checkMemoryCardFormat((port))
+#define Card_format(port) formatMemoryCard((port))
 #define Get_card_event() waitCardEvents()
 #define Check_card(fnum) loadMemoryCardSave((UCHAR*)(fnum))
 #define Flg_ck(p, x) checkBitFlag((ULONG*)(p), (x))
@@ -281,9 +281,9 @@ void drawMessageText(ULONG, ULONG, UCHAR*, ULONG);
 void memCopyBytes(UCHAR*, UCHAR*, s32);
 void initMemoryCardScreen(s32);
 void fadeScreenToStatusBg(s32);
-void func_801C1828(s32, s32, UINT, s32);
+void drawMemoryCardScreen(s32, s32, UINT, s32);
 s32 drawMemoryCardCheckPrompt(void);
-s32 func_801C2DA0(s32);
+s32 checkSaveDirSlotInfo(s32);
 void buildStatusTextRow(void*, ULONG, UCHAR);
 void pushSaveData(void);
 void applySystemOptions(void);
@@ -291,8 +291,8 @@ s32 writeMemoryCardFile(void*, UCHAR, CHAR*, CHAR*, UINT);
 s32 writeMemoryCardBlock(s32, s32, s32, s32);
 void readMemoryCardDirectory(s32, CFILE_INFO*, CHAR*);
 s32 checkMemoryCard(s32);
-s32 func_801C3B54(s32);
-s32 func_801C3BC8(s32);
+s32 checkMemoryCardFormat(s32);
+s32 formatMemoryCard(s32);
 s32 waitCardEvents(void);
 s32 loadMemoryCardSave(UCHAR*);
 s32 findItemSlotById(s32);
@@ -305,6 +305,10 @@ s32 vblankTimer(s32);
 s32 soundEffect(s32, s32);
 void addPrimitive(void*, void*);
 void fadeAdjust(s32, s32, s32, void*);
+/**
+ * Memory-card save/load screen task. It drives the slot and file selection menus, card checking and
+ * formatting, then writes or reads the selected save block and shows the matching messages.
+ */
 VOID runMemoryCardScreen(VOID)
 {
     register UCHAR Rno;       // menu state (SLOT_CHECK..IDENT_SEL)
@@ -589,7 +593,7 @@ pad_done:
                 if (err_code == 0)
                 {
                     err_code = Check_card(pMc->F_num);
-                    Card_search(pMc->Port, &File_info, (CHAR*)D_801BFA1C);
+                    Card_search(pMc->Port, &File_info, (CHAR*)gMcSearchNameBuf);
                     pMc->Total_size = File_info.total_size;
                 }
                 switch (err_code)

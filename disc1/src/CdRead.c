@@ -24,15 +24,15 @@ s32 dsCQInit();
 s32 framesToTimecode();
 s32 setDsCommandHook();
 s32 setDsEventHook();
-extern char D_800988A4[];
+extern char gCdFileInfoTable[];
 extern char gCdPosLo[];
-extern char gCdPosHi[];
-extern char D_800988AB[];
+extern char gCdFilePosHi[];
+extern char gCdFileReadTable[];
 extern s32 D_8009A40C;
-extern s32 D_8009A410;
-extern char D_8009A428[];
+extern s32 gCdReadStallCount;
+extern char gCdReadToggle[];
 extern char gCdWork[];
-extern char D_800D5304[];
+extern char gCdFpos[];
 extern u8 D_800D531F[];
 extern s32 CdSyncCallback;
 extern s32 cdReadCallback;
@@ -53,14 +53,14 @@ retry:
     mode = prevMode;
 
     if (mode < 2) {
-        ((PtrRec_pCd *) cdWork)->f1E = (u8)*(D_800988AB + (fileId << 3));
-        ((PtrRec_pCd *) cdWork)->f8 = M2C_FIELD(D_800988A4 + (fileId << 3), u32 *, 0);
-        ((PtrRec_pCd *) cdWork)->f14 = (M2C_FIELD(gCdPosHi + (fileId << 3), u8 *, 0) << 16) + M2C_FIELD(gCdPosLo + (fileId << 3), u16 *, 0);
+        ((PtrRec_pCd *) cdWork)->f1E = (u8)*(gCdFileReadTable + (fileId << 3));
+        ((PtrRec_pCd *) cdWork)->f8 = M2C_FIELD(gCdFileInfoTable + (fileId << 3), u32 *, 0);
+        ((PtrRec_pCd *) cdWork)->f14 = (M2C_FIELD(gCdFilePosHi + (fileId << 3), u8 *, 0) << 16) + M2C_FIELD(gCdPosLo + (fileId << 3), u16 *, 0);
     } else {
         mode -= 2;
     }
 
-    D_8009A410 = 0;
+    gCdReadStallCount = 0;
 
     ((PtrRec_pCd *) cdWork)->f0 = 1;
     ((PtrRec_pCd *) cdWork)->f3 = 1;
@@ -77,16 +77,16 @@ retry:
     ((PtrRec_pCd *) cdWork)->fC = ((PtrRec_pCd *) cdWork)->f8;
 
     dsCQInit();
-    framesToTimecode(((PtrRec_pCd *) cdWork)->f28, (s32)D_800D5304);
+    framesToTimecode(((PtrRec_pCd *) cdWork)->f28, (s32)gCdFpos);
     setDsCommandHook(&CdSyncCallback);
 
     do { status = dsCQEnqueue(9, 0, 0, -1); } while (status == 0);
-    do { status = dsCQEnqueue(0xE, (s32)(D_8009A428 + 1), 0, -1); } while (status == 0);
-    do { status = dsCQEnqueue(0x15, (s32)D_800D5304, 0, -1); } while (status == 0);
+    do { status = dsCQEnqueue(0xE, (s32)(gCdReadToggle + 1), 0, -1); } while (status == 0);
+    do { status = dsCQEnqueue(0x15, (s32)gCdFpos, 0, -1); } while (status == 0);
 
     setDsEventHook(&cdReadCallback);
 
-    do { status = dsCQEnqueue(6, (s32)D_800D5304, 0, -1); } while (status == 0);
+    do { status = dsCQEnqueue(6, (s32)gCdFpos, 0, -1); } while (status == 0);
 
     while (1) {
         status = cdGetReadStatus();
@@ -104,8 +104,8 @@ retry:
                 do { status = dsCQEnqueue(9, 0, 0, -1); } while (status == 0);
             }
         } else {
-            D_8009A410++;
-            if (D_8009A410 > 600) {
+            gCdReadStallCount++;
+            if (gCdReadStallCount > 600) {
                 D_8009A40C = 0;
                 ((PtrRec_pCd *) cdWork)->f0 = 6;
             }

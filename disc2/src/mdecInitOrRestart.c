@@ -20,9 +20,9 @@ extern f32 m2c_fbits;
 void resetCallback(void); /* matched callee */
 M2C_UNK mdecReset(s32);                         /* extern */
 
-void mdecInitOrRestart(s32 arg0) {
-    if (arg0 == 0) {
+/* Initialises or restarts the MDEC decoder for the requested mode: mode 0 resets the callback state via resetCallback() and fully initialises the decoder, while mode 1 only resets/restarts its channels. The actual register work is done by mdecReset(). */ void mdecInitOrRestart(s32 mode) {
+    if (mode == 0) {
         resetCallback();
     }
-    mdecReset(arg0);
+    mdecReset(mode);
 }

@@ -1,12 +1,12 @@
 /* identical to buildMessageGlyphs in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 s32 getTPage(s32, s32, s32, s32);
 s32 computeClut(s32, s32);
-void prepareSpritePrimitive(s32);
+void drawSync(s32);
 s32 loadSelectSpritePrimitive(s32);
 s32 getSelectSpritePrimitive(s32);
-s32 setupGpuPrimitive(s32, s32);
+s32 loadImage(s32, s32);
 extern void *gResDataPtr[];
-extern u8 D_800EAE08;
+extern u8 gMessageGlyphCharIds;
 
 typedef struct {
     s32 w0;
@@ -54,7 +54,7 @@ void buildMessageGlyphs(s32 *srcTail, s32 glyphBase) {
     vramY = 0x1E0;
     i = 0;
     layoutPtr = (s32 *)&layout;
-    charIdPtr = &D_800EAE08;
+    charIdPtr = &gMessageGlyphCharIds;
 
     while (i < 8U) {
         if (*charIdPtr == 0xFF) {
@@ -67,12 +67,12 @@ void buildMessageGlyphs(s32 *srcTail, s32 glyphBase) {
             penX = 0;
         }
         *(s32 *)layout.pC = (penX << 0x10) + (row << 6);
-        setupGpuPrimitive((s32)layout.pC, (s32)layout.pD);
-        prepareSpritePrimitive(0);
+        loadImage((s32)layout.pC, (s32)layout.pD);
+        drawSync(0);
         if (layout.pB != 0) {
             *layout.pA = (vramY << 0x10) + 0x120;
-            setupGpuPrimitive((s32)layout.pA, (s32)layout.pB);
-            prepareSpritePrimitive(0);
+            loadImage((s32)layout.pA, (s32)layout.pB);
+            drawSync(0);
         }
         pSprite = gResDataPtr[*charIdPtr];
         *(s16 *)((u8 *)pSprite + 4) = computeClut(0x120, vramY);

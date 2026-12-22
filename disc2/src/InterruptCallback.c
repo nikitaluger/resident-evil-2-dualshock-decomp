@@ -19,6 +19,9 @@ extern f32 m2c_fbits;
 
 extern void *g_pIntrHandlerTable;
 
+/**
+ * Dispatches the current interrupt by calling the handler stored in the interrupt handler table.
+ */
 void InterruptCallback(void) {
     M2C_FIELD(g_pIntrHandlerTable, M2C_UNK (**)(), 8)();
 }

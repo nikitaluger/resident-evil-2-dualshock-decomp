@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_800D7819[];
+extern char g_taskBlockFlag[];
 
 s32 func_800538B4(void *arg0) {
-    *(D_800D7819 + (M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x1C), u8 *, 1) * 0x174)) = 0;
+    *(g_taskBlockFlag + (M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x1C), u8 *, 1) * 0x174)) = 0;
     M2C_FIELD(arg0, s32 **, 0x1C) = (void *) ((s8 *) M2C_FIELD(arg0, s32 **, 0x1C) + 2);
     return 1;
 }

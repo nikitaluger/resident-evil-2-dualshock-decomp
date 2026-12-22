@@ -3,6 +3,9 @@
 /* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
 s16 svmVabOpen();
 
-s16 openSoundBank(s32 arg0, s16 arg1, s32 arg2) {
-    return svmVabOpen(arg0, arg1, 1, arg2);
+/**
+ * Opens a VAB sound bank with allocation mode 1 and returns the assigned VAB slot/id.
+ */
+s16 openSoundBank(s32 vabData, s16 vabId, s32 spuAddr) {
+    return svmVabOpen(vabData, vabId, 1, spuAddr);
 }

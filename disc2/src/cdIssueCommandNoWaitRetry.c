@@ -3,7 +3,7 @@ s32 cdCommandWait();
 
 extern s32 gCdCommandState[];
 extern s32 g_cdSyncCallback;
-extern u8 D_800ACDB8;
+extern u8 g_cdLastStatus;
 
 /**
  * Issues a CD command with up to four retries without waiting for it to finish: it drains any pending
@@ -27,7 +27,7 @@ s32 cdIssueCommandNoWaitRetry(u8 com, s32 param, s32 resultBuf) {
     failed = 0;
     do {
         g_cdSyncCallback = 0;
-        if ((comIndex != 1) && (D_800ACDB8 & 0x10)) {
+        if ((comIndex != 1) && (g_cdLastStatus & 0x10)) {
             cdCommandWait(1, 0, 0, 0);
         }
         if ((param != 0) && (*state != 0) && (cdCommandWait(2, param, 0, 0) != 0)) {

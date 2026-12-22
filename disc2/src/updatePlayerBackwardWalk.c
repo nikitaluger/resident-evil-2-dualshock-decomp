@@ -25,7 +25,7 @@ s32 advanceAnimationFrame(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 findNearestEnemy(void *arg0, s32 arg1, s32 arg2);
 void playFootstepSound(s32 arg0, s32 arg1, void *arg2);
 extern u8 D_80010EEC[];
-extern s32 gStatusFlag[];
+extern s32 gGameStatusFlag[];
 
 /**
  * Updates the player's backward-walk state: selects the back-walk motion, toggles a defensive
@@ -49,7 +49,7 @@ void updatePlayerBackwardWalk(void *arg0, s32 arg1, s32 arg2) {
         motionId = backWalkMotions[M2C_FIELD(arg0, s8 *, 0x151)];
         M2C_FIELD(arg0, u8 *, 6) = 1;
         M2C_FIELD(arg0, s32 *, 0x14C) = motionId + 0x70000;
-        statusFlags = &gStatusFlag;
+        statusFlags = &gGameStatusFlag;
         *statusFlags &= ~0x80;
         *statusFlags &= ~0x40;
         M2C_FIELD(arg0, u8 *, 0x16A) = 0;

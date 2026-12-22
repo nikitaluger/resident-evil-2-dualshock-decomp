@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK padExecCommand(void *, u8);                  /* extern */
-extern M2C_UNK (*D_800C3970)(s32);
-extern M2C_UNK (*D_800C3984)();
-extern M2C_UNK (*D_800C3988)();
-extern s32 D_800C3994;
+extern M2C_UNK (*gSioTransferSetupFn)(s32);
+extern M2C_UNK (*gSioTransferSelectCallback)();
+extern M2C_UNK (*gSioTransferPortSelectCallback)();
+extern s32 gPadPortSelectFlag;
 extern s32 gPadPortIndex;
-extern s32 D_800C39A8;
-extern s32 D_800C39D8;
+extern s32 gPadFirstPort;
+extern s32 gSioTransferSetupActive;
 
 /**
  * Advances a SIO/pad transfer state: runs port-select callbacks when active, optionally issues two
@@ -33,13 +33,13 @@ extern s32 D_800C39D8;
  */
 void sioTransferAdvanceState(void *arg0) {
 
-    if ((gPadPortIndex == D_800C39A8) && (D_800C3994 != 0)) {
-        D_800C3988();
-        D_800C3984();
+    if ((gPadPortIndex == gPadFirstPort) && (gPadPortSelectFlag != 0)) {
+        gSioTransferPortSelectCallback();
+        gSioTransferSelectCallback();
     }
-    if (D_800C39D8 != 0) {
-        D_800C3970(M2C_FIELD(arg0, s32 *, 0xC));
-        D_800C3970(M2C_FIELD(arg0, s32 *, 0xC) + 0xF0);
+    if (gSioTransferSetupActive != 0) {
+        gSioTransferSetupFn(M2C_FIELD(arg0, s32 *, 0xC));
+        gSioTransferSetupFn(M2C_FIELD(arg0, s32 *, 0xC) + 0xF0);
     }
     if (M2C_FIELD(arg0, u8 *, 0x36) == 0) {
         padExecCommand(arg0, 0x42);

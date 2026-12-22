@@ -3,13 +3,13 @@ extern u8 gGame[];
 extern s32 gLastVsync;
 extern u32 gSystemFlg[];
 extern s32 gGameStatusFlags;
-extern u8 D_800CFC00;
+extern u8 gGameMode;
 extern s32 Player_Pos_x;
 extern s32 Player_Pos_y;
 extern s32 Player_Pos_z;
 extern u16 gPlayerFacingY;
 extern s32 gGamePlayTime;
-extern u8 D_800D46AE;
+extern u8 gSavePlayerId;
 extern s16 D_800D46C6;
 extern s16 D_800D46CA;
 extern u8 File_tag_bk[];
@@ -30,7 +30,7 @@ void savePush(void) {
     s32 playTime;
 
     pGame = gGame;
-    D_800D46AE = D_800CFC00;                       /* SaveData.Pl_id        = live player id */
+    gSavePlayerId = gGameMode;                       /* SaveData.Pl_id        = live player id */
     D_800D46C6 = (s16)Player_Pos_x;                  /* SaveData+0x222/0x224/0x226 (three s16) */
     *(s16 *)((u8 *)&D_800D46C6 + 2) = (s16)Player_Pos_y;
     D_800D46CA = (s16)Player_Pos_z;

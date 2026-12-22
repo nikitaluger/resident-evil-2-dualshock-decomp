@@ -2,13 +2,13 @@
 typedef struct { s16 v[6]; } S16_6;
 
 extern S16_6 D_80011030;
-extern u16 D_800CFD04;
+extern u16 gPlayerStatusFlg;
 extern s8 D_800D8CB0[];
 extern s16 D_800D8CB4[];
 extern s16 D_800D8CB6[];
 extern s16 D_800D8CB8[];
 
-void func_80042878(void *);
+void clearEntityAttackState(void *);
 s32 espCall(s32, s16, s32, s16 *);
 void padVibSet0(s32, s32);
 void padVibSet1(s32, s32, s32);
@@ -36,7 +36,7 @@ void spawnFrameTriggeredEnemyEffects(void *arg0) {
         temp_s1 = *(s32 *)((u8 *)arg0 + 0x198);
         sp10[0] = 0x78;
         sp10[1] = 0x4B0;
-        temp_s2 = (u16)D_800CFD04 >> 0xF;
+        temp_s2 = (u16)gPlayerStatusFlg >> 0xF;
         sp10[2] = 0;
         adj = temp_s1 + 0x7AC;
         espCall(0x01002000, 0, adj, sp10);
@@ -103,7 +103,7 @@ void spawnFrameTriggeredEnemyEffects(void *arg0) {
         var_a0 = 9;
     }
     if (((u8 *)arg0)[0x14D] == var_a0) {
-        func_80042878(arg0);
+        clearEntityAttackState(arg0);
         padVibSet0(3, 0);
         padVibSet1(5, 0x96, 0x11);
     }

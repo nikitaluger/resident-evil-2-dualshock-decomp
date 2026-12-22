@@ -1,5 +1,5 @@
 s32 addPrimToList();
-extern char D_800AB024[];
+extern char gWindowFrameTilePos[];
 extern char D_800AB026[];
 extern s16 D_800AB02E;
 extern s16 D_800AB032;
@@ -55,7 +55,7 @@ void drawWindowFrame(s32 large) {
         tblOfs -= 4;
         tileCount -= 1;
         pTilePrim = pTile;
-        *(s16 *)((s8 *)pTileY - 2) = (s16) (*(u16 *)(D_800AB024 + tblOfs) + posX);
+        *(s16 *)((s8 *)pTileY - 2) = (s16) (*(u16 *)(gWindowFrameTilePos + tblOfs) + posX);
         *(s16 *)((s8 *)pTileY) = (s16) (*(u16 *)(D_800AB026 + tblOfs) + posY);
         addPrimToList(pOt, pTilePrim);
         pTile += 0x28;

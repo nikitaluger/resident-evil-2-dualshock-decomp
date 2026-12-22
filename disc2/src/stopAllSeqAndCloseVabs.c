@@ -8,7 +8,7 @@ extern s8 gReverbFlag;
 extern u8 gVabId[];
 extern u8 gSeqCounter[];
 extern s8 gSeqTrack0Id;
-extern s32 gSeqTrackIdEnd;
+extern s32 gMovieDrawXOffset;
 extern s32 gMainVabBodySize;
 extern s32 gRoomVabSize;
 
@@ -39,7 +39,7 @@ extern s32 gRoomVabSize;
         }
         trackIdPtr += 8;
         trackIdx += 8;
-    } while ((u32) trackIdPtr < (u32) &gSeqTrackIdEnd);
+    } while ((u32) trackIdPtr < (u32) &gMovieDrawXOffset);
     resetAllSpuVoices(0);
     negOne = -1;
     vabIdPtr = gVabId;

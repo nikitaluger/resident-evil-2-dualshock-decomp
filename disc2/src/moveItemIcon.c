@@ -6,7 +6,7 @@ struct RECT {
     s16 h;
 };
 void moveImageRect(struct RECT *rect, u32 arg1, u32 arg2);
-void prepareSpritePrimitive(s32 arg0);
+void drawSync(s32 arg0);
 
 /**
  * Copies an inventory item icon from one slot position to another by moving its sprite rectangle on
@@ -24,5 +24,5 @@ void moveItemIcon(register u32 srcSlot, register u32 dstSlot) {
         u32 dstY = 0x100 + 0x1E * (dstSlot / 3);
         moveImageRect(&rect, 0x2C0 + ((dstX - 0x80) >> 1), dstY);
     }
-    prepareSpritePrimitive(0);
+    drawSync(0);
 }

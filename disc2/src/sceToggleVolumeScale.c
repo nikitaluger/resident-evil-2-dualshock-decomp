@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern u8 D_800D8C8A[];
-extern u8 D_800E8720;
+extern u8 gSeVolume;
 
 typedef struct {
     char pad0[0x1C];
@@ -29,10 +29,10 @@ typedef struct {
  */
 s32 sceToggleVolumeScale(void *arg0) {
     if ((D_800D8C8A[0] & 0xFF) == 0xFF) {
-        D_800D8C8A[0] = D_800E8720;
-        D_800E8720 = (D_800E8720 * M2C_FIELD((((SceTask *) arg0)->data), u8 *, 1)) / 100;
+        D_800D8C8A[0] = gSeVolume;
+        gSeVolume = (gSeVolume * M2C_FIELD((((SceTask *) arg0)->data), u8 *, 1)) / 100;
     } else {
-        D_800E8720 = D_800D8C8A[0];
+        gSeVolume = D_800D8C8A[0];
         D_800D8C8A[0] = 0xFF;
     }
     (((SceTask *) arg0)->data) = (void *) ((((SceTask *) arg0)->data) + 2);

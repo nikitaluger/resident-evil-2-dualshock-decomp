@@ -71,7 +71,7 @@ void ComposeMatrix();
 void GteSetRotMatrixWrapper();
 void GteSetTransMatrixWrapper();
 ULONG CheckPointInVcutArea(VECTOR* p, VCUT* cp);
-ULONG func_8008E0EC(SVECTOR*, SVECTOR*, SVECTOR*, SVECTOR*, LONG*, LONG*, LONG*, LONG*, LONG*, LONG*);
+ULONG gteProject4Points(SVECTOR*, SVECTOR*, SVECTOR*, SVECTOR*, LONG*, LONG*, LONG*, LONG*, LONG*, LONG*);
 /**
  * Builds and submits the 3x3 shadow-tile primitives for each active Kage9 slot: transforms the slot
  * into world/screen space, skips slots outside the camera cut, and links visible POLY_FT4 tiles into
@@ -177,7 +177,7 @@ VOID sortKageWork9(VOID)
                     }
 
                     pFt4 = &pK->Prim[G.Cbuf_id];
-                    otz = func_8008E0EC(&P0, &P1, &P2, &P3, (LONG*)&pFt4->x0, (LONG*)&pFt4->x1,
+                    otz = gteProject4Points(&P0, &P1, &P2, &P3, (LONG*)&pFt4->x0, (LONG*)&pFt4->x1,
                         (LONG*)&pFt4->x2, (LONG*)&pFt4->x3, (LONG*)&p, (LONG*)&p);
 
                     if (otz >= 0x20)

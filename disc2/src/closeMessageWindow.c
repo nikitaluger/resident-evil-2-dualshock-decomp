@@ -24,7 +24,7 @@ void soundEffect(u32 arg0, s32 arg1);
 extern s32 gWorkAllocPtr;
 extern u8 gCurCutId;
 extern u8 D_800D41EC;
-extern u8 D_800D41ED;
+extern u8 gMsgWinState;
 extern u8 gMsgWinAnimDir;
 extern u8 gStatusScreenBgFlag;
 extern u8 gBgChangeFlag;
@@ -47,7 +47,7 @@ void closeMessageWindow(u32 animate) {
         }
     }
     D_800D41EC = 0;
-    D_800D41ED = 0;
+    gMsgWinState = 0;
     gWorkAllocPtr -= 0x53E0;
     gCurCutId = M2C_FIELD(pMsg, u8 *, 0x2DD);
     gBgChangeFlag = 1;

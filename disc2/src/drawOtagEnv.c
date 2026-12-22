@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 
 void putSpritePacket(void *arg0, void *arg1);
 extern s32 gDrawOtagEnvFmt;
-extern void (*g_printf)(s32 *arg0, u8 *arg1, void *arg2);
+extern void (*g_gpuDebugPrintf)(s32 *arg0, u8 *arg1, void *arg2);
 extern u8 gDebugLevel[];
 
 typedef struct {
@@ -59,7 +59,7 @@ void drawOtagEnv(s32 drawCmd, SpriteWork *sprite) {
 
     dbgPtr = &gDebugLevel[0];
     if (*dbgPtr >= 2) {
-        g_printf(&gDrawOtagEnvFmt, (u8 *)drawCmd, sprite);
+        g_gpuDebugPrintf(&gDrawOtagEnvFmt, (u8 *)drawCmd, sprite);
     }
     packetStart = &sprite->packet;
     putSpritePacket(packetStart, sprite);

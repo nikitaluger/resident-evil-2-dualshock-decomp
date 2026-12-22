@@ -27,21 +27,21 @@ typedef struct { s16 h[5]; } T10;
 
 extern s16 D_8001106C[];
 extern s16 D_80011078[];
-extern u32 D_800A6F4C[];
-extern u32 D_800A6F98[];
-extern u8 D_800A6F48[];
+extern u32 gItemIdActionRoutineTable[];
+extern u32 gItemIdAttackEffectRoutineTable[];
+extern u8 gGunJtgIndexTable[];
 extern u8 D_800A6E8E[];
-extern u8 D_800A68A4[];
-extern s32 keyTrigger;
+extern u8 gPlWeaponAtkTbl[];
+extern s32 gKeyTrigger;
 
 void checkHandAim(void *arg0, s32 arg1, s16 arg2);
-void func_80041070(void *, void *);
-void func_800410A4(void *, s32, void *);
+void setPlayerWeaponShapeFlag(void *, void *);
+void processWeaponAttackHit(void *, s32, void *);
 u32 advanceAnimationFrame(u8 *arg0, u32 arg1, u32 arg2, u32 arg3);
 s32 soundEffect(u32 arg0, void *arg1);
 void padVibFadeSet(int arg0, int arg1, int arg2, int arg3);
 s32 checkItemAvailable(u32 arg0);
-s32 func_8006A23C(void);
+s32 checkEquipItemSlot(void);
 void spawnActorParticleBurst(void *arg0);
 s32 checkItemUsable(u32 arg0, s32 arg1);
 void padVibSet0(s32 arg0, s32 arg1);
@@ -63,7 +63,7 @@ void updatePlayerWeaponState(S47C6C *arg0, u32 arg1, u32 arg2, s32 arg3) {
     switch (((u8 *)arg0)[7]) {
     case 0:
         arg0->f14C = sp10[arg0->f154 >> 13] + 0x70000;
-        ((void (*)(void *))D_800A6F4C[arg0->f10E & 0xFFF])(arg0);
+        ((void (*)(void *))gItemIdActionRoutineTable[arg0->f10E & 0xFFF])(arg0);
         {
             s32 j = (arg0->f10E & 0xFFF) - 2;
             padVibFadeSet(0xA, 0, D_800A6E8E[j * 6], 0);
@@ -73,8 +73,8 @@ void updatePlayerWeaponState(S47C6C *arg0, u32 arg1, u32 arg2, s32 arg3) {
         ((u8 *)&arg0->f14C)[2] = 7;
         {
             s32 off = (arg0->f10E & 0xFFF) * 24;
-            u8 *p = &D_800A68A4[D_800A6F48[s2] * 8];
-            func_80041070(arg0, (void *)(off + (s32)p));
+            u8 *p = &gPlWeaponAtkTbl[gGunJtgIndexTable[s2] * 8];
+            setPlayerWeaponShapeFlag(arg0, (void *)(off + (s32)p));
         }
         ((u8 *)arg0)[7] = 2;
         ((u8 *)arg0)[0x16B] = 9;
@@ -93,11 +93,11 @@ void updatePlayerWeaponState(S47C6C *arg0, u32 arg1, u32 arg2, s32 arg3) {
         gActorClimbFlag[0] |= 1;
         {
             s32 off = (arg0->f10E & 0xFFF) * 24;
-            u8 *p = &D_800A68A4[D_800A6F48[s2] * 8];
-            func_800410A4(arg0, (((arg0->f10E & 0xFFF) - 1) << 16) | s2, (void *)(off + (s32)p));
+            u8 *p = &gPlWeaponAtkTbl[gGunJtgIndexTable[s2] * 8];
+            processWeaponAttackHit(arg0, (((arg0->f10E & 0xFFF) - 1) << 16) | s2, (void *)(off + (s32)p));
         }
         advanceAnimationFrame((u8 *)arg0, arg1, arg2, 0x200);
-        ((void (*)(void *))D_800A6F98[arg0->f10E & 0xFFF])(arg0);
+        ((void (*)(void *))gItemIdAttackEffectRoutineTable[arg0->f10E & 0xFFF])(arg0);
         if ((arg3 & 0x100) == 0) {
             arg0->f006 = 3;
             return;
@@ -152,8 +152,8 @@ void updatePlayerWeaponState(S47C6C *arg0, u32 arg1, u32 arg2, s32 arg3) {
                 arg0->f006 = 0x102;
                 return;
             }
-            if (keyTrigger & 0x40) {
-                if (func_8006A23C() != 0) {
+            if (gKeyTrigger & 0x40) {
+                if (checkEquipItemSlot() != 0) {
                     arg0->f006 = 4;
                 } else {
                     soundEffect(0x1010001, arg0->buf38);

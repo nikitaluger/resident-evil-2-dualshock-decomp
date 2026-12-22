@@ -1,14 +1,19 @@
-/* identical to func_8008CC8C in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8008CC78 (matched), with its names changed by decompdecomp */
+/* dsCmdCallback sits at 0x800DCC60, 0xA8 bytes past the gDoorOrbitDist symbol.
+ * Reaching it as a struct member makes gcc materialise the address once and
+ * reuse it for both the load and the store. */
 typedef struct {
     u8 pad[0xA8];
-    s32 value;
-} Blob;
+    s32 dsCmdCallback;
+} DsCmdOverlay;
 
-extern Blob gDoorOrbitDist;
+extern DsCmdOverlay gDoorOrbitDist;
 
-s32 cdSetReadyCallback(s32 arg0) {
-    s32 old = gDoorOrbitDist.value;
-    gDoorOrbitDist.value = arg0;
+/**
+ * Installs a new CD command-completion callback (dsCmdCallback, run by dsCmdExec after each
+ * command event) and returns the previous one. Passing 0 disables the callback.
+ */
+s32 cdSetReadyCallback(s32 callback) {
+    s32 old = gDoorOrbitDist.dsCmdCallback;
+    gDoorOrbitDist.dsCmdCallback = callback;
     return old;
 }

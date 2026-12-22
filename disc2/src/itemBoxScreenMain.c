@@ -6,7 +6,7 @@ s32 taskSleep(s32);
 s32 drawItemName(s32, s32, s32, s32);
 s32 setupItemIcon(s32, s32, s32);
 s32 initItemBoxPrimitives(void);
-s32 func_80071094(void);
+s32 drawItemBoxScreen(void);
 s32 drawStatusItemQuantities(void);
 s32 drawItemCursor(s32);
 s32 drawStatusScreenQuad(void);
@@ -17,13 +17,13 @@ extern char D_80011D34[];
 extern u8 gGpuWork[];
 extern u8 D_800D03E0[];
 extern u8 D_800D4A20[];
-extern s16 D_800D4C88;
-extern u8 g_statusScreenWork[];
+extern s16 g_itemBoxHighlightPulse;
+extern u8 gStatusWork[];
 extern s8 gItemGetSequenceStep;
 extern u8 D_800D5BBC;
 extern u8 D_800D5BCC;
 extern s8 D_800D5BCD;
-extern s16 D_800D7624;
+extern s16 g_itemBoxHighlightDir;
 
 /**
  * Runs the item box screen: streams the ITEM_ALL item data from the CD into its work buffer, primes
@@ -40,7 +40,7 @@ void itemBoxScreenMain(void) {
     u8 *pItem;
 
     cdReadSectors(0xA9, 0x8019C000, 0, D_80011D34);
-    pFile = g_statusScreenWork;
+    pFile = gStatusWork;
     pFile[0] = 1;
     gItemGetSequenceStep = 3;
     D_800D5BCD = 0;
@@ -53,8 +53,8 @@ void itemBoxScreenMain(void) {
     pItem = pGame + D_800D5BCC * 4;
     itemNo = pItem[0x8880];
     setupItemIcon(7, itemNo, (itemNo * 0x4B0) + 0x8019C000);
-    D_800D4C88 = 1;
-    D_800D7624 = 0;
+    g_itemBoxHighlightPulse = 1;
+    g_itemBoxHighlightDir = 0;
     pGame = gGpuWork;
     do {
         i -= 1;
@@ -65,7 +65,7 @@ void itemBoxScreenMain(void) {
     fadeSet(0x200, -0x1800, 7, 1);
     do {
         taskSleep(1);
-        func_80071094();
+        drawItemBoxScreen();
         drawItemList();
         drawStatusItemQuantities();
         drawEquipSelectionSprites();

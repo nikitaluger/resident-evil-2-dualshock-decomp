@@ -6,7 +6,7 @@ void *scaleMatrix(void *arg0, void *arg1);
 void setUpLighting(void *arg0);
 void setColorMatrix(void *arg0);
 u32 CheckPointInVcutArea(void *arg0, void *arg1);
-void func_80027434(void *arg0, void *arg1, s32 arg2, void *arg3);
+void updatePartsTransform(void *arg0, void *arg1, s32 arg2, void *arg3);
 void transformAndDrawEnemyPart(void *arg0, void *arg1, s32 arg2, void *arg3);
 
 typedef struct {
@@ -59,7 +59,7 @@ void transformEntityParts(void *entity, void *parts, u32 flags, void *point) {
     if (CheckPointInVcutArea(point, *(void **) &pVcutArea) != 0 && (flags & 0x80000) == 0) {
         do {
             if (*(s32 *) parts & 1) {
-                func_80027434(entity, parts, *(s32 *) parts, (u8 *) parts + 0x48);
+                updatePartsTransform(entity, parts, *(s32 *) parts, (u8 *) parts + 0x48);
             }
             parts += 0xAC;
         } while (--count != 0);
@@ -68,7 +68,7 @@ void transformEntityParts(void *entity, void *parts, u32 flags, void *point) {
         do {
             if (*(s32 *) parts & 0x9000) {
                 if (*(s32 *) parts & 1) {
-                    func_80027434(entity, parts, *(s32 *) parts, partPtr);
+                    updatePartsTransform(entity, parts, *(s32 *) parts, partPtr);
                 }
             } else if (*(s32 *) parts & 1) {
                 transformAndDrawEnemyPart(entity, parts, *(s32 *) parts, partPtr);

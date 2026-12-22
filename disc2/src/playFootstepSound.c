@@ -158,7 +158,7 @@ extern GLOBAL_TAIL gGpuWork;
 INT getFloorSoundId(LONG, LONG, ULONG);
 void padVibFadeSet(LONG, LONG, LONG, LONG);
 UCHAR espCall(ULONG, LONG, MATRIX*, SVECTOR*);
-UCHAR func_8005C904(UCHAR, UCHAR);
+UCHAR checkSePriority(UCHAR, UCHAR);
 INT randByte(VOID);
 
 /**
@@ -307,7 +307,7 @@ VOID playFootstepSound(INT No, INT Lr, ENEMY_WORK* pEm)
     Pri = pSseff->tone_pri & 0xF;
     Pri--;
     // a step refused on its own channel goes to channel 23
-    if (func_8005C904(Sch, Pri & 0xFF))
+    if (checkSePriority(Sch, Pri & 0xFF))
     {
         Sch = 0x17;
     }

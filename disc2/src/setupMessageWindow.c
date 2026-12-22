@@ -17,23 +17,28 @@ extern f32 m2c_fbits;
 #endif
 
 extern void *gMessageWork;
-extern u16 D_800A26C4;
-extern u16 D_800A26C6;
+extern u16 gMsgWinSpriteInitTbl;
+extern u16 gMsgWinBaseY;
 
-void setupMessageWindow(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
-    s8 *pCom;
-    u16 Init_y;
+/**
+ * Initialises the message-window work block. It stores the border flag, width, height and colour, sets
+ * the window's X/Y position from the base origins plus the standard 0x30/0x8E offsets, and resets the
+ * state fields used by the window animation.
+ */
+void setupMessageWindow(u32 borderFlag, u32 width, u32 height, u32 color) {
+    s8 *msgWork;
+    u16 baseY;
 
-    pCom = (s8 *)gMessageWork;
-    M2C_FIELD(pCom, u8 *, 0x30F) = (u8)arg0;
-    M2C_FIELD(pCom, u8 *, 0x30E) = (u8)arg3;
-    M2C_FIELD(pCom, u16 *, 0x300) = D_800A26C4 + 0x30;
-    Init_y = D_800A26C6;
-    M2C_FIELD(pCom, u16 *, 0x304) = (u16)arg1;
-    M2C_FIELD(pCom, u16 *, 0x306) = (u16)arg2;
-    M2C_FIELD(pCom, u8 *, 0x31F) = (u8)arg0;
-    M2C_FIELD(pCom, u8 *, 2) = 1;
-    M2C_FIELD(pCom, u8 *, 3) = 0;
-    M2C_FIELD(pCom, u8 *, 0x2DE) = 0;
-    M2C_FIELD(pCom, u16 *, 0x302) = Init_y + 0x8E;
+    msgWork = (s8 *)gMessageWork;
+    M2C_FIELD(msgWork, u8 *, 0x30F) = (u8)borderFlag;
+    M2C_FIELD(msgWork, u8 *, 0x30E) = (u8)color;
+    M2C_FIELD(msgWork, u16 *, 0x300) = gMsgWinSpriteInitTbl + 0x30;
+    baseY = gMsgWinBaseY;
+    M2C_FIELD(msgWork, u16 *, 0x304) = (u16)width;
+    M2C_FIELD(msgWork, u16 *, 0x306) = (u16)height;
+    M2C_FIELD(msgWork, u8 *, 0x31F) = (u8)borderFlag;
+    M2C_FIELD(msgWork, u8 *, 2) = 1;
+    M2C_FIELD(msgWork, u8 *, 3) = 0;
+    M2C_FIELD(msgWork, u8 *, 0x2DE) = 0;
+    M2C_FIELD(msgWork, u16 *, 0x302) = baseY + 0x8E;
 }

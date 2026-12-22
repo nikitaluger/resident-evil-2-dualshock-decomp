@@ -19,12 +19,12 @@ extern f32 m2c_fbits;
 M2C_UNK CdRead(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
 M2C_UNK uploadTim(M2C_UNK);                     /* extern */
 extern s16 gTimVramXCursor;
-extern M2C_UNK D_801BFA24;
+extern M2C_UNK gMemCardSearchSuffix;
 
-extern char D_801BFA30[];
-/* Loads select-menu data from CD (two CdRead calls into buffers at 0x80198000 and 0x80100000, using product-code globals D_801BFA24/D_801BFA30), sets gTimVramXCursor to 0xF1A, then uploads the TIM texture at 0x80100000 via uploadTim. */ void loadSelectMenuTimData(void) {
-    CdRead(0xCF, 0x80198000, 0, &D_801BFA24);
-    CdRead(0xD0, 0x80100000, 0, D_801BFA30 /* not null-terminated */);
+extern char gMemCardFindBio2[];
+/* Loads select-menu data from CD (two CdRead calls into buffers at 0x80198000 and 0x80100000, using product-code globals gMemCardSearchSuffix/gMemCardFindBio2), sets gTimVramXCursor to 0xF1A, then uploads the TIM texture at 0x80100000 via uploadTim. */ void loadSelectMenuTimData(void) {
+    CdRead(0xCF, 0x80198000, 0, &gMemCardSearchSuffix);
+    CdRead(0xD0, 0x80100000, 0, gMemCardFindBio2 /* not null-terminated */);
     gTimVramXCursor = 0xF1A;
     uploadTim(0x80100000);
 }

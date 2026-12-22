@@ -5,10 +5,10 @@ extern volatile s32 *gGpuStatusReg;
 extern volatile s32 *gDma2ChcrReg;
 extern volatile s32 *gDmaDpcrReg;
 extern s32 gGpuTimeoutQueueA;
-extern volatile s32 gGpuTimeoutQueueB;
+extern volatile s32 gGpuTimeoutQueueReadIndex;
 extern s32 gGpuSavedIntMask;
 extern s8 gGpuCommandLog[];
-extern s8 D_800E8998[];
+extern s8 gCdCmdRing[];
 
 /**
  * Reinitialises the GPU and its DMA channel for a video mode: resets the command
@@ -21,9 +21,9 @@ s32 setGpuMode(s32 mode) {
     s32 oldMask;
 
     oldMask = setIntMask(0U);
-    gGpuTimeoutQueueB = 0;
+    gGpuTimeoutQueueReadIndex = 0;
     gGpuSavedIntMask = oldMask;
-    gGpuTimeoutQueueA = gGpuTimeoutQueueB;
+    gGpuTimeoutQueueA = gGpuTimeoutQueueReadIndex;
     modeIndex = mode & 7;
     switch (modeIndex) {
     case 0:
@@ -32,7 +32,7 @@ s32 setGpuMode(s32 mode) {
         *gDmaDpcrReg |= 0x800;
         *gGpuStatusReg = 0;
         fillBytes(&gGpuCommandLog[0], 0, 0x100);
-        fillBytes(&D_800E8998[0], 0, 0x1800);
+        fillBytes(&gCdCmdRing[0], 0, 0x1800);
         break;
     case 1:
     case 3:

@@ -28,8 +28,8 @@ extern GLOBAL gGame;
 #define EM_OV_BANK_SIZE 0xD000
 #define EM_ID38_ENTRY_OFS 0x018
 
-extern UCHAR D_80100004[];
-#define force_ptr(off) ((CODE_PTR)force_ptr_from(D_80100004, (off)))
+extern UCHAR gEmOverlayBase[];
+#define force_ptr(off) ((CODE_PTR)force_ptr_from(gEmOverlayBase, (off)))
 /**
  * Initializes the enemy overlay method tables for both overlay banks, pointing each enemy slot to its
  * overlay entry offset and resetting loaded-overlay IDs.

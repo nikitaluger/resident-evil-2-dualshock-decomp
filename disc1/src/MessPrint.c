@@ -21,8 +21,8 @@ typedef struct MOJIDISP
 } MOJIDISP;
 extern MOJIDISP gMojiDispPtr;
 #define Moji gMojiDispPtr
-extern SCHAR D_8009DE34[174];
-#define Prop_tbl D_8009DE34
+extern SCHAR gMessKerningTbl[174];
+#define Prop_tbl gMessKerningTbl
 extern UCHAR gCbufId;
 #define G_Cbuf_id gCbufId
 #define MOJI_PRI_MASK 0x07

@@ -29,8 +29,8 @@ extern GLOBAL gGpuWork;
 #define EM_OV_BANK_SIZE 0xD000
 #define EM_ID38_ENTRY_OFS 0x018
 
-extern UCHAR D_80100004[];
-#define force_ptr(off) ((CODE_PTR)force_ptr_from(D_80100004, (off)))
+extern UCHAR Em_ov_bank[];
+#define force_ptr(off) ((CODE_PTR)force_ptr_from(Em_ov_bank, (off)))
 /**
  * Initializes the enemy overlay dispatch table. For each of the two overlay banks it fills the
  * per-enemy-ID slots with entry points into the loaded enemy overlay image, so enemy code can be

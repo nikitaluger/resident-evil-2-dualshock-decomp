@@ -6,7 +6,7 @@ extern u8 g_cdCommand[];
 extern u8 *gCdParamPtr;
 extern s32 g_cdCommandBusy;
 extern u8 gCdLastCommand;
-extern u8 gCdDriveMotorOn;
+extern u8 sCdMotorOn;
 
 /**
  * Queues one CD-drive command: stores the command code in g_cdCommand, copies its
@@ -35,10 +35,10 @@ s32 issueCdCommand(u8 cmd, u8 *param) {
     goto skip;
 
 case7:
-    if (gCdDriveMotorOn != 1) goto skip;
+    if (sCdMotorOn != 1) goto skip;
     goto reset;
 case8:
-    if (gCdDriveMotorOn == 1) goto skip;
+    if (sCdMotorOn == 1) goto skip;
 reset:
     g_cdCommand[0] = 1;
     gCdParamPtr = 0;

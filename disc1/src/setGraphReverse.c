@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK gFmtSetGraphReverse;
-extern void *pGpuJumpTable;
+extern void *pGpuDevice;
 extern M2C_UNK (*gGpuPrintf)(M2C_UNK *, s32);
 extern u8 gGpuScreenInfo[];
 extern u8 gGpuReverseMode;
@@ -36,12 +36,12 @@ u8 setGraphReverse(s32 mode) {
         gGpuPrintf(&gFmtSetGraphReverse, mode);
     }
     gGpuScreenInfo[3] = mode;
-    dispMode = M2C_FIELD(pGpuJumpTable, s32 (**)(M2C_UNK), 0x28)(8);
+    dispMode = M2C_FIELD(pGpuDevice, s32 (**)(M2C_UNK), 0x28)(8);
     dispMode |= (gGpuScreenInfo[3] != 0) ? (s32) (0x08000080) : (s32) (0x08000000);
-    M2C_FIELD(pGpuJumpTable, M2C_UNK (**)(s32), 0x10)(dispMode);
+    M2C_FIELD(pGpuDevice, M2C_UNK (**)(s32), 0x10)(dispMode);
     if (gGpuScreenInfo[0] == 2) {
         void *jumpTable;
-        jumpTable = pGpuJumpTable;
+        jumpTable = pGpuDevice;
         modeWord = 0x20000504;
         if (gGpuReverseMode != 0) {
             modeWord = 0x20000501;

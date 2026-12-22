@@ -19,10 +19,10 @@ typedef struct {
 
 extern VmDisp gVmDisp;
 extern VmWork gVmWork;
-extern u16 D_800D7624;
-extern u16 D_800D7626;
+extern u16 gVmSliceUploadYBase;
+extern u16 gVmSliceUploadY;
 extern u16 D_800D75DA;
-extern s16 D_800DFAEA;
+extern s16 gVmDispBufInvert;
 extern u8 gCbufId;
 extern u16 gMovieIsrgb24;
 
@@ -42,8 +42,8 @@ void setupVmDecodeFrame(void) {
 
     work = &gVmWork;
     disp = &gVmDisp;
-    D_800D7626 = D_800D7624;
-    mode = D_800DFAEA;
+    gVmSliceUploadY = gVmSliceUploadYBase;
+    mode = gVmDispBufInvert;
     if (mode == 0) {
         s32 bufActive;
         bufActive = gCbufId != 0;

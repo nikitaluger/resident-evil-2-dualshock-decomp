@@ -11,9 +11,9 @@ extern void SetTransMatrix(s32 *);
 extern void RotMatrix(s16 *, s32 *);
 extern s32 gLightMatrix[];
 extern s32 gColorMatrix[];
-extern s32 D_800AB1F4;
-extern s32 D_800AB1F8;
-extern s32 D_800AB1FC;
+extern s32 gFileModelOffsetX;
+extern s32 gFileModelOffsetY;
+extern s32 gFileModelOffsetZ;
 extern u8 gCbufId[];
 extern u8 gStatus_Sub_rtn1;
 extern s8 gStatusSelBook;
@@ -49,9 +49,9 @@ void drawFileModel(s32 *pOm, s32 type, s32 no) {
         vecRot[2] = 0;
         RotMatrix(vecRot, matRot);
         ApplyMatrix(matRot, vecPos, vecPos);
-        pOm[0xA] = (((vecPos[0] + D_800AB1F4) - no) - 0x17);
-        pOm[0xB] = ((vecPos[1] + D_800AB1F8 + (no * 0x3E)) - 0xDE);
-        pOm[0xC] = (vecPos[2] + D_800AB1FC + 0xE9);
+        pOm[0xA] = (((vecPos[0] + gFileModelOffsetX) - no) - 0x17);
+        pOm[0xB] = ((vecPos[1] + gFileModelOffsetY + (no * 0x3E)) - 0xDE);
+        pOm[0xC] = (vecPos[2] + gFileModelOffsetZ + 0xE9);
     } else {
         vecRot[0] = 0;
         vecRot[1] = 0;
@@ -66,9 +66,9 @@ void drawFileModel(s32 *pOm, s32 type, s32 no) {
         vecPos[1] = 0;
         vecPos[2] = 0;
         ApplyMatrix(matRot, vecPos, vecPos);
-        pOm[0xA] = (vecPos[0] + D_800AB1F4);
-        pOm[0xB] = (vecPos[1] + D_800AB1F8);
-        pOm[0xC] = (vecPos[2] + D_800AB1FC);
+        pOm[0xA] = (vecPos[0] + gFileModelOffsetX);
+        pOm[0xB] = (vecPos[1] + gFileModelOffsetY);
+        pOm[0xC] = (vecPos[2] + gFileModelOffsetZ);
         do { do { mode = gStatus_Sub_rtn1; } while (0); } while (0);
         if (mode == 8) {
             ((u16 *)pOm)[0x33] = ((u16 *)pOm)[0x33] + 0x26;

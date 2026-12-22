@@ -3,7 +3,7 @@ s32 cdCommandWait();
 
 extern s32 gCdCommandState[];
 extern s32 g_cdSyncCallback;
-extern u8 D_800ACDB8;
+extern u8 g_cdLastStatus;
 
 /**
  * Issues a CD command with retries. It waits for a pending transfer of the same command first, then
@@ -26,7 +26,7 @@ s32 cdIssueCommandRetry(u8 arg0, s32 arg1, s32 arg2) {
     result = 0;
     do {
         g_cdSyncCallback = 0;
-        if ((cmd != 1) && (D_800ACDB8 & 0x10)) {
+        if ((cmd != 1) && (g_cdLastStatus & 0x10)) {
             cdCommandWait(1, 0, 0, 0);
         }
         if ((arg1 != 0) && (*pState != 0) && (cdCommandWait(2, arg1, arg2, 0) != 0)) {

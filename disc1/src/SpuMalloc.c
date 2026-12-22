@@ -1,16 +1,16 @@
 typedef struct { u32 addr; u32 size; } SPU_MALLOC;
 extern s32 gSpuAddrShift;
-extern s32 D_800AB24C;
-extern s32 D_800AB290;
+extern s32 gSpuMemAlignMask;
+extern s32 gSpuReverbState;
 extern s32 revWorkAreaStart;
 extern s32 gSpuMemCount;
 extern s32 gSpuAllocLastNum;
 extern SPU_MALLOC *gSpuMemList;
 s32 spuGcMemoryList();
-#define _spu_rev_reserve_wa D_800AB290
+#define _spu_rev_reserve_wa gSpuReverbState
 #define _spu_rev_offsetaddr revWorkAreaStart
 #define _spu_mem_mode_plus gSpuAddrShift
-#define _spu_mem_mode_unitM D_800AB24C
+#define _spu_mem_mode_unitM gSpuMemAlignMask
 #define _spu_memList gSpuMemList
 #define _spu_AllocBlockNum gSpuMemCount
 #define _spu_AllocLastNum gSpuAllocLastNum

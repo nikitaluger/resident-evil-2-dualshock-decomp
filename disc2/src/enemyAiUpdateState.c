@@ -1,6 +1,6 @@
 /* identical to func_800613C0 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
 extern u8 gEnemyAiIndex[];
-extern void (*D_800A890C[])(u8 *, s32);
+extern void (*gEnemyAiTargetHandlers[])(u8 *, s32);
 extern u8 gEspHitFlags;
 extern u8 *gNearestEnemy;
 
@@ -33,7 +33,7 @@ void enemyAiUpdateState(u8 *pEnemy) {
         }
     }
     if (pNearest != NULL) {
-        D_800A890C[gEnemyAiIndex[pNearest[8]]](pEnemy, *(u16 *)(pEnemy + 0x10E));
+        gEnemyAiTargetHandlers[gEnemyAiIndex[pNearest[8]]](pEnemy, *(u16 *)(pEnemy + 0x10E));
     }
     turnDir = getTurnDirection(pEnemy, *(s16 *)(pEnemy + 0x218), *(s16 *)(pEnemy + 0x21A), 0x400);
     dist = *(u16 *)(pEnemy + 0x21E);

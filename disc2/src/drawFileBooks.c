@@ -21,7 +21,7 @@ typedef struct STATUS {
     MODEL_WORK Fmodel[30];
 } STATUS;
 
-extern STATUS g_statusScreenWork;
+extern STATUS gStatusWork;
 extern LONG g_fileViewEye[3];
 extern LONG g_fileViewTarget[3];
 extern UCHAR g_fileSlot[];
@@ -47,28 +47,28 @@ VOID drawFileBooks(VOID)
     register ULONG file;
 
     book = FILE_BOOK_NUM;
-    setGeomOffset(FILE_BOOK_CENTER_X, g_statusScreenWork.Frame_pos_y + FILE_BOOK_CENTER_Y);
+    setGeomOffset(FILE_BOOK_CENTER_X, gStatusWork.Frame_pos_y + FILE_BOOK_CENTER_Y);
     buildLookAtMatrix(g_fileViewEye, g_fileViewTarget);
-    g_fileViewEye[1] = 550 - g_statusScreenWork.Goffset_add;
+    g_fileViewEye[1] = 550 - gStatusWork.Goffset_add;
     do
     {
         book--;
-        setupFileScreenModel(&g_statusScreenWork.Fmodel[book * 10], 0, book);
+        setupFileScreenModel(&gStatusWork.Fmodel[book * 10], 0, book);
         file = FILE_BOOK_FILES;
         do
         {
             file--;
-            if (book == g_statusScreenWork.F_sel_book && file == g_statusScreenWork.F_sel_file)
+            if (book == gStatusWork.F_sel_book && file == gStatusWork.F_sel_file)
             {
-                textureMoveAll(&g_statusScreenWork.Fmodel[book * 10 + file + 1], 0x17, 0, 489);
+                textureMoveAll(&gStatusWork.Fmodel[book * 10 + file + 1], 0x17, 0, 489);
             }
             else
             {
-                textureMoveAll(&g_statusScreenWork.Fmodel[book * 10 + file + 1], 0x17, 0, 490);
+                textureMoveAll(&gStatusWork.Fmodel[book * 10 + file + 1], 0x17, 0, 490);
             }
             if (g_fileSlot[book * FILE_BOOK_FILES + file] != FILE_TAG_NONE)
             {
-                setupFileScreenModel(&g_statusScreenWork.Fmodel[book * 10 + file + 1], 1, file);
+                setupFileScreenModel(&gStatusWork.Fmodel[book * 10 + file + 1], 1, file);
             }
         } while (file != 0);
     } while (book != 0);

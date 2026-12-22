@@ -4,12 +4,12 @@ extern u8 gEnemyAiIndex[];
 extern void (*gEnemyAiRoutineTable[])(u8 *, s32);
 extern u8 gItemEventState[];
 extern s32 doorSoundPos;
-extern s32 D_800CFBF0;
+extern s32 gPlayerPosZ;
 extern u8 gEspHitFlags;
 extern u8 *gNearestEnemy;
 
 s32 getTurnDirection(u8 *pEm, s32 Vec_x, s32 Vec_z, s16 Add_dir);
-s32 func_80015930(void *arg0, void *arg1);
+s32 isFacingAwayFrom(void *arg0, void *arg1);
 
 void enemyAiDecideChaseAction(u8 *arg0) {
     s32 turnDir;
@@ -62,10 +62,10 @@ void enemyAiDecideChaseAction(u8 *arg0) {
                 action = 0x201;
             }
             *(s32 *)(arg0 + 4) = action;
-        } else if (((u32) *(u32 *)(arg0 + 0x1F0) < 0xFA0U) && (gItemEventState[0] == 2) && (func_80015930(arg0, &gItemEventState[-5]) == 0) && (getTurnDirection(arg0, doorSoundPos, D_800CFBF0, 0x200) == 0)) {
+        } else if (((u32) *(u32 *)(arg0 + 0x1F0) < 0xFA0U) && (gItemEventState[0] == 2) && (isFacingAwayFrom(arg0, &gItemEventState[-5]) == 0) && (getTurnDirection(arg0, doorSoundPos, gPlayerPosZ, 0x200) == 0)) {
             action = 0x301;
             *(s32 *)(arg0 + 4) = action;
-        } else if (((u32) *(u32 *)(arg0 + 0x1F0) < 0x3E8U) && (gItemEventState[0] == 1) && (func_80015930(arg0, &gItemEventState[-5]) == 0) && (getTurnDirection(arg0, doorSoundPos, D_800CFBF0, 0x200) == 0)) {
+        } else if (((u32) *(u32 *)(arg0 + 0x1F0) < 0x3E8U) && (gItemEventState[0] == 1) && (isFacingAwayFrom(arg0, &gItemEventState[-5]) == 0) && (getTurnDirection(arg0, doorSoundPos, gPlayerPosZ, 0x200) == 0)) {
             action = 0x301;
             *(s32 *)(arg0 + 4) = action;
         }

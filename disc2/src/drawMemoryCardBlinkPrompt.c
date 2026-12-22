@@ -3,14 +3,14 @@ s32 drawMessageText(s32 arg0, s32 arg1, void *arg2, s32 arg3);
 extern s32 gCardMesData;
 extern u16 D_801C42E8;
 extern u16 D_801C42EA;
-extern u8 *gSaveDirTable;
+extern u8 *gSaveScreenWork;
 
 /** Updates the memory-card prompt bounce offset and draws the current prompt message with a blinking vertical bob. */
 void drawMemoryCardBlinkPrompt(void) {
     u8 *work;
     s8 bounce;
 
-    work = gSaveDirTable;
+    work = gSaveScreenWork;
     bounce = work[0x11D6] + work[0x11D7];
     work[0x11D6] = bounce;
     if ((bounce == 0xF) || (bounce == 0)) {

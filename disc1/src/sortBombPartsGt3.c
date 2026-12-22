@@ -47,8 +47,8 @@ typedef struct {
 } POLY_GT3;
 
 extern u8 gCbufId[];
-extern s16 D_8009DC28[2][30];
-#define Bomb_tbl D_8009DC28
+extern s16 gBombDisplaceTable[2][30];
+#define Bomb_tbl gBombDisplaceTable
 
 /**
  * Sorts and clips a batch of bomb-part GT3 triangles: transforms each primitive with the GTE, scales

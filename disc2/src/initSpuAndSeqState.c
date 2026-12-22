@@ -5,7 +5,7 @@ extern u16 gSpuCtrlInitData;
 extern s32 gSeqUpdating;
 extern s32 g_seqTrackMask;
 extern s32 gSeqTickRate;
-extern s32 D_800EA288;
+extern s32 gSeqNrpnHandlers;
 void initSpuVoices(s32 arg0, s32 arg1, u16 *arg2, u16 *arg3);
 
 /**
@@ -60,7 +60,7 @@ loop_2:
     } while (__repair_inline(0x10, ctrlIndex));
     initSpuVoices(0x18, __repair_phase_var_a1, pSpuCtrlReg, pVoiceInit);
     blockIndex = 0;
-    do { do { do { pSeqWork = &D_800EA288; } while (0); } while (0); } while (0);
+    do { do { do { pSeqWork = &gSeqNrpnHandlers; } while (0); } while (0); } while (0);
     do {
         wordIndex = 0xF;
         do {

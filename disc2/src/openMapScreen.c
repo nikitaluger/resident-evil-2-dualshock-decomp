@@ -1,5 +1,5 @@
 /* identical to func_8006F6A8 in Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1) (local match library) (matched), with its names changed by decompdecomp */
-void prepareSpritePrimitive(s32);
+void drawSync(s32);
 s32 cdReadSectors(s32, s32, s32, void *);
 s32 fadeSet(s32, s32, s32, s32);
 s32 fadeGetStatus(s32);
@@ -8,7 +8,7 @@ s32 soundEffect(s32, s32);
 void initMapScreenPrims(void);
 void drawMapRoomHighlight(void);
 void drawMapScreenGrid(void);
-void setupGpuPrimitive(s16 *, s32);
+void loadImage(s16 *, s32);
 
 typedef struct {
     s8 m00;
@@ -23,20 +23,20 @@ typedef struct {
     s16 m5A;
 } D5BF0_t;
 
-extern D5BF0_t g_statusScreenWork;
-extern u8 D_800AA9FA[];
-extern u8 D_800A93D0[];
+extern D5BF0_t gStatusWork;
+extern u8 gMapPageEntryTable[];
+extern u8 gMapPageTable[];
 extern u8 D_800A93D4[];
 extern u8 D_800A93D6[];
 extern u8 D_800A93D7[];
 extern u32 D_80011C88;
-extern u16 D_80098DB8;
-extern u8 D_80098DBA;
+extern u16 gCdFileABPosLo;
+extern u8 gMapFileBasePosHi;
 extern s32 gCdReadSize;
 extern s32 gCdReadPos;
 extern s16 gCdReadFileNo;
 extern u8 gCdReadCheck;
-extern u8 D_800D69AA;
+extern u8 gMapPageId;
 
 /**
  * Opens the map screen for the currently selected floor: fills in the file-screen status block,
@@ -51,14 +51,14 @@ s32 openMapScreen(void) {
     D5BF0_t *status;
     u8 mapId;
 
-    status = &g_statusScreenWork;
+    status = &gStatusWork;
     status->m00 = 1;
     status->m01 = 2;
     status->m29 = 1;
     status->m58 = 0;
     status->m5A = 0;
     status->m28 = 0xA;
-    mapId = D_800D69AA;
+    mapId = gMapPageId;
     if (mapId < 5) {
         switch (mapId) {
         case 0:
@@ -78,11 +78,11 @@ s32 openMapScreen(void) {
             break;
         }
     }
-    fileBase = (D_80098DBA << 0x10) + D_80098DB8;
-    entryOffset = *(u16 *)(&D_800AA9FA[status->m1A * 8]) * 8;
+    fileBase = (gMapFileBasePosHi << 0x10) + gCdFileABPosLo;
+    entryOffset = *(u16 *)(&gMapPageEntryTable[status->m1A * 8]) * 8;
     gCdReadFileNo = 0xAB;
     gCdReadPos = fileBase;
-    gCdReadSize = *(s32 *)(&D_800A93D0[entryOffset]);
+    gCdReadSize = *(s32 *)(&gMapPageTable[entryOffset]);
     gCdReadCheck = *(u8 *)(&D_800A93D7[entryOffset]);
     gCdReadPos = fileBase + ((*(u8 *)(&D_800A93D6[entryOffset]) << 0x10) + *(u16 *)(&D_800A93D4[entryOffset]));
     cdReadSectors(0xAB, 0x801A0000, 2, &D_80011C88);
@@ -90,8 +90,8 @@ s32 openMapScreen(void) {
     viewRect[1] = 0x100;
     viewRect[2] = 0x40;
     viewRect[3] = 0x100;
-    setupGpuPrimitive(viewRect, 0x801A0000);
-    prepareSpritePrimitive(0);
+    loadImage(viewRect, 0x801A0000);
+    drawSync(0);
     initMapScreenPrims();
     fadeSet(0x200, -0x1800, 7, 1);
     do {

@@ -16,7 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setPolyFt4(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 3) = 9;
-    M2C_FIELD(arg0, s8 *, 7) = 0x2C;
+/**
+ * Initializes a PSX GPU POLY_FT4 primitive header (packet length 9, code 0x2C).
+ */
+void setPolyFt4(void *prim) {
+    M2C_FIELD(prim, s8 *, 3) = 9;
+    M2C_FIELD(prim, s8 *, 7) = 0x2C;
 }

@@ -2,6 +2,10 @@
 /* machine draft (m2c) for gcc-2.7.2-psx -O2 -G8, tried by autopilot */
 s16 ssVabTransCompletedBody(s16);                             /* extern */
 
-s16 ssVabTransCompleted(s16 arg0) {
-    return ssVabTransCompletedBody(arg0);
+/**
+ * Checks whether a VAB SPU transfer has completed (or waits for completion when immediate is set), via
+ * the inner transfer-completion handler.
+ */
+s16 ssVabTransCompleted(s16 immediate) {
+    return ssVabTransCompletedBody(immediate);
 }

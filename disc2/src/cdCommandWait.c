@@ -3,7 +3,7 @@ s32 vblankTimer(s32 arg0);
 s32 cdPrintError(char *);
 s32 biosPrintf(char *, ...);
 s32 vblankTimer(s32);
-s32 func_80086190(void);
+s32 cdGetIntrEventFlag(void);
 void cdResetIntr(void);
 s32 cdInterruptHandler(void);
 s32 cdSyncWait(s32, char *);
@@ -32,13 +32,13 @@ extern char D_800121A4[];
 extern char D_800121B4[];
 extern void (*g_cdSyncCallback)(u8, u8 *);
 extern void (*g_cdReadyCallback)(u8, u8 *);
-extern s32 D_800ACDB4;
-extern u8 D_800ACDC8;
+extern s32 gCdDebugLevel;
+extern u8 gCdMode;
 extern u8 gCdCommand;
-extern s32 D_800ACDC4[];
+extern s32 gCdCtrlBlock[];
 extern s32 gCdCommandNames[];
 extern s32 gCdIntrNames[];
-extern s32 D_800ACEF0[];
+extern s32 gCdCommandParamTable[];
 extern volatile u8 *gCdStatusReg;
 extern volatile u8 *gCdCommandReg;
 extern volatile u8 *gCdParamReg;
@@ -108,12 +108,12 @@ static __inline__ void callback(void) {
 s32 cdCommandWait(u8 com, u8 *param, u8 *result, s32 noWait) {
     s32 i;
 
-    if (!(D_800ACDB4 < 2)) {
+    if (!(gCdDebugLevel < 2)) {
         biosPrintf(D_8001219C, gCdCommandNames[com]);
     }
 
-    if ((D_800ACEF0[0x40 + com] != 0) && (param == 0)) {
-        if (D_800ACDB4 > 0) {
+    if ((gCdCommandParamTable[0x40 + com] != 0) && (param == 0)) {
+        if (gCdDebugLevel > 0) {
             biosPrintf(D_800121A4, gCdCommandNames[com]);
         }
         return -2;
@@ -123,21 +123,21 @@ s32 cdCommandWait(u8 com, u8 *param, u8 *result, s32 noWait) {
 
     if (com == 2) {
         for (i = 0; i < 0x4; ++i) {
-            *(u8 *)((u32)&D_800ACDC4 + i) = param[i];
+            *(u8 *)((u32)&gCdCtrlBlock + i) = param[i];
         }
     }
 
     if (com == 0xE) {
-        D_800ACDC8 = *param;
+        gCdMode = *param;
     }
 
     gCdIntrStatus[0].sync = 0;
-    if (D_800ACEF0[com] != 0) {
+    if (gCdCommandParamTable[com] != 0) {
         gCdIntrStatus[0].ready = 0;
     }
 
     *gCdStatusReg = 0;
-    for (i = 0; i < D_800ACEF0[0x40 + com]; ++i) {
+    for (i = 0; i < gCdCommandParamTable[0x40 + com]; ++i) {
         *gCdParamReg = param[i];
     }
     gCdCommand = com;
@@ -154,7 +154,7 @@ s32 cdCommandWait(u8 com, u8 *param, u8 *result, s32 noWait) {
             return -1;
         }
 
-        if (func_80086190() != 0) {
+        if (cdGetIntrEventFlag() != 0) {
             callback();
         }
     }
